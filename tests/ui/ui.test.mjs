@@ -18,7 +18,7 @@ let p = await load(null);
 // open every section of every tab and collect what is on screen
 async function collect(p) {
   const cards = [], x = { spark: 0, flowbars: 0, vprofile: 0, wrap: true, overflow: false, flowRects: [], profRects: [], sparkOk: true, secs: {}, heads: [] };
-  for (const t of ["XAUT", "ETH", "SOL", "BNB", "system"]) {
+  for (const t of ["XAUT", "ETH", "SOL", "BNB", "journal", "system"]) {
     await p.click('nav button[data-t="' + t + '"]'); await p.waitForTimeout(150);
     await p.$$eval("details.sec", ds => ds.forEach(d => { d.open = true; }));
     cards.push(...await p.$$eval(".card", cs => cs.map(c => c.innerText)));
@@ -38,8 +38,8 @@ ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
 ok(await p.$eval("#banner", e => e.hidden), "no banner when data is fresh");
-ok(cards.length >= 55, "all 55 cards are reachable through the tabs (" + cards.length + ")");
-ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,النظام"), "tab row: XAUT, ETH, SOL, BNB, then system");
+ok(cards.length >= 55 && cards.some(c => c.includes("دفتر صفقات الحساب التجريبي")), "all 55 cards are reachable through the tabs (" + cards.length + ")");
+ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
 const pc = cards.filter(t => t.startsWith("سعر "));
 ok(pc.length === 4 && pc.every(t => t.includes("مطابقة") || t.includes("مصدر واحد")), "4 price cards, each shows a cross-check or a single-source warning");
 const kc = cards.filter(t => t.startsWith("شموع"));
@@ -55,7 +55,7 @@ ok(pc.every(t => t.includes("لقطة محفوظة وليست حية")), "price 
 ok(fc.every(t => t.includes("الساعة الجارية غير محسوبة")), "flow cards say the open hour is not counted");
 ok(["XAUT", "ETH", "SOL", "BNB"].every(c => ["لقطة السعر", "الشموع", "التدفق", "بروفايل الحجم", "مؤشرات النية", "التوصية", "الاختبارات"].every(k => X.secs[c].some(s => s.includes(k)))), "each coin tab has price, candles, flow, profile, intent, recommendation and tests sections");
 ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.includes("السعر الحي")), "XAUT header shows price slot and stance (wait)");
-ok(X.heads[4].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
+ok(X.heads[5].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
 { const all = cards.join(" ").split("\n").filter(l => l.includes("المصدر")).join(" ").replace(/XAUT|BNB|ETH|SOL|USDT|UTC|\d|https?:\S+/g, ""); const m = all.match(/[A-Za-z]{3,}/g); ok(!m, "no Latin words left in card source lines" + (m ? ": " + [...new Set(m)].slice(0, 8).join(",") : "")); }
 await p.click('nav button[data-t="XAUT"]'); await p.waitForTimeout(300);
 await p.screenshot({ path: "/tmp/ui-fresh.png" });

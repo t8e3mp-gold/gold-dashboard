@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 19; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 20; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -513,7 +513,6 @@ async function main() {
   const SECS = [
     ["levels", "المستويات المراقَبة (فرضيات)", r => /^levels\./.test(r.id)],
     ["watch", "متابعة الإغلاق اليومي (مستويات المستخدم)", r => /^watch\./.test(r.id)],
-    ["journal", "دفتر الصفقات (ديمو)", r => /^journal\./.test(r.id)],
     ["demo", "نتائج الحساب التجريبي (ديمو)", r => /^demo\./.test(r.id)],
     ["news", "الأخبار والأحداث المجدولة", r => /^news\./.test(r.id)],
     ["rec", "التوصية والمنطقة وإبطال الفكرة (فرضية)", r => /^recommendation\./.test(r.id)],
@@ -530,7 +529,6 @@ async function main() {
   function oneLine(key, c) {
     const L = {rec: () => { const x = find(c, r => /^recommendation\./.test(r.id))[0]; if (!x) return ""; return STANCEAR[x.r.value.stance] + " | " + stageLabel(x.r.value.edge); },
       watch: () => { const x = find(c, r => /^watch\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "آخر إغلاق " + fx(v.last_close.close) + " | " + ({above: "فوق", below: "تحت", between: "بين المستويين"}[v.state]); },
-      journal: () => { const x = find(c, r => /^journal\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "مقفولة " + v.summary.closed + " (محسوبة في البوابة " + v.gate.trades + ") | معلّقة " + v.summary.pending + " | الصافي " + sg0(v.summary.net_usdt) + " دولار افتراضي"; },
       demo: () => { const x = find(c, r => /^demo\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "صفقات " + v.trades + " | الصافي " + sg0(v.total_net_pct) + "% | " + (v.stage > 0 ? "مرحلة " + v.stage : "لا مرحلة"); },
       fwd: () => { const x = find(c, r => /^forwardsummary\./.test(r.id))[0]; if (!x) return ""; return "سُجّل " + x.r.value.logged + " | حُسب " + x.r.value.scored + " | لمس المنطقة " + x.r.value.touched; },
       news: () => { const x = find(c, r => /^news\./.test(r.id))[0]; if (!x) return ""; const sx = x.r.value.stance; return (sx.wait ? "انتظر (حدث مجدول)" : "لا حدث مجدول قريب") + (sx.leak_trap ? " | احتمال تسريب أو فخ" : ""); },
@@ -568,6 +566,13 @@ async function main() {
         if (key === "price") { main.append(LIVEBOX, OBBOX); renderLive(); renderOb(); }
         main.append(section(title, oneLine(key, t), items.map(x => recCard(x.m, x.r, t)), key === "levels" || key === "price"));
       }
+    } else if (t === "journal") {
+      const h = $("div", "head"); h.append($("h2", null, "دفتر الصفقات (ديمو، فلوس افتراضية)"));
+      h.append($("div", "src", "سجل منظم للصفقات المقفولة والأوامر المعلّقة وأسباب كل منطقة والنتيجة والأسلوب المستخدم. محاكاة فقط، وبدون أرصدة أو بيانات حساب."));
+      main.append(h);
+      const js = all.filter(x => x.r && /^journal\./.test(x.r.id));
+      if (!js.length) main.append($("div", "card", "دفتر الصفقات غير متاح الآن"));
+      js.forEach(x => main.append(recCard(x.m, x.r, "XAUT")));
     } else {
       const h = $("div", "head"); h.append($("h2", null, "حالة النظام"));
       h.append($("div", "src", "آخر تحديث للبيانات: ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
@@ -577,7 +582,7 @@ async function main() {
       all.filter(x => !x.r || !coinOf(x.r)).forEach(x => main.append(x.r ? recCard(x.m, x.r) : $("div", "card", "تعذّر تحميل " + x.err)));
     }
   }
-  [...coins, "system"].forEach(t => { const b = $("button", null, t === "system" ? "النظام" : t); b.dataset.t = t; b.onclick = () => show(t); nav.append(b); });
+  [...coins, "journal", "system"].forEach(t => { const b = $("button", null, t === "system" ? "النظام" : t === "journal" ? "دفتر الصفقات" : t); b.dataset.t = t; b.onclick = () => show(t); nav.append(b); });
   show("XAUT");
 }
 main().catch(e => { document.getElementById("gen").textContent = "تعذّر تحميل البيانات: " + e.message; });
