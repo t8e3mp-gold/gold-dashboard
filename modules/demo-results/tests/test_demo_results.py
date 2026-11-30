@@ -37,6 +37,13 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError): R.check(dict(D, open_trades=4))
         with self.assertRaises(ValueError): R.check(dict(D, as_of="yesterday"))
         with self.assertRaises(ValueError): R.check(dict(D, trades=2.5))
+    def test_null_drawdown_never_clears_full_stage(self):
+        st = list(REC.STAGES); mins = {str(k): v for k, v in REC.STAGE_MIN_TRADES.items()}
+        self.assertEqual(R.stage_of(300, 300, 5.0, None, st, mins, REC.FULL_LEVEL, REC.FULL_DD_PCT), 90)
+        R.check(dict(D, max_drawdown_pct=None))
+    def test_from_journal_uses_gate_cohort_only(self):
+        j = {"records": [{"value": {"as_of": "2026-11-30T16:40:00Z", "gate": {"trades": 1, "open": 0, "wins": 1, "net_pct_of_base": 0.0327, "max_drawdown_pct": None}}}]}
+        d = R.from_journal(j); R.check(d); self.assertEqual(d["trades"], 1); self.assertIsNone(d["max_drawdown_pct"])
     def test_output_valid(self):
         d = R.build(D, rec_doc(), NOW); env = V.load(os.path.join(ROOT, "schemas", "envelope.schema.json")); sch = V.load(os.path.join(ROOT, "modules", "demo-results", "schema", "demo-results.schema.json"))
         errs, stale = V.validate_output(d, sch, env, NOW); self.assertEqual(errs, [])

@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 18; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 19; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -12,7 +12,7 @@ const ageH = ts => (nowMs() - Date.parse(ts)) / 36e5;
 const cairoFmt = new Intl.DateTimeFormat("en-GB", {timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"});
 function cairoStr(ms) { const o = {}; cairoFmt.formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute + ":" + o.second; }
 function timeEl(ms) { const f = document.createDocumentFragment(), x = $("bdi", null, cairoStr(ms)), u = $("bdi", null, "UTC " + new Date(ms).toISOString().slice(11, 19)); x.dir = "ltr"; u.dir = "ltr"; f.append(x, " بتوقيت القاهرة (", u, ")"); return f; }
-const arSrc = t => String(t).replace(/Demo account summary numbers saved in this repo by hand, not fetched live/g, "ملخص أرقام الحساب التجريبي يُكتب يدويا في المستودع ولا يُجلب حيا").replace(/klines module \(Binance public data\), daily candles closed at 00:00 UTC/g, "وحدة الشموع (بيانات باينانس العامة)، شموع يومية تُقفل 00:00 UTC").replace(/1h candles, last hour of the same day/g, "شموع الساعة، آخر ساعة في نفس اليوم").replace(/recommendation and klines modules \(Binance public data\), scored on real later candles/g, "وحدتا التوصية والشموع (بيانات باينانس العامة)، وتُقيَّم بشموع حقيقية لاحقة").replace(/Al Jazeera RSS, Federal Reserve press RSS, ECB press RSS, Fed FOMC calendar, BEA release schedule/g, "خلاصات الجزيرة، بيانات الاحتياطي الفيدرالي والبنك المركزي الأوروبي، تقويم الفيدرالي، جدول مكتب التحليل الاقتصادي").replace(/levels, news and backtest modules \(computed rules, no AI\)/g, "وحدات المستويات والأخبار والاختبار الرجعي (قواعد محسوبة بدون ذكاء اصطناعي)").replace(/Binance public klines history \(downloaded earlier\); backtest results saved in this repo, not fetched live/g, "تاريخ شموع باينانس العامة (اتحمّل قبل كده)، ونتائج الاختبار الرجعي محفوظة في المستودع وما بتتجابش لحظيا").replace(/klines and volume-profile modules \(Binance public data\)/g, "وحدتا الشموع وبروفايل الحجم (بيانات باينانس العامة)").replace(/Cross-check results of the other modules/g, "نتائج الفحص المتبادل للوحدات الأخرى").replace(/Runner system clock \(UTC\)/g, "ساعة جهاز التشغيل (UTC)").replace(/klines module 1h volume over the same whole hours/g, "حجم الساعة من وحدة الشموع على نفس الساعات الكاملة").replace(/klines and flow modules \(Binance\)/g, "وحدتا الشموع والتدفق (باينانس)").replace(/OKX spot candles/g, "شموع أو كي إكس الفورية").replace(/OKX spot tickers/g, "أسعار أو كي إكس الفورية").replace(/, 1m candles/g, "، شموع الدقيقة").replace(/\(taker buy volume\)/g, "(حجم الشراء المبادر)").replace(/Binance aggTrades summed for the last closed hour/g, "مجموع الصفقات المجمعة من باينانس لآخر ساعة مغلقة").replace(/klines module volume \(same exchange\)/g, "حجم وحدة الشموع (نفس المنصة)").replace(/taker buy volume/g, "حجم الشراء المبادر").replace(/aggTrades/g, "الصفقات المجمعة").replace(/Binance public data mirror/g, "مرآة بيانات باينانس العامة").replace(/Binance/g, "باينانس").replace(/OKX/g, "أو كي إكس").replace(/Gate\.io/g, "جيت").replace(/\bbinance\b/g, "باينانس").replace(/\bokx\b/g, "أو كي إكس").replace(/\bgate\b/g, "جيت").replace(/klines/g, "الشموع").replace(/flow/g, "التدفق");
+const arSrc = t => String(t).replace(/Demo trader journal saved in this repo by hand, not fetched live/g, "دفتر صفقات الحساب التجريبي يُكتب يدويا في المستودع ولا يُجلب حيا").replace(/Demo account summary numbers saved in this repo by hand, not fetched live/g, "ملخص أرقام الحساب التجريبي يُكتب يدويا في المستودع ولا يُجلب حيا").replace(/klines module \(Binance public data\), daily candles closed at 00:00 UTC/g, "وحدة الشموع (بيانات باينانس العامة)، شموع يومية تُقفل 00:00 UTC").replace(/1h candles, last hour of the same day/g, "شموع الساعة، آخر ساعة في نفس اليوم").replace(/recommendation and klines modules \(Binance public data\), scored on real later candles/g, "وحدتا التوصية والشموع (بيانات باينانس العامة)، وتُقيَّم بشموع حقيقية لاحقة").replace(/Al Jazeera RSS, Federal Reserve press RSS, ECB press RSS, Fed FOMC calendar, BEA release schedule/g, "خلاصات الجزيرة، بيانات الاحتياطي الفيدرالي والبنك المركزي الأوروبي، تقويم الفيدرالي، جدول مكتب التحليل الاقتصادي").replace(/levels, news and backtest modules \(computed rules, no AI\)/g, "وحدات المستويات والأخبار والاختبار الرجعي (قواعد محسوبة بدون ذكاء اصطناعي)").replace(/Binance public klines history \(downloaded earlier\); backtest results saved in this repo, not fetched live/g, "تاريخ شموع باينانس العامة (اتحمّل قبل كده)، ونتائج الاختبار الرجعي محفوظة في المستودع وما بتتجابش لحظيا").replace(/klines and volume-profile modules \(Binance public data\)/g, "وحدتا الشموع وبروفايل الحجم (بيانات باينانس العامة)").replace(/Cross-check results of the other modules/g, "نتائج الفحص المتبادل للوحدات الأخرى").replace(/Runner system clock \(UTC\)/g, "ساعة جهاز التشغيل (UTC)").replace(/klines module 1h volume over the same whole hours/g, "حجم الساعة من وحدة الشموع على نفس الساعات الكاملة").replace(/klines and flow modules \(Binance\)/g, "وحدتا الشموع والتدفق (باينانس)").replace(/OKX spot candles/g, "شموع أو كي إكس الفورية").replace(/OKX spot tickers/g, "أسعار أو كي إكس الفورية").replace(/, 1m candles/g, "، شموع الدقيقة").replace(/\(taker buy volume\)/g, "(حجم الشراء المبادر)").replace(/Binance aggTrades summed for the last closed hour/g, "مجموع الصفقات المجمعة من باينانس لآخر ساعة مغلقة").replace(/klines module volume \(same exchange\)/g, "حجم وحدة الشموع (نفس المنصة)").replace(/taker buy volume/g, "حجم الشراء المبادر").replace(/aggTrades/g, "الصفقات المجمعة").replace(/Binance public data mirror/g, "مرآة بيانات باينانس العامة").replace(/Binance/g, "باينانس").replace(/OKX/g, "أو كي إكس").replace(/Gate\.io/g, "جيت").replace(/\bbinance\b/g, "باينانس").replace(/\bokx\b/g, "أو كي إكس").replace(/\bgate\b/g, "جيت").replace(/klines/g, "الشموع").replace(/flow/g, "التدفق");
 
 async function getJSON(p, track) {
   const r = await fetch(p + "?v=" + bust, {cache: "no-store"});
@@ -268,11 +268,40 @@ function demoView(rec) {
   const v = rec.value, w = $("div"), f = n => Number(Number(n).toPrecision(6)).toString(), sg = x => (x > 0 ? "+" : "") + f(x);
   const d = $("div", "lvl"); d.append($("b", null, "حساب تجريبي بفلوس افتراضية"), " ", $("span", "pill p-lbl", "تجريبي (ديمو)"), " ", $("span", "pill p-lbl", "محاكاة"));
   d.append($("div", "src", "عدد الصفقات: " + v.trades + " (منها مفتوحة أو عالقة الآن: " + v.open_trades + "، وهي محسوبة داخل الأرقام) | رابحة: " + v.wins + (v.win_rate != null ? " (" + (v.win_rate * 100).toFixed(1) + "%)" : "")));
-  d.append($("div", "src", "الصافي الإجمالي بعد الرسوم: " + sg(v.total_net_pct) + "% من رأس المال التجريبي (الصفقات المفتوحة بسعرها الحالي، الرسوم حوالي " + f(v.fee_per_side_pct) + "% لكل جانب) | أسوأ هبوط غير محقق أثناء الصفقات: " + f(v.max_drawdown_pct) + "%"));
+  d.append($("div", "src", "الصافي الإجمالي بعد الرسوم: " + sg(v.total_net_pct) + "% من رأس المال التجريبي (الصفقات المفتوحة بسعرها الحالي، الرسوم حوالي " + f(v.fee_per_side_pct) + "% لكل جانب) | أسوأ هبوط غير محقق أثناء الصفقات: " + (v.max_drawdown_pct == null ? "غير مقاس (لا يفتح المرحلة الأخيرة)" : f(v.max_drawdown_pct) + "%") + ". محسوبة من الصفقات المحسوبة في البوابة فقط (انظر دفتر الصفقات)."));
   w.append(d);
   const g = $("div", "lvl"); g.append($("b", null, "مرحلة البوابة: "), $("span", "pill " + (v.stage > 0 ? "p-warn" : "p-bad"), v.stage > 0 ? "مرحلة " + v.stage + "% (تحت المراقبة)" : "لا مرحلة"));
   g.append($("div", "src", v.next_stage ? "المرحلة الأولى (" + v.next_stage + "%) تحتاج " + v.min_trades_for_next + " صفقة على الأقل، المتاح " + v.trades + ". " + (v.trades < v.min_trades_first_stage ? "العينة صغيرة جدا: صفقة أو قليل من الصفقات لا تثبت شيئا إحصائيا." : "") : "أعلى مرحلة."));
   g.append($("div", "src", "نفس قواعد مراحل التوصية (60 ثم 70 ثم 80 ثم 90 ثم 98%). الأرقام تُحدَّث يدويا، فانظر وقتها بالأسفل. لا أرصدة ولا بيانات حساب هنا. للعرض فقط، ليست توصية.")); w.append(g);
+  return w;
+}
+function journalView(rec) {
+  const v = rec.value, w = $("div"), f = n => Number(Number(n).toPrecision(6)).toString(), sg = x => (x > 0 ? "+" : "") + f(x);
+  const tm = iso => { const x = $("bdi", null, cairoStr(Date.parse(iso))); x.dir = "ltr"; return x; };
+  const S = v.summary, G = v.gate;
+  const d = $("div", "lvl"); d.append($("b", null, "دفتر صفقات الحساب التجريبي (فلوس افتراضية)"), " ", $("span", "pill p-lbl", "تجريبي (ديمو)"), " ", $("span", "pill p-lbl", "محاكاة"));
+  d.append($("div", "src", "كل الصفقات المقفولة: " + S.closed + " | رابحة " + S.wins + " | خاسرة " + S.losses + " | عالقة " + S.stuck + " | الصافي بعد الرسوم " + sg(S.net_usdt) + " دولار تيثر افتراضي."));
+  d.append($("div", "src", "المحسوب في بوابة التوصية: " + G.trades + " صفقة (" + G.wins + " رابحة) من أصل 100 مطلوبة للمرحلة الأولى | الصافي " + sg(G.net_usdt) + " دولار افتراضي (" + sg(G.net_pct_of_base) + "% من رأس مال تجريبي " + f(v.base_usdt) + ")."));
+  d.append($("div", "src", "المقام موضح: الرقم الأول يشمل كل الصفقات المقفولة، والثاني يشمل فقط صفقات الطريقة الحالية (مناطق الدعم والمقاومة). عينة صغيرة جدا ولا تثبت شيئا."));
+  w.append(d);
+  const co = $("div", "lvl"); co.append($("b", null, "الطرق (الفئات)"));
+  v.cohorts.forEach(c => co.append($("div", "src", (c.counts_for_gate ? "تُحسب في البوابة: " : "لا تُحسب في البوابة: ") + c.name_ar + ". " + c.why_ar)));
+  w.append(co);
+  const co2 = id => v.cohorts.filter(c => c.id === id)[0];
+  const tb = $("table", "jt"), hd = $("tr"); ["#", "الحالة", "منطقة الدخول", "سبب الدخول", "النتيجة", "سبب النجاح أو الفشل", "الأسلوب والتحليل"].forEach(h => hd.append($("th", null, h))); const th = $("thead"); th.append(hd); tb.append(th);
+  const bd = $("tbody"); tb.append(bd);
+  const row = cells => { const r = $("tr"); cells.forEach(x => { const c = $("td"); if (x instanceof Node) c.append(x); else c.textContent = x; r.append(c); }); bd.append(r); };
+  const pr = (lbl, price, iso) => { const d2 = $("div"); d2.append(lbl + " " + f(price) + " | ", tm(iso)); return d2; };
+  v.closed.forEach(t => { const e = $("div"); e.append(pr("دخول", t.entry, t.entry_time), pr("خروج", t.exit, t.exit_time));
+    row(["" + t.n, t.result === "win" ? "مقفولة رابحة" : "مقفولة خاسرة", e, t.why_entry_ar,
+      sg(t.net_usdt) + " دولار افتراضي (" + sg(t.net_pct_notional) + "%) | رسوم " + f(t.fees_usdt) + " | مدة " + t.hold_minutes + " دقيقة | أقصى هبوط " + (t.max_drawdown_pct == null ? "غير مقاس" : f(t.max_drawdown_pct) + "%") + " | عالقة: " + (t.stuck ? "نعم" : "لا"),
+      t.exit_reason_ar + " " + t.lesson_ar, co2(t.cohort).name_ar + (co2(t.cohort).counts_for_gate ? " (تُحسب في البوابة). " : " (لا تُحسب في البوابة). ") + co2(t.cohort).analysis_ar]); });
+  v.open.forEach(t => row(["" + t.n, "مفتوحة", f(t.entry), "-", "هدف " + f(t.target), t.stop_rule_ar, co2(t.cohort).analysis_ar]));
+  v.pending.forEach(p => { const e = $("div"); e.append(pr("شراء", p.price, p.placed_time)); row(["أمر " + p.id, "معلّق (منفّذ " + f(p.filled_pct) + "%)", e, p.zone_ar + (p.strength != null ? " (قوة " + p.strength + ")" : ""), "لم يُنفَّذ بعد | هدف " + f(p.target), "الوقف: " + p.stop_rule_ar, co2(p.cohort).name_ar + ". " + co2(p.cohort).analysis_ar]); });
+  const cl = $("div", "lvl"); cl.append($("b", null, "جدول الصفقات (المقفولة ثم المعلّقة) | عدد الصفقات المقفولة " + S.closed + "، معلّقة " + S.pending + ". اسحب الجدول يمين ويسار")); const wr = $("div", "jwrap"); wr.append(tb); cl.append(wr); w.append(cl);
+  const la = $("div", "lvl"); la.append($("b", null, "تحليل الخسائر")); v.loss_analysis_ar.forEach(x => la.append($("div", "src", x))); w.append(la);
+  const le = $("div", "lvl"); le.append($("b", null, "ملاحظات وعِبر (ليست دليلا)")); v.lessons_ar.forEach(x => le.append($("div", "src", x))); w.append(le);
+  w.append($("div", "src", "الدفتر يُحدَّث يدويا، فانظر وقت آخر تحديث بالأسفل. محاكاة بفلوس افتراضية وبدون أرصدة أو بيانات حساب. للعرض فقط، ليست توصية."));
   return w;
 }
 function recCard(mod, rec, sym) {
@@ -287,6 +316,7 @@ function recCard(mod, rec, sym) {
   else if (rec.unit === "levels" && rec.value) c.append(levelsView(rec, sym));
   else if (rec.unit === "watch" && rec.value) c.append(watchView(rec));
   else if (rec.unit === "demo" && rec.value) c.append(demoView(rec));
+  else if (rec.unit === "journal" && rec.value) c.append(journalView(rec));
   else if (rec.unit === "backtest" && rec.value) c.append(backtestView(rec));
   else if (rec.unit === "news" && rec.value) c.append(newsView(rec));
   else if (rec.unit === "recommendation" && rec.value) c.append(recView(rec));
@@ -483,6 +513,7 @@ async function main() {
   const SECS = [
     ["levels", "المستويات المراقَبة (فرضيات)", r => /^levels\./.test(r.id)],
     ["watch", "متابعة الإغلاق اليومي (مستويات المستخدم)", r => /^watch\./.test(r.id)],
+    ["journal", "دفتر الصفقات (ديمو)", r => /^journal\./.test(r.id)],
     ["demo", "نتائج الحساب التجريبي (ديمو)", r => /^demo\./.test(r.id)],
     ["news", "الأخبار والأحداث المجدولة", r => /^news\./.test(r.id)],
     ["rec", "التوصية والمنطقة وإبطال الفكرة (فرضية)", r => /^recommendation\./.test(r.id)],
@@ -499,6 +530,7 @@ async function main() {
   function oneLine(key, c) {
     const L = {rec: () => { const x = find(c, r => /^recommendation\./.test(r.id))[0]; if (!x) return ""; return STANCEAR[x.r.value.stance] + " | " + stageLabel(x.r.value.edge); },
       watch: () => { const x = find(c, r => /^watch\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "آخر إغلاق " + fx(v.last_close.close) + " | " + ({above: "فوق", below: "تحت", between: "بين المستويين"}[v.state]); },
+      journal: () => { const x = find(c, r => /^journal\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "مقفولة " + v.summary.closed + " (محسوبة في البوابة " + v.gate.trades + ") | معلّقة " + v.summary.pending + " | الصافي " + sg0(v.summary.net_usdt) + " دولار افتراضي"; },
       demo: () => { const x = find(c, r => /^demo\./.test(r.id))[0]; if (!x) return ""; const v = x.r.value; return "صفقات " + v.trades + " | الصافي " + sg0(v.total_net_pct) + "% | " + (v.stage > 0 ? "مرحلة " + v.stage : "لا مرحلة"); },
       fwd: () => { const x = find(c, r => /^forwardsummary\./.test(r.id))[0]; if (!x) return ""; return "سُجّل " + x.r.value.logged + " | حُسب " + x.r.value.scored + " | لمس المنطقة " + x.r.value.touched; },
       news: () => { const x = find(c, r => /^news\./.test(r.id))[0]; if (!x) return ""; const sx = x.r.value.stance; return (sx.wait ? "انتظر (حدث مجدول)" : "لا حدث مجدول قريب") + (sx.leak_trap ? " | احتمال تسريب أو فخ" : ""); },

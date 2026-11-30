@@ -1,0 +1,4 @@
+{"type": "object", "required": ["meta", "records"],
+ "properties": {"records": {"type": "array", "minItems": 1, "maxItems": 1,
+   "items": {"type": "object", "required": ["value", "stats", "label"], "properties": {"label": {"const": "simulated"},
+     "value": {"type": "object", "required": ["as_of", "base_usdt", "summary", "gate", "cohorts", "closed", "open", "pending", "loss_analysis_ar", "lessons_ar"]}}}}}}

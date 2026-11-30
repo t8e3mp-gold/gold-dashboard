@@ -1,0 +1,17 @@
+{
+  "id": "trade-journal",
+  "name_ar": "دفتر صفقات الديمو (فلوس افتراضية)",
+  "name_en": "Demo trade journal",
+  "version": "1.0.0",
+  "kind": "compute",
+  "inputs": [],
+  "outputs": [{"id": "trade-journal", "schema": "schema/trade-journal.schema.json"}],
+  "label": "simulated",
+  "source": {"name": "Demo trader journal saved in this repo by hand, not fetched live", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"},
+  "max_age_hours": 72,
+  "schedule": "daily",
+  "run": ["python", "run.py"],
+  "permissions": {"network": false},
+  "timeout_s": 30,
+  "view": {"tab": "modules", "title": "دفتر الصفقات", "type": "table"}
+}
