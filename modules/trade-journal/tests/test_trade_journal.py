@@ -5,13 +5,13 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 import validate as V
 sp = importlib.util.spec_from_file_location("tj_run", os.path.join(ROOT, "modules", "trade-journal", "run.py")); R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
 J = R.load(os.path.join(ROOT, "modules", "trade-journal", "journal.json"))
-NOW = datetime(2026, 11, 30, 17, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 1, 3, 0, tzinfo=timezone.utc)
 class T(unittest.TestCase):
     def test_real_file_passes_and_totals(self):
         v = R.build(J)["records"][0]["value"]
-        self.assertEqual(v["summary"]["closed"], 2); self.assertEqual(v["summary"]["wins"], 2); self.assertAlmostEqual(v["summary"]["net_usdt"], 0.1038, 4)
-        self.assertEqual(v["gate"]["trades"], 1); self.assertAlmostEqual(v["gate"]["net_usdt"], 0.0098, 4); self.assertIsNone(v["gate"]["max_drawdown_pct"])
-        self.assertEqual(v["summary"]["pending"], 5)
+        self.assertEqual(v["summary"]["closed"], 3); self.assertEqual(v["summary"]["wins"], 2); self.assertAlmostEqual(v["summary"]["net_usdt"], 0.0715, 4)
+        self.assertEqual(v["gate"]["trades"], 2); self.assertAlmostEqual(v["gate"]["net_usdt"], -0.0225, 4); self.assertIsNone(v["gate"]["max_drawdown_pct"])
+        self.assertEqual(v["summary"]["pending"], 4)
     def test_rsi_cohort_not_counted(self):
         j = copy.deepcopy(J); j["closed"] = [t for t in j["closed"] if t["cohort"] == "rsi"]
         self.assertEqual(R.build(j)["records"][0]["value"]["gate"]["trades"], 0)
