@@ -62,8 +62,13 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
 { const rl = cards.filter(t => t.startsWith("سجل التوصيات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   await p.click('nav button[data-t="reclog"]'); await p.waitForTimeout(200);
-  const hdr = await p.$$eval("table.jt thead th", e => e.map(x => x.innerText));
-  const rows = await p.$$eval("table.jt tbody tr", e => e.map(x => x.innerText));
+  const hdr = await p.$$eval("table.jt:not(.rt) thead th", e => e.map(x => x.innerText));
+  const rows = await p.$$eval("table.jt:not(.rt) tbody tr", e => e.map(x => x.innerText));
+  const rhd = await p.$$eval("table.jt.rt thead th", e => e.map(x => x.innerText));
+  const rrows = await p.$$eval("table.jt.rt tbody tr", e => e.map(x => x.innerText));
+  ok(rhd.length === 8 && rhd[3].includes("صافي العائد") && rhd[5].includes("شراء واحتفاظ") && rhd[7].includes("فرق الهبوط"), "rec-log rule table has the 8 comparison columns");
+  ok(rrows.length === 1 && rrows[0].includes("لا بيانات") && rrows[0].includes("من 30") && rrows[0].includes("XAUT/USDT"), "rule table refuses a verdict below the sample floor (" + (rrows[0] || "").replace(/\n/g, " | ") + ")");
+  ok(!/نسبة الصواب:/.test(await p.$eval("#main", e => e.innerText)), "hit rate is labelled a diagnostic, not headlined");
   ok(hdr.length === 8 && hdr[2].includes("التعرض") && hdr[6].includes("النتيجة"), "rec-log table has the 8 contract columns");
   ok(rows.length === 1 && /XAUT/.test(rows[0]) && /%/.test(rows[0]), "rec-log table shows the one recorded decision with its exposure (" + rows.length + " row)");
   ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "rec-log: no horizontal overflow");

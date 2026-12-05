@@ -137,9 +137,17 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError):
             R.check_record(r)
 
-    def test_exposure_must_be_a_whole_number(self):
+    def test_exposure_may_carry_two_decimals(self):
         r = long_rec(exp=20)
-        r["value"]["exposure_pct"] = 12.5
+        r["value"]["exposure_pct"] = 0.41
+        r["value"]["size"]["usdt"] = round(r["value"]["equity_usdt"] * 0.41 / 100.0, 6)
+        r["value"]["size"]["units"] = r["value"]["size"]["usdt"] / r["value"]["price_at_decision"]["price"]
+        R.check_record(r)
+        self.assertEqual(r["value"]["exposure_pct"], 0.41)
+
+    def test_exposure_rejects_more_than_two_decimals(self):
+        r = long_rec(exp=20)
+        r["value"]["exposure_pct"] = 12.345
         with self.assertRaises(ValueError):
             R.check_record(r)
 
@@ -200,6 +208,89 @@ class T(unittest.TestCase):
         log, sm = R.build([], NOW)
         self.assertEqual(log["records"], [])
         self.assertEqual(sm["records"][0]["value"]["counters"]["decisions"], 0)
+
+
+class TRule(unittest.TestCase):
+    """Per-rule report: net return and drawdown against buy and hold, and the sample floor."""
+
+    def setUp(self):
+        self._candles = R.candles
+
+    def tearDown(self):
+        R.candles = self._candles
+
+    def gen(self, venue, pair_id, interval, start_ms, end_ms):
+        step = 3600_000 if interval == "1h" else 86400_000
+        n = max(1, (end_ms - start_ms) // step)
+        out, p = [], 100.0
+        for i in range(n):
+            p *= 1.01
+            out.append({"t": start_ms + i * step, "o": p, "h": p * 1.002, "l": p * 0.998, "c": p})
+        return out
+
+    def build(self, n_pos, n_flat=0):
+        recs = []
+        base = datetime(2026, 11, 1, tzinfo=timezone.utc)
+        for i in range(n_pos):
+            t = (base + timedelta(days=i)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            r = long_rec(exp=50, inv_price=1.0)
+            r["id"] = "reclog.xautusdt.%02d" % i
+            r["value"]["ts_decision"] = t
+            r["value"]["price_at_decision"] = {"price": 100.0, "venue": "binance", "ts": t}
+            recs.append(r)
+        for i in range(n_flat):
+            t = (base + timedelta(days=i, hours=12)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            r = rec(); r["id"] = "reclog.flat.%02d" % i
+            r["value"]["ts_decision"] = t
+            recs.append(r)
+        return recs
+
+    def run_all(self, recs):
+        R.candles = self.gen
+        now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+        cache = {}
+        for r in recs:
+            sc = R.score(r, now, cache)
+            if sc is not None:
+                r["value"]["outcome"] = sc
+        return R.summarize(recs, now, cache)
+
+    def test_below_the_floor_shows_nothing(self):
+        summ = self.run_all(self.build(3))
+        g = summ["by_rule"][0]
+        self.assertFalse(g["sufficient"])
+        self.assertEqual(g["scored"], 3)
+        self.assertEqual(g["min_sample"], 30)
+        self.assertIsNone(g["net_return_pct"])
+        self.assertIsNone(g["max_drawdown_pct"])
+        self.assertIsNone(g["buy_hold"])
+        self.assertIsNone(g["excess_return_pct"])
+        self.assertIn("not enough data", g["note"])
+
+    def test_rule_metrics_against_buy_and_hold(self):
+        summ = self.run_all(self.build(30))
+        self.assertEqual(len(summ["by_rule"]), 1)
+        g = summ["by_rule"][0]
+        self.assertTrue(g["sufficient"])
+        self.assertEqual(g["scored"], 30)
+        self.assertEqual(g["position_decisions"], 30)
+        self.assertGreater(g["net_return_pct"], 0)
+        self.assertEqual(g["max_drawdown_pct"], 0.0)
+        self.assertIsNotNone(g["buy_hold"])
+        self.assertGreater(g["buy_hold"]["return_pct"], 0)
+        self.assertEqual(g["excess_return_pct"], round(g["net_return_pct"] - g["buy_hold"]["return_pct"], 4))
+        self.assertEqual(g["dd_improvement_pct_points"], round(g["buy_hold"]["max_drawdown_pct"] - g["max_drawdown_pct"], 4))
+        self.assertEqual(g["window"]["venue"], "binance")
+        self.assertEqual(g["rules_version"], "v2.1-no-time-exit-2026-12-04")
+
+    def test_waits_are_recorded_but_not_counted(self):
+        summ = self.run_all(self.build(3, 5))
+        g = summ["by_rule"][0]
+        self.assertEqual(g["decisions"], 8)
+        self.assertEqual(g["position_decisions"], 3)
+        self.assertEqual(g["scored"], 3)
+        self.assertEqual(summ["counters"]["decisions"], 8)
+        self.assertEqual(summ["min_sample"], 30)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
      "value": {"type": "object",
        "required": ["symbol", "pair_id", "ts_decision", "exposure_pct", "direction", "reason_ar", "invalidation", "size",
                     "equity_usdt", "price_at_decision", "horizon_h", "fees", "mode", "leverage", "inputs", "rules_version", "outcome"],
-       "properties": {"exposure_pct": {"type": "integer", "minimum": 0, "maximum": 100},
+       "properties": {"exposure_pct": {"type": "number", "minimum": 0, "maximum": 100, "multipleOf": 0.01},
          "direction": {"enum": ["long", "flat"]}, "mode": {"const": "demo"}, "leverage": {"const": 1},
          "reason_ar": {"type": "string", "minLength": 1, "maxLength": 140},
          "horizon_h": {"type": "integer", "minimum": 1, "maximum": 720},

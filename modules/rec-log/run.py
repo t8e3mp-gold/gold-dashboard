@@ -127,8 +127,8 @@ def check_record(r):
         raise ValueError("%s: id pair does not match pair_id" % rid)
 
     exp = v["exposure_pct"]
-    if isinstance(exp, bool) or not isinstance(exp, int) or exp < 0 or exp > 100:
-        raise ValueError("%s: exposure_pct must be a whole number 0-100" % rid)
+    if isinstance(exp, bool) or not isinstance(exp, (int, float)) or exp < 0 or exp > 100 or round(float(exp), 2) != float(exp):
+        raise ValueError("%s: exposure_pct must be a number 0-100 with at most two decimals" % rid)
     if v["direction"] not in ("long", "flat"):
         raise ValueError("%s: direction must be long or flat (spot only, no short)" % rid)
     if (exp == 0) != (v["direction"] == "flat"):
@@ -290,6 +290,13 @@ def candles(venue, pair_id, interval, start_ms, end_ms):
 STEP = {"1h": 3600_000, "1d": 86400_000}
 
 
+MIN_SAMPLE = 30   # scored position decisions needed before any per-rule number is shown
+
+
+def iso_ms(ms):
+    return iso(datetime.fromtimestamp(ms / 1000, timezone.utc))
+
+
 def score(rec, now, cache):
     """The pipeline's score for one decision, or None while it is still open. Same venue as the decision,
     net of the recorded fees, daily basis scored on daily closes."""
@@ -361,7 +368,73 @@ def equity_stats(records):
             "max_drawdown_pct": round(abs(dd), 4) if pnls else None}
 
 
-def summarize(records, now):
+def buy_hold_curve(venue, pair_id, t_from, t_to, fee_pct, cache):
+    """Buy and hold on the same venue over the same window: one entry and one exit, one roundtrip fee.
+    Max drawdown is measured on hourly closes, peak to trough."""
+    a, b = int(t_from.timestamp() * 1000), int(t_to.timestamp() * 1000)
+    key = ("bh", venue, pair_id, a, b)
+    if key not in cache:
+        cache[key] = candles(venue, pair_id, "1h", a, b)
+    cs = [c for c in cache[key] if a <= c["t"] <= b]
+    if len(cs) < 2:
+        return None
+    first, last = cs[0]["c"], cs[-1]["c"]
+    peak, dd = cs[0]["c"], 0.0
+    for c in cs:
+        peak = max(peak, c["c"])
+        dd = min(dd, c["c"] / peak - 1)
+    return {"return_pct": round(100 * (last / first - 1) - fee_pct, 4), "max_drawdown_pct": round(abs(dd) * 100, 4),
+            "from": iso_ms(cs[0]["t"]), "to": iso_ms(cs[-1]["t"]), "venue": venue,
+            "fee_pct_roundtrip": fee_pct, "candles": len(cs)}
+
+
+SCORED = ("win", "loss", "flat", "invalidated", "expired")
+
+
+def rule_stats(records, cache):
+    """Per rules_version and symbol: net return and max drawdown of the rule, the same two for buy and hold
+    over the identical window, the sample size. Nothing is shown below MIN_SAMPLE scored position decisions."""
+    groups = {}
+    for r in records:
+        groups.setdefault((r["value"]["rules_version"], r["value"]["symbol"]), []).append(r)
+    out = []
+    for key in sorted(groups):
+        rs = groups[key]
+        pos = [r for r in rs if r["value"]["exposure_pct"] > 0]
+        scored = [r for r in pos if ((r["value"]["outcome"] or {}).get("status") in SCORED
+                                     and (r["value"]["outcome"] or {}).get("pnl_pct") is not None)]
+        scored.sort(key=lambda r: (r["value"]["ts_decision"], r["id"]))
+        e = {"rules_version": key[0], "symbol": key[1], "decisions": len(rs), "position_decisions": len(pos),
+             "scored": len(scored), "open": sum(1 for r in rs if r["value"]["outcome"] is None),
+             "min_sample": MIN_SAMPLE, "sufficient": len(scored) >= MIN_SAMPLE,
+             "net_return_pct": None, "max_drawdown_pct": None, "buy_hold": None, "excess_return_pct": None,
+             "dd_improvement_pct_points": None, "window": None, "note": None}
+        if not e["sufficient"]:
+            e["note"] = "not enough data: %d of %d scored position decisions" % (len(scored), MIN_SAMPLE)
+            out.append(e); continue
+        eq, peak, dd = 1.0, 1.0, 0.0
+        for r in scored:
+            v, o = r["value"], r["value"]["outcome"]
+            eq *= 1 + (o["pnl_pct"] / 100.0) * (v["exposure_pct"] / 100.0)
+            peak = max(peak, eq)
+            dd = min(dd, eq / peak - 1)
+        t_from = parse(scored[0]["value"]["ts_decision"])
+        t_to = parse(scored[-1]["value"]["outcome"]["ts"])
+        venue = scored[0]["value"]["price_at_decision"]["venue"]
+        fee = scored[0]["value"]["fees"]["fee_pct_roundtrip"]
+        e["net_return_pct"] = round((eq - 1) * 100, 4)
+        e["max_drawdown_pct"] = round(abs(dd) * 100, 4)
+        e["window"] = {"from": iso(t_from), "to": iso(t_to), "venue": venue}
+        bh = buy_hold_curve(venue, scored[0]["value"]["pair_id"], t_from, t_to, fee, cache)
+        e["buy_hold"] = bh
+        if bh:
+            e["excess_return_pct"] = round(e["net_return_pct"] - bh["return_pct"], 4)
+            e["dd_improvement_pct_points"] = round(bh["max_drawdown_pct"] - e["max_drawdown_pct"], 4)
+        out.append(e)
+    return out
+
+
+def summarize(records, now, cache=None):
     counters = {"decisions": len(records), "open": 0, "scored": 0, "unscored": 0, "flat": 0}
     by_symbol, by_track = {}, {}
     for r in records:
@@ -410,11 +483,12 @@ def summarize(records, now):
                      "outcome_ts": o.get("ts"), "note": o.get("note")})
     last = max((r["value"]["ts_decision"] for r in records), default=None)
     return {"counters": counters, "rows": rows, "by_symbol": by_symbol, "by_track": by_track,
+            "by_rule": rule_stats(records, cache if cache is not None else {}), "min_sample": MIN_SAMPLE,
             "last_decision_ts": last, "rules_versions": sorted({r["value"]["rules_version"] for r in records})}
 
 
-def build(records, now):
-    summary = summarize(records, now)
+def build(records, now, cache=None):
+    summary = summarize(records, now, cache)
     log = {"meta": {"module": "rec-log", "version": "1.0.0"}, "records": records}
     sm = {"meta": {"module": "rec-log", "version": "1.0.0"}, "records": [{
         "id": "reclog.summary", "title_ar": "سجل التوصيات: ملخص القرارات", "unit": "rec-log-summary",
@@ -442,7 +516,7 @@ def main():
         s = score(r, now, cache)
         if s is not None:
             r["value"]["outcome"] = s
-    log, sm = build(records, now)
+    log, sm = build(records, now, cache)
     for name, doc in (("rec-log", log), ("rec-log-summary", sm)):
         with open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))

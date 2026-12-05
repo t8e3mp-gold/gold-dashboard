@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 21; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 22; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -288,6 +288,27 @@ function journalView(rec) {
   v.cohorts.forEach(c => co.append($("div", "src", (c.counts_for_gate ? "تُحسب في البوابة: " : "لا تُحسب في البوابة: ") + c.name_ar + ". " + c.why_ar)));
   w.append(co);
   const co2 = id => v.cohorts.filter(c => c.id === id)[0];
+  const RB = v.by_rule || [], MS = v.min_sample || 30;
+  const rl = $("div", "lvl"); rl.append($("b", null, "الأداء لكل قاعدة (خارج العينة، بعد الرسوم)"));
+  rl.append($("div", "src", "الهدف: صافي العائد يتغلب على شراء واحتفاظ بنفس العملة ونفس المنصة ونفس النافذة، مع هبوط أقل بوضوح. شراء واحتفاظ بعد رسم دخول وخروج واحد. أقل من " + MS + " صفقة مقيّمة = لا حكم."));
+  const rt = $("table", "jt rt"), rh = $("tr");
+  ["القاعدة", "العملة", "الصفقات المقيّمة", "صافي العائد", "أقصى هبوط", "شراء واحتفاظ", "فرق العائد", "فرق الهبوط"].forEach(h => rh.append($("th", null, h)));
+  const rth = $("thead"); rth.append(rh); rt.append(rth);
+  const rbd = $("tbody"); rt.append(rbd);
+  if (!RB.length) { const tr = $("tr"); const c = $("td"); c.textContent = "لا قرارات بعد"; tr.append(c); rbd.append(tr); }
+  RB.forEach(g => {
+    const tr = $("tr"), pc = x => x == null ? "-" : sg(x) + "%";
+    const cells = [g.rules_version, g.symbol,
+      g.sufficient ? String(g.scored) : "لا بيانات (" + g.scored + " من " + g.min_sample + ")",
+      g.sufficient ? pc(g.net_return_pct) : "-",
+      g.sufficient ? f(g.max_drawdown_pct) + "%" : "-",
+      g.buy_hold ? pc(g.buy_hold.return_pct) : "-",
+      g.sufficient ? pc(g.excess_return_pct) : "-",
+      g.sufficient ? sg(g.dd_improvement_pct_points) : "-"];
+    cells.forEach(x => { const c = $("td"); c.textContent = x; tr.append(c); });
+    rbd.append(tr);
+  });
+  const rw = $("div", "jwrap"); rw.append(rt); rl.append(rw); w.append(rl);
   const tb = $("table", "jt"), hd = $("tr"); ["#", "الحالة", "منطقة الدخول", "سبب الدخول", "النتيجة", "سبب النجاح أو الفشل", "الأسلوب والتحليل"].forEach(h => hd.append($("th", null, h))); const th = $("thead"); th.append(hd); tb.append(th);
   const bd = $("tbody"); tb.append(bd);
   const row = cells => { const r = $("tr"); cells.forEach(x => { const c = $("td"); if (x instanceof Node) c.append(x); else c.textContent = x; r.append(c); }); bd.append(r); };
@@ -315,7 +336,7 @@ function recLogView(rec) {
   const hr = C.hit_rate == null ? "لا قرارات بمركز مُقيّمة بعد" : f(C.hit_rate * 100) + "% من " + C.scored_with_position;
   const av = C.avg_net_pnl_pct == null ? "-" : sg(C.avg_net_pnl_pct) + "%";
   const ddp = C.max_drawdown_pct == null ? "-" : f(C.max_drawdown_pct) + "%";
-  d.append($("div", "src", "نسبة الصواب: " + hr + " | متوسط الصافي بعد الرسوم: " + av + " | أقصى هبوط تراكمي: " + ddp));
+  d.append($("div", "src", "نسبة الصواب (تشخيص فقط، ليست الهدف): " + hr + " | متوسط الصافي بعد الرسوم: " + av + " | أقصى هبوط تراكمي: " + ddp));
   d.append($("div", "src", "نسبة الصواب تحسب القرارات التي دخلت بمركز فقط (تعرض أكبر من صفر). قرارات الانتظار تُقيّم بصفر حتى لا تتضخم النسبة."));
   w.append(d);
   const tb = $("table", "jt"), hd = $("tr");
@@ -325,7 +346,13 @@ function recLogView(rec) {
   (v.rows || []).forEach(r => {
     const tr = $("tr"), c1 = $("td"); c1.append(tm(r.ts));
     const inv = r.invalidation_price == null ? "-" : f(r.invalidation_price) + (r.invalidation_basis === "touch" ? " (لمس)" : r.invalidation_basis === "close_1d_below" ? " (إغلاق يومي)" : " (إغلاق ساعة)");
-    [c1, r.symbol, f(r.exposure_pct) + "%", r.size_usdt == null ? "-" : f(r.size_usdt) + " USDT", r.reason_ar, inv,
+    const ex = (Math.round(r.exposure_pct * 100) / 100).toString();
+    const ec = $("div");
+    ec.append($("span", null, ex + "%"));
+    const xbar = $("div"); xbar.style.cssText = "height:4px;margin-top:3px;background:#2a2a2a;border-radius:2px;overflow:hidden";
+    const xfill = $("i"); xfill.style.cssText = "display:block;height:4px;background:#D4AF37;width:" + Math.min(100, r.exposure_pct) + "%";
+    xbar.append(xfill); ec.append(xbar);
+    [c1, r.symbol, ec, r.size_usdt == null ? "-" : f(r.size_usdt) + " USDT", r.reason_ar, inv,
       r.status == null ? "مفتوح" : (ST[r.status] || r.status), r.pnl_pct == null ? "-" : sg(r.pnl_pct) + "%"].forEach(x => {
       const c = $("td"); if (x instanceof Node) c.append(x); else c.textContent = x; tr.append(c); });
     bd.append(tr);

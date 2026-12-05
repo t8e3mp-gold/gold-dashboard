@@ -34,7 +34,7 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 | `symbol` | string | `XAUT/USDT`, `BNB/USDT`, `ETH/USDT` or `SOL/USDT` |
 | `pair_id` | string | `xautusdt`, `bnbusdt`, `ethusdt` or `solusdt` |
 | `ts_decision` | string | ISO 8601 UTC, when the decision was made |
-| `exposure_pct` | integer | 0-100, percent of demo equity deployed at that moment; `0` means flat |
+| `exposure_pct` | number, at most two decimals | 0-100, percent of demo equity deployed at that moment; `0` means flat. 20 USDT on 4,920 USDT is `0.41`, not `0` and not `1` |
 | `direction` | string | `long` or `flat`. `short` is not allowed; leverage is fixed at 1 (spot only) |
 | `reason_ar` | string | one sentence, max 140 characters, plain Egyptian Arabic, no number that is not already in this record |
 | `invalidation` | object or null | `null` when flat, otherwise `{price: >0, basis: "close_1h_below" or "close_1d_below" or "touch", note_ar: one short sentence}` |
@@ -62,8 +62,8 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 
 1. Append only. One object per decision. Never edit or delete a past record.
 2. The only later write allowed is filling `outcome` once, on the same record, after `horizon_h`.
-3. `exposure_pct` is an integer 0-100. `0` means flat, and then `size` and `invalidation` are `null`.
-4. `exposure_pct` > 0 requires `invalidation.price` > 0 and `size.usdt` > 0, and `size.usdt` must equal `equity_usdt × exposure_pct / 100` within 0.5%.
+3. `exposure_pct` is a number 0-100 with at most two decimals. `0` means flat, and then `size` and `invalidation` are `null`. Changed 2026-12-05: an integer would call a 20 USDT position on 4,920 USDT either flat or 1% when the truth is 0.41%.
+4. `exposure_pct` > 0 requires `invalidation.price` > 0 and `size.usdt` > 0, and `size.usdt` must equal `equity_usdt × exposure_pct / 100` within 0.5% of the stated size (the tolerance covers the two-decimal rounding of `exposure_pct`, nothing more).
 5. Spot only, leverage 1, demo equity only. No short, no margin.
 6. The venue in `price_at_decision` is fixed for that record, and the outcome is measured on the same venue. Never mix venues inside one record.
 7. The log is stored sorted by `ts_decision`. A record may arrive late (transport lag) and is inserted in its correct position; its id is immutable. Two records may never share an id.
@@ -96,3 +96,18 @@ A new section, `سجل التوصيات`: counters for decisions, open, scored, 
 ## Versioning
 
 `rules_version` records which gate produced a decision. If the field set changes, bump the module version and add a note here. Old records are never rewritten.
+
+## What the log is measured against (2026-12-05)
+
+The owner retired the old bar (98% hit rate over 1000+ trades). The target is now: **out of sample, net of fees, the rule must beat buy and hold with a materially lower max drawdown.** A hit rate is a diagnostic and is never headlined.
+
+The summary reports, per `rules_version` and per `symbol`:
+
+- `scored`: scored position decisions in the group (a position decision is a decision with `exposure_pct` > 0; waits are recorded and never counted in the sample)
+- `net_return_pct`: the rule's compounded return over its own window, each trade weighted by its `exposure_pct` and net of the fee recorded in the decision
+- `max_drawdown_pct`: worst peak-to-trough of that equity curve
+- `buy_hold`: the same window, same venue, same pair, one entry and one exit with one roundtrip fee, max drawdown measured on hourly closes
+- `excess_return_pct` and `dd_improvement_pct_points`: rule minus buy and hold
+- `min_sample` = 30 scored position decisions. Below it the group reports `sufficient: false`, every number is `null`, and the page says "not enough data" with the count. No verdict is shown below the floor.
+
+The exposure cell in the table renders the decimal and a bar whose width is `exposure_pct`, so 0.41% looks like 0.41% and not like nothing.
