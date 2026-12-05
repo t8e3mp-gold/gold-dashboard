@@ -50,6 +50,7 @@ class NewsImpact(unittest.TestCase):
         first = self.v["latest"][0]
         self.assertEqual(first["band_ar"], "قوي")
         self.assertEqual(first["anchor_ar"], "وقت الرصد")
+        self.assertEqual(first["p50"], 0.12)
         self.assertEqual(first["p90"], 0.53)
         self.assertEqual(first["p99"], 1.23)
         second = self.v["latest"][1]

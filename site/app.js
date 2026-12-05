@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 23; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 24; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -192,10 +192,16 @@ function backtestView(rec) {
 const FEEDAR = {"aljazeera-en": "الجزيرة (إنجليزي)", "aljazeera-ar": "الجزيرة (عربي)", fed: "الاحتياطي الفيدرالي (رسمي)", ecb: "البنك المركزي الأوروبي (رسمي)", fomc: "تقويم الفيدرالي", calendar: "تقويم رسمي مكتوب يدويا", bea: "جدول مكتب التحليل الاقتصادي الأمريكي"};
 const EVSRC = src => /^official calendar/.test(src) ? "تقويم رسمي (مراجعة يدوية " + (src.match(/\d{4}-\d{2}-\d{2}/) || [""])[0] + ")" : src === "BEA" ? "مكتب التحليل الاقتصادي" : src === "FOMC calendar" ? "تقويم الفيدرالي" : src;
 function impactView(rec) {
-  const w = $("div"), v = rec.value, fm = n => n == null ? "-" : Number(Number(n).toPrecision(3)).toString();
+  const w = $("div"), v = rec.value;
   const num = n => n == null ? "-" : Number(n).toLocaleString("en-US");
-  const d = $("div", "lvl"); d.append($("b", null, "أثر الأخبار على السعر (قياس)"), " ", $("span", "pill p-lbl", "مقاس"));
-  d.append($("div", "src", "كل خبر يُقاس عليه تحرك السعر عند أربعة آفاق: 5 و15 و60 و240 دقيقة، ومن مرجعين: وقت النشر ووقت الرصد. التصنيف مقابل توزيع الحركة العادية لنفس المنصة.")); w.append(d);
+  const iso = t => { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = t; return b; };
+  const pv = n => n == null ? "-" : Number(Number(n).toPrecision(3)).toString() + "٪";
+  const pct = n => iso(pv(n));
+  const kv = (parent, label, val) => { if (parent.childNodes.length) parent.append(" · "); parent.append(iso(label + " = " + val)); };
+  const line = (label, parts) => { const d = $("div", "src"); d.append(label); parts.forEach(x => d.append(x)); return d; };
+  const d = $("div", "lvl"); d.append($("b", null, "أثر الأخبار على السعر (قياس)"));
+  d.append($("div", "src", "قياس محسوب من نقطة بيانات عامة، وليس توصية. كل خبر يُقاس عليه تحرك السعر عند أربعة آفاق: 5 و15 و60 و240 دقيقة، ومن مرجعين: وقت النشر ووقت الرصد."));
+  w.append(d);
   const s = v.sample || {};
   const sm = $("div", "lvl"); sm.append($("b", null, "العينة: "));
   sm.append((s.rows == null ? "غير متاح" : num(s.rows) + " صف قياس") + " على " + (s.items == null ? "-" : num(s.items) + " خبر") + (s.rows_per_item == null ? "" : " (متوسط " + s.rows_per_item + " صف لكل خبر)") + " | آخر التقاط: ");
@@ -203,18 +209,26 @@ function impactView(rec) {
   if (v.pending) sm.append($("div", "src", "معلّق: " + num(v.pending.due_backlog) + " خبرا انتهت نافذته بلا قياس، و" + num(v.pending.fail_items) + " خبرا فاشلا لم يُعد."));
   w.append(sm);
   const bt = $("div", "lvl"); bt.append($("b", null, "توزيع الحركة: "));
-  (v.bands || []).forEach(b => bt.append($("div", "src", (b.band_ar || b.band) + ": " + (b.share_pct == null ? "-" : b.share_pct + "%") + " (" + num(b.n) + " صف)")));
+  (v.bands || []).forEach(b => { const x = $("div", "src"); x.append((b.band_ar || b.band) + ": "); x.append(pct(b.share_pct)); x.append(" (" + num(b.n) + " صف)"); bt.append(x); });
   if (v.mixed) bt.append($("div", "src", "مختلط: " + (v.mixed_note_ar || "النسب تخلط الآفاق والمرجعين معا.")));
   w.append(bt);
   const th = v.thresholds_pct || {}, bl = v.baseline || {};
-  const tl = $("div", "lvl"); tl.append($("b", null, "عتبات الحركة العادية (p90 / p99): "));
-  ["5", "15", "60", "240"].forEach(h => { const x = th[h]; if (x) tl.append($("div", "src", h + " دقيقة: " + fm(x.p90) + "% / " + fm(x.p99) + "% (عينة " + num(x.n) + ")")); });
-  tl.append($("div", "src", "الأساس: " + (bl.src || "-") + "، " + (bl.days == null ? "-" : bl.days) + " يوما، " + num(bl.closes) + " شمعة دقيقة" + (bl.partial ? "، جزئي" : "")));
+  const tl = $("div", "lvl"); tl.append($("b", null, "قاعدة التصنيف: "));
+  tl.append($("div", "src", "|التغير| أصغر من أو يساوي p50 = طبيعي؛ حتى p90 = ملحوظ؛ حتى p99 = قوي؛ فوق p99 = شديد. العتبات من نفس الأساس ونفس الأفق."));
+  tl.append($("b", null, "عتبات الحركة العادية: "));
+  ["5", "15", "60", "240"].forEach(h => { const x = th[h]; if (!x) return;
+    const row = $("div", "src"); row.append(h + " دقيقة: ");
+    kv(row, "p50", pv(x.p50)); kv(row, "p90", pv(x.p90)); kv(row, "p99", pv(x.p99)); kv(row, "n", num(x.n)); tl.append(row); });
+  tl.append($("div", "src", "الأساس: " + (bl.src || "-") + "، " + (bl.days == null ? "-" : bl.days) + " يوما، " + num(bl.closes) + " شمعة دقيقة" + (bl.partial ? "، جزئي (أقل من 20 يوما)" : "")));
   w.append(tl);
   const lh = $("div", "lvl"); lh.append($("b", null, "أحدث " + (v.latest || []).length + " صف مقاس: "));
-  (v.latest || []).forEach(r => lh.append($("div", "src", (r.band_ar || r.band) + " | " + r.horizon_min + " دقيقة | " + (r.anchor_ar || r.anchor) + " | " + fm(r.d_pct) + "% | العتبة " + fm(r.p90) + "% / " + fm(r.p99) + "% | " + fm(r.ratio) + "× الأساس")));
+  (v.latest || []).forEach(r => { const x = $("div", "src");
+    x.append((r.band_ar || r.band) + " | " + r.horizon_min + " دقيقة | " + (r.anchor_ar || r.anchor)); lh.append(x);
+    const y = $("div", "src");
+    kv(y, "d", pv(r.d_pct)); kv(y, "p50", pv(r.p50)); kv(y, "p90", pv(r.p90)); kv(y, "p99", pv(r.p99)); kv(y, "ratio", (r.ratio == null ? "-" : Number(Number(r.ratio).toPrecision(3))) + "×");
+    y.append(" الأساس"); lh.append(y); });
   w.append(lh);
-  const nm = $("div", "lvl"); nm.append($("b", null, "ما لم يُقس بعد: "));
+  const nm = $("div", "lvl"); nm.append($("b", null, "ما لم يُقس بعد:"));
   (v.not_measured_ar || []).forEach(x => nm.append($("div", "src", "• " + x)));
   w.append(nm);
   return w;

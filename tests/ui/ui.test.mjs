@@ -197,11 +197,14 @@ async function obCase(o) {
   const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
   ok(/أثر الأخبار على السعر \(قياس\)/.test(txt), "news impact panel present");
   ok(/العينة: [\d,]+ صف قياس على [\d,]+ خبر/.test(txt) && /آخر التقاط/.test(txt), "impact sample size and fetch time sit with the numbers");
-  ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?% \([\d,]+ صف\)/.test(txt), "band shares carry their row counts");
+  ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?٪ \([\d,]+ صف\)/.test(txt), "band shares carry their row counts and an LTR percent sign");
   ok(/مختلط: /.test(txt), "mixed aggregate is labelled mixed");
-  ok(/عتبات الحركة العادية \(p90 \/ p99\)/.test(txt) && /60 دقيقة: [\d.]+% \/ [\d.]+%/.test(txt), "per-horizon thresholds shown");
+  ok(/قاعدة التصنيف:/.test(txt) && /حتى p99 = قوي/.test(txt), "band rule stated in words");
+  ok(/عتبات الحركة العادية:/.test(txt) && /60 دقيقة:[\s\S]{0,80}?p50 = [\d.]+٪[\s\S]{0,40}?p90 = [\d.]+٪[\s\S]{0,40}?p99 = [\d.]+٪[\s\S]{0,40}?n = [\d,]+/.test(txt), "per-horizon p50/p90/p99 each named beside its value");
   const rows = await q.evaluate(() => [...document.querySelectorAll(".card .src")].filter(e => /× الأساس/.test(e.innerText)).length);
   ok(rows === 5, "five latest measured rows with their own thresholds (" + rows + ")");
+  const p50n = await q.evaluate(() => [...document.querySelectorAll(".card .src")].filter(e => /× الأساس/.test(e.innerText) && /p50 = /.test(e.innerText)).length);
+  ok(p50n === 5, "every measured row prints its p50 as well as p90 and p99 (" + p50n + ")");
   ok(/ما لم يُقس بعد:/.test(txt), "not-measured list shown");
   ok(await q.evaluate(() => document.body.scrollWidth <= window.innerWidth), "news impact panel does not overflow at 390px");
   await ctx.close(); }

@@ -48,7 +48,7 @@ def build(worker, now):
                        "anchor_ar": "وقت النشر" if r.get("anchor") == "pub" else "وقت الرصد",
                        "horizon_min": r.get("horizon"), "d_pct": r.get("d_pct"), "band": r.get("band"),
                        "band_ar": BAND_AR.get(r.get("band"), r.get("band")), "ratio": r.get("ratio"),
-                       "p90": thr.get("p90"), "p99": thr.get("p99")})
+                       "p50": thr.get("p50"), "p90": thr.get("p90"), "p99": thr.get("p99")})
     thresholds = {h: {"p50": v.get("p50"), "p90": v.get("p90"), "p99": v.get("p99"), "n": v.get("n")}
                   for h, v in per.items()}
     last_run = worker.get("last_run") or {}
