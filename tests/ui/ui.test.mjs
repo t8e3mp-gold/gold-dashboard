@@ -18,7 +18,7 @@ let p = await load(null);
 // open every section of every tab and collect what is on screen
 async function collect(p) {
   const cards = [], x = { spark: 0, flowbars: 0, vprofile: 0, wrap: true, overflow: false, flowRects: [], profRects: [], sparkOk: true, secs: {}, heads: [] };
-  for (const t of ["XAUT", "ETH", "SOL", "BNB", "journal", "system"]) {
+  for (const t of ["XAUT", "ETH", "SOL", "BNB", "journal", "reclog", "system"]) {
     await p.click('nav button[data-t="' + t + '"]'); await p.waitForTimeout(150);
     await p.$$eval("details.sec", ds => ds.forEach(d => { d.open = true; }));
     cards.push(...await p.$$eval(".card", cs => cs.map(c => c.innerText)));
@@ -38,8 +38,11 @@ ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
 ok(await p.$eval("#banner", e => e.hidden), "no banner when data is fresh");
+{ const jc = cards.find(t => t.includes("دفتر صفقات الحساب التجريبي")) || "";
+  const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
+  ok(jc.includes("الوقت") && ag > 24 && ag < 168, "hand-written demo journal keeps its own timestamp and true age (" + ag + "h) with no banner"); }
 ok(cards.length >= 55 && cards.some(c => c.includes("دفتر صفقات الحساب التجريبي")), "all 55 cards are reachable through the tabs (" + cards.length + ")");
-ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
+ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,سجل التوصيات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
 const pc = cards.filter(t => t.startsWith("سعر "));
 ok(pc.length === 4 && pc.every(t => t.includes("مطابقة") || t.includes("مصدر واحد")), "4 price cards, each shows a cross-check or a single-source warning");
 const kc = cards.filter(t => t.startsWith("شموع"));
@@ -55,7 +58,16 @@ ok(pc.every(t => t.includes("لقطة محفوظة وليست حية")), "price 
 ok(fc.every(t => t.includes("الساعة الجارية غير محسوبة")), "flow cards say the open hour is not counted");
 ok(["XAUT", "ETH", "SOL", "BNB"].every(c => ["لقطة السعر", "الشموع", "التدفق", "بروفايل الحجم", "مؤشرات النية", "التوصية", "الاختبارات"].every(k => X.secs[c].some(s => s.includes(k)))), "each coin tab has price, candles, flow, profile, intent, recommendation and tests sections");
 ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.includes("السعر الحي")), "XAUT header shows price slot and stance (wait)");
-ok(X.heads[5].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
+ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
+{ const rl = cards.filter(t => t.startsWith("سجل التوصيات"));
+  ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
+  await p.click('nav button[data-t="reclog"]'); await p.waitForTimeout(200);
+  const hdr = await p.$$eval("table.jt thead th", e => e.map(x => x.innerText));
+  const rows = await p.$$eval("table.jt tbody tr", e => e.map(x => x.innerText));
+  ok(hdr.length === 8 && hdr[2].includes("التعرض") && hdr[6].includes("النتيجة"), "rec-log table has the 8 contract columns");
+  ok(rows.length === 1 && /XAUT/.test(rows[0]) && /%/.test(rows[0]), "rec-log table shows the one recorded decision with its exposure (" + rows.length + " row)");
+  ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "rec-log: no horizontal overflow");
+  await p.screenshot({ path: "/tmp/ui-reclog.png" }); }
 { const all = cards.join(" ").split("\n").filter(l => l.includes("المصدر")).join(" ").replace(/XAUT|BNB|ETH|SOL|USDT|UTC|\d|https?:\S+/g, ""); const m = all.match(/[A-Za-z]{3,}/g); ok(!m, "no Latin words left in card source lines" + (m ? ": " + [...new Set(m)].slice(0, 8).join(",") : "")); }
 await p.click('nav button[data-t="XAUT"]'); await p.waitForTimeout(300);
 await p.screenshot({ path: "/tmp/ui-fresh.png" });

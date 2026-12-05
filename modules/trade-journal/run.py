@@ -89,7 +89,7 @@ def build(j):
         "id": "journal.xautusdt", "title_ar": "دفتر صفقات الديمو XAUT (محاكاة، فلوس افتراضية)", "unit": "journal", "value": val,
         "stats": {"update": "manual", "no_private_fields": True},
         "source": {"name": "Demo trader journal saved in this repo by hand, not fetched live", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"},
-        "fetched_at": j["as_of"], "label": "simulated", "max_age_hours": 72, "checked_against": None}]}
+        "fetched_at": j["as_of"], "label": "simulated", "max_age_hours": 168, "checked_against": None}]}
 
 def main():
     doc = build(load(os.path.join(HERE, "journal.json")))

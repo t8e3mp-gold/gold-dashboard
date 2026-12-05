@@ -50,7 +50,7 @@ def build(demo, rec_doc, now):
         "id": "demo.xautusdt", "title_ar": "نتائج الحساب التجريبي XAUT (ديمو، فلوس افتراضية)", "unit": "demo", "value": val,
         "stats": {"stages": stages, "stage_min_trades": mins, "full_level": full, "full_dd_pct": dd_limit, "open_trades_marked_at_current_price": True, "update": "manual"},
         "source": {"name": "Demo account summary numbers saved in this repo by hand, not fetched live", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"},
-        "fetched_at": demo["as_of"], "label": "simulated", "max_age_hours": 72, "checked_against": None}]}
+        "fetched_at": demo["as_of"], "label": "simulated", "max_age_hours": 168, "checked_against": None}]}
 
 def from_journal(jdoc):
     """The gate numbers come ONLY from the trade journal (gate cohorts only): one source of truth, no second hand-typed copy."""

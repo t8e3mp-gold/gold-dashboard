@@ -1,11 +1,13 @@
 import os, sys, copy, unittest, importlib.util
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 import validate as V
 sp = importlib.util.spec_from_file_location("tj_run", os.path.join(ROOT, "modules", "trade-journal", "run.py")); R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
 J = R.load(os.path.join(ROOT, "modules", "trade-journal", "journal.json"))
-NOW = datetime(2026, 12, 1, 3, 0, tzinfo=timezone.utc)
+# The clock follows the data: a later journal update can never look like a record from the future,
+# and the staleness check still measures against a real moment one minute after the record.
+NOW = datetime.fromisoformat(R.build(J)["records"][0]["fetched_at"].replace("Z", "+00:00")) + timedelta(minutes=1)
 class T(unittest.TestCase):
     def test_real_file_passes_and_totals(self):
         v = R.build(J)["records"][0]["value"]

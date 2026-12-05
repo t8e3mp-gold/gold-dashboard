@@ -25,6 +25,7 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 | `label` | string | always `simulated` (demo money) |
 | `max_age_hours` | number | `87600` — a log entry never goes stale |
 | `checked_against` | null | always `null` |
+| `track` | string, optional | which demo track produced the record, e.g. `demo_testnet`. Records without it are counted as `demo` |
 
 ### `value` fields
 
@@ -36,7 +37,7 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 | `exposure_pct` | integer | 0-100, percent of demo equity deployed at that moment; `0` means flat |
 | `direction` | string | `long` or `flat`. `short` is not allowed; leverage is fixed at 1 (spot only) |
 | `reason_ar` | string | one sentence, max 140 characters, plain Egyptian Arabic, no number that is not already in this record |
-| `invalidation` | object or null | `null` when flat, otherwise `{price: >0, basis: "close_1h_below" or "touch", note_ar: one short sentence}` |
+| `invalidation` | object or null | `null` when flat, otherwise `{price: >0, basis: "close_1h_below" or "close_1d_below" or "touch", note_ar: one short sentence}` |
 | `size` | object or null | `null` when flat, otherwise `{usdt: notional, units: usdt / price_at_decision.price}` |
 | `equity_usdt` | number | demo equity at decision time, so size is checkable |
 | `price_at_decision` | object | `{price, venue: "gateio" or "kucoin" or "binance", ts}` |
@@ -44,8 +45,9 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 | `fees` | object | `{fee_pct_roundtrip: 0.2, source: "measured demo tier 0.1% + 0.1%"}` |
 | `mode` | string | always `demo` |
 | `leverage` | integer | always `1` |
-| `inputs` | object | `{levels_ts, news_ts, backtest_ts}` — which snapshot fed the decision |
-| `rules_version` | string | `stages-60-70-80-90-98` — which gate produced it |
+| `inputs` | object | `{levels_ts, news_ts, backtest_ts}` — which snapshot fed the decision. Any of the three may be `null` when no such snapshot exists; a missing one is never invented |
+| `rules_version` | string | free, non-empty: which gate produced it, e.g. `v2.1-no-time-exit-2026-12-04` or `FT1-2026-12-05`. No fixed pattern |
+| `equity_as_of` | string, optional | ISO 8601 UTC. When the equity figure was read, so a stale balance is visible instead of implied fresh |
 | `outcome` | object or null | `null` at emit time; filled once later, see Scoring |
 
 `outcome` object: `{status, ts, price, venue, pnl_usdt, pnl_pct, max_adverse_pct, max_favorable_pct, scored_at, scored_by}`.
@@ -64,10 +66,16 @@ One decision = one record. The file is `data/rec-log.json`, append only, newest 
 4. `exposure_pct` > 0 requires `invalidation.price` > 0 and `size.usdt` > 0, and `size.usdt` must equal `equity_usdt × exposure_pct / 100` within 0.5%.
 5. Spot only, leverage 1, demo equity only. No short, no margin.
 6. The venue in `price_at_decision` is fixed for that record, and the outcome is measured on the same venue. Never mix venues inside one record.
-7. `ts_decision` strictly increases across records. No back-filling an older decision after a newer one exists.
+7. The log is stored sorted by `ts_decision`. A record may arrive late (transport lag) and is inserted in its correct position; its id is immutable. Two records may never share an id.
 8. `reason_ar`: one sentence, max 140 characters, no number that is not in the record.
 9. A wrong record is never edited: emit a new record with `corrects: "<old id>"`.
 10. `label` stays `simulated`; the outcome prices are measured from real candles.
+
+## Ids, extra keys and amendments
+
+- Ids are stored in the canonical lowercase form (`reclog.xautusdt.20261205t034058z`). The envelope schema requires lowercase, so a delivered id in any case is stored lowercased and matched case-insensitively; the demo side may keep its own spelling.
+- Extra keys are allowed on a record and at the top level (for example `track`), so nothing honest is forced out of shape. Keys that look like private data are refused outright: `balance`, `order_id`, `telegram`, `account`, `screenshot`, `password`, `api_key`, `secret`, `email`.
+- Amendments 2026-12-05, settled by the owner (relayed by Instinct): (1) `rules_version` is a free non-empty string; (2) `news_ts` may be `null` when no news snapshot exists, never invented; (3) `equity_as_of` is allowed and wanted; (4) `track` is allowed and extra keys are accepted; (5) `close_1d_below` joins the invalidation bases and the scorer honours the basis — a daily basis is scored on daily closes, not on 1h. Invariant 7 was rewritten the same day to allow honest late arrival instead of forbidding it.
 
 ## Scoring
 
@@ -75,7 +83,7 @@ The pipeline scores the outcome; the demo agent does not grade itself. It fills 
 
 - `exposure_pct = 0`: status `flat` after `horizon_h`, `pnl_usdt` and `pnl_pct` 0. Flat decisions are scored too, so the hit rate stays honest.
 - `exposure_pct > 0`:
-  - `invalidated` if the invalidation is hit before the horizon: a 1h close beyond `invalidation.price` for `basis: close_1h_below`, or a touch for `basis: touch`. The exit price is the invalidation price for `touch` and that candle's close for `close_1h_below`.
+  - `invalidated` if the invalidation is hit before the horizon: a close beyond `invalidation.price` for `basis: close_1h_below` (scored on 1h closes) or `basis: close_1d_below` (scored on daily closes), or a touch for `basis: touch`. The exit price is the invalidation price for `touch` and that candle's close for the close bases.
   - otherwise `expired`, priced at the 1h close at or after the horizon.
   - `win` if `pnl_pct` is above 0 after fees, `loss` if below 0, `flat` if exactly 0.
   - `max_adverse_pct` and `max_favorable_pct` come from the same venue's 1h lows and highs over the window.
