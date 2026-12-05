@@ -288,27 +288,6 @@ function journalView(rec) {
   v.cohorts.forEach(c => co.append($("div", "src", (c.counts_for_gate ? "تُحسب في البوابة: " : "لا تُحسب في البوابة: ") + c.name_ar + ". " + c.why_ar)));
   w.append(co);
   const co2 = id => v.cohorts.filter(c => c.id === id)[0];
-  const RB = v.by_rule || [], MS = v.min_sample || 30;
-  const rl = $("div", "lvl"); rl.append($("b", null, "الأداء لكل قاعدة (خارج العينة، بعد الرسوم)"));
-  rl.append($("div", "src", "الهدف: صافي العائد يتغلب على شراء واحتفاظ بنفس العملة ونفس المنصة ونفس النافذة، مع هبوط أقل بوضوح. شراء واحتفاظ بعد رسم دخول وخروج واحد. أقل من " + MS + " صفقة مقيّمة = لا حكم."));
-  const rt = $("table", "jt rt"), rh = $("tr");
-  ["القاعدة", "العملة", "الصفقات المقيّمة", "صافي العائد", "أقصى هبوط", "شراء واحتفاظ", "فرق العائد", "فرق الهبوط"].forEach(h => rh.append($("th", null, h)));
-  const rth = $("thead"); rth.append(rh); rt.append(rth);
-  const rbd = $("tbody"); rt.append(rbd);
-  if (!RB.length) { const tr = $("tr"); const c = $("td"); c.textContent = "لا قرارات بعد"; tr.append(c); rbd.append(tr); }
-  RB.forEach(g => {
-    const tr = $("tr"), pc = x => x == null ? "-" : sg(x) + "%";
-    const cells = [g.rules_version, g.symbol,
-      g.sufficient ? String(g.scored) : "لا بيانات (" + g.scored + " من " + g.min_sample + ")",
-      g.sufficient ? pc(g.net_return_pct) : "-",
-      g.sufficient ? f(g.max_drawdown_pct) + "%" : "-",
-      g.buy_hold ? pc(g.buy_hold.return_pct) : "-",
-      g.sufficient ? pc(g.excess_return_pct) : "-",
-      g.sufficient ? sg(g.dd_improvement_pct_points) : "-"];
-    cells.forEach(x => { const c = $("td"); c.textContent = x; tr.append(c); });
-    rbd.append(tr);
-  });
-  const rw = $("div", "jwrap"); rw.append(rt); rl.append(rw); w.append(rl);
   const tb = $("table", "jt"), hd = $("tr"); ["#", "الحالة", "منطقة الدخول", "سبب الدخول", "النتيجة", "سبب النجاح أو الفشل", "الأسلوب والتحليل"].forEach(h => hd.append($("th", null, h))); const th = $("thead"); th.append(hd); tb.append(th);
   const bd = $("tbody"); tb.append(bd);
   const row = cells => { const r = $("tr"); cells.forEach(x => { const c = $("td"); if (x instanceof Node) c.append(x); else c.textContent = x; r.append(c); }); bd.append(r); };
@@ -339,6 +318,27 @@ function recLogView(rec) {
   d.append($("div", "src", "نسبة الصواب (تشخيص فقط، ليست الهدف): " + hr + " | متوسط الصافي بعد الرسوم: " + av + " | أقصى هبوط تراكمي: " + ddp));
   d.append($("div", "src", "نسبة الصواب تحسب القرارات التي دخلت بمركز فقط (تعرض أكبر من صفر). قرارات الانتظار تُقيّم بصفر حتى لا تتضخم النسبة."));
   w.append(d);
+  const RB = v.by_rule || [], MS = v.min_sample || 30;
+  const rl = $("div", "lvl"); rl.append($("b", null, "الأداء لكل قاعدة (خارج العينة، بعد الرسوم)"));
+  rl.append($("div", "src", "الهدف: صافي العائد يتغلب على شراء واحتفاظ بنفس العملة ونفس المنصة ونفس النافذة، مع هبوط أقل بوضوح. شراء واحتفاظ بعد رسم دخول وخروج واحد. أقل من " + MS + " صفقة مقيّمة = لا حكم."));
+  const rt = $("table", "jt rt"), rh = $("tr");
+  ["القاعدة", "العملة", "الصفقات المقيّمة", "صافي العائد", "أقصى هبوط", "شراء واحتفاظ", "فرق العائد", "فرق الهبوط"].forEach(h => rh.append($("th", null, h)));
+  const rth = $("thead"); rth.append(rh); rt.append(rth);
+  const rbd = $("tbody"); rt.append(rbd);
+  if (!RB.length) { const tr = $("tr"); const c = $("td"); c.textContent = "لا قرارات بعد"; tr.append(c); rbd.append(tr); }
+  RB.forEach(g => {
+    const tr = $("tr"), pc = x => x == null ? "-" : sg(x) + "%";
+    const cells = [g.rules_version, g.symbol,
+      g.sufficient ? String(g.scored) : "لا بيانات (" + g.scored + " من " + g.min_sample + ")",
+      g.sufficient ? pc(g.net_return_pct) : "-",
+      g.sufficient ? f(g.max_drawdown_pct) + "%" : "-",
+      g.buy_hold ? pc(g.buy_hold.return_pct) : "-",
+      g.sufficient ? pc(g.excess_return_pct) : "-",
+      g.sufficient ? sg(g.dd_improvement_pct_points) : "-"];
+    cells.forEach(x => { const c = $("td"); c.textContent = x; tr.append(c); });
+    rbd.append(tr);
+  });
+  const rw = $("div", "jwrap"); rw.append(rt); rl.append(rw); w.append(rl);
   const tb = $("table", "jt"), hd = $("tr");
   ["الوقت", "العملة", "التعرض", "الحجم", "السبب", "الإبطال", "النتيجة", "الصافي بعد الرسوم"].forEach(h => hd.append($("th", null, h)));
   const th = $("thead"); th.append(hd); tb.append(th);
