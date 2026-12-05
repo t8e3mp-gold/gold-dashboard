@@ -335,7 +335,7 @@ function recLogView(rec) {
       g.buy_hold ? pc(g.buy_hold.return_pct) : "-",
       g.sufficient ? pc(g.excess_return_pct) : "-",
       g.sufficient ? sg(g.dd_improvement_pct_points) : "-"];
-    cells.forEach(x => { const c = $("td"); c.textContent = x; tr.append(c); });
+    cells.forEach(x => { const c = $("td"); c.style.whiteSpace = "nowrap"; c.textContent = x; tr.append(c); });
     rbd.append(tr);
   });
   const rw = $("div", "jwrap"); rw.append(rt); rl.append(rw); w.append(rl);
