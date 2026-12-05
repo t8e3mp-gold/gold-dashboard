@@ -318,5 +318,35 @@ class TRule(unittest.TestCase):
             R.check_record(r)
 
 
+class TTrackSplit(unittest.TestCase):
+    def test_shadow_never_moves_a_live_number(self):
+        live = rec(id="live-1", outcome={"status": None})
+        shadow = rec(id="sh-1", track="shadow-b", outcome={"status": "scored", "pnl_pct": 9.9})
+        shadow2 = rec(id="sh-2", track="shadow-b", outcome={"status": None})
+        summ = R.summarize([live, shadow, shadow2], NOW)
+        self.assertEqual(summ["counters"]["decisions"], 1)
+        self.assertEqual(summ["counters"]["scored"], 0)
+        self.assertEqual(summ["live_track"], "demo_testnet")
+        self.assertEqual(len(summ["rows"]), 1)
+        self.assertEqual(summ["rows"][0]["id"], "live-1")
+        # the rule table sees exactly the one live record; the shadow record does not join it
+        self.assertEqual(sum(g["decisions"] for g in summ["by_rule"]), 1)
+        self.assertEqual(sum(g["scored"] for g in summ["by_rule"]), 0)
+        sh = summ["shadow"][0]
+        self.assertEqual([sh["track"], sh["decisions"], sh["scored"], sh["open"]], ["shadow-b", 2, 1, 1])
+        self.assertEqual(sh["rules_versions"], ["v2.1-no-time-exit-2026-12-04"])
+        self.assertIn("بلا رأس مال وبلا أوامر", summ["note_shadow_ar"])
+
+    def test_unknown_track_is_excluded_and_named(self):
+        live = rec(id="live-1", outcome={"status": None})
+        odd = rec(id="x-1", track="shadow-z", outcome={"status": "scored", "pnl_pct": 3.0})
+        summ = R.summarize([live, odd], NOW)
+        self.assertEqual(summ["counters"]["decisions"], 1)
+        self.assertEqual([b["track"] for b in summ["unknown_tracks"]], ["shadow-z"])
+        self.assertEqual(summ["unknown_tracks"][0]["decisions"], 1)
+        self.assertEqual(summ["shadow"], [])
+        self.assertIn("منع بالافتراض", summ["note_unknown_ar"])
+
+
 if __name__ == "__main__":
     unittest.main()

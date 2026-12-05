@@ -61,6 +61,7 @@ ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.incl
 ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
 { const rl = cards.filter(t => t.startsWith("سجل التوصيات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
+  ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
   await p.click('nav button[data-t="reclog"]'); await p.waitForTimeout(200);
   const hdr = await p.$$eval("table.jt:not(.rt) thead th", e => e.map(x => x.innerText));
   const rows = await p.$$eval("table.jt:not(.rt) tbody tr", e => e.map(x => x.innerText));

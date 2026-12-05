@@ -463,10 +463,41 @@ def rule_stats(records, cache):
     return out
 
 
+LIVE_TRACK = "demo_testnet"
+SHADOW_TRACKS = {"shadow-b"}
+
+
+def _track(r):
+    return r.get("track") or LIVE_TRACK
+
+
+def _counts(rs):
+    c = {"decisions": len(rs), "open": 0, "scored": 0, "unscored": 0}
+    for r in rs:
+        st = (r["value"]["outcome"] or {}).get("status")
+        if st is None:
+            c["open"] += 1
+        elif st == "unscored":
+            c["unscored"] += 1
+        else:
+            c["scored"] += 1
+    return c
+
+
 def summarize(records, now, cache=None):
-    counters = {"decisions": len(records), "open": 0, "scored": 0, "unscored": 0, "flat": 0}
-    by_symbol, by_track = {}, {}
+    # Default-deny on the live side: only the live track feeds the numbers the owner reads as "the rule's
+    # performance". A shadow track builds a sample and never moves a live number; an unfamiliar track is
+    # excluded and named in the panel instead of being counted by default.
+    groups = {}
     for r in records:
+        groups.setdefault(_track(r), []).append(r)
+    live = groups.pop(LIVE_TRACK, [])
+    shadow_groups = {t: rs for t, rs in groups.items() if t in SHADOW_TRACKS}
+    unknown_groups = {t: rs for t, rs in groups.items() if t not in SHADOW_TRACKS}
+
+    counters = {"decisions": len(live), "open": 0, "scored": 0, "unscored": 0, "flat": 0}
+    by_symbol = {}
+    for r in live:
         v = r["value"]
         o = v["outcome"] or {}
         st = o.get("status")
@@ -488,8 +519,8 @@ def summarize(records, now, cache=None):
             s["scored"] += 1
             s["net_pnl_pct_sum"] = round(s["net_pnl_pct_sum"] + o["pnl_pct"], 4)
     by_track = {}
-    for r in records:
-        tr = r.get("track") or "demo"
+    for r in live:
+        tr = _track(r)
         t = by_track.setdefault(tr, {"decisions": 0, "open": 0, "scored": 0})
         t["decisions"] += 1
         st = (r["value"]["outcome"] or {}).get("status")
@@ -497,23 +528,36 @@ def summarize(records, now, cache=None):
             t["open"] += 1
         elif st != "unscored":
             t["scored"] += 1
-    counters["open_exposure_pct"] = sum(r["value"]["exposure_pct"] for r in records if r["value"]["outcome"] is None)
+    counters["open_exposure_pct"] = sum(r["value"]["exposure_pct"] for r in live if r["value"]["outcome"] is None)
     counters["exposure_pct_cap"] = 100
-    counters.update(equity_stats(records))
+    counters.update(equity_stats(live))
     rows = []
-    for r in sorted(records, key=lambda r: (r["value"]["ts_decision"], r["id"]), reverse=True)[:20]:
+    for r in sorted(live, key=lambda r: (r["value"]["ts_decision"], r["id"]), reverse=True)[:20]:
         v, o = r["value"], (r["value"]["outcome"] or {})
         inv = v["invalidation"] or {}
-        rows.append({"id": r["id"], "ts": v["ts_decision"], "symbol": v["symbol"], "track": r.get("track") or "demo",
+        rows.append({"id": r["id"], "ts": v["ts_decision"], "symbol": v["symbol"], "track": _track(r),
                      "exposure_pct": v["exposure_pct"], "direction": v["direction"], "reason_ar": v["reason_ar"],
                      "invalidation_price": inv.get("price"), "invalidation_basis": inv.get("basis"),
                      "size_usdt": (v["size"] or {}).get("usdt"), "equity_usdt": v["equity_usdt"],
                      "rules_version": v["rules_version"], "status": o.get("status"), "pnl_pct": o.get("pnl_pct"),
                      "outcome_ts": o.get("ts"), "note": o.get("note")})
-    last = max((r["value"]["ts_decision"] for r in records), default=None)
+    last = max((r["value"]["ts_decision"] for r in live), default=None)
+
+    def _block(t, rs):
+        b = dict(_counts(rs))
+        b["track"] = t
+        b["rules_versions"] = sorted({r["value"]["rules_version"] for r in rs})
+        b["last_decision_ts"] = max((r["value"]["ts_decision"] for r in rs), default=None)
+        return b
+
     return {"counters": counters, "rows": rows, "by_symbol": by_symbol, "by_track": by_track,
-            "by_rule": rule_stats(records, cache if cache is not None else {}), "min_sample": MIN_SAMPLE,
-            "last_decision_ts": last, "rules_versions": sorted({r["value"]["rules_version"] for r in records})}
+            "by_rule": rule_stats(live, cache if cache is not None else {}), "min_sample": MIN_SAMPLE,
+            "last_decision_ts": last, "rules_versions": sorted({r["value"]["rules_version"] for r in live}),
+            "live_track": LIVE_TRACK,
+            "shadow": [_block(t, rs) for t, rs in sorted(shadow_groups.items())],
+            "unknown_tracks": [_block(t, rs) for t, rs in sorted(unknown_groups.items())],
+            "note_shadow_ar": "مسار ظل: بلا رأس مال وبلا أوامر، بيبني عينة فقط. أرقامه مش داخلة في أي رقم من أرقام المسار الحقيقي فوق.",
+            "note_unknown_ar": "مسار غير معروف: استُبعد من أرقام المسار الحقيقي افتراضيا (منع بالافتراض) ومذكور هنا بدل ما يتحسب."}
 
 
 def build(records, now, cache=None):
