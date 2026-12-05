@@ -21,12 +21,17 @@
     h.append("قياس مربوط بوقت الحدث المجدول (ساعة الإصدار = الصفر) ");
     h.append(mk("span", "pill p-lbl", "مقاس"));
     w.append(h);
-    w.append(mk("div", "src", "دقة القياس دقيقة واحدة فقط، ولا شيء تحت الدقيقة. المصدر: شموع XAUTUSDT دقيقة من باينانس، 18,000 شمعة من 2026-11-23 00:00 إلى 2026-12-05 11:59 UTC."));
+    const src = mk("div", "src");
+    src.append("دقة القياس دقيقة واحدة فقط، ولا شيء تحت الدقيقة. المصدر: شموع XAUTUSDT دقيقة من باينانس، 18,000 شمعة من ");
+    const d1 = document.createElement("bdi"); d1.dir = "ltr"; d1.textContent = "2026-11-23 00:00";
+    const d2 = document.createElement("bdi"); d2.dir = "ltr"; d2.textContent = "2026-12-05 11:59";
+    src.append(d1, " إلى ", d2, " UTC.");
+    w.append(src);
     w.append(mk("div", "src", "المقام 22 توقيتاً مستقلاً وليس 61 صفاً: 11 صفاً في نفس الدقيقة و32 داخل ساعة 13:00Z، فالنوافذ تتداخل وليست مستقلة."));
     w.append(mk("div", "src", "في كل خلية ثلاثة أسطر بالترتيب: الوسيط، ثم نسبة الحركة التي تجاوزت p90، ثم حجم العينة n. الأفق بالدقائق، فـ 1د تعني دقيقة واحدة. عمود الحدث بجانبه عمود الضابط المسحوب من نفس الساعة في أيام أخرى."));
     const t = mk("table");
     t.dir = "rtl";
-    t.style.cssText = "width:100%;border-collapse:collapse;font-size:12px;margin:6px 0";
+    t.style.cssText = "width:100%;border-collapse:collapse;font-size:11px;margin:6px 0;table-layout:fixed";
     const row = () => { const r = document.createElement("tr"); t.append(r); return r; };
     const head = row();
     ["الأفق", "الحدث", "الضابط بنفس الساعة"].forEach(x => {
