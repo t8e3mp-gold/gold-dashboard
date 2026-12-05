@@ -74,6 +74,24 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   ok(rows.length >= 1 && rows.every(r => /XAUT|BNB|ETH|SOL/.test(r) && /%/.test(r)), "rec-log table shows every recorded decision with its exposure (" + rows.length + " rows)");
   ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "rec-log: no horizontal overflow");
   await p.screenshot({ path: "/tmp/ui-reclog.png" }); }
+{ // shadow track: its own block, never inside the live counters
+  const liveN = JSON.parse(fs.readFileSync(path.join(DATA, "rec-log-summary.json"), "utf8")).records[0].value.counters.decisions;
+  const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2, serviceWorkers: "block" });
+  const p2 = await ctx2.newPage(); const errs = []; p2.on("pageerror", e => errs.push(e.message));
+  await p2.route("**/data/rec-log-summary.json*", async rt => {
+    const j = JSON.parse(fs.readFileSync(path.join(DATA, "rec-log-summary.json"), "utf8")); const v = j.records[0].value;
+    v.shadow = [{ track: "shadow-b", decisions: 3, scored: 0, open: 3, rules_versions: ["shadow-b-2026-12-05"] }];
+    v.note_shadow_ar = "مسار ظل: بلا رأس مال وبلا أوامر.";
+    rt.fulfill({ contentType: "application/json", body: JSON.stringify(j) });
+  });
+  await p2.goto(base); await p2.waitForSelector(".card");
+  await p2.click('nav button[data-t="reclog"]'); await p2.waitForTimeout(600);
+  const t2 = await p2.$eval("#main", e => e.innerText);
+  ok(errs.length === 0, "shadow block renders with no script error" + (errs.length ? ": " + errs[0] : ""));
+  ok(t2.includes("مسار ظل") && t2.includes("shadow-b") && t2.includes("نسخة القواعد"), "shadow track is shown as its own separate block");
+  const m2 = /قرارات مسجلة: (\d+)/.exec(t2);
+  ok(m2 && Number(m2[1]) === liveN, "live counters still count only the live track (" + (m2 ? m2[1] : "?") + " = " + liveN + ", shadow 3 excluded)");
+  await p2.screenshot({ path: "/tmp/ui-shadow.png" }); await ctx2.close(); }
 { const all = cards.join(" ").split("\n").filter(l => l.includes("المصدر")).join(" ").replace(/XAUT|BNB|ETH|SOL|USDT|UTC|\d|https?:\S+/g, ""); const m = all.match(/[A-Za-z]{3,}/g); ok(!m, "no Latin words left in card source lines" + (m ? ": " + [...new Set(m)].slice(0, 8).join(",") : "")); }
 await p.click('nav button[data-t="XAUT"]'); await p.waitForTimeout(300);
 await p.screenshot({ path: "/tmp/ui-fresh.png" });

@@ -397,15 +397,16 @@ function recLogView(rec) {
   d.append($("div", "src", "كل الأرقام فوق من المسار الحقيقي وحده (" + (v.live_track || "demo_testnet") + "). أي مسار تاني مش داخل فيها."));
   w.append(d);
   const SH = v.shadow || [], UN = v.unknown_tracks || [];
+  const numX = x => (x == null ? "-" : Number(x).toLocaleString("en-US"));
   if (SH.length || UN.length) {
     const sb = $("div", "lvl"); sb.append($("b", null, "مسار ظل (منفصل، بلا رأس مال وبلا أوامر)"));
     if (SH.length) sb.append($("div", "src", v.note_shadow_ar || ""));
     SH.forEach(t => { const r = $("div", "src");
-      r.append((t.track || "-") + " | قرارات: " + num(t.decisions) + " | مُقيّمة: " + num(t.scored) + " | مفتوحة: " + num(t.open) + " | نسخة القواعد: " + ((t.rules_versions || []).join(", ") || "-"));
+      r.append((t.track || "-") + " | قرارات: " + numX(t.decisions) + " | مُقيّمة: " + numX(t.scored) + " | مفتوحة: " + numX(t.open) + " | نسخة القواعد: " + ((t.rules_versions || []).join(", ") || "-"));
       sb.append(r); });
     if (SH.length) sb.append($("div", "src", "المسار ده بيبني عينة فقط؛ مش استراتيجية تانية ومش بيمس أي رقم من أرقام المسار الحقيقي."));
     UN.forEach(t => { const r = $("div", "src");
-      r.append("مسار غير معروف «" + (t.track || "-") + "» | قرارات: " + num(t.decisions) + " | مُقيّمة: " + num(t.scored) + " — مستبعد من أرقام المسار الحقيقي");
+      r.append("مسار غير معروف «" + (t.track || "-") + "» | قرارات: " + numX(t.decisions) + " | مُقيّمة: " + numX(t.scored) + " — مستبعد من أرقام المسار الحقيقي");
       sb.append(r); });
     if (UN.length) sb.append($("div", "src", v.note_unknown_ar || ""));
     w.append(sb);
