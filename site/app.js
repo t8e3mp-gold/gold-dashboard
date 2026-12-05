@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 25; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 26; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -228,6 +228,24 @@ function impactView(rec) {
     kv(y, "d", pv(r.d_pct)); kv(y, "p50", pv(r.p50)); kv(y, "p90", pv(r.p90)); kv(y, "p99", pv(r.p99)); kv(y, "ratio", (r.ratio == null ? "-" : Number(Number(r.ratio).toPrecision(3))) + "×");
     y.append(" الأساس"); lh.append(y); });
   w.append(lh);
+  const BANDAR = {"normal": "طبيعي", "notable": "ملحوظ", "strong": "قوي", "extreme": "شديد", "no-baseline": "بلا أساس"};
+  const cl = $("div", "lvl"); cl.append($("b", null, "الخلية: المرجع والأفق (تجميع دقيق من الصفوف)"));
+  cl.append($("div", "src", "كل سطر خلية واحدة: المرجع ثم الأفق، عدد الصفوف المقاسة، ثم p50 = ... و p90 = ... و p99 = ... من d_pct، ثم عدد كل شريحة، ثم الأساس الذي قيست عليه. الخلية بلا صفوف تُكتب «لم يُقس» ولا تُعرض صفرا."));
+  if (v.cells_at) { const m = $("div", "src"); m.append("بُني التجميع: "); m.append(timeEl(Date.parse(v.cells_at))); m.append(" | أقصى معرّف صف: "); m.append(iso(String(v.cells_max_id == null ? "-" : v.cells_max_id))); m.append(v.cells_cached ? " | نسخة مخزنة عمرها " + num(v.cells_age_min) + " دقيقة" : " | محسوب الآن"); cl.append(m); }
+  if (!(v.cells || []).length) cl.append($("div", "src", "لم يُقس: الطرف لم يُرجع التجميع في هذا التحديث."));
+  (v.cells || []).forEach(c => {
+    const head = $("div", "src"); head.append((c.anchor_ar || c.anchor) + " | " + c.horizon_min + " دقيقة: ");
+    if (!c.n) { head.append("لم يُقس"); cl.append(head); return; }
+    head.append(num(c.n) + " صف مقاس"); cl.append(head);
+    const pr = $("div", "src"); kv(pr, "p50", pv(c.p50)); kv(pr, "p90", pv(c.p90)); kv(pr, "p99", pv(c.p99)); if (c.nopx) kv(pr, "بلا سعر", num(c.nopx)); cl.append(pr);
+    const bd = Object.keys(c.bands || {}).map(k => (BANDAR[k] || k) + " " + num(c.bands[k])).join(" · ");
+    const bs = Object.keys(c.baselines || {}).map(k => k + " (" + num(c.baselines[k]) + ")").join(" · ");
+    cl.append($("div", "src", "الشرائح: " + (bd || "-") + " | الأساس: " + (bs || "-")));
+  });
+  if (v.cells_note_ar) cl.append($("div", "src", v.cells_note_ar));
+  cl.append($("div", "src", "عتبات الأساس وعدد الشرائح محسوبة على |d_pct|، أما p50 و p90 و p99 في كل خلية فهي على d_pct بإشارته كما ينشره الطرف، لذلك قد يكون p50 سالبا."));
+  w.append(cl);
+  if (v.lag_note_ar) { const lg = $("div", "src"); lg.append(v.lag_note_ar); w.append(lg); }
   const nm = $("div", "lvl"); nm.append($("b", null, "ما لم يُقس بعد:"));
   (v.not_measured_ar || []).forEach(x => nm.append($("div", "src", "• " + x)));
   w.append(nm);

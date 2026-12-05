@@ -197,6 +197,9 @@ async function obCase(o) {
   const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
   ok(/أثر الأخبار على السعر \(قياس\)/.test(txt), "news impact panel present");
   ok(/العينة: [\d,]+ صف قياس \| [\d,]+ خبرا مقاسا من [\d,]+ في الأرشيف، 8 صفوف لكل خبر مقاس/.test(txt) && /آخر التقاط/.test(txt), "impact sample size, measured count and fetch time sit with the numbers");
+  ok(/الخلية: المرجع والأفق/.test(txt) && /بُني التجميع/.test(txt) && /أقصى معرّف صف/.test(txt), "per-cell aggregate carries its build time and the max row id it was computed from");
+  ok(/وقت النشر \| 5 دقيقة: [\d,]+ صف مقاس/.test(txt) && /p50 = /.test(txt) && /الشرائح: /.test(txt) && /الأساس: bl_/.test(txt), "each cell names its anchor, horizon, n, percentiles, band counts and baseline id");
+  ok(/محسوبة على \|d_pct\|/.test(txt), "the cell caption says the thresholds use |d_pct| while the percentiles are signed d_pct");
   ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?٪ \([\d,]+ صف\)/.test(txt), "band shares carry their row counts and an LTR percent sign");
   ok(/مختلط: /.test(txt), "mixed aggregate is labelled mixed");
   ok(/قاعدة التصنيف:/.test(txt) && /حتى p99 = قوي/.test(txt), "band rule stated in words");

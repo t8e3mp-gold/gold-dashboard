@@ -8,6 +8,7 @@ import json, os, urllib.request
 from datetime import datetime, timezone
 
 URL = "https://gd-news-7c29.t8e3mp.workers.dev/"
+AGG_URL = URL + "?agg=1"
 BAND_AR = {"normal": "طبيعي", "notable": "ملحوظ", "strong": "قوي", "extreme": "شديد", "no-baseline": "بلا أساس"}
 
 
@@ -15,6 +16,14 @@ def fetch(url=URL, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "gd-dashboard pipeline (news-impact)"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_agg(url=AGG_URL, timeout=20):
+    """The worker's exact per-anchor, per-horizon aggregate. Optional: if it is unavailable the panel says so."""
+    try:
+        return fetch(url, timeout)
+    except Exception:
+        return None
 
 
 def pick_baseline(baselines):
@@ -29,7 +38,7 @@ def pick_baseline(baselines):
     return None, {}
 
 
-def build(worker, now):
+def build(worker, now, agg=None):
     rx = worker.get("reactions") or {}
     total_rows = rx.get("total")
     items = worker.get("total_items")
@@ -51,6 +60,14 @@ def build(worker, now):
                        "p50": thr.get("p50"), "p90": thr.get("p90"), "p99": thr.get("p99")})
     thresholds = {h: {"p50": v.get("p50"), "p90": v.get("p90"), "p99": v.get("p99"), "n": v.get("n")}
                   for h, v in per.items()}
+    cells = []
+    for c in ((agg or {}).get("cells") or []):
+        cells.append({"anchor": c.get("anchor"),
+                      "anchor_ar": "وقت النشر" if c.get("anchor") == "pub" else "وقت الرصد",
+                      "horizon_min": c.get("horizon"),
+                      "n": c.get("n"), "nopx": c.get("nopx"),
+                      "p50": c.get("p50"), "p90": c.get("p90"), "p99": c.get("p99"),
+                      "bands": c.get("bands") or {}, "baselines": c.get("baselines") or {}})
     last_run = worker.get("last_run") or {}
     value = {
         "sample": {"rows": total_rows, "items": items,
@@ -71,9 +88,15 @@ def build(worker, now):
         "latest": latest,
         "pending": {"due_backlog": rx.get("due_backlog"), "fail_items": rx.get("fail_items"),
                     "bf_missing": rx.get("bf_missing"), "react_error": rx.get("react_error")},
+        "cells": cells,
+        "cells_at": (agg or {}).get("at"),
+        "cells_max_id": (agg or {}).get("max_id"),
+        "cells_cached": (agg or {}).get("cached"),
+        "cells_age_min": (agg or {}).get("age_min"),
+        "cells_note_ar": "التجميع محسوب من صفوف القياس نفسها بلا تقدير، ويُعاد حسابه كل ساعة على الأكثر لا مع كل تحديث؛ الخلية بلا صفوف تُكتب «لم يُقس».",
+        "lag_note_ar": "وقت الرصد هو أول لحظة وصلنا فيها الخبر، فتأخر الوصول يؤخر مرجع «وقت الرصد» فقط؛ مرجع «وقت النشر» محسوب من وقت النشر والشمعة التاريخية ولا يتأثر به. الطرف لا ينشر تأخر الوصول لكل صف، فالأثر مذكور كقاعدة ولا يُقاس لكل صف.",
         "capture_at": last_run.get("at"),
         "not_measured_ar": [
-            "منحنى الأثر لكل أفق: الطرف العام لا ينشر أي تجميع لـ d_pct حسب الأفق والمرجع، وينشر خمسة صفوف فقط.",
             "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
             "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط.",
         ],
@@ -87,6 +110,6 @@ def build(worker, now):
 
 
 if __name__ == "__main__":
-    doc = build(fetch(), datetime.now(timezone.utc))
+    doc = build(fetch(), datetime.now(timezone.utc), fetch_agg())
     with open(os.path.join(os.environ["OUT_DIR"], "news-impact.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)

@@ -20,6 +20,16 @@ WORKER = {
     },
 }
 
+AGG = {
+    "at": "2026-12-05T11:00:00.000Z", "max_id": 10880, "cached": False, "age_min": 0,
+    "cells": [
+        {"anchor": "pub", "horizon": 60, "n": 1360, "nopx": 2, "p50": 0.12, "p90": 0.53, "p99": 1.23,
+         "bands": {"normal": 900, "notable": 400, "strong": 58, "extreme": 2}, "baselines": {"bl_gateio_v1": 1360}},
+        {"anchor": "seen", "horizon": 60, "n": 0, "nopx": 0, "p50": None, "p90": None, "p99": None,
+         "bands": {}, "baselines": {}},
+    ],
+}
+
 class NewsImpact(unittest.TestCase):
     def setUp(self):
         self.doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc))
@@ -58,8 +68,38 @@ class NewsImpact(unittest.TestCase):
         self.assertEqual(second["p99"], 2.69)
 
     def test_not_measured_is_stated(self):
-        self.assertEqual(len(self.v["not_measured_ar"]), 3)
+        self.assertEqual(len(self.v["not_measured_ar"]), 2)
         self.assertTrue(any("D1" in x for x in self.v["not_measured_ar"]))
+        # the per-horizon curve is now published, so it must not be claimed as missing any more
+        self.assertFalse(any("منحنى" in x for x in self.v["not_measured_ar"]))
+
+    def test_cells_carry_anchor_horizon_and_baseline(self):
+        doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), AGG)
+        v = doc["records"][0]["value"]
+        self.assertEqual(len(v["cells"]), 2)
+        c = v["cells"][0]
+        self.assertEqual(c["anchor_ar"], "وقت النشر")
+        self.assertEqual(c["horizon_min"], 60)
+        self.assertEqual([c["n"], c["p50"], c["p90"], c["p99"]], [1360, 0.12, 0.53, 1.23])
+        self.assertEqual(c["bands"]["normal"], 900)
+        self.assertEqual(c["baselines"]["bl_gateio_v1"], 1360)
+        self.assertEqual(v["cells_at"], "2026-12-05T11:00:00.000Z")
+        self.assertEqual(v["cells_max_id"], 10880)
+
+    def test_empty_cell_is_not_zero(self):
+        doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), AGG)
+        v = doc["records"][0]["value"]
+        empty = v["cells"][1]
+        self.assertEqual(empty["n"], 0)
+        self.assertIsNone(empty["p50"])
+        self.assertEqual(empty["bands"], {})
+
+    def test_aggregate_unavailable_does_not_break_the_record(self):
+        doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), None)
+        v = doc["records"][0]["value"]
+        self.assertEqual(v["cells"], [])
+        self.assertIsNone(v["cells_at"])
+        self.assertIn("لم يُقس", v["cells_note_ar"])
 
     def test_pending_and_capture_time(self):
         self.assertEqual(self.v["pending"]["due_backlog"], 313)
