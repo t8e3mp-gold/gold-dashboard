@@ -15,6 +15,10 @@ class Scan(unittest.TestCase):
     def test_action_sha_pin_ok(self): self.assertEqual(self.kinds("      - uses: actions/checkout@" + "a" * 40 + " # v4\n"), [])
     def test_bare_sha_still_flagged(self): self.assertIn("long-secret", self.kinds("key: " + "a" * 40))
     def test_sha_in_other_line_flagged(self): self.assertIn("long-secret", self.kinds("run: echo " + "a" * 40))
+    def test_book_digest_ok(self): self.assertEqual(self.kinds('{"book_sha256":"' + "a" * 64 + '"}'), [])
+    def test_other_key_64_hex_flagged(self): self.assertIn("long-secret", self.kinds('{"digest":"' + "a" * 64 + '"}'))
+    def test_hex_in_sentence_flagged(self): self.assertIn("long-secret", self.kinds("the value was " + "a" * 64 + " yesterday"))
+    def test_credential_under_book_key_still_flagged(self): self.assertIn("github-token", self.kinds('{"book_sha256":"' + "gh" + "p_" + "a" * 30 + '"}'))
     def test_repo_clean(self): self.assertEqual(scan.scan(ROOT), [])
 if __name__ == "__main__":
     unittest.main()

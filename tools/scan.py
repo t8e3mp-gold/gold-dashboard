@@ -15,6 +15,12 @@ ALLOW_EMAIL = re.compile(r"(@users\.noreply\.github\.com|@example\.(com|org)|@t8
 ACTION_PIN = re.compile(r"^\s*(-\s*)?uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40}(\s+#.*)?\s*$")
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 SKIP_FILES = {"scan.py", "test_scan.py", "package-lock.json"}
+# A sha256 digest of a public order book is not a credential: it identifies a book snapshot, it grants nothing.
+# The rec-log contract (docs/REC_LOG_CONTRACT.md) records it as the value of this exact key, and only that one
+# key/value shape is exempt, and only from the long-secret rule. What the exemption does NOT cover: any other
+# key name, a hex run inside prose, a shortened or prefixed variant under a different key, and every other
+# pattern in PATTERNS (tokens, emails, phones, private keys, password assignments) still apply to the same text.
+BOOK_DIGEST_KEY = re.compile(r'"book_sha256"\s*:\s*"?$')
 TEXT = (".py", ".js", ".mjs", ".json", ".md", ".yml", ".yaml", ".html", ".css", ".txt", ".sh", ".tsx", ".ts")
 
 def scan_text(name, text):
@@ -24,6 +30,8 @@ def scan_text(name, text):
             s = m.group(0)
             if kind == "email" and ALLOW_EMAIL.search(s):
                 continue
+            if kind == "long-secret" and BOOK_DIGEST_KEY.search(text[max(0, m.start() - 24):m.start()]):
+                continue  # order-book digest from the rec-log contract, public data, not a credential
             if kind == "long-secret" and len(s) == 40 and ACTION_PIN.search(text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end()) if text.find("\n", m.end()) != -1 else len(text)]):
                 continue  # a commit SHA pinning a GitHub Action is public, not a secret
             if kind == "phone":
