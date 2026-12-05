@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 29; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 30; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -285,6 +285,7 @@ function newsView(rec) {
     const a = $("a", null, x.title); a.href = x.link; a.rel = "noopener"; a.dir = "auto"; d.append(a); w.append(d); });
   const bad = Object.entries(rec.stats.feeds).filter(([k, f]) => !f.ok);
   w.append($("div", "src", bad.length ? "تحذير: مصادر لم تعمل في آخر تحديث: " + bad.map(([k]) => FEEDAR[k] || k).join("، ") : "كل المصادر عملت في آخر تحديث."));
+  if (window.evPanel) w.append(window.evPanel());
   return w;
 }
 const RULEAR = {support_bounce: "ارتداد من دعم", strict_support: "دعم مشدد", rsi_oversold: "RSI", bollinger_reclaim: "بولينجر", taker_flow: "تدفق المشترين", poc_recover: "عودة من تحت POC", session_open: "فتح جلسة"}, STANCEAR = {wait: "انتظر", buy_watch: "مراقبة شراء", sell_watch: "مراقبة بيع"};
