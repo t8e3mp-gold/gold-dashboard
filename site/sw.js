@@ -2,7 +2,7 @@
 // Offline support: app shell is cached; data is network-first with the last good copy as fallback.
 // BUILD is bumped on every deploy (deploy checklist): the cache is named after it, so each
 // deploy installs a fresh shell and activate deletes the previous cache. A phone never keeps an old build.
-const BUILD = "2026-12-05T1345Z", C = "gd-" + BUILD, SHELL = ["./", "index.html", "app.js", "style.css"];
+const BUILD = "2026-12-05T1345Z", C = "gd-" + BUILD, SHELL = ["./", "index.html", "app.js", "ev-panel.js", "style.css"];
 const key = u => { const x = new URL(u); x.search = ""; return x.toString(); };
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
