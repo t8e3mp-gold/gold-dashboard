@@ -11,8 +11,9 @@
    "value": {
     "sample": {
      "rows": 10880,
-     "items": 1707,
-     "rows_per_item": 6.37,
+     "items": 1722,
+     "rows_per_item": 6.32,
+     "measured_items": 1360,
      "banded_rows": 10816,
      "no_baseline_rows": 64
     },
@@ -20,26 +21,26 @@
      {
       "band": "normal",
       "band_ar": "طبيعي",
-      "n": 5103,
-      "share_pct": 46.9
+      "n": 5177,
+      "share_pct": 47.58
      },
      {
       "band": "notable",
       "band_ar": "ملحوظ",
-      "n": 4508,
-      "share_pct": 41.43
+      "n": 4510,
+      "share_pct": 41.45
      },
      {
       "band": "strong",
       "band_ar": "قوي",
-      "n": 1067,
-      "share_pct": 9.81
+      "n": 994,
+      "share_pct": 9.14
      },
      {
       "band": "extreme",
       "band_ar": "شديد",
-      "n": 138,
-      "share_pct": 1.27
+      "n": 135,
+      "share_pct": 1.24
      },
      {
       "band": "no-baseline",
@@ -152,15 +153,15 @@
      }
     ],
     "pending": {
-     "due_backlog": 324,
+     "due_backlog": 342,
      "fail_items": 1,
      "bf_missing": 0,
      "react_error": null
     },
-    "capture_at": "2026-12-05T08:45:12.743Z",
+    "capture_at": "2026-12-05T11:00:12.675Z",
     "not_measured_ar": [
      "منحنى الأثر لكل أفق: الطرف العام لا ينشر أي تجميع لـ d_pct حسب الأفق والمرجع، وينشر خمسة صفوف فقط.",
-     "اكتمال صفوف كل خبر (هل يحمل الثمانية): يحتاج قراءة صفوف من قاعدة D1، وهي مؤجلة.",
+     "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
      "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط."
     ]
    },
@@ -168,7 +169,7 @@
     "name": "gd-news worker (gap 1+2), public endpoint",
     "url": "https://gd-news-7c29.t8e3mp.workers.dev/"
    },
-   "fetched_at": "2026-12-05T08:52:43Z",
+   "fetched_at": "2026-12-05T11:18:12Z",
    "label": "measured",
    "max_age_hours": 8,
    "checked_against": null
