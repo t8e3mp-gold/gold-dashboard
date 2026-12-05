@@ -751,4 +751,4 @@ async function main() {
 }
 main().catch(e => { document.getElementById("gen").textContent = "تعذّر تحميل البيانات: " + e.message; });
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).catch(() => {});
