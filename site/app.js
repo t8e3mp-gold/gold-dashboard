@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 24; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 25; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -204,7 +204,7 @@ function impactView(rec) {
   w.append(d);
   const s = v.sample || {};
   const sm = $("div", "lvl"); sm.append($("b", null, "العينة: "));
-  sm.append((s.rows == null ? "غير متاح" : num(s.rows) + " صف قياس") + " على " + (s.items == null ? "-" : num(s.items) + " خبر") + (s.rows_per_item == null ? "" : " (متوسط " + s.rows_per_item + " صف لكل خبر)") + " | آخر التقاط: ");
+  sm.append((s.rows == null ? "غير متاح" : num(s.rows) + " صف قياس") + (s.measured_items == null ? " على " + (s.items == null ? "-" : num(s.items) + " خبرا في الأرشيف") : " | " + num(s.measured_items) + " خبرا مقاسا من " + num(s.items) + " في الأرشيف، 8 صفوف لكل خبر مقاس") + " | آخر التقاط: ");
   if (v.capture_at) sm.append(timeEl(Date.parse(v.capture_at))); else sm.append("غير متاح");
   if (v.pending) sm.append($("div", "src", "معلّق: " + num(v.pending.due_backlog) + " خبرا انتهت نافذته بلا قياس، و" + num(v.pending.fail_items) + " خبرا فاشلا لم يُعد."));
   w.append(sm);

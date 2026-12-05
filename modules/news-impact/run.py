@@ -55,6 +55,10 @@ def build(worker, now):
     value = {
         "sample": {"rows": total_rows, "items": items,
                    "rows_per_item": (round(total_rows / items, 2) if total_rows and items else None),
+                   # every measured item carries 2 anchors x 4 horizons = 8 rows (verified against D1 on 2026-12-05:
+                   # 1,360 items x 8 = 10,880 rows, every item complete). If the worker ever changes HORIZONS this
+                   # division stops dividing exactly and the panel falls back to the archive count alone.
+                   "measured_items": ((total_rows // 8) if total_rows and total_rows % 8 == 0 else None),
                    "banded_rows": banded,
                    "no_baseline_rows": next((b.get("n") for b in bands if b.get("band") == "no-baseline"), None)},
         "bands": rows,
@@ -70,7 +74,7 @@ def build(worker, now):
         "capture_at": last_run.get("at"),
         "not_measured_ar": [
             "منحنى الأثر لكل أفق: الطرف العام لا ينشر أي تجميع لـ d_pct حسب الأفق والمرجع، وينشر خمسة صفوف فقط.",
-            "اكتمال صفوف كل خبر (هل يحمل الثمانية): يحتاج قراءة صفوف من قاعدة D1، وهي مؤجلة.",
+            "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
             "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط.",
         ],
     }

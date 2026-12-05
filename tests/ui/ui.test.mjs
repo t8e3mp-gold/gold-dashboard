@@ -196,7 +196,7 @@ async function obCase(o) {
   await q.goto(base); await q.waitForSelector(".card");
   const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
   ok(/أثر الأخبار على السعر \(قياس\)/.test(txt), "news impact panel present");
-  ok(/العينة: [\d,]+ صف قياس على [\d,]+ خبر/.test(txt) && /آخر التقاط/.test(txt), "impact sample size and fetch time sit with the numbers");
+  ok(/العينة: [\d,]+ صف قياس \| [\d,]+ خبرا مقاسا من [\d,]+ في الأرشيف، 8 صفوف لكل خبر مقاس/.test(txt) && /آخر التقاط/.test(txt), "impact sample size, measured count and fetch time sit with the numbers");
   ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?٪ \([\d,]+ صف\)/.test(txt), "band shares carry their row counts and an LTR percent sign");
   ok(/مختلط: /.test(txt), "mixed aggregate is labelled mixed");
   ok(/قاعدة التصنيف:/.test(txt) && /حتى p99 = قوي/.test(txt), "band rule stated in words");
