@@ -1,1 +1,1 @@
-{"enabled":["hello","price-spot","klines","flow","volume-profile","intent","crosscheck-log","levels","backtest","news","recommendation","forward-log","watch","trade-journal","demo-results","rec-log"]}
+{"enabled":["hello","price-spot","klines","flow","volume-profile","intent","crosscheck-log","levels","backtest","news","news-impact","recommendation","forward-log","watch","trade-journal","demo-results","rec-log"]}

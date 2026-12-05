@@ -1,0 +1,88 @@
+"""News impact, measured by the gd-news worker and read from its public endpoint.
+
+The worker measures, for each news item, the price move (d_pct) at four horizons and from two anchors,
+and classifies every row into a band against baselines built from one-minute closes. This module copies
+what the endpoint publishes, and nothing else: no aggregation the endpoint does not expose, no inference.
+Anything missing is listed in not_measured so the page can say so instead of guessing."""
+import json, os, urllib.request
+from datetime import datetime, timezone
+
+URL = "https://gd-news-7c29.t8e3mp.workers.dev/"
+BAND_AR = {"normal": "طبيعي", "notable": "ملحوظ", "strong": "قوي", "extreme": "شديد", "no-baseline": "بلا أساس"}
+
+
+def fetch(url=URL, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "gd-dashboard pipeline (news-impact)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def pick_baseline(baselines):
+    """The banding baseline the worker uses for XAUT on gateio, if published; otherwise the first complete one."""
+    for key in ("xaut1m:gateio", "mixed_v0", "xaut1m"):
+        b = baselines.get(key)
+        if b and b.get("per"):
+            return key, b
+    for key, b in sorted(baselines.items()):
+        if b.get("per"):
+            return key, b
+    return None, {}
+
+
+def build(worker, now):
+    rx = worker.get("reactions") or {}
+    total_rows = rx.get("total")
+    items = worker.get("total_items")
+    bands = rx.get("bands") or []
+    bl_key, bl = pick_baseline(rx.get("baselines") or {})
+    per = bl.get("per") or {}
+    banded = sum(b.get("n") or 0 for b in bands if b.get("band") != "no-baseline")
+    rows = [{"band": b.get("band"), "band_ar": BAND_AR.get(b.get("band"), b.get("band")),
+             "n": b.get("n"), "share_pct": (round(100.0 * b["n"] / total_rows, 2) if total_rows and b.get("n") is not None else None)}
+            for b in bands]
+    latest = []
+    for r in (rx.get("latest_5") or []):
+        h = str(r.get("horizon"))
+        thr = per.get(h) or {}
+        latest.append({"item_id": r.get("item_id"), "anchor": r.get("anchor"),
+                       "anchor_ar": "وقت النشر" if r.get("anchor") == "pub" else "وقت الرصد",
+                       "horizon_min": r.get("horizon"), "d_pct": r.get("d_pct"), "band": r.get("band"),
+                       "band_ar": BAND_AR.get(r.get("band"), r.get("band")), "ratio": r.get("ratio"),
+                       "p90": thr.get("p90"), "p99": thr.get("p99")})
+    thresholds = {h: {"p50": v.get("p50"), "p90": v.get("p90"), "p99": v.get("p99"), "n": v.get("n")}
+                  for h, v in per.items()}
+    last_run = worker.get("last_run") or {}
+    value = {
+        "sample": {"rows": total_rows, "items": items,
+                   "rows_per_item": (round(total_rows / items, 2) if total_rows and items else None),
+                   "banded_rows": banded,
+                   "no_baseline_rows": next((b.get("n") for b in bands if b.get("band") == "no-baseline"), None)},
+        "bands": rows,
+        "mixed": True,
+        "mixed_note_ar": "هذه النسب تخلط الأفقين الزمنيين الأربعة والمرجعين (وقت النشر ووقت الرصد) معا، وليست منحنى زمنيا.",
+        "baseline_key": bl_key,
+        "baseline": {"src": bl.get("src"), "days": bl.get("days"), "closes": bl.get("closes"),
+                     "computed_at": bl.get("computed_at"), "partial": bl.get("partial")},
+        "thresholds_pct": thresholds,
+        "latest": latest,
+        "pending": {"due_backlog": rx.get("due_backlog"), "fail_items": rx.get("fail_items"),
+                    "bf_missing": rx.get("bf_missing"), "react_error": rx.get("react_error")},
+        "capture_at": last_run.get("at"),
+        "not_measured_ar": [
+            "منحنى الأثر لكل أفق: الطرف العام لا ينشر أي تجميع لـ d_pct حسب الأفق والمرجع، وينشر خمسة صفوف فقط.",
+            "اكتمال صفوف كل خبر (هل يحمل الثمانية): يحتاج قراءة صفوف من قاعدة D1، وهي مؤجلة.",
+            "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط.",
+        ],
+    }
+    ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"meta": {"module": "news-impact", "version": "1.0.0"},
+            "records": [{"id": "news.impact", "title_ar": "أثر الأخبار: قياس الحركة بعد الخبر",
+                         "unit": "news-impact", "value": value,
+                         "source": {"name": "gd-news worker (gap 1+2), public endpoint", "url": URL},
+                         "fetched_at": ts, "label": "measured", "max_age_hours": 8, "checked_against": None}]}
+
+
+if __name__ == "__main__":
+    doc = build(fetch(), datetime.now(timezone.utc))
+    with open(os.path.join(os.environ["OUT_DIR"], "news-impact.json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)

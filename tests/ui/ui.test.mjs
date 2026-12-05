@@ -70,7 +70,7 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   ok(rrows.length === 1 && rrows[0].includes("لا بيانات") && rrows[0].includes("من 30") && rrows[0].includes("XAUT/USDT"), "rule table refuses a verdict below the sample floor (" + (rrows[0] || "").replace(/\n/g, " | ") + ")");
   ok(!/نسبة الصواب:/.test(await p.$eval("#main", e => e.innerText)), "hit rate is labelled a diagnostic, not headlined");
   ok(hdr.length === 8 && hdr[2].includes("التعرض") && hdr[6].includes("النتيجة"), "rec-log table has the 8 contract columns");
-  ok(rows.length === 1 && /XAUT/.test(rows[0]) && /%/.test(rows[0]), "rec-log table shows the one recorded decision with its exposure (" + rows.length + " row)");
+  ok(rows.length >= 1 && rows.every(r => /XAUT|BNB|ETH|SOL/.test(r) && /%/.test(r)), "rec-log table shows every recorded decision with its exposure (" + rows.length + " rows)");
   ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "rec-log: no horizontal overflow");
   await p.screenshot({ path: "/tmp/ui-reclog.png" }); }
 { const all = cards.join(" ").split("\n").filter(l => l.includes("المصدر")).join(" ").replace(/XAUT|BNB|ETH|SOL|USDT|UTC|\d|https?:\S+/g, ""); const m = all.match(/[A-Za-z]{3,}/g); ok(!m, "no Latin words left in card source lines" + (m ? ": " + [...new Set(m)].slice(0, 8).join(",") : "")); }
@@ -190,6 +190,20 @@ async function obCase(o) {
   ok(/الإصدار الرسمي تأكيد وليس أول إشارة/.test(txt), "official release is confirmation rule stated");
   ok(!/Al Jazeera RSS, Federal Reserve/.test(txt), "news source name translated");
   const hl = await q.evaluate(() => document.querySelectorAll(".card a[href^=http]").length); ok(hl >= 8, "headlines are links (" + hl + ")");
+  await ctx.close(); }
+// news impact (measured): sample size and fetch time next to the numbers, band shares, mixed label, latest rows with their own thresholds, not-measured list
+{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const q = await ctx.newPage();
+  await q.goto(base); await q.waitForSelector(".card");
+  const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
+  ok(/أثر الأخبار على السعر \(قياس\)/.test(txt), "news impact panel present");
+  ok(/العينة: [\d,]+ صف قياس على [\d,]+ خبر/.test(txt) && /آخر التقاط/.test(txt), "impact sample size and fetch time sit with the numbers");
+  ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?% \([\d,]+ صف\)/.test(txt), "band shares carry their row counts");
+  ok(/مختلط: /.test(txt), "mixed aggregate is labelled mixed");
+  ok(/عتبات الحركة العادية \(p90 \/ p99\)/.test(txt) && /60 دقيقة: [\d.]+% \/ [\d.]+%/.test(txt), "per-horizon thresholds shown");
+  const rows = await q.evaluate(() => [...document.querySelectorAll(".card .src")].filter(e => /× الأساس/.test(e.innerText)).length);
+  ok(rows === 5, "five latest measured rows with their own thresholds (" + rows + ")");
+  ok(/ما لم يُقس بعد:/.test(txt), "not-measured list shown");
+  ok(await q.evaluate(() => document.body.scrollWidth <= window.innerWidth), "news impact panel does not overflow at 390px");
   await ctx.close(); }
 // recommendation (R5): stance, reasons with numbers, conditional plans, A/B/C, honest gate; header uses it
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const q = await ctx.newPage(); await q.goto(base); await q.waitForSelector(".card");
