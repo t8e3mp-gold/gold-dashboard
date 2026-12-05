@@ -49,6 +49,15 @@ def build(worker, now, agg=None):
     rows = [{"band": b.get("band"), "band_ar": BAND_AR.get(b.get("band"), b.get("band")),
              "n": b.get("n"), "share_pct": (round(100.0 * b["n"] / total_rows, 2) if total_rows and b.get("n") is not None else None)}
             for b in bands]
+    # Explicit band sums: every share is named with the bands it adds up, so no reader has to infer
+    # which bands "beyond p50" or "beyond p90" covers. Counts come from the same worker bands as above.
+    band_sums = []
+    for label, names in (("ملحوظ+قوي+شديد (فوق p50)", ("notable", "strong", "extreme")),
+                         ("قوي+شديد (فوق p90)", ("strong", "extreme")),
+                         ("شديد وحده (فوق p99)", ("extreme",))):
+        tot = sum((b.get("n") or 0) for b in rows if b.get("band") in names)
+        band_sums.append({"label_ar": label, "bands": list(names), "n": tot,
+                          "share_pct": (round(100.0 * tot / total_rows, 2) if total_rows else None)})
     latest = []
     for r in (rx.get("latest_5") or []):
         h = str(r.get("horizon"))
@@ -60,8 +69,15 @@ def build(worker, now, agg=None):
                        "p50": thr.get("p50"), "p90": thr.get("p90"), "p99": thr.get("p99")})
     thresholds = {h: {"p50": v.get("p50"), "p90": v.get("p90"), "p99": v.get("p99"), "n": v.get("n")}
                   for h, v in per.items()}
+    def _ratio(a, b):
+        try:
+            return (a / b) if (a is not None and b) else None
+        except Exception:
+            return None
+
     cells = []
     for c in ((agg or {}).get("cells") or []):
+        cthr = per.get(str(c.get("horizon"))) or {}
         cells.append({"anchor": c.get("anchor"),
                       "anchor_ar": "وقت النشر" if c.get("anchor") == "pub" else "وقت الرصد",
                       "horizon_min": c.get("horizon"),
@@ -69,6 +85,11 @@ def build(worker, now, agg=None):
                       "p50": c.get("p50"), "p90": c.get("p90"), "p99": c.get("p99"),
                       "abs_p50": c.get("abs_p50"), "abs_p90": c.get("abs_p90"), "abs_p99": c.get("abs_p99"),
                       "neg_share": c.get("neg_share"),
+                      # measured, not inferred: the cell's absolute median/percentiles divided by the published
+                      # baseline threshold for the same horizon (gateio baseline; the cell itself mixes venues)
+                      "ratio50": _ratio(c.get("abs_p50"), cthr.get("p50")),
+                      "ratio90": _ratio(c.get("abs_p90"), cthr.get("p90")),
+                      "ratio99": _ratio(c.get("abs_p99"), cthr.get("p99")),
                       "bands": c.get("bands") or {}, "baselines": c.get("baselines") or {},
                       # ordered so the page can print one band per line and no reader has to pair a name with a number
                       "band_list": [{"band": b, "band_ar": BAND_AR.get(b, b), "n": (c.get("bands") or {}).get(b)}
@@ -94,6 +115,10 @@ def build(worker, now, agg=None):
         "latest": latest,
         "pending": {"due_backlog": rx.get("due_backlog"), "fail_items": rx.get("fail_items"),
                     "bf_missing": rx.get("bf_missing"), "react_error": rx.get("react_error")},
+        "band_sums": band_sums,
+        "anchor_compare": {a: {"ratio_min": min([x["ratio50"] for x in cells if x["anchor"] == a and x.get("ratio50") is not None], default=None),
+                               "ratio_max": max([x["ratio50"] for x in cells if x["anchor"] == a and x.get("ratio50") is not None], default=None)}
+                           for a in ("pub", "seen")},
         "cells": cells,
         "cells_at": (agg or {}).get("at"),
         "cells_max_id": (agg or {}).get("max_id"),

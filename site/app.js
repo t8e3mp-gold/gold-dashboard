@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 27; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 28; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -196,6 +196,7 @@ function impactView(rec) {
   const num = n => n == null ? "-" : Number(n).toLocaleString("en-US");
   const iso = t => { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = t; return b; };
   const pv = n => n == null ? "-" : Number(Number(n).toPrecision(3)).toString() + "٪";
+  const rx = n => n == null ? "-" : Number(Number(n).toPrecision(3)).toString() + "×";
   const pct = n => iso(pv(n));
   const kv = (parent, label, val) => { if (parent.childNodes.length) parent.append(" · "); parent.append(iso(label + " = " + val)); };
   const kv0 = (parent, label, val) => { parent.append(iso(label + " = " + val)); };
@@ -204,6 +205,13 @@ function impactView(rec) {
   const d = $("div", "lvl"); d.append($("b", null, "أثر الأخبار على السعر (قياس)"));
   d.append($("div", "src", "قياس محسوب من نقطة بيانات عامة، وليس توصية. كل خبر يُقاس عليه تحرك السعر عند أربعة آفاق: 5 و15 و60 و240 دقيقة، ومن مرجعين: وقت النشر ووقت الرصد."));
   w.append(d);
+  const ac = v.anchor_compare || {};
+  if (ac.pub && ac.pub.ratio_min != null && ac.seen && ac.seen.ratio_min != null) {
+    const lead = $("div", "lvl"); lead.append($("b", null, "القراءة العملية: "));
+    lead.append($("div", "src", "الوسيط المطلق بعد النشر = " + rx(ac.pub.ratio_min) + " إلى " + rx(ac.pub.ratio_max) + " من الوسيط العادي، وعند وقت الرصد = " + rx(ac.seen.ratio_min) + " إلى " + rx(ac.seen.ratio_max) + " من الوسيط العادي."));
+    lead.append($("div", "src", "أي أن معظم الحركة تكون حدثت قبل أن نرى الخبر: المتبقي بعد الرصد أصغر من الحركة العادية. القياس على |d_pct| مقابل عتبات الأساس لنفس الأفق."));
+    w.append(lead);
+  }
   const s = v.sample || {};
   const sm = $("div", "lvl"); sm.append($("b", null, "العينة: "));
   sm.append((s.rows == null ? "غير متاح" : num(s.rows) + " صف قياس") + (s.measured_items == null ? " على " + (s.items == null ? "-" : num(s.items) + " خبرا في الأرشيف") : " | " + num(s.measured_items) + " خبرا مقاسا من " + num(s.items) + " في الأرشيف، 8 صفوف لكل خبر مقاس") + " | آخر التقاط: ");
@@ -212,6 +220,8 @@ function impactView(rec) {
   w.append(sm);
   const bt = $("div", "lvl"); bt.append($("b", null, "توزيع الحركة: "));
   (v.bands || []).forEach(b => { const x = $("div", "src"); x.append((b.band_ar || b.band) + ": "); x.append(pct(b.share_pct)); x.append(" (" + num(b.n) + " صف)"); bt.append(x); });
+  (v.band_sums || []).forEach(x => { const r = $("div", "src"); r.append(x.label_ar + ": "); r.append(pct(x.share_pct)); r.append(" (" + num(x.n) + " صف)"); bt.append(r); });
+  if ((v.band_sums || []).length) bt.append($("div", "src", "كل سطر يسمّي الشرائح التي جُمعت ثم مجموعها؛ مفيش «فوق p90» من غير ما نقول قوي+شديد."));
   if (v.mixed) bt.append($("div", "src", "مختلط: " + (v.mixed_note_ar || "النسب تخلط الآفاق والمرجعين معا.")));
   w.append(bt);
   const th = v.thresholds_pct || {}, bl = v.baseline || {};
@@ -243,6 +253,9 @@ function impactView(rec) {
     const s2 = $("div", "src"); s2.append("المئينات المطلقة (|d_pct|): "); kv0(s2, "p50", pv(c.abs_p50)); kvn(s2, "p90", pv(c.abs_p90)); kvn(s2, "p99", pv(c.abs_p99)); cl.append(s2);
     cl.append($("div", "src", "الحركات السالبة: " + (c.neg_share == null ? "-" : Number((c.neg_share * 100).toPrecision(3)).toString() + "٪")));
     (c.band_list || []).forEach(b => cl.append($("div", "src", (b.band_ar || b.band) + ": " + num(b.n))));
+    if (c.ratio50 != null || c.ratio90 != null || c.ratio99 != null) {
+      const s3 = $("div", "src"); s3.append("مقارنة بعتبات الأساس لنفس الأفق: "); kv0(s3, "p50", rx(c.ratio50)); kvn(s3, "p90", rx(c.ratio90)); kvn(s3, "p99", rx(c.ratio99)); cl.append(s3);
+    }
     const bs = Object.keys(c.baselines || {}).map(k => k + " (" + num(c.baselines[k]) + ")").join(" · ");
     cl.append($("div", "src", "الأساس: " + (bs || "-")));
   });

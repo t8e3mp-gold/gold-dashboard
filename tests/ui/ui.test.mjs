@@ -201,6 +201,9 @@ async function obCase(o) {
   ok(/وقت النشر \| 5 دقيقة: [\d,]+ صف مقاس/.test(txt) && /الوسيط بإشارته/.test(txt) && /المئينات المطلقة/.test(txt) && /الحركات السالبة: /.test(txt) && /الأساس: .*bl_gateio_v1/.test(txt), "each cell names its anchor, horizon, n, signed median, absolute percentiles, negative share and baseline id");
   ok(/^طبيعي: [\d,]+$/m.test(txt) && /^ملحوظ: [\d,]+$/m.test(txt) && !/الشرائح: /.test(txt), "one band per line, name and number on the same line, no combined band line");
   ok(/توزيع الحركة:[\s\S]{0,400}?\d+(\.\d+)?٪ \([\d,]+ صف\)/.test(txt), "band shares carry their row counts and an LTR percent sign");
+  ok(/^ملحوظ\+قوي\+شديد \(فوق p50\): [\d.]+٪ \([\d,]+ صف\)$/m.test(txt) && /^قوي\+شديد \(فوق p90\): [\d.]+٪ \([\d,]+ صف\)$/m.test(txt) && /^شديد وحده \(فوق p99\): [\d.]+٪ \([\d,]+ صف\)$/m.test(txt), "every band share names the bands it sums, one per line");
+  ok(/القراءة العملية:/.test(txt) && /من الوسيط العادي/.test(txt) && /معظم الحركة تكون حدثت قبل أن نرى الخبر/.test(txt), "the detection-anchor finding is stated up front, not buried");
+  ok(/مقارنة بعتبات الأساس لنفس الأفق: p50 = [\d.]+×/.test(txt), "each cell shows its measured ratio to the baseline thresholds");
   ok(/مختلط: /.test(txt), "mixed aggregate is labelled mixed");
   ok(/قاعدة التصنيف:/.test(txt) && /حتى p99 = قوي/.test(txt), "band rule stated in words");
   ok(/عتبات الحركة العادية:/.test(txt) && /60 دقيقة:[\s\S]{0,80}?p50 = [\d.]+٪[\s\S]{0,40}?p90 = [\d.]+٪[\s\S]{0,40}?p99 = [\d.]+٪[\s\S]{0,40}?n = [\d,]+/.test(txt), "per-horizon p50/p90/p99 each named beside its value");

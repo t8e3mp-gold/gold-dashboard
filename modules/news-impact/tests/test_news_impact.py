@@ -93,6 +93,28 @@ class NewsImpact(unittest.TestCase):
         self.assertEqual(v["cells_at"], "2026-12-05T11:00:00.000Z")
         self.assertEqual(v["cells_max_id"], 10880)
 
+    def test_band_sums_name_the_bands_they_add(self):
+        doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), AGG)
+        v = doc["records"][0]["value"]
+        sums = {x["label_ar"]: x for x in v["band_sums"]}
+        # every share names the bands it adds up; no bare "beyond p90"
+        self.assertEqual(sums["ملحوظ+قوي+شديد (فوق p50)"]["bands"], ["notable", "strong", "extreme"])
+        self.assertEqual(sums["قوي+شديد (فوق p90)"]["bands"], ["strong", "extreme"])
+        self.assertEqual(sums["شديد وحده (فوق p99)"]["bands"], ["extreme"])
+        self.assertEqual([sums["ملحوظ+قوي+شديد (فوق p50)"]["n"], sums["قوي+شديد (فوق p90)"]["n"], sums["شديد وحده (فوق p99)"]["n"]], [480, 180, 80])
+        self.assertEqual([sums["ملحوظ+قوي+شديد (فوق p50)"]["share_pct"], sums["قوي+شديد (فوق p90)"]["share_pct"], sums["شديد وحده (فوق p99)"]["share_pct"]], [48.0, 18.0, 8.0])
+
+    def test_cell_ratios_against_the_baseline_threshold(self):
+        doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), AGG)
+        v = doc["records"][0]["value"]
+        c = v["cells"][0]
+        self.assertAlmostEqual(c["ratio50"], 0.18 / 0.12, places=9)
+        self.assertAlmostEqual(c["ratio90"], 0.57 / 0.53, places=9)
+        self.assertAlmostEqual(c["ratio99"], 1.19 / 1.23, places=9)
+        self.assertIsNone(v["cells"][1]["ratio50"])
+        self.assertEqual(v["anchor_compare"]["pub"]["ratio_min"], c["ratio50"])
+        self.assertIsNone(v["anchor_compare"]["seen"]["ratio_min"])
+
     def test_empty_cell_is_not_zero(self):
         doc = R.build(WORKER, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc), AGG)
         v = doc["records"][0]["value"]
