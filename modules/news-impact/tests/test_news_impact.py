@@ -24,6 +24,7 @@ AGG = {
     "at": "2026-12-05T11:00:00.000Z", "max_id": 10880, "cached": False, "age_min": 0,
     "cells": [
         {"anchor": "pub", "horizon": 60, "n": 1360, "nopx": 2, "p50": 0.12, "p90": 0.53, "p99": 1.23,
+         "abs_p50": 0.18, "abs_p90": 0.57, "abs_p99": 1.19, "neg_share": 0.5,
          "bands": {"normal": 900, "notable": 400, "strong": 58, "extreme": 2}, "baselines": {"bl_gateio_v1": 1360}},
         {"anchor": "seen", "horizon": 60, "n": 0, "nopx": 0, "p50": None, "p90": None, "p99": None,
          "bands": {}, "baselines": {}},
@@ -82,6 +83,12 @@ class NewsImpact(unittest.TestCase):
         self.assertEqual(c["horizon_min"], 60)
         self.assertEqual([c["n"], c["p50"], c["p90"], c["p99"]], [1360, 0.12, 0.53, 1.23])
         self.assertEqual(c["bands"]["normal"], 900)
+        self.assertEqual([c["abs_p50"], c["abs_p90"], c["abs_p99"]], [0.18, 0.57, 1.19])
+        self.assertEqual(c["neg_share"], 0.5)
+        # one band per line on the page: the order must be fixed, not object-key order
+        self.assertEqual([b["band"] for b in c["band_list"]], ["normal", "notable", "strong", "extreme"])
+        self.assertEqual([b["n"] for b in c["band_list"]], [900, 400, 58, 2])
+        self.assertEqual(c["band_list"][0]["band_ar"], "طبيعي")
         self.assertEqual(c["baselines"]["bl_gateio_v1"], 1360)
         self.assertEqual(v["cells_at"], "2026-12-05T11:00:00.000Z")
         self.assertEqual(v["cells_max_id"], 10880)

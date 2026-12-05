@@ -67,7 +67,13 @@ def build(worker, now, agg=None):
                       "horizon_min": c.get("horizon"),
                       "n": c.get("n"), "nopx": c.get("nopx"),
                       "p50": c.get("p50"), "p90": c.get("p90"), "p99": c.get("p99"),
-                      "bands": c.get("bands") or {}, "baselines": c.get("baselines") or {}})
+                      "abs_p50": c.get("abs_p50"), "abs_p90": c.get("abs_p90"), "abs_p99": c.get("abs_p99"),
+                      "neg_share": c.get("neg_share"),
+                      "bands": c.get("bands") or {}, "baselines": c.get("baselines") or {},
+                      # ordered so the page can print one band per line and no reader has to pair a name with a number
+                      "band_list": [{"band": b, "band_ar": BAND_AR.get(b, b), "n": (c.get("bands") or {}).get(b)}
+                                    for b in ("normal", "notable", "strong", "extreme", "no-baseline")
+                                    if (c.get("bands") or {}).get(b) is not None]})
     last_run = worker.get("last_run") or {}
     value = {
         "sample": {"rows": total_rows, "items": items,

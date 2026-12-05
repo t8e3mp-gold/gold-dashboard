@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 26; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 27; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -198,6 +198,8 @@ function impactView(rec) {
   const pv = n => n == null ? "-" : Number(Number(n).toPrecision(3)).toString() + "٪";
   const pct = n => iso(pv(n));
   const kv = (parent, label, val) => { if (parent.childNodes.length) parent.append(" · "); parent.append(iso(label + " = " + val)); };
+  const kv0 = (parent, label, val) => { parent.append(iso(label + " = " + val)); };
+  const kvn = (parent, label, val) => { parent.append(" · "); parent.append(iso(label + " = " + val)); };
   const line = (label, parts) => { const d = $("div", "src"); d.append(label); parts.forEach(x => d.append(x)); return d; };
   const d = $("div", "lvl"); d.append($("b", null, "أثر الأخبار على السعر (قياس)"));
   d.append($("div", "src", "قياس محسوب من نقطة بيانات عامة، وليس توصية. كل خبر يُقاس عليه تحرك السعر عند أربعة آفاق: 5 و15 و60 و240 دقيقة، ومن مرجعين: وقت النشر ووقت الرصد."));
@@ -237,13 +239,15 @@ function impactView(rec) {
     const head = $("div", "src"); head.append((c.anchor_ar || c.anchor) + " | " + c.horizon_min + " دقيقة: ");
     if (!c.n) { head.append("لم يُقس"); cl.append(head); return; }
     head.append(num(c.n) + " صف مقاس"); cl.append(head);
-    const pr = $("div", "src"); kv(pr, "p50", pv(c.p50)); kv(pr, "p90", pv(c.p90)); kv(pr, "p99", pv(c.p99)); if (c.nopx) kv(pr, "بلا سعر", num(c.nopx)); cl.append(pr);
-    const bd = Object.keys(c.bands || {}).map(k => (BANDAR[k] || k) + " " + num(c.bands[k])).join(" · ");
+    const s1 = $("div", "src"); s1.append("الوسيط بإشارته (d_pct): "); kv0(s1, "p50", pv(c.p50)); if (c.nopx) kvn(s1, "بلا سعر", num(c.nopx)); cl.append(s1);
+    const s2 = $("div", "src"); s2.append("المئينات المطلقة (|d_pct|): "); kv0(s2, "p50", pv(c.abs_p50)); kvn(s2, "p90", pv(c.abs_p90)); kvn(s2, "p99", pv(c.abs_p99)); cl.append(s2);
+    cl.append($("div", "src", "الحركات السالبة: " + (c.neg_share == null ? "-" : Number((c.neg_share * 100).toPrecision(3)).toString() + "٪")));
+    (c.band_list || []).forEach(b => cl.append($("div", "src", (b.band_ar || b.band) + ": " + num(b.n))));
     const bs = Object.keys(c.baselines || {}).map(k => k + " (" + num(c.baselines[k]) + ")").join(" · ");
-    cl.append($("div", "src", "الشرائح: " + (bd || "-") + " | الأساس: " + (bs || "-")));
+    cl.append($("div", "src", "الأساس: " + (bs || "-")));
   });
   if (v.cells_note_ar) cl.append($("div", "src", v.cells_note_ar));
-  cl.append($("div", "src", "عتبات الأساس وعدد الشرائح محسوبة على |d_pct|، أما p50 و p90 و p99 في كل خلية فهي على d_pct بإشارته كما ينشره الطرف، لذلك قد يكون p50 سالبا."));
+  cl.append($("div", "src", "ثلاثة أشياء مختلفة في كل خلية، كل واحد في سطر باسمه: الوسيط بإشارته لـ d_pct، والمئينات المطلقة على |d_pct|، وعتبات الأساس المنشورة فوق. عدد كل شريحة محسوب على |d_pct| بنفس قاعدة التصنيف، ويُطبع سطرا واحدا لكل شريحة."));
   w.append(cl);
   if (v.lag_note_ar) { const lg = $("div", "src"); lg.append(v.lag_note_ar); w.append(lg); }
   const nm = $("div", "lvl"); nm.append($("b", null, "ما لم يُقس بعد:"));
