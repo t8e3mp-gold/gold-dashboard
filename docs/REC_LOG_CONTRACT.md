@@ -97,6 +97,15 @@ A new section, `سجل التوصيات`: counters for decisions, open, scored, 
 
 `rules_version` records which gate produced a decision. If the field set changes, bump the module version and add a note here. Old records are never rewritten.
 
+## Decision-time context (2026-12-05)
+
+Optional, so a record without it is still valid:
+
+- `inputs.candle_close_ts`: the close of the candle the decision was taken on, so a reader can see the decision was made after the candle closed.
+- `book`: the order book the decision looked at, capped so one record never carries a whole book. It must carry exactly `ts`, `venue`, `levels_looked_at` (`bids` and `asks`, each a list of `[price, size]` pairs, at most 20 levels per side), `depth_levels_hashed` (how many levels the hash covers) and `book_sha256` (64 hex characters of the full book at that moment).
+
+The pipeline validates the digest's shape and refuses more than 20 levels per side. It does not score the book yet; it is stored so a later version can test order-book rules without new history.
+
 ## What the log is measured against (2026-12-05)
 
 The owner retired the old bar (98% hit rate over 1000+ trades). The target is now: **out of sample, net of fees, the rule must beat buy and hold with a materially lower max drawdown.** A hit rate is a diagnostic and is never headlined.

@@ -292,6 +292,31 @@ class TRule(unittest.TestCase):
         self.assertEqual(summ["counters"]["decisions"], 8)
         self.assertEqual(summ["min_sample"], 30)
 
+    def test_book_digest_and_candle_close_are_accepted(self):
+        r = rec()
+        r["value"]["inputs"]["candle_close_ts"] = "2026-12-05T02:59:59Z"
+        r["value"]["book"] = {"ts": "2026-12-05T03:59:31Z", "venue": "binance",
+                              "levels_looked_at": {"bids": [[3759.42, 5.262], [3759.4, 0.469]],
+                                                   "asks": [[3759.43, 4.7195], [3759.58, 0.6661]]},
+                              "depth_levels_hashed": 6652, "book_sha256": "aa1ed547" * 8}
+        R.check_record(r)
+
+    def test_book_digest_refuses_a_whole_book(self):
+        r = rec()
+        r["value"]["book"] = {"ts": "2026-12-05T03:59:31Z", "venue": "binance",
+                              "levels_looked_at": {"bids": [[100.0, 1.0]] * 21, "asks": [[101.0, 1.0]]},
+                              "depth_levels_hashed": 42, "book_sha256": "0" * 64}
+        with self.assertRaises(ValueError):
+            R.check_record(r)
+
+    def test_book_digest_needs_a_real_hash(self):
+        r = rec()
+        r["value"]["book"] = {"ts": "2026-12-05T03:59:31Z", "venue": "binance",
+                              "levels_looked_at": {"bids": [[100.0, 1.0]], "asks": [[101.0, 1.0]]},
+                              "depth_levels_hashed": 42, "book_sha256": "nothex"}
+        with self.assertRaises(ValueError):
+            R.check_record(r)
+
 
 if __name__ == "__main__":
     unittest.main()

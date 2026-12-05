@@ -145,6 +145,32 @@ def check_record(r):
         raise ValueError("%s: reason_ar is %d characters, the contract allows 140" % (rid, len(reason)))
     if "\n" in reason.strip():
         raise ValueError("%s: reason_ar must be one sentence" % rid)
+    bk = v.get("book")
+    if bk is not None:
+        if not isinstance(bk, dict) or set(bk) != {"ts", "venue", "levels_looked_at", "depth_levels_hashed", "book_sha256"}:
+            raise ValueError("%s: book must carry exactly ts, venue, levels_looked_at, depth_levels_hashed, book_sha256" % rid)
+        if bk["venue"] not in VENUES:
+            raise ValueError("%s: book.venue must be one of %s" % (rid, ", ".join(VENUES)))
+        parse(bk["ts"])
+        ll = bk["levels_looked_at"]
+        if not isinstance(ll, dict) or set(ll) != {"bids", "asks"}:
+            raise ValueError("%s: book.levels_looked_at must be bids and asks" % rid)
+        for side in ("bids", "asks"):
+            lv = ll[side]
+            if not isinstance(lv, list) or len(lv) > BOOK_LEVELS_MAX:
+                raise ValueError("%s: book.%s must be a list of at most %d levels" % (rid, side, BOOK_LEVELS_MAX))
+            for pair in lv:
+                if not isinstance(pair, list) or len(pair) != 2:
+                    raise ValueError("%s: each book level is [price, size]" % rid)
+                num(pair[0], "book level price", 0.000001)
+                num(pair[1], "book level size", 0)
+        h = bk["depth_levels_hashed"]
+        if isinstance(h, bool) or not isinstance(h, int) or h < 1:
+            raise ValueError("%s: book.depth_levels_hashed must be a whole number above zero" % rid)
+        hx = bk["book_sha256"]
+        if not isinstance(hx, str) or len(hx) != 64 or any(c not in "0123456789abcdef" for c in hx.lower()):
+            raise ValueError("%s: book.book_sha256 must be 64 hex characters" % rid)
+
     bare = json.loads(json.dumps(r))
     bare["value"]["reason_ar"] = ""
     known = numeric_set(bare)                     # every number except the ones inside the sentence itself
@@ -174,8 +200,10 @@ def check_record(r):
     parse(p.get("ts"))
 
     inp = v["inputs"]
-    if not isinstance(inp, dict) or set(inp) != {"levels_ts", "news_ts", "backtest_ts"}:
-        raise ValueError("%s: inputs must be exactly levels_ts, news_ts, backtest_ts" % rid)
+    if not isinstance(inp, dict) or not {"levels_ts", "news_ts", "backtest_ts"} <= set(inp) or set(inp) - {"levels_ts", "news_ts", "backtest_ts", "candle_close_ts"}:
+        raise ValueError("%s: inputs must be levels_ts, news_ts, backtest_ts and optionally candle_close_ts" % rid)
+    if inp.get("candle_close_ts") is not None:
+        parse(inp["candle_close_ts"])
     for k, x in inp.items():
         if x is not None:
             parse(x)
@@ -291,6 +319,7 @@ STEP = {"1h": 3600_000, "1d": 86400_000}
 
 
 MIN_SAMPLE = 30   # scored position decisions needed before any per-rule number is shown
+BOOK_LEVELS_MAX = 20   # the book digest keeps the top levels only, never the whole book
 
 
 def iso_ms(ms):
