@@ -10,37 +10,37 @@
    "unit": "news-impact",
    "value": {
     "sample": {
-     "rows": 16536,
-     "items": 2089,
-     "rows_per_item": 7.92,
-     "measured_items": 2067,
-     "banded_rows": 16472,
+     "rows": 16552,
+     "items": 2092,
+     "rows_per_item": 7.91,
+     "measured_items": 2069,
+     "banded_rows": 16488,
      "no_baseline_rows": 64
     },
     "bands": [
      {
       "band": "normal",
       "band_ar": "طبيعي",
-      "n": 8326,
-      "share_pct": 50.35
+      "n": 8302,
+      "share_pct": 50.16
      },
      {
       "band": "notable",
       "band_ar": "ملحوظ",
-      "n": 6389,
-      "share_pct": 38.64
+      "n": 6417,
+      "share_pct": 38.77
      },
      {
       "band": "strong",
       "band_ar": "قوي",
-      "n": 1470,
-      "share_pct": 8.89
+      "n": 1482,
+      "share_pct": 8.95
      },
      {
       "band": "extreme",
       "band_ar": "شديد",
       "n": 287,
-      "share_pct": 1.74
+      "share_pct": 1.73
      },
      {
       "band": "no-baseline",
@@ -87,20 +87,20 @@
     },
     "latest": [
      {
-      "item_id": 239384,
+      "item_id": 239358,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 240,
-      "d_pct": -0.11959902291869717,
-      "band": "normal",
-      "band_ar": "طبيعي",
-      "ratio": 0.5991042726553334,
+      "d_pct": -0.2811110962798763,
+      "band": "notable",
+      "band_ar": "ملحوظ",
+      "ratio": 1.4081624980045722,
       "p50": 0.19962972787460467,
       "p90": 0.9270296436825896,
       "p99": 2.634348195445455
      },
      {
-      "item_id": 239384,
+      "item_id": 239358,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 60,
@@ -113,7 +113,7 @@
       "p99": 1.0348236844996237
      },
      {
-      "item_id": 239384,
+      "item_id": 239358,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 15,
@@ -126,7 +126,7 @@
       "p99": 0.5231992100988149
      },
      {
-      "item_id": 239384,
+      "item_id": 239358,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 5,
@@ -139,21 +139,21 @@
       "p99": 0.3048049684026912
      },
      {
-      "item_id": 239384,
+      "item_id": 239358,
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 240,
-      "d_pct": -0.031272886674544746,
+      "d_pct": -0.14215628640751193,
       "band": "normal",
       "band_ar": "طبيعي",
-      "ratio": 0.15665445726694815,
+      "ratio": 0.7120997855429925,
       "p50": 0.19962972787460467,
       "p90": 0.9270296436825896,
       "p99": 2.634348195445455
      }
     ],
     "pending": {
-     "due_backlog": 0,
+     "due_backlog": 1,
      "fail_items": 0,
      "bf_missing": 0,
      "react_error": null
@@ -166,8 +166,8 @@
        "strong",
        "extreme"
       ],
-      "n": 8146,
-      "share_pct": 49.26
+      "n": 8186,
+      "share_pct": 49.46
      },
      {
       "label_ar": "قوي+شديد (فوق p90)",
@@ -175,8 +175,8 @@
        "strong",
        "extreme"
       ],
-      "n": 1757,
-      "share_pct": 10.63
+      "n": 1769,
+      "share_pct": 10.69
      },
      {
       "label_ar": "شديد وحده (فوق p99)",
@@ -184,7 +184,7 @@
        "extreme"
       ],
       "n": 287,
-      "share_pct": 1.74
+      "share_pct": 1.73
      }
     ],
     "anchor_compare": {
@@ -649,11 +649,11 @@
     ],
     "cells_at": "2026-12-07T06:39:01.530Z",
     "cells_max_id": 16544,
-    "cells_cached": false,
-    "cells_age_min": 0,
+    "cells_cached": true,
+    "cells_age_min": 24,
     "cells_note_ar": "التجميع محسوب من صفوف القياس نفسها بلا تقدير، ويُعاد حسابه كل ساعة على الأكثر لا مع كل تحديث؛ الخلية بلا صفوف تُكتب «لم يُقس».",
     "lag_note_ar": "وقت الرصد هو أول لحظة وصلنا فيها الخبر، فتأخر الوصول يؤخر مرجع «وقت الرصد» فقط؛ مرجع «وقت النشر» محسوب من وقت النشر والشمعة التاريخية ولا يتأثر به. الطرف لا ينشر تأخر الوصول لكل صف، فالأثر مذكور كقاعدة ولا يُقاس لكل صف.",
-    "capture_at": "2026-12-07T06:30:12.937Z",
+    "capture_at": "2026-12-07T07:00:12.748Z",
     "not_measured_ar": [
      "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
      "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط."
@@ -663,7 +663,7 @@
     "name": "gd-news worker (gap 1+2), public endpoint",
     "url": "https://gd-news-7c29.t8e3mp.workers.dev/"
    },
-   "fetched_at": "2026-12-07T06:39:00Z",
+   "fetched_at": "2026-12-07T07:03:15Z",
    "label": "measured",
    "max_age_hours": 8,
    "checked_against": null
