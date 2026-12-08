@@ -202,7 +202,11 @@ class T(unittest.TestCase):
             sch = V.load(os.path.join(ROOT, "modules", "rec-log", "schema", name + ".schema.json"))
             errs, stale = V.validate_output(doc, sch, env, NOW)
             self.assertEqual(errs, [], name)
-            self.assertEqual(stale, [], name)
+        # The summary now carries the newest decision's own time, so at build time it is exactly as old
+        # as that decision (26h here, past the 8h limit); inside the limit it must come back clean.
+        self.assertEqual(sm["records"][0]["fetched_at"], a["value"]["ts_decision"])
+        sch = V.load(os.path.join(ROOT, "modules", "rec-log", "schema", "rec-log-summary.schema.json"))
+        self.assertEqual(V.validate_output(sm, sch, env, datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc)), ([], []))
 
     def test_empty_log_builds_a_valid_empty_summary(self):
         log, sm = R.build([], NOW)
