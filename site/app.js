@@ -483,6 +483,9 @@ function engineCard(eng, dem) {
   return c;
 }
 
+const KEYAR = {"price":"السعر","price_time":"وقت السعر","ret_24h_pct":"تغيّر 24 ساعة %","net_pct":"الصافي %","buy.zone_lo":"حد المنطقة الأدنى","buy.zone_hi":"حد المنطقة الأعلى","buy.invalidation":"مستوى الإبطال","buy.target":"الهدف","buy.risk_pct":"المخاطرة %","buy.reward_pct":"العائد %","zones.lo":"أدنى مستوى","zones.hi":"أعلى مستوى","zones.mid":"وسط المستوى","zones.episodes":"عدد المرات","zones.bounces":"عدد الارتدادات","zones.strength":"القوة","exposure_pct":"التعرض %","equity_usdt":"رأس المال (USDT)","pnl_pct":"الصافي %","pnl_usdt":"الربح (USDT)","price_at_decision.price":"سعر القرار","outcome.price":"سعر النتيجة","outcome.pnl_pct":"نتيجة الصفقة %","pending.price":"سعر الأمر المعلّق","pending.qty":"الكمية","pending.usdt":"القيمة (USDT)","pending.filled_pct":"نسبة التنفيذ %","closed.n":"عدد المقفولة","closed.hold_minutes":"مدة الاحتفاظ (دقيقة)","horizon_h":"الأفق (ساعة)","fees.fee_pct_roundtrip":"الرسوم ذهابا وعودة %","leverage":"الرافعة","book.levels_looked_at.bids":"مستويات الطلب المفحوصة","book.levels_looked_at.asks":"مستويات العرض المفحوصة","book.depth_levels_hashed":"مستويات العمق المجزّأة","edge.stages":"مراحل الميزة","win_rate":"نسبة الصواب","total_net_pct":"الصافي الإجمالي %","max_drawdown_pct":"أقصى هبوط %","decisions":"قرارات","scored":"مُقيّمة","wins":"رابح","losses":"خاسر","open":"مفتوحة","unscored":"بدون تقييم","trades":"صفقات","open_trades":"مفتوحة","closed_trades":"مقفولة"};
+function humanKey(k) { const x = String(k).replace(/[._]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim(); return x.charAt(0).toUpperCase() + x.slice(1); }
+function keyLabel(k) { return KEYAR[k] || humanKey(k); }
 function fmtN(n) { return Number(Number(n).toPrecision(6)).toString(); }
 function numRows(v, path, out) {
   if (v == null) return out;
@@ -500,7 +503,8 @@ function numTable(title, rec) {
   const th = $("tr"); th.append($("th", null, "الحقل"), $("th", null, "القيمة"));
   const head = $("thead"); head.append(th); tb.append(head);
   const body = $("tbody");
-  rows.slice(0, 24).forEach(([k, v]) => { const tr = $("tr"); tr.append($("td", null, k));
+  rows.slice(0, 24).forEach(([k, v]) => { const tr = $("tr");
+    const kd = $("td", "klab"), kt = $("div", KEYAR[k] ? "ktxt" : "ktxt ktxtw", keyLabel(k)), kr = $("div", "kraw", k); kd.append(kt, kr); tr.append(kd);
     const td = $("td"), b = $("bdi", null, fmtN(v)); b.dir = "ltr"; td.append(b); tr.append(td); body.append(tr); });
   tb.append(body);
   return tb;
@@ -528,7 +532,7 @@ function tablesFor(t, all, coins, coinOf, meta) {
   out.push(h);
   const ST = {flat: "انتظار", win: "رابح", loss: "خاسر", invalidated: "أُبطل", expired: "انتهت المدة", unscored: "بدون تقييم"};
   if (coins.includes(t)) {
-    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id) + " (" + (LABELS[x.r.label] || x.r.label) + ")", x.r); if (tb) out.push(tb); });
+    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const base = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(base.indexOf("(" + lb + ")") >= 0 ? base : base + " (" + lb + ")", x.r); if (tb) out.push(tb); });
   } else if (t === "journal") {
     all.filter(x => x.r && /^journal\./.test(x.r.id)).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id), x.r); if (tb) out.push(tb); });
   } else if (t === "reclog") {
