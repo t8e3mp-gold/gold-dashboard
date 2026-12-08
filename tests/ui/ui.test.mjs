@@ -38,10 +38,13 @@ ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
 { const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
-  const notOk = Object.entries(mj.modules).filter(([, m]) => m.status !== "ok").map(([id]) => id);
+  // The banner names the modules that need attention: failed ones and live ones whose data went stale.
+  // A frozen record is neither, so it must not be expected there (and must not appear there).
+  const flagged = Object.entries(mj.modules).filter(([, m]) => m.status === "failed" || m.status === "stale").map(([id]) => id);
+  const frozenIds = Object.entries(mj.modules).filter(([, m]) => m.status === "frozen").map(([id]) => id);
   const bn = await p.$eval("#banner", e => e.hidden ? "" : e.innerText);
-  ok((notOk.length === 0) === (bn === "") && (notOk.length === 0 || notOk.every(id => bn.includes(id))),
-    "banner matches the data (" + (notOk.length ? "names every module that is not ok: " + notOk.join(",") : "hidden, every module ok") + ")"); }
+  ok((flagged.length === 0) === (bn === "") && (flagged.length === 0 || flagged.every(id => bn.includes(id))) && frozenIds.every(id => !bn.includes(id)),
+    "banner matches the data (" + (flagged.length ? "names every failed or stale module: " + flagged.join(",") : "hidden, every module ok") + (frozenIds.length ? "; frozen kept out: " + frozenIds.join(",") : "") + ")"); }
 { const jc = cards.find(t => t.includes("دفتر صفقات الحساب التجريبي")) || "";
   const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
   ok(jc.includes("الوقت") && ag > 24 && ag < 168, "hand-written demo journal keeps its own timestamp and true age (" + ag + "h) with no banner"); }
