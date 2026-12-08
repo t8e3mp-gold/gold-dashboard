@@ -485,7 +485,10 @@ function engineCard(eng, dem) {
 
 const KEYAR = {"price":"السعر","price_time":"وقت السعر","ret_24h_pct":"تغيّر 24 ساعة %","net_pct":"الصافي %","buy.zone_lo":"حد المنطقة الأدنى","buy.zone_hi":"حد المنطقة الأعلى","buy.invalidation":"مستوى الإبطال","buy.target":"الهدف","buy.risk_pct":"المخاطرة %","buy.reward_pct":"العائد %","zones.lo":"أدنى مستوى","zones.hi":"أعلى مستوى","zones.mid":"وسط المستوى","zones.episodes":"عدد المرات","zones.bounces":"عدد الارتدادات","zones.strength":"القوة","exposure_pct":"التعرض %","equity_usdt":"رأس المال (USDT)","pnl_pct":"الصافي %","pnl_usdt":"الربح (USDT)","price_at_decision.price":"سعر القرار","outcome.price":"سعر النتيجة","outcome.pnl_pct":"نتيجة الصفقة %","pending.price":"سعر الأمر المعلّق","pending.qty":"الكمية","pending.usdt":"القيمة (USDT)","pending.filled_pct":"نسبة التنفيذ %","closed.n":"عدد المقفولة","closed.hold_minutes":"مدة الاحتفاظ (دقيقة)","horizon_h":"الأفق (ساعة)","fees.fee_pct_roundtrip":"الرسوم ذهابا وعودة %","leverage":"الرافعة","book.levels_looked_at.bids":"مستويات الطلب المفحوصة","book.levels_looked_at.asks":"مستويات العرض المفحوصة","book.depth_levels_hashed":"مستويات العمق المجزّأة","edge.stages":"مراحل الميزة","win_rate":"نسبة الصواب","total_net_pct":"الصافي الإجمالي %","max_drawdown_pct":"أقصى هبوط %","decisions":"قرارات","scored":"مُقيّمة","wins":"رابح","losses":"خاسر","open":"مفتوحة","unscored":"بدون تقييم","trades":"صفقات","open_trades":"مفتوحة","closed_trades":"مقفولة"};
 function humanKey(k) { const x = String(k).replace(/[._]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim(); return x.charAt(0).toUpperCase() + x.slice(1); }
-function keyLabel(k) { return KEYAR[k] || humanKey(k); }
+const KEYNO = {"open":1,"end":1,"value":1,"id":1,"count":1,"size":1,"index":1};
+const KEYSEG = {"price":"السعر","price_time":"وقت السعر","price0":"السعر المرجعي","ret_24h_pct":"تغيّر 24 ساعة %","net_pct":"الصافي %","net_usdt":"الصافي (USDT)","zone_lo":"حد المنطقة الأدنى","zone_hi":"حد المنطقة الأعلى","invalidation":"مستوى الإبطال","target":"الهدف","risk_pct":"المخاطرة %","reward_pct":"العائد %","lo":"أدنى مستوى","hi":"أعلى مستوى","mid":"وسط المستوى","episodes":"عدد المرات","bounces":"عدد الارتدادات","strength":"القوة","exposure_pct":"التعرض %","equity_usdt":"رأس المال (USDT)","pnl_pct":"الصافي %","pnl_usdt":"الربح (USDT)","qty":"الكمية","usdt":"القيمة (USDT)","filled_pct":"نسبة التنفيذ %","hold_minutes":"مدة الاحتفاظ (دقيقة)","horizon_h":"الأفق (ساعة)","fee_pct_roundtrip":"الرسوم ذهابا وعودة %","leverage":"الرافعة","bids":"مستويات الطلب","asks":"مستويات العرض","depth_levels_hashed":"مستويات العمق المجزّأة","stages":"المراحل","stage":"المرحلة","win_rate":"نسبة الصواب","win_rate_ci95":"نسبة الصواب (فاصل 95%)","trades":"صفقات","max_drawdown_pct":"أقصى هبوط %","total_net_pct":"الصافي الإجمالي %","avg_net_pct":"متوسط الصافي %","avg_net_per_trade_pct":"متوسط الصافي للصفقة %","closes":"الإغلاقات","tested_in_sample":"اختبار داخل العينة","tp":"الهدف (TP)","sl":"الإبطال (SL)","stop":"الإبطال","exits_target":"خروج عند الهدف","exits_stop":"خروج عند الإبطال","exits_time":"خروج بالوقت","tested":"عدد الاختبارات","positive":"إيجابية","n":"العدد","wins":"رابح","losses":"خاسر","decisions":"قرارات","scored":"مُقيّمة","open_trades":"مفتوحة","closed_trades":"مقفولة"};
+function humanKey(k) { const x = String(k).replace(/[._]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim(); return x.charAt(0).toUpperCase() + x.slice(1); }
+function labelOf(k) { if (KEYAR[k]) return {t: KEYAR[k], raw: false}; const seg = String(k).split(".").pop().trim(), base = seg.replace(/\s+\d+$/, ""); if (/^\d+$/.test(base) || KEYNO[base] || KEYNO[seg]) return {t: humanKey(k), raw: true}; if (KEYSEG[base]) return {t: KEYSEG[base], raw: false}; return {t: humanKey(k), raw: true}; }
 function fmtN(n) { return Number(Number(n).toPrecision(6)).toString(); }
 function numRows(v, path, out) {
   if (v == null) return out;
@@ -504,7 +507,7 @@ function numTable(title, rec) {
   const head = $("thead"); head.append(th); tb.append(head);
   const body = $("tbody");
   rows.slice(0, 24).forEach(([k, v]) => { const tr = $("tr");
-    const kd = $("td", "klab"), kt = $("div", KEYAR[k] ? "ktxt" : "ktxt ktxtw", keyLabel(k)), kr = $("div", "kraw", k); kd.append(kt, kr); tr.append(kd);
+    const kd = $("td", "klab"), L = labelOf(k), kt = $("div", L.raw ? "ktxt ktxtw" : "ktxt", L.t); kd.append(kt); if (L.raw) kd.append($("div", "kraw", k)); tr.append(kd);
     const td = $("td"), b = $("bdi", null, fmtN(v)); b.dir = "ltr"; td.append(b); tr.append(td); body.append(tr); });
   tb.append(body);
   return tb;
@@ -532,7 +535,12 @@ function tablesFor(t, all, coins, coinOf, meta) {
   out.push(h);
   const ST = {flat: "انتظار", win: "رابح", loss: "خاسر", invalidated: "أُبطل", expired: "انتهت المدة", unscored: "بدون تقييم"};
   if (coins.includes(t)) {
-    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const base = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(base.indexOf(lb) >= 0 ? base : base + " (" + lb + ")", x.r); if (tb) out.push(tb); });
+    const HIS = ["price", "change24h", "levels", "watch", "demo", "journal", "flow", "kline", "profile", "intent", "news"];
+    const rk = r => { const i = HIS.indexOf(String(r.id).split(".")[0]); return i < 0 ? 99 : i; };
+    const recs = all.filter(x => x.r && coinOf(x.r) === t).slice().sort((a, b) => (rk(a.r) - rk(b.r)) || String(a.r.id).localeCompare(String(b.r.id)));
+    const his = [], res = [];
+    recs.forEach(x => { const bs = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(bs.indexOf(lb) >= 0 ? bs : bs + " (" + lb + ")", x.r); if (!tb) return; (rk(x.r) < 99 ? his : res).push(tb); });
+    his.forEach(tb => out.push(tb));
   } else if (t === "journal") {
     all.filter(x => x.r && /^journal\./.test(x.r.id)).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id), x.r); if (tb) out.push(tb); });
   } else if (t === "reclog") {
