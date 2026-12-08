@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 30; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 31; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -642,10 +642,12 @@ async function main() {
   bust = meta.generated_at;
   const g = ageH(meta.generated_at);
   document.getElementById("gen").textContent = "آخر تحديث للبيانات: \u2066" + cairoStr(Date.parse(meta.generated_at)) + " بتوقيت القاهرة (UTC " + meta.generated_at.slice(11, 19) + ")\u2069 (قبل " + g.toFixed(1) + " ساعة)" + (g > 26 ? " تحذير: البيانات قديمة" : "");
-  const bad = Object.entries(meta.modules).filter(([, m]) => m.status !== "ok").map(([id]) => id);
+  const failed = Object.entries(meta.modules).filter(([, m]) => m.status === "failed").map(([id]) => id);
+  const staleMods = Object.entries(meta.modules).filter(([, m]) => m.status === "stale").map(([id]) => id);
   const msgs = [];
   if (g > 26) msgs.push("البيانات قديمة: آخر تحديث قبل " + g.toFixed(0) + " ساعة (الحد 26 ساعة)");
-  if (bad.length) msgs.push("وحدات بها مشكلة: " + bad.join("، "));
+  if (failed.length) msgs.push("وحدات فشلت: " + failed.join("، "));
+  if (staleMods.length) msgs.push("بياناتها قديمة: " + staleMods.join("، ") + " (عمر كل وحدة وحدّها الأقصى في تبويب النظام)");
   if (meta.manifest_errors.length) msgs.push("أخطاء في تعريف الوحدات");
   if (Number(meta.app_version || 0) > APP_VERSION) msgs.push("نسخة أحدث من الصفحة متاحة: أعد تحميل الصفحة (قد تكون نسخة قديمة محفوظة مؤقتا)");
   const bn = document.getElementById("banner");
@@ -741,7 +743,13 @@ async function main() {
       const h = $("div", "head"); h.append($("h2", null, "حالة النظام"));
       h.append($("div", "src", "آخر تحديث للبيانات: ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
       h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + " | عمر البيانات: " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
-      for (const [id, m] of Object.entries(meta.modules)) { const r = $("div", "src"); r.append(m.name_ar + ": "); r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : "فشلت")); if (m.last_ok) { r.append(" آخر نجاح: "); r.append(timeEl(Date.parse(m.last_ok))); } h.append(r); }
+      for (const [id, m] of Object.entries(meta.modules)) {
+        const r = $("div", "src"); r.append(m.name_ar + ": ");
+        r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : "فشلت"));
+        if (m.last_ok) { r.append(" آخر بيانات: "); r.append(timeEl(Date.parse(m.last_ok))); r.append(" (قبل " + ageH(m.last_ok).toFixed(1) + " ساعة، الحد " + m.max_age_hours + " ساعة)"); }
+        if (m.last_run) { r.append(" | آخر تشغيل: "); r.append(timeEl(Date.parse(m.last_run))); }
+        h.append(r);
+      }
       main.append(h);
       all.filter(x => !x.r || (!coinOf(x.r) && x.r.unit !== "rec-log-summary" && x.r.unit !== "news-impact")).forEach(x => main.append(x.r ? recCard(x.m, x.r) : $("div", "card", "تعذّر تحميل " + x.err)));
     }

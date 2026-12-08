@@ -566,7 +566,8 @@ def build(records, now, cache=None):
     sm = {"meta": {"module": "rec-log", "version": "1.0.0"}, "records": [{
         "id": "reclog.summary", "title_ar": "سجل التوصيات: ملخص القرارات", "unit": "rec-log-summary",
         "value": summary, "stats": {"contract": "docs/REC_LOG_CONTRACT.md", "cost": "net of the fee recorded in each decision"},
-        "source": SRC, "fetched_at": iso(now), "label": "simulated", "max_age_hours": SUMMARY_MAX_AGE_H,
+        "source": SRC, "fetched_at": summary["last_decision_ts"] or iso(now), "label": "simulated",
+        "max_age_hours": SUMMARY_MAX_AGE_H,
         "checked_against": None}]}
     return log, sm
 

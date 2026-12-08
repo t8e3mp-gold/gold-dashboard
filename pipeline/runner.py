@@ -102,6 +102,29 @@ def _limits(timeout):
         resource.setrlimit(resource.RLIMIT_CPU, (int(timeout) + 5, int(timeout) + 5))
     return f
 
+def newest_record_time(data_dir, outputs):
+    """The newest record time a module has published. This is the data's own timestamp, never the
+    build time: a module whose records did not change (a hand-written journal, a log with no new
+    entry) keeps its real age instead of looking fresh because the pipeline just ran."""
+    newest = None
+    for oid in outputs:
+        try:
+            doc = V.load(os.path.join(data_dir, oid + ".json"))
+        except (OSError, ValueError):
+            continue
+        for r in doc.get("records") or []:
+            t = r.get("fetched_at")
+            if not isinstance(t, str):
+                continue
+            try:
+                d = V.parse_ts(t)
+            except ValueError:
+                continue
+            if newest is None or d > newest:
+                newest = d
+    return newest.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if newest else None
+
+
 def run_module(m, data_dir, root=ROOT, now=None):
     """Returns (status, detail). Runs in a throwaway copy of the module with only its declared inputs.
     Network is off unless permissions.network is true. Publishes outputs only if all validate."""
@@ -116,13 +139,13 @@ def run_module(m, data_dir, root=ROOT, now=None):
             if not os.path.exists(src):
                 if i in {o["id"] for o in m["outputs"]}:
                     continue          # a module may read its own previous output (first run has none)
-                return "failed", f"missing input '{i}'"
+                return "failed", f"missing input '{i}'", None
             shutil.copy(src, os.path.join(sdata, i + ".json"))
         sdir = os.path.join(box, "module"); shutil.copytree(mdir, sdir)
         net = bool(m.get("permissions", {}).get("network", False))
         pre = sandbox_prefix(net)
         if pre is None:
-            return "failed", "no network isolation available on this machine; refusing to run a no-network module unsandboxed"
+            return "failed", "no network isolation available on this machine; refusing to run a no-network module unsandboxed", None
         envp = {"PATH": os.environ.get("PATH", ""), "DATA_DIR": sdata, "OUT_DIR": tmp,
                 "PYTHONPATH": os.path.join(root, "pipeline")}
         # env is passed as arguments because sudo resets the environment of the command it starts
@@ -131,12 +154,12 @@ def run_module(m, data_dir, root=ROOT, now=None):
         r = subprocess.run(cmd, cwd=sdir, capture_output=True, text=True, timeout=tmo, preexec_fn=_limits(tmo),
                            env=envp)
         if r.returncode != 0:
-            return "failed", "exit %d: %s" % (r.returncode, r.stderr.strip()[-300:])
+            return "failed", "exit %d: %s" % (r.returncode, r.stderr.strip()[-300:]), None
         stale_all = []
         for o in m["outputs"]:
             fp = os.path.join(tmp, o["id"] + ".json")
             if not os.path.exists(fp):
-                return "failed", f"output '{o['id']}' not written"
+                return "failed", f"output '{o['id']}' not written", None
             doc = V.load(fp)
             sch = V.load(os.path.join(mdir, o["schema"]))
             errs, stale = V.validate_output(doc, sch, env_schema, now)
@@ -145,13 +168,14 @@ def run_module(m, data_dir, root=ROOT, now=None):
                 if os.path.exists(oldp):
                     errs += check_history(V.load(oldp), doc)
             if errs:
-                return "failed", "validation: " + "; ".join(errs[:5])
+                return "failed", "validation: " + "; ".join(errs[:5]), None
             stale_all += stale
+        as_of = newest_record_time(tmp, [o["id"] for o in m["outputs"]])
         for o in m["outputs"]:
             shutil.move(os.path.join(tmp, o["id"] + ".json"), os.path.join(data_dir, o["id"] + ".json"))
-        return ("stale" if stale_all else "ok"), ("stale: " + ", ".join(stale_all) if stale_all else "")
+        return ("stale" if stale_all else "ok"), ("stale: " + ", ".join(stale_all) if stale_all else ""), as_of
     except subprocess.TimeoutExpired:
-        return "failed", "timeout"
+        return "failed", "timeout", None
     finally:
         shutil.rmtree(box, ignore_errors=True)
 
@@ -165,12 +189,26 @@ def main(root=ROOT, data_dir=None):
             "manifest_errors": errs, "modules": {}}
     for mid in order(mans):
         m = mans[mid]
-        status, detail = run_module(m, data_dir, root)
-        last_ok = meta["generated_at"] if status in ("ok", "stale") else prev["modules"].get(mid, {}).get("last_ok")
+        status, detail, as_of = run_module(m, data_dir, root)
+        prev_m = prev["modules"].get(mid, {})
+        # last_ok is the time of the data the module last published, not the time this build ran.
+        # A record that has not changed keeps its own age and goes stale by itself; last_run keeps
+        # the build time so a module that runs fine on old data can still be told apart from a dead one.
+        last_ok = prev_m.get("last_ok")
+        last_run = prev_m.get("last_run")
+        if status in ("ok", "stale"):
+            last_run = meta["generated_at"]
+            if as_of:
+                last_ok = as_of
+                age = V.age_hours(as_of)
+                if age > m["max_age_hours"]:
+                    status = "stale"
+                    detail = "; ".join(x for x in (detail, "newest record is %.1fh old, the limit is %gh" % (age, m["max_age_hours"])) if x)
         meta["modules"][mid] = {"name_ar": m["name_ar"], "name_en": m["name_en"], "version": m["version"],
                                 "kind": m["kind"], "label": m["label"], "source": m["source"],
                                 "max_age_hours": m["max_age_hours"], "status": status, "detail": detail,
-                                "last_ok": last_ok, "outputs": [o["id"] for o in m["outputs"]],
+                                "last_ok": last_ok, "last_run": last_run,
+                                "outputs": [o["id"] for o in m["outputs"]],
                                 "view": m.get("view")}
         print(f"{mid}: {status} {detail}")
     with open(mp, "w", encoding="utf-8") as f:

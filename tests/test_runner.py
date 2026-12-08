@@ -86,7 +86,7 @@ class Runner(unittest.TestCase):
     def test_invalid_output_rejected(self):
         code = "import json,os\njson.dump({'meta':{},'records':[{'id':'x','value':1}]},open(os.path.join(os.environ['OUT_DIR'],'m.json'),'w'))\n"
         d = self.mk({"m": ([], "m", code)}); dd = os.path.join(d, "data"); os.makedirs(dd)
-        st, detail = runner.run_module(runner.load_manifests(d)[0]["m"], dd, d)
+        st, detail, _ = runner.run_module(runner.load_manifests(d)[0]["m"], dd, d)
         self.assertEqual(st, "failed"); self.assertFalse(os.path.exists(os.path.join(dd, "m.json")))
     def test_missing_input(self):
         d = self.mk({"m": (["nope"], "m", self.ok("m"))}); dd = os.path.join(d, "data"); os.makedirs(dd)
@@ -111,25 +111,46 @@ class Runner(unittest.TestCase):
         mp = os.path.join(d, "modules", "m", "manifest.json"); man = json.load(open(mp)); man["history"] = ["m"]; json.dump(man, open(mp, "w"))
         old = {"meta": {}, "records": [{"id": "gone", "fetched_at": "2026-11-20T10:00:00Z"}]}
         json.dump(old, open(os.path.join(dd, "m.json"), "w"))
-        st, detail = runner.run_module(runner.load_manifests(d)[0]["m"], dd, d)
+        st, detail, _ = runner.run_module(runner.load_manifests(d)[0]["m"], dd, d)
         self.assertEqual(st, "failed"); self.assertIn("history", detail)
         self.assertEqual(json.load(open(os.path.join(dd, "m.json"))), old)
     def test_network_blocked_by_default(self):
         code = ("import socket,sys\ntry:\n    socket.create_connection(('1.1.1.1', 53), timeout=3)\n    sys.exit(0)\n"
                 "except OSError:\n    sys.exit(7)\n")
         d = self.mk({"n": ([], "n", code)}); dd = os.path.join(d, "data"); os.makedirs(dd)
-        st, detail = runner.run_module(runner.load_manifests(d)[0]["n"], dd, d)
+        st, detail, _ = runner.run_module(runner.load_manifests(d)[0]["n"], dd, d)
         self.assertEqual(st, "failed"); self.assertIn("exit 7", detail)
     def test_module_sees_only_declared_inputs(self):
         code = ("import os,sys\nsys.exit(0 if sorted(os.listdir(os.environ['DATA_DIR'])) == ['a.json'] else 9)\n")
         d = self.mk({"s": (["a"], "s", code)}); dd = os.path.join(d, "data"); os.makedirs(dd)
         open(os.path.join(dd, "a.json"), "w").write("{}"); open(os.path.join(dd, "secret.json"), "w").write("{}")
-        st, detail = runner.run_module(runner.load_manifests(d)[0]["s"], dd, d)
+        st, detail, _ = runner.run_module(runner.load_manifests(d)[0]["s"], dd, d)
         self.assertNotIn("exit 9", detail)
     def test_drill_module_fails_and_others_publish(self):
         d = self.mk({"good": ([], "good", self.ok("good"))})
         os.environ["EXTRA_MODULES"] = "x"; self.addCleanup(os.environ.pop, "EXTRA_MODULES", None)
         mans, errs = runner.load_manifests(d); self.assertTrue(errs)
+    def old(self, n, ts):
+        """The OK module, but its one record carries a fixed old timestamp."""
+        return self.ok(n).replace("t=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')", "t='%s'" % ts)
+    def test_last_ok_is_the_record_time_not_the_build_time(self):
+        """A record that did not change keeps its own age; last_run keeps the build time."""
+        d = self.mk({"m": ([], "m", self.old("m", "2026-01-01T00:00:00Z"))})
+        dd = os.path.join(d, "data"); os.makedirs(dd)
+        runner.main(d, dd)
+        m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
+        self.assertEqual(m["last_ok"], "2026-01-01T00:00:00Z")     # the record's own time
+        self.assertNotEqual(m["last_ok"], m["last_run"])           # never the build time
+        self.assertEqual(m["status"], "stale")                     # older than its 24h limit
+        self.assertIn("24h", m["detail"])
+    def test_fresh_record_sets_last_ok_from_the_record(self):
+        d = self.mk({"m": ([], "m", self.ok("m"))})
+        dd = os.path.join(d, "data"); os.makedirs(dd)
+        runner.main(d, dd)
+        rec = json.load(open(os.path.join(dd, "m.json")))["records"][0]
+        m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
+        self.assertEqual(m["last_ok"], rec["fetched_at"])
+        self.assertEqual(m["status"], "ok")
     def test_real_repo_lint(self):
         mans, _ = runner.load_manifests(ROOT)
         self.assertEqual(runner.lint_manifests(mans, ROOT), [])

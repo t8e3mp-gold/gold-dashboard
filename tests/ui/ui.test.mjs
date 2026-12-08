@@ -37,7 +37,11 @@ ok(cards.length > 0, "cards rendered (" + cards.length + ")");
 ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.includes("العمر") && /مقاس|محاكاة|حي|فرضية|ذكاء اصطناعي/.test(t) && /محدّثة|قديمة/.test(t)), "every card has source, time, age, label and status");
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
-ok(await p.$eval("#banner", e => e.hidden), "no banner when data is fresh");
+{ const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
+  const notOk = Object.entries(mj.modules).filter(([, m]) => m.status !== "ok").map(([id]) => id);
+  const bn = await p.$eval("#banner", e => e.hidden ? "" : e.innerText);
+  ok((notOk.length === 0) === (bn === "") && (notOk.length === 0 || notOk.every(id => bn.includes(id))),
+    "banner matches the data (" + (notOk.length ? "names every module that is not ok: " + notOk.join(",") : "hidden, every module ok") + ")"); }
 { const jc = cards.find(t => t.includes("دفتر صفقات الحساب التجريبي")) || "";
   const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
   ok(jc.includes("الوقت") && ag > 24 && ag < 168, "hand-written demo journal keeps its own timestamp and true age (" + ag + "h) with no banner"); }
@@ -59,6 +63,14 @@ ok(fc.every(t => t.includes("الساعة الجارية غير محسوبة")),
 ok(["XAUT", "ETH", "SOL", "BNB"].every(c => ["لقطة السعر", "الشموع", "التدفق", "بروفايل الحجم", "مؤشرات النية", "التوصية", "الاختبارات"].every(k => X.secs[c].some(s => s.includes(k)))), "each coin tab has price, candles, flow, profile, intent, recommendation and tests sections");
 ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.includes("السعر الحي")), "XAUT header shows price slot and stance (wait)");
 ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
+{ await p.click('nav button[data-t="system"]'); await p.waitForTimeout(250);
+  const rows = await p.$$eval("#main .src", es => es.map(e => e.innerText));
+  const hand = rows.filter(r => r.includes("الحد 168 ساعة"));
+  const ages = hand.map(r => Number((r.match(/قبل ([\d.]+) ساعة/) || [])[1]));
+  ok(hand.length >= 2 && ages.every(a => a > 24), "system tab: a hand-written record keeps its own age, not the build's (" + ages.join(", ") + "h of 168h)");
+  const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
+  const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
+  ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }
 { const rl = cards.filter(t => t.startsWith("سجل التوصيات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
@@ -100,7 +112,7 @@ p = await load(j => { j.generated_at = "2026-01-01T00:00:00Z"; });
 ok(await p.$eval("#banner", e => !e.hidden && e.innerText.includes("قديمة")), "banner shows when data is older than 26h");
 // 3. forced failed module: banner and warning on card
 p = await load(j => { for (const m of Object.values(j.modules)) { m.status = "failed"; m.detail = "test"; } });
-ok(await p.$eval("#banner", e => !e.hidden && e.innerText.includes("مشكلة")), "banner shows when a module failed");
+ok(await p.$eval("#banner", e => !e.hidden && e.innerText.includes("فشلت")), "banner shows when a module failed");
 await p.$$eval("details.sec", ds => ds.forEach(d => { d.open = true; }));
 ok((await p.$$eval(".card", cs => cs.map(c => c.innerText))).every(t => t.includes("تحذير")), "failed module warning on card");
 await p.screenshot({ path: "/tmp/ui-failed.png" });
@@ -108,7 +120,7 @@ await p.screenshot({ path: "/tmp/ui-failed.png" });
 p = await load(j => { j.app_version = 999; });
 ok(await p.$eval("#banner", e => !e.hidden && e.innerText.includes("نسخة أحدث")), "banner shows when data expects a newer page version");
 p = await load(null);
-ok(await p.$eval("#banner", e => e.hidden), "no new-version banner when versions match");
+ok(await p.$eval("#banner", e => e.hidden || !e.innerText.includes("نسخة أحدث")), "no new-version banner when versions match");
 // 4. phone clock 5 days wrong: ages must still be right (server time is used)
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(() => { const o = Date.now; Date.now = () => o() - 5 * 864e5; });
@@ -116,7 +128,7 @@ ok(await p.$eval("#banner", e => e.hidden), "no new-version banner when versions
   const txt = (await q.$$eval(".card", cs => cs.map(c => c.innerText))).join(" ");
   const age = Number((txt.match(/العمر: (-?[\d.]+)/) || [])[1]);
   ok(age >= 0 && age < 2, "age correct with a phone clock 5 days behind (age " + age + "h)");
-  ok(await q.$eval("#banner", e => e.hidden), "no false stale banner with a wrong phone clock"); }
+  ok(await q.$eval("#banner", e => e.hidden || !e.innerText.includes("البيانات قديمة")), "no false stale banner with a wrong phone clock"); }
 // 5. offline: service worker serves last data and says so
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const q = await ctx.newPage();
   await q.goto(base); await q.waitForSelector(".card"); await q.evaluate(() => navigator.serviceWorker.ready);
