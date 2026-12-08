@@ -43,4 +43,9 @@ table.nt{width:100%;max-width:720px;margin:6px auto;border-collapse:collapse;tab
 table.nt caption{caption-side:top;text-align:start;color:var(--gold);padding:4px 2px;font-size:.85rem}
 table.nt th,table.nt td{border:1px solid #2a2a2a;padding:4px 6px;vertical-align:top;text-align:start;overflow-wrap:anywhere}
 table.nt th{background:#111;color:var(--gold)}
+table.nt td{vertical-align:top;line-height:1.25}
+table.nt td.klab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.nt .ktxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.nt .kraw{color:#777;font-size:.68rem;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.nt .ktxtw{white-space:normal;overflow-wrap:anywhere}
 
