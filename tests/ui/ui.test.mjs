@@ -76,8 +76,8 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   const bnTxt = bnEl ? await bnEl.evaluate(e => e.innerText) : "";
   ok(froz.every(id => !bnTxt.includes(id)), "a frozen record stays out of the failure and stale banner");
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
-  const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
-  ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }
+  const rlNewest = JSON.parse(fs.readFileSync(path.join(DATA, "rec-log-summary.json"), "utf8")).records[0].value.last_decision_ts;
+  ok(Date.parse(mj2.modules["rec-log"].last_ok) === Date.parse(rlNewest) && rlRow.includes("لا تتحدث"), "system tab: the decision log's age comes from its newest decision, not the build (last_ok equals the newest decision's own timestamp)"); }
 { const rl = cards.filter(t => t.includes("عدّادات القرارات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
