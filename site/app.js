@@ -541,6 +541,7 @@ function tablesFor(t, all, coins, coinOf, meta) {
     const his = [], res = [];
     recs.forEach(x => { const bs = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(bs.indexOf(lb) >= 0 ? bs : bs + " (" + lb + ")", x.r); if (!tb) return; (rk(x.r) < 99 ? his : res).push(tb); });
     his.forEach(tb => out.push(tb));
+    if (res.length) { const rh = $("div", "head"); rh.append($("h2", null, "سجل البحث والقياسات")); rh.append($("div", "src", "تفاصيل تجارب المحرك والقياسات اللي ورا الأرقام اللي فوق: موجودة لو حبيت تراجعها، مش أرقام تتحسب.")); out.push(rh); res.forEach(tb => out.push(tb)); }
   } else if (t === "journal") {
     all.filter(x => x.r && /^journal\./.test(x.r.id)).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id), x.r); if (tb) out.push(tb); });
   } else if (t === "reclog") {
