@@ -458,6 +458,31 @@ function recLogView(rec) {
     (v.last_decision_ts ? cairoStr(Date.parse(v.last_decision_ts)) + " بتوقيت القاهرة" : "-") + "."));
   return w;
 }
+function engineCard(eng, dem) {
+  const c = $("div", "card"), v = eng.r.value, C = v.counters, last = (v.rows || [])[0] || null;
+  const f = n => Number(Number(n).toPrecision(6)).toString(), sg = x => (x > 0 ? "+" : "") + f(x);
+  const ST = {flat: "انتظار", win: "رابح", loss: "خاسر", invalidated: "أُبطل", expired: "انتهت المدة", unscored: "بدون تقييم"};
+  const t = iso => { const x = $("bdi", null, cairoStr(Date.parse(iso))); x.dir = "ltr"; return x; };
+  c.append($("h2", null, "قرار المحرك ونتائجه (عرض فقط)"));
+  const l1 = $("div", "src"); l1.append("آخر قرار للمحرك: ");
+  if (last) { l1.append($("span", "pill p-lbl", ST[last.direction] || last.direction), " "); l1.append("تعرض " + f(last.exposure_pct) + "% | الوقت: "); l1.append(t(last.ts)); if (last.reason_ar) l1.append(" | " + last.reason_ar); }
+  else l1.append("لا قرار مسجل بعد");
+  c.append(l1);
+  c.append($("div", "src", "العدّادات: قرارات " + C.decisions + " | مفتوحة " + C.open + " | مُقيّمة " + C.scored + " | رابح " + C.wins + " / خاسر " + C.losses + " | نسبة الصواب: " + (C.hit_rate == null ? "لا قرارات بمركز مُقيَّمة بعد" : f(C.hit_rate * 100) + "%")));
+  if (dem) { const D = dem.r.value, l3 = $("div", "src");
+    l3.append("أرقام الديمو حتى "); l3.append(t(D.as_of));
+    l3.append(": صفقات " + D.trades + " (مقفولة " + D.closed_trades + "، مفتوحة " + D.open_trades + ") | الصافي " + sg(D.total_net_pct) + "% | أقصى هبوط " + (D.max_drawdown_pct == null ? "غير مقاس" : f(D.max_drawdown_pct) + "%") + " | المرحلة " + D.stage + " والرسوم " + f(D.fee_per_side_pct) + "% لكل جانب");
+    c.append(l3); }
+  const s = $("div", "src"), b = badge(eng.m, eng.r);
+  s.append("المصدر: "); const a = $("a", null, arSrc(eng.r.source.name)); a.href = eng.r.source.url; a.rel = "noopener"; s.append(a);
+  s.append(" | الوقت: "); s.append(timeEl(Date.parse(eng.r.fetched_at)));
+  s.append(" | العمر: " + b.a.toFixed(1) + " ساعة "); s.append(b.wrap);
+  if (eng.m.status !== "ok" && eng.m.status !== "frozen") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (eng.m.status === "failed" ? "فشل" : "قديم")));
+  c.append(s);
+  c.append($("div", "src", "عرض فقط: البطاقة تقرأ سجلات المحرك ولا تغذي أي قرار. المحرك يقرأ منصته مباشرة."));
+  return c;
+}
+
 function recCard(mod, rec, sym) {
   const c = $("div", "card");
   const ttl = rec.title_ar || (mod.view ? mod.view.title : rec.id);
@@ -726,6 +751,7 @@ async function main() {
         const body = items.map(x => recCard(x.m, x.r, t));
         if (key === "news") all.filter(x => x.r && x.r.unit === "news-impact").forEach(x => body.push(recCard(x.m, x.r, t)));
         main.append(section(title, oneLine(key, t), body, key === "levels" || key === "price"));
+      if (t === "XAUT") { const eng = all.filter(x => x.r && x.r.unit === "rec-log-summary")[0], dem = all.filter(x => x.r && x.r.unit === "demo")[0]; if (eng) main.append(engineCard(eng, dem)); }
       }
     } else if (t === "journal") {
       const h = $("div", "head"); h.append($("h2", null, "دفتر الصفقات (ديمو، فلوس افتراضية)"));
