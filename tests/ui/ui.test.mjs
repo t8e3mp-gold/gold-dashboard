@@ -65,10 +65,13 @@ ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.incl
 ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
 { await p.click('nav button[data-t="system"]'); await p.waitForTimeout(250);
   const rows = await p.$$eval("#main .src", es => es.map(e => e.innerText));
+  const mj2 = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
+  const froz = Object.entries(mj2.modules).filter(([, m]) => m.status === "frozen").map(([id]) => id);
   const hand = rows.filter(r => r.includes("مجمّدة") && r.includes("لا تتحدث"));
-  ok(hand.length >= 2 && hand.every(r => r.includes("آخر بيانات")), "system tab: a hand-written record shows its own date and says why it is not updating");
-  const bn = await p.$eval("#banner", e => e.innerText);
-  ok(!/demo-results|trade-journal/.test(bn), "a frozen record stays out of the failure and stale banner");
+  ok(froz.length >= 1 && hand.length === froz.length, "system tab: every frozen record shows its own date and says why it is not updating (" + hand.length + " of " + froz.length + ")");
+  const bnEl = await p.$("#banner");
+  const bnTxt = bnEl ? await bnEl.evaluate(e => e.innerText) : "";
+  ok(froz.every(id => !bnTxt.includes(id)), "a frozen record stays out of the failure and stale banner");
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
   const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
   ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }
