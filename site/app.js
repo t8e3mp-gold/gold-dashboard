@@ -520,7 +520,7 @@ function gridTable(title, headers, rows) {
   tb.append(body);
   return tb;
 }
-function tablesFor(t) {
+function tablesFor(t, all, coins, coinOf, meta) {
   const out = [], h = $("div", "head");
   const nm = t === "system" ? "النظام" : t === "journal" ? "دفتر الصفقات" : t === "reclog" ? "سجل القرارات" : t + " / USDT";
   h.append($("h2", null, "الجداول: " + nm));
@@ -811,7 +811,7 @@ async function main() {
     [...nav.children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
     main.replaceChildren(); curSym = coins.includes(t) ? t : null;
     main.append(subNav(t, x => show(x)));
-    if (sub === "tables") { tablesFor(t).forEach(x => main.append(x)); return; }
+    if (sub === "tables") { tablesFor(t, all, coins, coinOf, meta).forEach(x => main.append(x)); return; }
     if (meta.manifest_errors.length) main.append($("div", "card", "أخطاء في تعريف الوحدات: " + meta.manifest_errors.join("؛ ")));
     if (curSym) {
       main.append(headFor(t));
