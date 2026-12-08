@@ -544,11 +544,11 @@ function tablesFor(t) {
 }
 
   let sub = "content";
-  function subNav(t) {
+  function subNav(t, rerender) {
     const sb = $("div", "subnav");
     [["content", "المحتوى"], ["tables", "الجداول"]].forEach(([k, label]) => {
       const b = $("button", null, label); b.dataset.sub = k; if (sub === k) b.classList.add("on");
-      b.onclick = () => { sub = k; show(t); }; sb.append(b); });
+      b.onclick = () => { sub = k; rerender(t); }; sb.append(b); });
     return sb;
   }
 function recCard(mod, rec, sym) {
@@ -810,7 +810,7 @@ async function main() {
   async function show(t) {
     [...nav.children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
     main.replaceChildren(); curSym = coins.includes(t) ? t : null;
-    main.append(subNav(t));
+    main.append(subNav(t, x => show(x)));
     if (sub === "tables") { tablesFor(t).forEach(x => main.append(x)); return; }
     if (meta.manifest_errors.length) main.append($("div", "card", "أخطاء في تعريف الوحدات: " + meta.manifest_errors.join("؛ ")));
     if (curSym) {
