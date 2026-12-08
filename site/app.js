@@ -511,7 +511,7 @@ function numTable(title, rec) {
     const kd = $("td", "klab");
     if (sc) { kd.append($("div", "ktxt", own)); } else { const L = labelOf(k); kd.append($("div", L.raw ? "ktxt ktxtw" : "ktxt", L.t)); if (L.raw) kd.append($("div", "kraw", k)); }
     tr.append(kd);
-    const isTime = /(^|\.)(price_time|price_ref_time|ts|as_of)$/.test(k) && Math.abs(v) > 1e11;
+    const isTime = /(time|ts|as_of)$/.test(k) && Math.abs(v) > 1e11;
     const td = $("td"), b = $("bdi", null, isTime ? cairoStr(v) : fmtN(v)); b.dir = "ltr"; td.append(b); tr.append(td); body.append(tr); });
   tb.append(body);
   return tb;
