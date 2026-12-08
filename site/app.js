@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 32; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 33; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -289,13 +289,13 @@ function newsView(rec) {
   if (window.evPanel) w.append(window.evPanel());
   return w;
 }
-const RULEAR = {support_bounce: "ارتداد من دعم", strict_support: "دعم مشدد", rsi_oversold: "RSI", bollinger_reclaim: "بولينجر", taker_flow: "تدفق المشترين", poc_recover: "عودة من تحت POC", session_open: "فتح جلسة"}, STANCEAR = {wait: "انتظر", buy_watch: "مراقبة شراء", sell_watch: "مراقبة بيع"};
-const stageLabel = ed => ed.proven ? "مستوى التوصية الكاملة (" + ed.stage + "%)" : ed.stage > 0 ? "تحت المراقبة: مرحلة " + ed.stage + "% (ليست توصية)" : "لا ميزة مثبتة";
-const stageRule = "المراحل 60 ثم 70 ثم 80 ثم 90 ثم 98%. كل مرحلة تفتح بـ 200 صفقة خارج العينة على الأقل (مرحلة 60% تكفيها 100)، ونسبة نجاح بمستوى المرحلة، وصافٍ إجمالي موجب بعد الرسوم، والصفقات العالقة والمفتوحة محسوبة داخل الأرقام. 98% وحدها هي مستوى التوصية الكاملة (وبحد سحب أقل من 20%).";
+const RULEAR = {support_bounce: "ارتداد من دعم", strict_support: "دعم مشدد", rsi_oversold: "RSI", bollinger_reclaim: "بولينجر", taker_flow: "تدفق المشترين", poc_recover: "عودة من تحت POC", session_open: "فتح جلسة"}, STANCEAR = {wait: "لا إشارة مقاسة", buy_watch: "ميل صاعد تحت المراقبة", sell_watch: "ميل هابط تحت المراقبة"};
+const stageLabel = ed => ed.proven ? "مستوى الدليل الكامل (" + ed.stage + "%)" : ed.stage > 0 ? "تحت المراقبة: مرحلة " + ed.stage + "% (ليست توصية)" : "لا ميزة مثبتة";
+const stageRule = "المراحل 60 ثم 70 ثم 80 ثم 90 ثم 98%. كل مرحلة تفتح بـ 200 صفقة خارج العينة على الأقل (مرحلة 60% تكفيها 100)، ونسبة نجاح بمستوى المرحلة، وصافٍ إجمالي موجب بعد الرسوم، والصفقات العالقة والمفتوحة محسوبة داخل الأرقام. 98% وحدها هي مستوى الدليل الكامل (وبحد سحب أقل من 20%).";
 function recView(rec) {
   const w = $("div"), v = rec.value, f = n => Number(Number(n).toPrecision(7)).toString(), sg = x => (x > 0 ? "+" : "") + x, st = v.stance, ed = v.edge;
-  const top = $("div", "lvl"); top.append($("b", null, "الموقف: "), $("span", "pill " + (st === "wait" ? "p-warn" : "p-ok"), STANCEAR[st]), " ", $("span", "pill p-lbl", "فرضية"), " ", $("span", "pill " + (ed.stage > 0 && !ed.proven ? "p-warn" : "p-bad"), stageLabel(ed)));
-  top.append($("div", "src", "عرض فقط، لا أوامر. سبوت، شراء على الهبوط وبيع على الصعود بشرائح، بدون رافعة.")); w.append(top);
+  const top = $("div", "lvl"); top.append($("b", null, "ما تقيسه القواعد: "), $("span", "pill " + (st === "wait" ? "p-warn" : "p-ok"), STANCEAR[st]), " ", $("span", "pill p-lbl", "فرضية"), " ", $("span", "pill " + (ed.stage > 0 && !ed.proven ? "p-warn" : "p-bad"), stageLabel(ed)));
+  top.append($("div", "src", "عرض معلومات فقط: السعر والمستويات وما قاسه الاختبار، بدون تعليمات ولا توصيات.")); w.append(top);
   const R = {
     no_edge: r => "لا ميزة مثبتة بعد الاختبار الرجعي: أفضل قاعدة (" + (r.best ? RULEAR[r.best.rule] || r.best.rule : "-") + ") خارج العينة " + (r.best ? sg(r.best.avg_net_pct) + "% للصفقة بعد الرسوم على " + r.best.trades + " صفقة" : "بلا صفقات") + "؛ " + r.positive + " من " + r.tested + " قواعد موجبة" + (r.best && r.best.exits ? " (من صفقات أفضل قاعدة: عالقة بالوقت " + r.best.exits.time + "، مفتوحة " + r.best.exits.open_end + ")" : "") + ". " + stageRule,
     stage_observation: r => "مرحلة " + r.stage + "% مفتوحة (تحت المراقبة، ليست توصية): قاعدة (" + (RULEAR[r.rule.rule] || r.rule.rule) + ") خارج العينة نجاح " + (r.rule.win_rate * 100).toFixed(1) + "% على " + r.rule.trades + " صفقة، صافٍ إجمالي " + sg(r.rule.total_net_pct) + "% بعد الرسوم. " + stageRule,
@@ -306,14 +306,14 @@ function recView(rec) {
   if (!v.reasons.length) rs.append($("div", "src", "لا أسباب للانتظار ولا إشارة قريبة."));
   v.reasons.forEach((r, i) => rs.append($("div", "src", (i + 1) + ". " + R[r.code](r)))); w.append(rs);
   const bp = v.buy_plan;
-  if (bp) { const d = $("div", "lvl"); d.style.borderInlineStartColor = LV.sup.c; d.append($("b", null, "خطة شراء مشروطة (ليست توصية): "));
-    d.append("إذا وصل السعر لمنطقة " + f(bp.zone_lo) + " - " + f(bp.zone_hi) + " (تبعد " + f(bp.dist_pct) + "% تحت السعر) وأغلقت شمعة ساعة فوقها فهي منطقة دخول للمراقبة. إبطال الفكرة: تحت " + f(bp.invalidation) + " (خسارة محتملة " + f(bp.risk_pct) + "% من الدخول)." +
-      (bp.target ? " هدف أول " + f(bp.target) + " (+" + f(bp.reward_pct) + "%)، العائد إلى المخاطرة بعد الرسوم " + f(bp.rr_after_fees) + "." : "") + " عينة المنطقة: " + bp.samples + " لمسة، ارتد منها " + bp.bounces + "."); w.append(d); }
+  if (bp) { const d = $("div", "lvl"); d.style.borderInlineStartColor = LV.sup.c; d.append($("b", null, "منطقة مقاسة تحت السعر: "));
+    d.append("بين " + f(bp.zone_lo) + " و " + f(bp.zone_hi) + " (تبعد " + f(bp.dist_pct) + "% تحت السعر)، والشرط المقاس إغلاق شمعة ساعة فوقها. عينة المنطقة: " + bp.samples + " لمسة، ارتد منها " + bp.bounces + ". حد إبطال القياس: تحت " + f(bp.invalidation) + " (خسارة محتملة " + f(bp.risk_pct) + "% من حدود المنطقة)." +
+      (bp.target ? " أول مستوى هدف مقاس: " + f(bp.target) + " (+" + f(bp.reward_pct) + "%)، والعائد إلى المخاطرة بعد الرسوم " + f(bp.rr_after_fees) + "." : "")); w.append(d); }
   const sp = v.sell_plan;
-  if (sp) { const d = $("div", "lvl"); d.style.borderInlineStartColor = LV.res.c; d.append($("b", null, "خطة بيع بشرائح لو عندك الأصل (ليست توصية): "));
-    d.append(sp.tranches.map(t => "شريحة عند " + f(t.lo) + " - " + f(t.hi) + " (" + sg(f(t.dist_pct)) + "%، " + t.samples + " لمسة وارتد " + t.bounces + ")").join("؛ ") + ". احتفظ بالباقي إذا أغلق السعر فوق " + f(sp.hold_rest_above) + "."); w.append(d); }
-  const abc = $("div", "lvl"); abc.append($("b", null, "الخطط: "));
-  abc.append($("div", "src", "أ: انتظر لمس الدعم ثم إغلاق ساعة فوقه قبل أي فكرة شراء."), $("div", "src", "ب: إذا أغلقت شمعة ساعة تحت مستوى الإبطال فالفكرة ملغاة، ارجع لقسم المستويات."), $("div", "src", "ج: عند حدث مجدول أو علامة تسريب: لا إجراء حتى ساعة بعد الإصدار الرسمي."));
+  if (sp) { const d = $("div", "lvl"); d.style.borderInlineStartColor = LV.res.c; d.append($("b", null, "شرائح مقاسة فوق السعر: "));
+    d.append(sp.tranches.map(t => f(t.lo) + " - " + f(t.hi) + " (" + sg(f(t.dist_pct)) + "%، " + t.samples + " لمسة وارتد " + t.bounces + ")").join("؛ ") + ". القياس يفترض بقاء الباقي ما دام السعر تحت " + f(sp.hold_rest_above) + "."); w.append(d); }
+  const abc = $("div", "lvl"); abc.append($("b", null, "ما يقيسه الاختبار في ثلاث حالات: "));
+  abc.append($("div", "src", "أ: لمس الدعم ثم إغلاق شمعة ساعة فوقه، والنتيجة المقاسة في قسم الاختبارات."), $("div", "src", "ب: إغلاق شمعة ساعة تحت مستوى الإبطال، وعندها تُعد الفكرة منتهية في القياس."), $("div", "src", "ج: حدث مجدول أو علامة تسريب، والحركة حتى ساعة بعد الإصدار الرسمي لا تُحتسب."));
   w.append(abc);
   if (v.news.next_event) { const e = $("div", "src"); e.append("أقرب حدث مجدول: " + v.news.next_event.title + " | "); e.append(timeEl(Date.parse(v.news.next_event.start))); w.append(e); }
   const t = v.inputs_time, a = $("div", "src"); a.append("أعمار المدخلات: المستويات "); a.append(timeEl(Date.parse(t.levels))); a.append("، الأخبار "); a.append(timeEl(Date.parse(t.news))); a.append("، الاختبار الرجعي "); a.append(timeEl(Date.parse(t.backtest))); w.append(a);
@@ -325,7 +325,7 @@ function fwdView(rec) {
   d.append($("div", "src", "كل ساعة تقريبا تُسجَّل التوصية كما قالتها، وبعد 24 ساعة تُقارَن بالشموع الحقيقية اللاحقة بعد رسوم 0.3%. لا تعديل لما سُجِّل ولا نظر للمستقبل."));
   w.append(d);
   const s = $("div", "lvl"); s.append($("div", "src", "سُجّل: " + v.logged + " مرة | حُسب نتيجته: " + v.scored + " | أيام مستقلة: " + v.independent_days + " (السجلات المتجاورة تتداخل، فالعدد الفعلي أقل)."));
-  s.append($("div", "src", "بخطة شراء: " + v.with_plan + " | لمس المنطقة: " + v.touched + " | رابحة: " + v.wins + " | نسبة النجاح: " + pc(v.win_rate) + " | متوسط الصافي: " + sg(v.avg_net_pct) + "% | هدف أولا: " + v.target_first + " | إبطال أولا: " + v.invalid_first));
+  s.append($("div", "src", "بمنطقة مقاسة: " + v.with_plan + " | لمس المنطقة: " + v.touched + " | رابحة: " + v.wins + " | نسبة النجاح: " + pc(v.win_rate) + " | متوسط الصافي: " + sg(v.avg_net_pct) + "% | هدف أولا: " + v.target_first + " | إبطال أولا: " + v.invalid_first));
   s.append($("div", "src", "الهدف المطلوب: نجاح " + pc(v.target.win_rate) + " على " + v.target.trades + " صفقة فأكثر. العينة الآن صغيرة جدا ولا تثبت شيئا." + (v.first_logged ? "" : " لم يبدأ التسجيل بعد."))); w.append(s);
   if (v.first_logged) { const e = $("div", "src"); e.append("بدأ التسجيل: "); e.append(timeEl(Date.parse(v.first_logged))); w.append(e); }
   return w;
@@ -674,7 +674,7 @@ async function main() {
     ["watch", "متابعة الإغلاق اليومي (مستويات المستخدم)", r => /^watch\./.test(r.id)],
     ["demo", "نتائج الحساب التجريبي (ديمو)", r => /^demo\./.test(r.id)],
     ["news", "الأخبار والأحداث المجدولة", r => /^news\./.test(r.id)],
-    ["rec", "التوصية والمنطقة وإبطال الفكرة (فرضية)", r => /^recommendation\./.test(r.id)],
+    ["rec", "المستويات والمنطقة وما يقيسه الاختبار (فرضية)", r => /^recommendation\./.test(r.id)],
     ["fwd", "السجل الأمامي: ماذا حدث بعد التوصية", r => /^forwardsummary\./.test(r.id)],
     ["price", "لقطة السعر والفحص", r => /^(price|change24h)\./.test(r.id)],
     ["kline", "الشموع", r => /^kline\./.test(r.id)],
@@ -706,9 +706,9 @@ async function main() {
   function headFor(c) {
     const h = $("div", "head"); h.append($("h2", null, c + " / USDT"));
     const hp = $("div"); hp.append("السعر الحي: "); const v = $("bdi", "val", "..."); v.id = "headprice"; v.dir = "ltr"; hp.append(v); h.append(hp);
-    const rx = find(c, r => /^recommendation\./.test(r.id))[0], sv = rx ? rx.r.value : null, st = $("div"); st.append("التوصية: ", $("span", "pill " + (sv && sv.stance !== "wait" ? "p-ok" : "p-warn"), sv ? STANCEAR[sv.stance] : "انتظر"), $("span", "pill p-lbl", "فرضية"));
+    const rx = find(c, r => /^recommendation\./.test(r.id))[0], sv = rx ? rx.r.value : null, st = $("div"); st.append("الحالة المقاسة: ", $("span", "pill " + (sv && sv.stance !== "wait" ? "p-ok" : "p-warn"), sv ? STANCEAR[sv.stance] : "لا إشارة مقاسة"), $("span", "pill p-lbl", "فرضية"));
     if (sv && !sv.edge.proven) st.append($("span", "pill " + (sv.edge.stage > 0 ? "p-warn" : "p-bad"), stageLabel(sv.edge))); h.append(st);
-    h.append($("div", "src", sv ? "الافتراضي هو الانتظار حتى تثبت قاعدة ميزتها خارج العينة بعد الرسوم. التفاصيل والأسباب في قسم التوصية." : "لا توصية متاحة الآن."));
+    h.append($("div", "src", sv ? "لا تُعرض حالة إيجابية حتى تثبت قاعدة ميزتها خارج العينة بعد الرسوم. التفاصيل والأسباب في قسم المستويات." : "لا قياس متاح الآن."));
     h.append($("div", "src", "حالة النظام: " + modOk + " من " + modAll + " وحدات سليمة | عمر البيانات المحفوظة " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
     return h;
   }

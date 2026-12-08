@@ -63,8 +63,8 @@ ok(vc.length === 8 && vc.every(t => t.includes("أكثر سعر تداولا") &
 ok(X.vprofile === 8 && X.profRects.every(n => n === 60), "8 profile charts of 60 bins");
 ok(pc.every(t => t.includes("لقطة محفوظة وليست حية")), "price cards are labelled as saved snapshots, not live");
 ok(fc.every(t => t.includes("الساعة الجارية غير محسوبة")), "flow cards say the open hour is not counted");
-ok(["XAUT", "ETH", "SOL", "BNB"].every(c => ["لقطة السعر", "الشموع", "التدفق", "بروفايل الحجم", "مؤشرات النية", "التوصية", "الاختبارات"].every(k => X.secs[c].some(s => s.includes(k)))), "each coin tab has price, candles, flow, profile, intent, recommendation and tests sections");
-ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.includes("السعر الحي")), "XAUT header shows price slot and stance (wait)");
+ok(["XAUT", "ETH", "SOL", "BNB"].every(c => ["لقطة السعر", "الشموع", "التدفق", "بروفايل الحجم", "مؤشرات النية", "المستويات", "الاختبارات"].every(k => X.secs[c].some(s => s.includes(k)))), "each coin tab has price, candles, flow, profile, intent, recommendation and tests sections");
+ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("لا إشارة مقاسة") && h.includes("السعر الحي")), "XAUT header shows price slot and the measured state (no signal)");
 ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
 { await p.click('nav button[data-t="system"]'); await p.waitForTimeout(250);
   const rows = await p.$$eval("#main .src", es => es.map(e => e.innerText));
@@ -255,10 +255,11 @@ async function obCase(o) {
 // recommendation (R5): stance, reasons with numbers, conditional plans, A/B/C, honest gate; header uses it
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const q = await ctx.newPage(); await q.goto(base); await q.waitForSelector(".card");
   const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
-  ok(/التوصية والمنطقة وإبطال الفكرة \(فرضية\)/.test(txt), "recommendation section present");
+  ok(/المستويات والمنطقة وما يقيسه الاختبار \(فرضية\)/.test(txt), "levels section present");
   ok(/لا ميزة مثبتة/.test(txt) && /الأسباب \(بالترتيب\)/.test(txt), "no-edge gate and reasons shown");
-  ok(/خطة شراء مشروطة \(ليست توصية\)/.test(txt) && /إبطال الفكرة: تحت/.test(txt), "conditional buy plan with invalidation shown");
-  ok(/أ: انتظر/.test(txt) && /ب: /.test(txt) && /ج: /.test(txt), "plans A/B/C shown");
+  ok(/منطقة مقاسة تحت السعر/.test(txt) && /حد إبطال القياس: تحت/.test(txt), "measured zone and its invalidation level shown");
+  ok(!/خطة شراء|خطة بيع|منطقة دخول|أوامر تنفيذ/.test(txt), "no buy or sell call framing left on the page");
+  ok(/أ: لمس الدعم/.test(txt) && /ب: /.test(txt) && /ج: /.test(txt), "the three measured cases shown");
   ok(!/لم تُبنَ بعد|لم يُبنَ بعد/.test(txt), "no 'not built yet' placeholders remain");
   ok(!/وحدات المستويات والأخبار والاختبار الرجعي \(computed|computed rules/.test(txt), "recommendation source translated");
   await ctx.close(); }
