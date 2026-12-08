@@ -78,7 +78,7 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
   const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
   ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }
-{ const rl = cards.filter(t => t.startsWith("سجل القرارات"));
+{ const rl = cards.filter(t => t.includes("ملخص القرارات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
   await p.click('nav button[data-t="reclog"]'); await p.waitForTimeout(200);
