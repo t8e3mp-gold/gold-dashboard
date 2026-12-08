@@ -47,5 +47,5 @@ table.nt td{vertical-align:top;line-height:1.25}
 table.nt td.klab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.nt .ktxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.nt .kraw{color:#777;font-size:.68rem;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.nt .ktxtw{white-space:normal;overflow-wrap:anywhere}
+table.nt .ktxtw{white-space:normal;overflow-wrap:anywhere} table.nt.series{font-size:.62rem} table.nt.series th,table.nt.series td{padding:2px 3px}
 
