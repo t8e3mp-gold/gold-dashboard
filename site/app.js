@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 31; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 32; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -29,6 +29,7 @@ function badge(mod, rec) {
   const wrap = $("span");
   wrap.append($("span", "pill p-lbl", LABELS[rec.label] || rec.label));
   const a = ageH(rec.fetched_at);
+  if (mod.status === "frozen") { wrap.append($("span", "pill p-lbl", "مجمّدة")); return {wrap, a}; }
   const stale = a > rec.max_age_hours || mod.status !== "ok";
   wrap.append($("span", "pill " + (stale ? "p-bad" : "p-ok"), stale ? "قديمة" : "محدّثة"));
   return {wrap, a};
@@ -486,7 +487,8 @@ function recCard(mod, rec, sym) {
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(rec.fetched_at)));
   s.append(" | العمر: " + b.a.toFixed(1) + " ساعة ");
   s.append(b.wrap);
-  if (mod.status !== "ok") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (mod.status === "failed" ? "فشل" : "قديم") + (mod.detail ? " (" + mod.detail + ")" : "")));
+  if (mod.status === "frozen") s.append($("div", "src", "لا تتحدث: " + ((mod.frozen && mod.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + " | تاريخ السجل: " + cairoStr(Date.parse(rec.fetched_at))));
+  else if (mod.status !== "ok") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (mod.status === "failed" ? "فشل" : "قديم") + (mod.detail ? " (" + mod.detail + ")" : "")));
   const ck = rec.checked_against;
   if (ck) {
     const x = $("div", "src", "مطابقة مع " + arSrc(ck.source) + (ck.value != null ? ": " : ""));
@@ -742,11 +744,14 @@ async function main() {
     } else {
       const h = $("div", "head"); h.append($("h2", null, "حالة النظام"));
       h.append($("div", "src", "آخر تحديث للبيانات: ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
-      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + " | عمر البيانات: " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
+      const modFrozen = Object.values(meta.modules).filter(m => m.status === "frozen").length;
+      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + (modFrozen ? " | مجمّدة بقرار: " + modFrozen : "") + " | عمر البيانات: " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
       for (const [id, m] of Object.entries(meta.modules)) {
         const r = $("div", "src"); r.append(m.name_ar + ": ");
-        r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : "فشلت"));
-        if (m.last_ok) { r.append(" آخر بيانات: "); r.append(timeEl(Date.parse(m.last_ok))); r.append(" (قبل " + ageH(m.last_ok).toFixed(1) + " ساعة، الحد " + m.max_age_hours + " ساعة)"); }
+        r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : m.status === "frozen" ? "p-lbl" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : m.status === "frozen" ? "مجمّدة" : "فشلت"));
+        if (m.last_ok) { r.append(" آخر بيانات: "); r.append(timeEl(Date.parse(m.last_ok)));
+          if (m.status === "frozen") r.append(" (لا تتحدث: " + ((m.frozen && m.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + ")");
+          else r.append(" (قبل " + ageH(m.last_ok).toFixed(1) + " ساعة، الحد " + m.max_age_hours + " ساعة)"); }
         if (m.last_run) { r.append(" | آخر تشغيل: "); r.append(timeEl(Date.parse(m.last_run))); }
         h.append(r);
       }

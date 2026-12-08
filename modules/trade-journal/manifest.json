@@ -5,13 +5,34 @@
   "version": "1.0.0",
   "kind": "compute",
   "inputs": [],
-  "outputs": [{"id": "trade-journal", "schema": "schema/trade-journal.schema.json"}],
+  "outputs": [
+    {
+      "id": "trade-journal",
+      "schema": "schema/trade-journal.schema.json"
+    }
+  ],
   "label": "simulated",
-  "source": {"name": "Demo trader journal saved in this repo by hand, not fetched live", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"},
+  "source": {
+    "name": "Demo trader journal saved in this repo by hand, not fetched live",
+    "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
+  },
   "max_age_hours": 168,
   "schedule": "daily",
-  "run": ["python", "run.py"],
-  "permissions": {"network": false},
+  "run": [
+    "python",
+    "run.py"
+  ],
+  "permissions": {
+    "network": false
+  },
   "timeout_s": 30,
-  "view": {"tab": "modules", "title": "دفتر الصفقات", "type": "table"}
+  "view": {
+    "tab": "modules",
+    "title": "دفتر الصفقات",
+    "type": "table"
+  },
+  "frozen": {
+    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات ولا صفقات جديدة، فالسجل لا يتحدث",
+    "decision_date": "2026-12-08"
+  }
 }

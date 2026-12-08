@@ -19,6 +19,8 @@
     "permissions": {"type": "object", "properties": {"network": {"type": "boolean"}}, "additionalProperties": false},
     "history": {"type": "array", "items": {"type": "string"}},
     "timeout_s": {"type": "number", "minimum": 1},
+    "frozen": {"type": "object", "required": ["reason_ar"],
+      "properties": {"reason_ar": {"type": "string"}, "decision_date": {"type": "string"}}},
     "view": {"type": "object", "required": ["tab", "title", "type"],
       "properties": {"tab": {"type": "string"}, "title": {"type": "string"},
         "type": {"type": "string", "enum": ["number", "table", "text", "chart", "progress"]}}}

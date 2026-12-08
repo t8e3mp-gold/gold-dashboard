@@ -34,7 +34,7 @@ async function collect(p) {
 }
 const { cards, x: X } = await collect(p);
 ok(cards.length > 0, "cards rendered (" + cards.length + ")");
-ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.includes("العمر") && /مقاس|محاكاة|حي|فرضية|ذكاء اصطناعي/.test(t) && /محدّثة|قديمة/.test(t)), "every card has source, time, age, label and status");
+ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.includes("العمر") && /مقاس|محاكاة|حي|فرضية|ذكاء اصطناعي/.test(t) && /محدّثة|قديمة|مجمّدة/.test(t)), "every card has source, time, age, label and status");
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
 { const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
@@ -65,9 +65,10 @@ ok(X.heads[0].some(h => h.includes("XAUT") && h.includes("انتظر") && h.incl
 ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => t.includes("سجل")), "system tab shows status and the cross-check log");
 { await p.click('nav button[data-t="system"]'); await p.waitForTimeout(250);
   const rows = await p.$$eval("#main .src", es => es.map(e => e.innerText));
-  const hand = rows.filter(r => r.includes("الحد 168 ساعة"));
-  const ages = hand.map(r => Number((r.match(/قبل ([\d.]+) ساعة/) || [])[1]));
-  ok(hand.length >= 2 && ages.every(a => a > 24), "system tab: a hand-written record keeps its own age, not the build's (" + ages.join(", ") + "h of 168h)");
+  const hand = rows.filter(r => r.includes("مجمّدة") && r.includes("لا تتحدث"));
+  ok(hand.length >= 2 && hand.every(r => r.includes("آخر بيانات")), "system tab: a hand-written record shows its own date and says why it is not updating");
+  const bn = await p.$eval("#banner", e => e.innerText);
+  ok(!/demo-results|trade-journal/.test(bn), "a frozen record stays out of the failure and stale banner");
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
   const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
   ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }

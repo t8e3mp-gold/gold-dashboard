@@ -4,14 +4,38 @@
   "name_en": "Demo account results",
   "version": "1.0.0",
   "kind": "compute",
-  "inputs": ["recommendation", "trade-journal"],
-  "outputs": [{"id": "demo-results", "schema": "schema/demo-results.schema.json"}],
+  "inputs": [
+    "recommendation",
+    "trade-journal"
+  ],
+  "outputs": [
+    {
+      "id": "demo-results",
+      "schema": "schema/demo-results.schema.json"
+    }
+  ],
   "label": "simulated",
-  "source": {"name": "Demo account summary numbers saved in this repo by hand, not fetched live", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"},
+  "source": {
+    "name": "Demo account summary numbers saved in this repo by hand, not fetched live",
+    "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
+  },
   "max_age_hours": 168,
   "schedule": "daily",
-  "run": ["python", "run.py"],
-  "permissions": {"network": false},
+  "run": [
+    "python",
+    "run.py"
+  ],
+  "permissions": {
+    "network": false
+  },
   "timeout_s": 30,
-  "view": {"tab": "modules", "title": "نتائج الديمو", "type": "table"}
+  "view": {
+    "tab": "modules",
+    "title": "نتائج الديمو",
+    "type": "table"
+  },
+  "frozen": {
+    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات ولا صفقات جديدة، فالسجل لا يتحدث",
+    "decision_date": "2026-12-08"
+  }
 }

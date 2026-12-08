@@ -151,6 +151,20 @@ class Runner(unittest.TestCase):
         m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
         self.assertEqual(m["last_ok"], rec["fetched_at"])
         self.assertEqual(m["status"], "ok")
+    def test_frozen_record_keeps_its_date_and_is_not_a_failure(self):
+        """A hand-saved record whose writer is frozen by decision is neither fresh nor a fault:
+        it shows its own date, says it is frozen, and does not count as a failure."""
+        d = self.mk({"m": ([], "m", self.old("m", "2026-01-01T00:00:00Z"))})
+        mp = os.path.join(d, "modules", "m", "manifest.json")
+        man = json.load(open(mp)); man["frozen"] = {"reason_ar": "x", "decision_date": "2026-12-08"}
+        json.dump(man, open(mp, "w"))
+        dd = os.path.join(d, "data"); os.makedirs(dd)
+        self.assertEqual(runner.main(d, dd), 0)
+        m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
+        self.assertEqual(m["status"], "frozen")
+        self.assertEqual(m["last_ok"], "2026-01-01T00:00:00Z")
+        self.assertEqual(m["detail"], "")
+        self.assertEqual(m["frozen"]["reason_ar"], "x")
     def test_real_repo_lint(self):
         mans, _ = runner.load_manifests(ROOT)
         self.assertEqual(runner.lint_manifests(mans, ROOT), [])

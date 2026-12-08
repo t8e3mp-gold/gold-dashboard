@@ -196,18 +196,25 @@ def main(root=ROOT, data_dir=None):
         # the build time so a module that runs fine on old data can still be told apart from a dead one.
         last_ok = prev_m.get("last_ok")
         last_run = prev_m.get("last_run")
+        frozen = m.get("frozen")
         if status in ("ok", "stale"):
             last_run = meta["generated_at"]
             if as_of:
                 last_ok = as_of
-                age = V.age_hours(as_of)
-                if age > m["max_age_hours"]:
-                    status = "stale"
-                    detail = "; ".join(x for x in (detail, "newest record is %.1fh old, the limit is %gh" % (age, m["max_age_hours"])) if x)
+                if frozen:
+                    # A record saved by hand whose writer is frozen by decision: it is neither fresh
+                    # nor a fault. It keeps its own record date, says why it is not updating, and
+                    # stays out of the failure count.
+                    status, detail = "frozen", ""
+                else:
+                    age = V.age_hours(as_of)
+                    if age > m["max_age_hours"]:
+                        status = "stale"
+                        detail = "; ".join(x for x in (detail, "newest record is %.1fh old, the limit is %gh" % (age, m["max_age_hours"])) if x)
         meta["modules"][mid] = {"name_ar": m["name_ar"], "name_en": m["name_en"], "version": m["version"],
                                 "kind": m["kind"], "label": m["label"], "source": m["source"],
                                 "max_age_hours": m["max_age_hours"], "status": status, "detail": detail,
-                                "last_ok": last_ok, "last_run": last_run,
+                                "last_ok": last_ok, "last_run": last_run, "frozen": frozen,
                                 "outputs": [o["id"] for o in m["outputs"]],
                                 "view": m.get("view")}
         print(f"{mid}: {status} {detail}")
