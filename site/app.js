@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 33; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 34; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -735,7 +735,7 @@ async function main() {
       if (!js.length) main.append($("div", "card", "دفتر الصفقات غير متاح الآن"));
       js.forEach(x => main.append(recCard(x.m, x.r, "XAUT")));
     } else if (t === "reclog") {
-      const h = $("div", "head"); h.append($("h2", null, "سجل التوصيات"));
+      const h = $("div", "head"); h.append($("h2", null, "سجل القرارات"));
       h.append($("div", "src", "كل قرار بتعرضه وحجمه وسببه ومستوى إبطاله ووقته، والنتيجة تُحسب لاحقا من نفس المنصة بعد الرسوم. القرار لا يُعدّل بعد كتابته."));
       main.append(h);
       const xs = all.filter(x => x.r && x.r.unit === "rec-log-summary");
@@ -759,7 +759,7 @@ async function main() {
       all.filter(x => !x.r || (!coinOf(x.r) && x.r.unit !== "rec-log-summary" && x.r.unit !== "news-impact")).forEach(x => main.append(x.r ? recCard(x.m, x.r) : $("div", "card", "تعذّر تحميل " + x.err)));
     }
   }
-  [...coins, "journal", "reclog", "system"].forEach(t => { const b = $("button", null, t === "system" ? "النظام" : t === "journal" ? "دفتر الصفقات" : t === "reclog" ? "سجل التوصيات" : t); b.dataset.t = t; b.onclick = () => show(t); nav.append(b); });
+  [...coins, "journal", "reclog", "system"].forEach(t => { const b = $("button", null, t === "system" ? "النظام" : t === "journal" ? "دفتر الصفقات" : t === "reclog" ? "سجل القرارات" : t); b.dataset.t = t; b.onclick = () => show(t); nav.append(b); });
   show("XAUT");
 }
 main().catch(e => { document.getElementById("gen").textContent = "تعذّر تحميل البيانات: " + e.message; });
