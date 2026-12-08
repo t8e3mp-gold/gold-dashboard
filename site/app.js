@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 34; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 35; // bump when the page code changes; data files carry the version they expect
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -483,6 +483,74 @@ function engineCard(eng, dem) {
   return c;
 }
 
+function fmtN(n) { return Number(Number(n).toPrecision(6)).toString(); }
+function numRows(v, path, out) {
+  if (v == null) return out;
+  if (typeof v === "number") { if (isFinite(v)) out.push([path || "value", v]); return out; }
+  if (typeof v === "string") { const t = v.trim(); if (t && t.length < 24 && /^[-+]?\d+(\.\d+)?$/.test(t)) out.push([path || "value", Number(t)]); return out; }
+  if (Array.isArray(v)) { v.slice(0, 10).forEach((x, i) => numRows(x, (path || "row") + " " + (i + 1), out)); return out; }
+  if (typeof v === "object") { Object.keys(v).forEach(k => numRows(v[k], path ? path + "." + k : k, out)); return out; }
+  return out;
+}
+function numTable(title, rec) {
+  const rows = numRows(rec.value, "", []);
+  if (!rows.length) return null;
+  const tb = $("table", "nt");
+  tb.append($("caption", null, title));
+  const th = $("tr"); th.append($("th", null, "الحقل"), $("th", null, "القيمة"));
+  const head = $("thead"); head.append(th); tb.append(head);
+  const body = $("tbody");
+  rows.slice(0, 24).forEach(([k, v]) => { const tr = $("tr"); tr.append($("td", null, k));
+    const td = $("td"), b = $("bdi", null, fmtN(v)); b.dir = "ltr"; td.append(b); tr.append(td); body.append(tr); });
+  tb.append(body);
+  return tb;
+}
+function gridTable(title, headers, rows) {
+  const tb = $("table", "nt");
+  tb.append($("caption", null, title));
+  const hr = $("tr"); headers.forEach(h => hr.append($("th", null, h)));
+  const head = $("thead"); head.append(hr); tb.append(head);
+  const body = $("tbody");
+  rows.forEach(cells => { const tr = $("tr");
+    cells.forEach(c => { const td = $("td");
+      if (c && c.ltr) { const b = $("bdi", null, String(c.v)); b.dir = "ltr"; td.append(b); }
+      else td.textContent = c && c.v != null && c.v !== "" ? String(c.v) : "-";
+      tr.append(td); });
+    body.append(tr); });
+  tb.append(body);
+  return tb;
+}
+function tablesFor(t) {
+  const out = [], h = $("div", "head");
+  const nm = t === "system" ? "النظام" : t === "journal" ? "دفتر الصفقات" : t === "reclog" ? "سجل القرارات" : t + " / USDT";
+  h.append($("h2", null, "الجداول: " + nm));
+  h.append($("div", "src", "نفس أرقام هذا التبويب في جداول: عمود للأسماء وعمود للأرقام، من غير نص. المصدر والوقت زي ما هما في الكروت."));
+  out.push(h);
+  const ST = {flat: "انتظار", win: "رابح", loss: "خاسر", invalidated: "أُبطل", expired: "انتهت المدة", unscored: "بدون تقييم"};
+  if (coins.includes(t)) {
+    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id) + " (" + (LABELS[x.r.label] || x.r.label) + ")", x.r); if (tb) out.push(tb); });
+  } else if (t === "journal") {
+    all.filter(x => x.r && /^journal\./.test(x.r.id)).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id), x.r); if (tb) out.push(tb); });
+  } else if (t === "reclog") {
+    const x = all.filter(y => y.r && y.r.unit === "rec-log-summary")[0];
+    if (x) { const v = x.r.value, C = v.counters;
+      out.push(gridTable("العدّادات", ["البند", "القيمة"], [["قرارات مسجلة", C.decisions], ["مفتوحة", C.open], ["مُقيّمة", C.scored], ["بدون تقييم", C.unscored], ["رابح", C.wins], ["خاسر", C.losses], ["تعرض مفتوح %", C.open_exposure_pct]].map(r => [{ v: r[0] }, { v: fmtN(r[1]), ltr: true }])));
+      out.push(gridTable("آخر القرارات", ["الوقت", "الاتجاه", "التعرض %", "الصافي %"], (v.rows || []).slice(0, 10).map(r => [{ v: cairoStr(Date.parse(r.ts)), ltr: true }, { v: ST[r.direction] || r.direction }, { v: fmtN(r.exposure_pct), ltr: true }, { v: r.pnl_pct == null ? "-" : fmtN(r.pnl_pct), ltr: true }])));
+    }
+  } else {
+    out.push(gridTable("الوحدات", ["الوحدة", "الحالة", "العمر (ساعة)", "الحد (ساعة)"], Object.entries(meta.modules).map(([id, m]) => [{ v: m.name_ar }, { v: m.status === "ok" ? "سليمة" : m.status === "frozen" ? "مجمّدة" : m.status === "stale" ? "قديمة" : "فشلت" }, { v: m.last_ok ? ageH(m.last_ok).toFixed(1) : "-", ltr: true }, { v: m.max_age_hours == null ? "-" : m.max_age_hours, ltr: true }])));
+  }
+  return out;
+}
+
+  let sub = "content";
+  function subNav(t) {
+    const sb = $("div", "subnav");
+    [["content", "المحتوى"], ["tables", "الجداول"]].forEach(([k, label]) => {
+      const b = $("button", null, label); b.dataset.sub = k; if (sub === k) b.classList.add("on");
+      b.onclick = () => { sub = k; show(t); }; sb.append(b); });
+    return sb;
+  }
 function recCard(mod, rec, sym) {
   const c = $("div", "card");
   const ttl = rec.title_ar || (mod.view ? mod.view.title : rec.id);
@@ -742,6 +810,8 @@ async function main() {
   async function show(t) {
     [...nav.children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
     main.replaceChildren(); curSym = coins.includes(t) ? t : null;
+    main.append(subNav(t));
+    if (sub === "tables") { tablesFor(t).forEach(x => main.append(x)); return; }
     if (meta.manifest_errors.length) main.append($("div", "card", "أخطاء في تعريف الوحدات: " + meta.manifest_errors.join("؛ ")));
     if (curSym) {
       main.append(headFor(t));
