@@ -44,7 +44,7 @@ def build(klines_doc, now):
     val = {"levels": {"upper": UPPER, "lower": LOWER, "set_by": "user", "set_on": "2026-11-28"},
            "last_close": {"open_time": last[0], "close": last[4]}, "state": st,
            "streak_above": streak(closes, "above", UPPER, LOWER), "streak_below": streak(closes, "below", UPPER, LOWER),
-           "closes": [[c[0], c[4]] for c in days[-SHOW:]]}
+           "closes": [{"time": c[0], "price": c[4]} for c in days[-SHOW:]]}
     return {"meta": {"module": "watch", "version": "1.0.0"}, "records": [{
         "id": "watch.xautusdt", "title_ar": "متابعة الإغلاق اليومي XAUT (مستويات المستخدم)", "unit": "watch", "value": val,
         "stats": {"closed_days_available": len(days), "day": "UTC", "note": "last closed candle only; a forming candle is never used"},
