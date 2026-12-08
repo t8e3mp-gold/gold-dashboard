@@ -532,7 +532,7 @@ function tablesFor(t, all, coins, coinOf, meta) {
   out.push(h);
   const ST = {flat: "انتظار", win: "رابح", loss: "خاسر", invalidated: "أُبطل", expired: "انتهت المدة", unscored: "بدون تقييم"};
   if (coins.includes(t)) {
-    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const base = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(base.indexOf("(" + lb + ")") >= 0 ? base : base + " (" + lb + ")", x.r); if (tb) out.push(tb); });
+    all.filter(x => x.r && coinOf(x.r) === t).forEach(x => { const base = x.r.title_ar || x.r.id, lb = LABELS[x.r.label] || x.r.label; const tb = numTable(base.indexOf(lb) >= 0 ? base : base + " (" + lb + ")", x.r); if (tb) out.push(tb); });
   } else if (t === "journal") {
     all.filter(x => x.r && /^journal\./.test(x.r.id)).forEach(x => { const tb = numTable((x.r.title_ar || x.r.id), x.r); if (tb) out.push(tb); });
   } else if (t === "reclog") {
