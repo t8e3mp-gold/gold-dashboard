@@ -49,7 +49,7 @@ ok(X.wrap, "timestamps do not wrap");
   const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
   ok(jc.includes("الوقت") && ag > 24 && ag < 168, "hand-written demo journal keeps its own timestamp and true age (" + ag + "h) with no banner"); }
 ok(cards.length >= 55 && cards.some(c => c.includes("دفتر صفقات الحساب التجريبي")), "all 55 cards are reachable through the tabs (" + cards.length + ")");
-ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,سجل التوصيات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
+ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,سجل القرارات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
 const pc = cards.filter(t => t.startsWith("سعر "));
 ok(pc.length === 4 && pc.every(t => t.includes("مطابقة") || t.includes("مصدر واحد")), "4 price cards, each shows a cross-check or a single-source warning");
 const kc = cards.filter(t => t.startsWith("شموع"));
@@ -78,7 +78,7 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
   const rlAge = Number((rlRow.match(/قبل ([\d.]+) ساعة/) || [])[1]);
   ok(rlAge > 24, "system tab: the decision log's age comes from its newest decision, not the build (" + rlAge + "h of 8h)"); }
-{ const rl = cards.filter(t => t.startsWith("سجل التوصيات"));
+{ const rl = cards.filter(t => t.startsWith("سجل القرارات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
   await p.click('nav button[data-t="reclog"]'); await p.waitForTimeout(200);
@@ -256,6 +256,7 @@ async function obCase(o) {
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const q = await ctx.newPage(); await q.goto(base); await q.waitForSelector(".card");
   const txt = await q.evaluate(() => { document.querySelectorAll("details.sec").forEach(d => d.open = true); return document.body.innerText; });
   ok(/المستويات والمنطقة وما يقيسه الاختبار \(فرضية\)/.test(txt), "levels section present");
+ ok(/تحليل XAUT \(عرض فقط\)/.test(txt), "the coin card is titled as analysis, display only");
   ok(/لا ميزة مثبتة/.test(txt) && /الأسباب \(بالترتيب\)/.test(txt), "no-edge gate and reasons shown");
   ok(/منطقة مقاسة تحت السعر/.test(txt) && /حد إبطال القياس: تحت/.test(txt), "measured zone and its invalidation level shown");
   ok(!/خطة شراء|خطة بيع|منطقة دخول|أوامر تنفيذ/.test(txt), "no buy or sell call framing left on the page");
