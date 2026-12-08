@@ -13,6 +13,10 @@
   "label": "simulated",
   "source": {"name": "recommendation decision log, scored by the pipeline on the decision's own venue", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/REC_LOG_CONTRACT.md"},
   "max_age_hours": 8,
+  "frozen": {
+    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات جديدة، فالسجل واقف عند آخر قرار له. مش عطل ومش متأخر",
+    "decision_date": "2026-12-08"
+  },
   "schedule": "daily",
   "run": ["python", "run.py"],
   "permissions": {"network": true},
