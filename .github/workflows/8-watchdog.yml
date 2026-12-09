@@ -1,0 +1,70 @@
+name: Watchdog
+# Read-only health check. A red run here means: data too old, a module failed, or the live site is behind the repo.
+# GitHub emails failed runs to the repo owner; Instinct also reads this workflow's status.
+on:
+  schedule: [{cron: "23 */6 * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main}
+      - name: Check repo data, live site and last scheduled refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          from datetime import datetime, timezone
+          def ts(x): return datetime.fromisoformat(x.replace("Z", "+00:00"))
+          now = datetime.now(timezone.utc); bad = []
+          repo = json.load(open("data/meta.json"))
+          age = (now - ts(repo["generated_at"])).total_seconds() / 3600
+          if age > 26: bad.append(f"repo data is {age:.1f}h old (limit 26h)")   # kept; refresh now runs every 3h, so 6h triggers a heal below
+          # "frozen" means the user's decision stopped a module on purpose: it is expected to stand still.
+          # Only a module that failed or went stale is a health problem, so the light stays honest and a real
+          # failure cannot hide behind a permanently red run.
+          fails = [k for k, m in repo["modules"].items() if m["status"] not in ("ok", "frozen")]
+          frozen = [k for k, m in repo["modules"].items() if m["status"] == "frozen"]
+          if fails: bad.append("modules not ok: " + ", ".join(fails))
+          print("frozen on purpose, not counted as a fault: " + (", ".join(frozen) if frozen else "none"))
+          if repo["manifest_errors"]: bad.append("manifest errors")
+          owner, name = os.environ["REPO"].split("/")
+          url = f"https://{owner}.github.io/{name}/data/meta.json?w={int(time.time())}"
+          try:
+              live = json.load(urllib.request.urlopen(url, timeout=30))
+              lag = (ts(repo["generated_at"]) - ts(live["generated_at"])).total_seconds() / 3600
+              if lag > 2: bad.append(f"live site is {lag:.1f}h behind the repo (deploy problem or cache)")
+          except Exception as e:
+              bad.append("live site unreachable: " + str(e)[:80])
+          def last_run(wf):
+              req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/{wf}/runs?per_page=10&status=completed",
+                                           headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+              return json.load(urllib.request.urlopen(req, timeout=30))["workflow_runs"]
+          sched = [r for r in last_run("refresh.yml") if r["event"] == "schedule"]
+          if sched:
+              r = sched[0]; a = (now - ts(r["updated_at"])).total_seconds() / 3600
+              if r["conclusion"] != "success": bad.append(f"last scheduled refresh ended '{r['conclusion']}'")
+              if a > 30: bad.append(f"last scheduled refresh was {a:.0f}h ago")
+          print("scheduled refresh runs seen:", len(sched))
+          # calendar and backtest freshness (the self-refresh jobs should keep these young)
+          cal = json.load(open("modules/news/calendar.json"))
+          cage = (now.date() - datetime.fromisoformat(cal["checked"]).date()).days
+          if cage > 40: bad.append(f"economic calendar file last checked {cage} days ago (limit 40)")
+          bt = json.load(open("modules/backtest/results.json"))
+          bage = (now - ts(bt["generated_at"])).days
+          if bage > 21: bad.append(f"backtest results are {bage} days old (limit 21, weekly job should refresh them)")
+          # self-heal: if data is stale, ask the Refresh workflow to run now
+          if age > 6:
+              rq = urllib.request.Request(f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/refresh.yml/dispatches", data=json.dumps({"ref": "main"}).encode(),
+                                          headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}, method="POST")
+              try: urllib.request.urlopen(rq, timeout=30); print("self-heal: dispatched Refresh because data is %.1fh old" % age)
+              except Exception as e: bad.append("self-heal dispatch failed: " + str(e)[:80])
+          print("ALL OK" if not bad else "PROBLEMS: " + " | ".join(bad))
+          raise SystemExit(1 if bad else 0)
+          PY
