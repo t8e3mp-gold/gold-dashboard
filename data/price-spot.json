@@ -34,17 +34,17 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.xautusdt",
-   "value": 3710.22,
+   "value": 3711.06,
    "title_ar": "سعر الذهب XAUT",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 3710.5,
-    "diff_pct": 0.0075,
+    "value": 3711.0,
+    "diff_pct": 0.0016,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -55,11 +55,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.xautusdt",
-   "value": 0.353,
+   "value": 0.363,
    "title_ar": "تغيّر 24 ساعة الذهب XAUT",
    "checked_against": null
   },
@@ -69,17 +69,17 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.bnbusdt",
-   "value": 450.31,
+   "value": 449.66,
    "title_ar": "سعر BNB",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 450.42,
-    "diff_pct": 0.0244,
+    "value": 449.68,
+    "diff_pct": 0.0044,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -90,11 +90,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.bnbusdt",
-   "value": 1.753,
+   "value": 1.435,
    "title_ar": "تغيّر 24 ساعة BNB",
    "checked_against": null
   },
@@ -104,51 +104,16 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.ethusdt",
-   "value": 1464.06,
+   "value": 1462.72,
    "title_ar": "سعر ETH",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 1464.08,
-    "diff_pct": 0.0014,
-    "ok": true,
-    "limit_pct": 0.5
-   }
-  },
-  {
-   "unit": "% (24h)",
-   "source": {
-    "name": "Binance public data mirror",
-    "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
-   },
-   "fetched_at": "2026-12-12T17:25:37Z",
-   "label": "measured",
-   "max_age_hours": 8,
-   "id": "change24h.ethusdt",
-   "value": 1.707,
-   "title_ar": "تغيّر 24 ساعة ETH",
-   "checked_against": null
-  },
-  {
-   "unit": "USDT",
-   "source": {
-    "name": "Binance public data mirror",
-    "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
-   },
-   "fetched_at": "2026-12-12T17:25:37Z",
-   "label": "measured",
-   "max_age_hours": 8,
-   "id": "price.solusdt",
-   "value": 57.77,
-   "title_ar": "سعر SOL",
-   "checked_against": {
-    "source": "OKX spot tickers",
-    "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 57.77,
+    "value": 1462.72,
     "diff_pct": 0.0,
     "ok": true,
     "limit_pct": 0.5
@@ -160,11 +125,46 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2026-12-12T17:25:37Z",
+   "fetched_at": "2026-12-12T19:25:39Z",
+   "label": "measured",
+   "max_age_hours": 8,
+   "id": "change24h.ethusdt",
+   "value": 1.553,
+   "title_ar": "تغيّر 24 ساعة ETH",
+   "checked_against": null
+  },
+  {
+   "unit": "USDT",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
+   },
+   "fetched_at": "2026-12-12T19:25:39Z",
+   "label": "measured",
+   "max_age_hours": 8,
+   "id": "price.solusdt",
+   "value": 57.52,
+   "title_ar": "سعر SOL",
+   "checked_against": {
+    "source": "OKX spot tickers",
+    "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
+    "value": 57.53,
+    "diff_pct": 0.0174,
+    "ok": true,
+    "limit_pct": 0.5
+   }
+  },
+  {
+   "unit": "% (24h)",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
+   },
+   "fetched_at": "2026-12-12T19:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.solusdt",
-   "value": 2.049,
+   "value": 2.549,
    "title_ar": "تغيّر 24 ساعة SOL",
    "checked_against": null
   }
