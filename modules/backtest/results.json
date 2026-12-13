@@ -14,13 +14,13 @@
   "session_open": "\u062f\u062e\u0648\u0644 \u0639\u0646\u062f \u0641\u062a\u062d \u062c\u0644\u0633\u0629 (\u062a\u0648\u0642\u064a\u062a UTC)"
  },
  "exit_grid": "take-profit 0.5/1/1.5/2%, stop 1/2/4%, single or two-tranche (half at half target, stop to entry), 48h time stop",
- "generated_at": "2026-12-06T04:41:59Z",
+ "generated_at": "2026-12-13T05:45:42Z",
  "source": "https://data-api.binance.vision/api/v3/klines",
  "symbols": {
   "XAUTUSDT": {
-   "candles": 6110,
+   "candles": 6279,
    "from": 1774533600000,
-   "to": 1796526000000,
+   "to": 1797134400000,
    "strategies": {
     "support_bounce": {
      "tested_in_sample": 48,
@@ -32,44 +32,44 @@
       "sl": 0.01,
       "tranche": false,
       "in_sample": {
-       "trades": 101,
-       "win_rate": 0.4455,
+       "trades": 103,
+       "win_rate": 0.4369,
        "win_rate_ci95": [
-        0.3524,
-        0.5427
+        0.3451,
+        0.5332
        ],
-       "avg_net_per_trade_pct": -0.1841,
-       "total_net_pct": -17.47,
+       "avg_net_per_trade_pct": -0.2069,
+       "total_net_pct": -19.7,
        "max_drawdown_pct": 23.83
       }
      },
      "out_of_sample": {
-      "trades": 73,
-      "win_rate": 0.3151,
+      "trades": 76,
+      "win_rate": 0.3289,
       "win_rate_ci95": [
-       0.22,
-       0.4286
+       0.2338,
+       0.4406
       ],
-      "avg_net_per_trade_pct": -0.4116,
-      "total_net_pct": -26.32,
-      "max_drawdown_pct": 29.03,
+      "avg_net_per_trade_pct": -0.3746,
+      "total_net_pct": -25.16,
+      "max_drawdown_pct": 26.68,
       "exits": {
-       "target": 20,
-       "stop": 39,
+       "target": 22,
+       "stop": 40,
        "time": 13,
        "open_end": 1
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 113,
-      "win_rate": 0.3009,
+      "trades": 119,
+      "win_rate": 0.3109,
       "win_rate_ci95": [
-       0.224,
-       0.3909
+       0.2348,
+       0.3989
       ],
-      "avg_net_per_trade_pct": -0.5152,
-      "total_net_pct": -44.56,
-      "max_drawdown_pct": 44.85
+      "avg_net_per_trade_pct": -0.4938,
+      "total_net_pct": -44.88,
+      "max_drawdown_pct": 45.21
      }
     },
     "strict_support": {
@@ -82,44 +82,44 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 59,
-       "win_rate": 0.7288,
+       "trades": 61,
+       "win_rate": 0.7377,
        "win_rate_ci95": [
-        0.604,
-        0.8256
+        0.6156,
+        0.8316
        ],
-       "avg_net_per_trade_pct": -0.2965,
-       "total_net_pct": -16.32,
+       "avg_net_per_trade_pct": -0.2803,
+       "total_net_pct": -15.98,
        "max_drawdown_pct": 18.0
       }
      },
      "out_of_sample": {
-      "trades": 37,
-      "win_rate": 0.6486,
+      "trades": 42,
+      "win_rate": 0.6667,
       "win_rate_ci95": [
-       0.4876,
-       0.7817
+       0.5155,
+       0.7899
       ],
-      "avg_net_per_trade_pct": -0.568,
-      "total_net_pct": -19.24,
+      "avg_net_per_trade_pct": -0.5161,
+      "total_net_pct": -19.78,
       "max_drawdown_pct": 20.04,
       "exits": {
-       "target": 24,
+       "target": 28,
        "stop": 1,
-       "time": 12,
+       "time": 13,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 103,
-      "win_rate": 0.6699,
+      "trades": 111,
+      "win_rate": 0.6937,
       "win_rate_ci95": [
-       0.5744,
-       0.7532
+       0.6027,
+       0.7718
       ],
-      "avg_net_per_trade_pct": -0.4774,
-      "total_net_pct": -39.35,
-      "max_drawdown_pct": 40.12
+      "avg_net_per_trade_pct": -0.4436,
+      "total_net_pct": -39.43,
+      "max_drawdown_pct": 39.43
      }
     },
     "rsi_oversold": {
@@ -132,27 +132,27 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 21,
-       "win_rate": 0.5714,
+       "trades": 22,
+       "win_rate": 0.5455,
        "win_rate_ci95": [
-        0.3655,
-        0.7553
+        0.3466,
+        0.7308
        ],
-       "avg_net_per_trade_pct": 0.0951,
-       "total_net_pct": 1.72,
+       "avg_net_per_trade_pct": 0.0724,
+       "total_net_pct": 1.31,
        "max_drawdown_pct": 7.53
       }
      },
      "out_of_sample": {
       "trades": 17,
-      "win_rate": 0.4118,
+      "win_rate": 0.4706,
       "win_rate_ci95": [
-       0.2161,
-       0.6399
+       0.2616,
+       0.6904
       ],
-      "avg_net_per_trade_pct": -0.7531,
-      "total_net_pct": -12.34,
-      "max_drawdown_pct": 13.81,
+      "avg_net_per_trade_pct": -0.6677,
+      "total_net_pct": -11.06,
+      "max_drawdown_pct": 13.29,
       "exits": {
        "target": 4,
        "stop": 2,
@@ -161,63 +161,63 @@
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 56,
-      "win_rate": 0.2857,
+      "trades": 57,
+      "win_rate": 0.2982,
       "win_rate_ci95": [
-       0.1842,
-       0.4148
+       0.1953,
+       0.4266
       ],
-      "avg_net_per_trade_pct": -0.6311,
-      "total_net_pct": -30.34,
-      "max_drawdown_pct": 32.75
+      "avg_net_per_trade_pct": -0.5576,
+      "total_net_pct": -27.79,
+      "max_drawdown_pct": 28.82
      }
     },
     "bollinger_reclaim": {
      "tested_in_sample": 24,
      "chosen": {
       "params": {},
-      "tp": 0.02,
+      "tp": 0.015,
       "sl": 0.02,
       "tranche": true,
       "in_sample": {
-       "trades": 50,
-       "win_rate": 0.6,
+       "trades": 55,
+       "win_rate": 0.6545,
        "win_rate_ci95": [
-        0.4618,
-        0.7239
+        0.5225,
+        0.7664
        ],
-       "avg_net_per_trade_pct": -0.1389,
-       "total_net_pct": -7.02,
-       "max_drawdown_pct": 14.12
+       "avg_net_per_trade_pct": -0.1594,
+       "total_net_pct": -8.64,
+       "max_drawdown_pct": 13.37
       }
      },
      "out_of_sample": {
-      "trades": 41,
-      "win_rate": 0.4146,
+      "trades": 43,
+      "win_rate": 0.5349,
       "win_rate_ci95": [
-       0.2776,
-       0.5663
+       0.3892,
+       0.6749
       ],
-      "avg_net_per_trade_pct": -0.5572,
-      "total_net_pct": -20.75,
-      "max_drawdown_pct": 22.55,
+      "avg_net_per_trade_pct": -0.4985,
+      "total_net_pct": -19.57,
+      "max_drawdown_pct": 21.77,
       "exits": {
-       "target": 7,
-       "stop": 16,
-       "time": 18,
+       "target": 10,
+       "stop": 22,
+       "time": 11,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 74,
-      "win_rate": 0.3919,
+      "trades": 95,
+      "win_rate": 0.5368,
       "win_rate_ci95": [
-       0.2886,
-       0.5058
+       0.4371,
+       0.6337
       ],
-      "avg_net_per_trade_pct": -0.6196,
-      "total_net_pct": -37.28,
-      "max_drawdown_pct": 38.71
+      "avg_net_per_trade_pct": -0.5246,
+      "total_net_pct": -39.75,
+      "max_drawdown_pct": 40.0
      }
     },
     "taker_flow": {
@@ -225,50 +225,50 @@
      "chosen": {
       "params": {
        "n": 6,
-       "thr": 0.55
+       "thr": 0.52
       },
       "tp": 0.02,
-      "sl": 0.04,
+      "sl": 0.02,
       "tranche": false,
       "in_sample": {
-       "trades": 55,
-       "win_rate": 0.4,
+       "trades": 74,
+       "win_rate": 0.4324,
        "win_rate_ci95": [
-        0.2812,
-        0.5319
+        0.3257,
+        0.5459
        ],
-       "avg_net_per_trade_pct": -0.1929,
-       "total_net_pct": -10.55,
-       "max_drawdown_pct": 19.98
+       "avg_net_per_trade_pct": -0.2327,
+       "total_net_pct": -16.5,
+       "max_drawdown_pct": 24.29
       }
      },
      "out_of_sample": {
-      "trades": 39,
-      "win_rate": 0.2308,
+      "trades": 46,
+      "win_rate": 0.3913,
       "win_rate_ci95": [
-       0.1265,
-       0.3834
+       0.2639,
+       0.5354
       ],
-      "avg_net_per_trade_pct": -0.6576,
-      "total_net_pct": -22.97,
-      "max_drawdown_pct": 25.41,
+      "avg_net_per_trade_pct": -0.6219,
+      "total_net_pct": -25.33,
+      "max_drawdown_pct": 26.42,
       "exits": {
-       "target": 5,
-       "stop": 0,
-       "time": 33,
-       "open_end": 1
+       "target": 8,
+       "stop": 16,
+       "time": 22,
+       "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 56,
-      "win_rate": 0.2857,
+      "trades": 72,
+      "win_rate": 0.3611,
       "win_rate_ci95": [
-       0.1842,
-       0.4148
+       0.2598,
+       0.4765
       ],
-      "avg_net_per_trade_pct": -0.6311,
-      "total_net_pct": -30.34,
-      "max_drawdown_pct": 32.75
+      "avg_net_per_trade_pct": -0.5482,
+      "total_net_pct": -33.24,
+      "max_drawdown_pct": 34.85
      }
     },
     "poc_recover": {
@@ -281,14 +281,14 @@
       "sl": 0.04,
       "tranche": true,
       "in_sample": {
-       "trades": 22,
-       "win_rate": 0.6364,
+       "trades": 23,
+       "win_rate": 0.6087,
        "win_rate_ci95": [
-        0.4295,
-        0.8027
+        0.4079,
+        0.7784
        ],
-       "avg_net_per_trade_pct": 0.043,
-       "total_net_pct": 0.81,
+       "avg_net_per_trade_pct": 0.028,
+       "total_net_pct": 0.51,
        "max_drawdown_pct": 4.47
       }
      },
@@ -299,9 +299,9 @@
        0.4074,
        0.766
       ],
-      "avg_net_per_trade_pct": -0.2671,
-      "total_net_pct": -6.75,
-      "max_drawdown_pct": 9.86,
+      "avg_net_per_trade_pct": -0.3514,
+      "total_net_pct": -8.73,
+      "max_drawdown_pct": 11.27,
       "exits": {
        "target": 7,
        "stop": 8,
@@ -310,15 +310,15 @@
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 61,
-      "win_rate": 0.4098,
+      "trades": 64,
+      "win_rate": 0.4531,
       "win_rate_ci95": [
-       0.2954,
-       0.535
+       0.3373,
+       0.5743
       ],
-      "avg_net_per_trade_pct": -0.6482,
-      "total_net_pct": -33.25,
-      "max_drawdown_pct": 34.5
+      "avg_net_per_trade_pct": -0.5933,
+      "total_net_pct": -32.22,
+      "max_drawdown_pct": 32.79
      }
     },
     "session_open": {
@@ -331,52 +331,52 @@
       "sl": 0.04,
       "tranche": true,
       "in_sample": {
-       "trades": 72,
-       "win_rate": 0.625,
+       "trades": 74,
+       "win_rate": 0.6081,
        "win_rate_ci95": [
-        0.5095,
-        0.7278
+        0.4942,
+        0.7114
        ],
-       "avg_net_per_trade_pct": -0.1662,
-       "total_net_pct": -11.6,
+       "avg_net_per_trade_pct": -0.1731,
+       "total_net_pct": -12.34,
        "max_drawdown_pct": 19.84
       }
      },
      "out_of_sample": {
-      "trades": 49,
-      "win_rate": 0.551,
+      "trades": 52,
+      "win_rate": 0.5962,
       "win_rate_ci95": [
-       0.4131,
-       0.6815
+       0.4607,
+       0.7184
       ],
-      "avg_net_per_trade_pct": -0.6281,
-      "total_net_pct": -27.02,
-      "max_drawdown_pct": 28.08,
+      "avg_net_per_trade_pct": -0.5563,
+      "total_net_pct": -25.65,
+      "max_drawdown_pct": 27.43,
       "exits": {
        "target": 14,
-       "stop": 14,
-       "time": 20,
+       "stop": 18,
+       "time": 19,
        "open_end": 1
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 68,
-      "win_rate": 0.5,
+      "trades": 70,
+      "win_rate": 0.5429,
       "win_rate_ci95": [
-       0.3844,
-       0.6156
+       0.427,
+       0.6543
       ],
-      "avg_net_per_trade_pct": -0.6201,
-      "total_net_pct": -34.93,
-      "max_drawdown_pct": 35.79
+      "avg_net_per_trade_pct": -0.5898,
+      "total_net_pct": -34.4,
+      "max_drawdown_pct": 34.79
      }
     }
    }
   },
   "ETHUSDT": {
    "candles": 17519,
-   "from": 1733461200000,
-   "to": 1796526000000,
+   "from": 1734069600000,
+   "to": 1797134400000,
    "strategies": {
     "support_bounce": {
      "tested_in_sample": 48,
@@ -388,44 +388,44 @@
       "sl": 0.01,
       "tranche": false,
       "in_sample": {
-       "trades": 299,
-       "win_rate": 0.3679,
+       "trades": 300,
+       "win_rate": 0.3667,
        "win_rate_ci95": [
-        0.3152,
-        0.4239
+        0.3141,
+        0.4226
        ],
-       "avg_net_per_trade_pct": -0.1988,
-       "total_net_pct": -46.5,
-       "max_drawdown_pct": 47.39
+       "avg_net_per_trade_pct": -0.2035,
+       "total_net_pct": -47.37,
+       "max_drawdown_pct": 47.88
       }
      },
      "out_of_sample": {
-      "trades": 213,
-      "win_rate": 0.3146,
+      "trades": 212,
+      "win_rate": 0.316,
       "win_rate_ci95": [
-       0.2559,
-       0.3797
+       0.2572,
+       0.3814
       ],
-      "avg_net_per_trade_pct": -0.3726,
-      "total_net_pct": -55.73,
-      "max_drawdown_pct": 55.73,
+      "avg_net_per_trade_pct": -0.3682,
+      "total_net_pct": -55.15,
+      "max_drawdown_pct": 56.63,
       "exits": {
        "target": 62,
-       "stop": 144,
+       "stop": 143,
        "time": 7,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 765,
-      "win_rate": 0.3085,
+      "trades": 772,
+      "win_rate": 0.3135,
       "win_rate_ci95": [
-       0.2768,
-       0.3421
+       0.2817,
+       0.3471
       ],
-      "avg_net_per_trade_pct": -0.3674,
-      "total_net_pct": -94.44,
-      "max_drawdown_pct": 94.77
+      "avg_net_per_trade_pct": -0.3542,
+      "total_net_pct": -94.0,
+      "max_drawdown_pct": 94.48
      }
     },
     "strict_support": {
@@ -438,14 +438,14 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 86,
-       "win_rate": 0.7558,
+       "trades": 84,
+       "win_rate": 0.75,
        "win_rate_ci95": [
-        0.6554,
-        0.8344
+        0.6479,
+        0.8303
        ],
-       "avg_net_per_trade_pct": 0.0456,
-       "total_net_pct": 1.99,
+       "avg_net_per_trade_pct": 0.0181,
+       "total_net_pct": -0.41,
        "max_drawdown_pct": 12.64
       }
      },
@@ -467,15 +467,15 @@
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 365,
-      "win_rate": 0.6301,
+      "trades": 374,
+      "win_rate": 0.639,
       "win_rate_ci95": [
-       0.5795,
-       0.6781
+       0.5892,
+       0.6861
       ],
-      "avg_net_per_trade_pct": -0.4771,
-      "total_net_pct": -84.25,
-      "max_drawdown_pct": 84.98
+      "avg_net_per_trade_pct": -0.4389,
+      "total_net_pct": -82.6,
+      "max_drawdown_pct": 84.36
      }
     },
     "rsi_oversold": {
@@ -488,44 +488,44 @@
       "sl": 0.01,
       "tranche": true,
       "in_sample": {
-       "trades": 65,
-       "win_rate": 0.4,
+       "trades": 66,
+       "win_rate": 0.4091,
        "win_rate_ci95": [
-        0.2897,
-        0.5214
+        0.2987,
+        0.5295
        ],
-       "avg_net_per_trade_pct": -0.2786,
-       "total_net_pct": -16.74,
+       "avg_net_per_trade_pct": -0.2675,
+       "total_net_pct": -16.37,
        "max_drawdown_pct": 17.07
       }
      },
      "out_of_sample": {
-      "trades": 60,
-      "win_rate": 0.3833,
+      "trades": 59,
+      "win_rate": 0.3729,
       "win_rate_ci95": [
-       0.2709,
-       0.5098
+       0.2608,
+       0.5005
       ],
-      "avg_net_per_trade_pct": -0.3202,
-      "total_net_pct": -17.65,
+      "avg_net_per_trade_pct": -0.3333,
+      "total_net_pct": -18.02,
       "max_drawdown_pct": 18.02,
       "exits": {
-       "target": 23,
+       "target": 22,
        "stop": 37,
        "time": 0,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 1415,
-      "win_rate": 0.3406,
+      "trades": 1427,
+      "win_rate": 0.3427,
       "win_rate_ci95": [
-       0.3164,
-       0.3657
+       0.3185,
+       0.3677
       ],
-      "avg_net_per_trade_pct": -0.3375,
-      "total_net_pct": -99.2,
-      "max_drawdown_pct": 99.21
+      "avg_net_per_trade_pct": -0.334,
+      "total_net_pct": -99.19,
+      "max_drawdown_pct": 99.2
      }
     },
     "bollinger_reclaim": {
@@ -533,47 +533,47 @@
      "chosen": {
       "params": {},
       "tp": 0.01,
-      "sl": 0.01,
+      "sl": 0.02,
       "tranche": false,
       "in_sample": {
-       "trades": 313,
-       "win_rate": 0.508,
+       "trades": 286,
+       "win_rate": 0.6748,
        "win_rate_ci95": [
-        0.4528,
-        0.5629
+        0.6185,
+        0.7265
        ],
-       "avg_net_per_trade_pct": -0.284,
-       "total_net_pct": -59.59,
-       "max_drawdown_pct": 60.46
+       "avg_net_per_trade_pct": -0.2755,
+       "total_net_pct": -55.85,
+       "max_drawdown_pct": 56.87
       }
      },
      "out_of_sample": {
-      "trades": 184,
-      "win_rate": 0.4783,
+      "trades": 165,
+      "win_rate": 0.6242,
       "win_rate_ci95": [
-       0.4073,
-       0.5501
+       0.5483,
+       0.6945
       ],
-      "avg_net_per_trade_pct": -0.3466,
-      "total_net_pct": -47.69,
-      "max_drawdown_pct": 49.13,
+      "avg_net_per_trade_pct": -0.4307,
+      "total_net_pct": -51.8,
+      "max_drawdown_pct": 54.63,
       "exits": {
-       "target": 87,
-       "stop": 96,
+       "target": 102,
+       "stop": 62,
        "time": 1,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 1155,
-      "win_rate": 0.4597,
+      "trades": 764,
+      "win_rate": 0.6414,
       "win_rate_ci95": [
-       0.4312,
-       0.4886
+       0.6067,
+       0.6746
       ],
-      "avg_net_per_trade_pct": -0.3791,
-      "total_net_pct": -98.83,
-      "max_drawdown_pct": 98.85
+      "avg_net_per_trade_pct": -0.3542,
+      "total_net_pct": -93.85,
+      "max_drawdown_pct": 94.09
      }
     },
     "taker_flow": {
@@ -588,43 +588,43 @@
       "tranche": false,
       "in_sample": {
        "trades": 157,
-       "win_rate": 0.586,
+       "win_rate": 0.5796,
        "win_rate_ci95": [
-        0.5078,
-        0.6601
+        0.5014,
+        0.654
        ],
-       "avg_net_per_trade_pct": 0.0492,
-       "total_net_pct": 4.82,
-       "max_drawdown_pct": 23.39
+       "avg_net_per_trade_pct": 0.0237,
+       "total_net_pct": 0.7,
+       "max_drawdown_pct": 26.87
       }
      },
      "out_of_sample": {
-      "trades": 117,
-      "win_rate": 0.4872,
+      "trades": 115,
+      "win_rate": 0.4957,
       "win_rate_ci95": [
-       0.3985,
-       0.5767
+       0.4059,
+       0.5857
       ],
-      "avg_net_per_trade_pct": -0.3174,
-      "total_net_pct": -32.53,
-      "max_drawdown_pct": 35.85,
+      "avg_net_per_trade_pct": -0.2829,
+      "total_net_pct": -29.31,
+      "max_drawdown_pct": 35.03,
       "exits": {
        "target": 51,
-       "stop": 54,
+       "stop": 52,
        "time": 12,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 476,
-      "win_rate": 0.458,
+      "trades": 485,
+      "win_rate": 0.466,
       "win_rate_ci95": [
-       0.4137,
-       0.5029
+       0.422,
+       0.5105
       ],
-      "avg_net_per_trade_pct": -0.4209,
-      "total_net_pct": -87.74,
-      "max_drawdown_pct": 88.65
+      "avg_net_per_trade_pct": -0.3947,
+      "total_net_pct": -86.61,
+      "max_drawdown_pct": 88.12
      }
     },
     "poc_recover": {
@@ -637,44 +637,44 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 167,
-       "win_rate": 0.6886,
+       "trades": 166,
+       "win_rate": 0.6867,
        "win_rate_ci95": [
-        0.6148,
-        0.7539
+        0.6126,
+        0.7524
        ],
-       "avg_net_per_trade_pct": -0.0708,
-       "total_net_pct": -16.21,
+       "avg_net_per_trade_pct": -0.0826,
+       "total_net_pct": -17.76,
        "max_drawdown_pct": 37.85
       }
      },
      "out_of_sample": {
-      "trades": 98,
-      "win_rate": 0.6224,
+      "trades": 96,
+      "win_rate": 0.6354,
       "win_rate_ci95": [
-       0.5236,
-       0.7121
+       0.5357,
+       0.7248
       ],
-      "avg_net_per_trade_pct": -0.1401,
-      "total_net_pct": -15.41,
+      "avg_net_per_trade_pct": -0.0909,
+      "total_net_pct": -10.98,
       "max_drawdown_pct": 26.9,
       "exits": {
        "target": 55,
-       "stop": 21,
-       "time": 22,
+       "stop": 20,
+       "time": 21,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 305,
-      "win_rate": 0.577,
+      "trades": 311,
+      "win_rate": 0.5852,
       "win_rate_ci95": [
-       0.521,
-       0.6312
+       0.5297,
+       0.6386
       ],
-      "avg_net_per_trade_pct": -0.4812,
-      "total_net_pct": -79.42,
-      "max_drawdown_pct": 80.76
+      "avg_net_per_trade_pct": -0.4425,
+      "total_net_pct": -77.46,
+      "max_drawdown_pct": 80.18
      }
     },
     "session_open": {
@@ -687,52 +687,52 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 318,
-       "win_rate": 0.6447,
+       "trades": 317,
+       "win_rate": 0.6435,
        "win_rate_ci95": [
-        0.5906,
-        0.6952
+        0.5894,
+        0.6943
        ],
-       "avg_net_per_trade_pct": -0.2219,
-       "total_net_pct": -56.06,
+       "avg_net_per_trade_pct": -0.2256,
+       "total_net_pct": -56.47,
        "max_drawdown_pct": 59.6
       }
      },
      "out_of_sample": {
-      "trades": 167,
-      "win_rate": 0.5569,
+      "trades": 168,
+      "win_rate": 0.5595,
       "win_rate_ci95": [
-       0.4811,
-       0.6301
+       0.484,
+       0.6324
       ],
-      "avg_net_per_trade_pct": -0.5652,
-      "total_net_pct": -63.31,
-      "max_drawdown_pct": 63.92,
+      "avg_net_per_trade_pct": -0.5754,
+      "total_net_pct": -64.17,
+      "max_drawdown_pct": 65.62,
       "exits": {
        "target": 80,
-       "stop": 46,
-       "time": 41,
-       "open_end": 0
+       "stop": 47,
+       "time": 40,
+       "open_end": 1
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 305,
-      "win_rate": 0.577,
+      "trades": 311,
+      "win_rate": 0.5852,
       "win_rate_ci95": [
-       0.521,
-       0.6312
+       0.5297,
+       0.6386
       ],
-      "avg_net_per_trade_pct": -0.4812,
-      "total_net_pct": -79.42,
-      "max_drawdown_pct": 80.76
+      "avg_net_per_trade_pct": -0.4425,
+      "total_net_pct": -77.46,
+      "max_drawdown_pct": 80.18
      }
     }
    }
   },
   "SOLUSDT": {
    "candles": 17519,
-   "from": 1733461200000,
-   "to": 1796526000000,
+   "from": 1734069600000,
+   "to": 1797134400000,
    "strategies": {
     "support_bounce": {
      "tested_in_sample": 48,
@@ -740,48 +740,48 @@
       "params": {
        "mt": 2
       },
-      "tp": 0.02,
+      "tp": 0.015,
       "sl": 0.01,
       "tranche": false,
       "in_sample": {
-       "trades": 257,
-       "win_rate": 0.3268,
+       "trades": 288,
+       "win_rate": 0.3889,
        "win_rate_ci95": [
-        0.2724,
-        0.3864
+        0.3344,
+        0.4463
        ],
-       "avg_net_per_trade_pct": -0.3195,
-       "total_net_pct": -57.16,
-       "max_drawdown_pct": 57.32
+       "avg_net_per_trade_pct": -0.3278,
+       "total_net_pct": -61.98,
+       "max_drawdown_pct": 62.43
       }
      },
      "out_of_sample": {
-      "trades": 232,
-      "win_rate": 0.3233,
+      "trades": 234,
+      "win_rate": 0.3974,
       "win_rate_ci95": [
-       0.2664,
-       0.3859
+       0.3369,
+       0.4613
       ],
-      "avg_net_per_trade_pct": -0.3376,
-      "total_net_pct": -55.38,
-      "max_drawdown_pct": 61.6,
+      "avg_net_per_trade_pct": -0.3064,
+      "total_net_pct": -52.08,
+      "max_drawdown_pct": 56.96,
       "exits": {
-       "target": 73,
-       "stop": 156,
-       "time": 3,
+       "target": 93,
+       "stop": 141,
+       "time": 0,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 919,
-      "win_rate": 0.3145,
+      "trades": 1093,
+      "win_rate": 0.3724,
       "win_rate_ci95": [
-       0.2853,
-       0.3452
+       0.3442,
+       0.4014
       ],
-      "avg_net_per_trade_pct": -0.3596,
-      "total_net_pct": -96.66,
-      "max_drawdown_pct": 96.87
+      "avg_net_per_trade_pct": -0.3654,
+      "total_net_pct": -98.31,
+      "max_drawdown_pct": 98.41
      }
     },
     "strict_support": {
@@ -794,44 +794,44 @@
       "sl": 0.01,
       "tranche": true,
       "in_sample": {
-       "trades": 99,
-       "win_rate": 0.4747,
+       "trades": 101,
+       "win_rate": 0.4653,
        "win_rate_ci95": [
-        0.3792,
-        0.5722
+        0.3711,
+        0.5621
        ],
-       "avg_net_per_trade_pct": -0.3371,
-       "total_net_pct": -28.82,
-       "max_drawdown_pct": 28.96
+       "avg_net_per_trade_pct": -0.3562,
+       "total_net_pct": -30.66,
+       "max_drawdown_pct": 30.66
       }
      },
      "out_of_sample": {
-      "trades": 100,
-      "win_rate": 0.47,
+      "trades": 98,
+      "win_rate": 0.4796,
       "win_rate_ci95": [
-       0.3751,
-       0.5671
+       0.3833,
+       0.5774
       ],
-      "avg_net_per_trade_pct": -0.375,
-      "total_net_pct": -31.69,
+      "avg_net_per_trade_pct": -0.3561,
+      "total_net_pct": -29.88,
       "max_drawdown_pct": 35.86,
       "exits": {
        "target": 22,
-       "stop": 78,
+       "stop": 76,
        "time": 0,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 1116,
-      "win_rate": 0.4633,
+      "trades": 1120,
+      "win_rate": 0.4688,
       "win_rate_ci95": [
-       0.4342,
-       0.4926
+       0.4397,
+       0.498
       ],
-      "avg_net_per_trade_pct": -0.3724,
-      "total_net_pct": -98.54,
-      "max_drawdown_pct": 98.56
+      "avg_net_per_trade_pct": -0.3608,
+      "total_net_pct": -98.36,
+      "max_drawdown_pct": 98.42
      }
     },
     "rsi_oversold": {
@@ -844,92 +844,92 @@
       "sl": 0.04,
       "tranche": true,
       "in_sample": {
-       "trades": 66,
-       "win_rate": 0.7727,
+       "trades": 67,
+       "win_rate": 0.7761,
        "win_rate_ci95": [
-        0.6583,
-        0.8571
+        0.6629,
+        0.8594
        ],
-       "avg_net_per_trade_pct": -0.22,
-       "total_net_pct": -13.78,
+       "avg_net_per_trade_pct": -0.2156,
+       "total_net_pct": -13.72,
        "max_drawdown_pct": 14.19
       }
      },
      "out_of_sample": {
-      "trades": 48,
-      "win_rate": 0.7292,
+      "trades": 47,
+      "win_rate": 0.7234,
       "win_rate_ci95": [
-       0.59,
-       0.8343
+       0.5824,
+       0.8306
       ],
-      "avg_net_per_trade_pct": -0.1339,
-      "total_net_pct": -6.33,
+      "avg_net_per_trade_pct": -0.1384,
+      "total_net_pct": -6.4,
       "max_drawdown_pct": 6.61,
       "exits": {
-       "target": 35,
+       "target": 34,
        "stop": 13,
        "time": 0,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 1290,
-      "win_rate": 0.5775,
+      "trades": 1287,
+      "win_rate": 0.5719,
       "win_rate_ci95": [
-       0.5504,
-       0.6042
+       0.5447,
+       0.5987
       ],
-      "avg_net_per_trade_pct": -0.3425,
-      "total_net_pct": -98.89,
-      "max_drawdown_pct": 98.9
+      "avg_net_per_trade_pct": -0.3461,
+      "total_net_pct": -98.93,
+      "max_drawdown_pct": 98.93
      }
     },
     "bollinger_reclaim": {
      "tested_in_sample": 24,
      "chosen": {
       "params": {},
-      "tp": 0.01,
-      "sl": 0.02,
-      "tranche": false,
+      "tp": 0.02,
+      "sl": 0.01,
+      "tranche": true,
       "in_sample": {
-       "trades": 300,
-       "win_rate": 0.68,
+       "trades": 328,
+       "win_rate": 0.5152,
        "win_rate_ci95": [
-        0.6252,
-        0.7302
+        0.4613,
+        0.5688
        ],
-       "avg_net_per_trade_pct": -0.26,
-       "total_net_pct": -55.55,
-       "max_drawdown_pct": 56.37
+       "avg_net_per_trade_pct": -0.2622,
+       "total_net_pct": -58.51,
+       "max_drawdown_pct": 59.91
       }
      },
      "out_of_sample": {
-      "trades": 180,
-      "win_rate": 0.65,
+      "trades": 196,
+      "win_rate": 0.4796,
       "win_rate_ci95": [
-       0.5778,
-       0.7159
+       0.4107,
+       0.5493
       ],
-      "avg_net_per_trade_pct": -0.3373,
-      "total_net_pct": -46.57,
-      "max_drawdown_pct": 49.11,
+      "avg_net_per_trade_pct": -0.3206,
+      "total_net_pct": -47.28,
+      "max_drawdown_pct": 49.21,
       "exits": {
-       "target": 117,
-       "stop": 62,
+       "target": 47,
+       "stop": 147,
        "time": 1,
-       "open_end": 0
+       "open_end": 1
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 916,
-      "win_rate": 0.6277,
+      "trades": 1120,
+      "win_rate": 0.4688,
       "win_rate_ci95": [
-       0.596,
-       0.6584
+       0.4397,
+       0.498
       ],
-      "avg_net_per_trade_pct": -0.4076,
-      "total_net_pct": -97.85,
-      "max_drawdown_pct": 97.91
+      "avg_net_per_trade_pct": -0.3608,
+      "total_net_pct": -98.36,
+      "max_drawdown_pct": 98.42
      }
     },
     "taker_flow": {
@@ -943,44 +943,44 @@
       "sl": 0.02,
       "tranche": false,
       "in_sample": {
-       "trades": 136,
-       "win_rate": 0.5882,
+       "trades": 135,
+       "win_rate": 0.5852,
        "win_rate_ci95": [
-        0.5042,
-        0.6674
+        0.5008,
+        0.6648
        ],
-       "avg_net_per_trade_pct": 0.0529,
-       "total_net_pct": 4.66,
+       "avg_net_per_trade_pct": 0.0407,
+       "total_net_pct": 2.91,
        "max_drawdown_pct": 16.23
       }
      },
      "out_of_sample": {
-      "trades": 111,
-      "win_rate": 0.4865,
+      "trades": 112,
+      "win_rate": 0.4911,
       "win_rate_ci95": [
-       0.3955,
-       0.5784
+       0.4003,
+       0.5824
       ],
-      "avg_net_per_trade_pct": -0.3294,
-      "total_net_pct": -32.12,
+      "avg_net_per_trade_pct": -0.3113,
+      "total_net_pct": -30.97,
       "max_drawdown_pct": 36.55,
       "exits": {
-       "target": 52,
+       "target": 53,
        "stop": 53,
        "time": 6,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 582,
-      "win_rate": 0.4536,
+      "trades": 584,
+      "win_rate": 0.4572,
       "win_rate_ci95": [
-       0.4136,
-       0.4942
+       0.4172,
+       0.4977
       ],
-      "avg_net_per_trade_pct": -0.4636,
-      "total_net_pct": -94.03,
-      "max_drawdown_pct": 94.18
+      "avg_net_per_trade_pct": -0.4495,
+      "total_net_pct": -93.57,
+      "max_drawdown_pct": 94.28
      }
     },
     "poc_recover": {
@@ -999,38 +999,38 @@
         0.5989,
         0.7282
        ],
-       "avg_net_per_trade_pct": -0.2225,
-       "total_net_pct": -37.5,
+       "avg_net_per_trade_pct": -0.2275,
+       "total_net_pct": -38.12,
        "max_drawdown_pct": 41.18
       }
      },
      "out_of_sample": {
-      "trades": 105,
-      "win_rate": 0.6571,
+      "trades": 104,
+      "win_rate": 0.6635,
       "win_rate_ci95": [
-       0.5622,
-       0.7409
+       0.5683,
+       0.747
       ],
-      "avg_net_per_trade_pct": -0.2719,
-      "total_net_pct": -25.71,
-      "max_drawdown_pct": 27.03,
+      "avg_net_per_trade_pct": -0.2428,
+      "total_net_pct": -23.2,
+      "max_drawdown_pct": 26.64,
       "exits": {
-       "target": 36,
-       "stop": 67,
+       "target": 37,
+       "stop": 65,
        "time": 2,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 755,
-      "win_rate": 0.6225,
+      "trades": 757,
+      "win_rate": 0.6222,
       "win_rate_ci95": [
-       0.5874,
-       0.6564
+       0.5871,
+       0.656
       ],
-      "avg_net_per_trade_pct": -0.3946,
-      "total_net_pct": -95.36,
-      "max_drawdown_pct": 95.56
+      "avg_net_per_trade_pct": -0.3893,
+      "total_net_pct": -95.21,
+      "max_drawdown_pct": 95.49
      }
     },
     "session_open": {
@@ -1049,46 +1049,46 @@
         0.762,
         0.8403
        ],
-       "avg_net_per_trade_pct": -0.239,
-       "total_net_pct": -63.79,
-       "max_drawdown_pct": 67.02
+       "avg_net_per_trade_pct": -0.2323,
+       "total_net_pct": -62.79,
+       "max_drawdown_pct": 67.86
       }
      },
      "out_of_sample": {
-      "trades": 230,
-      "win_rate": 0.7391,
+      "trades": 231,
+      "win_rate": 0.7403,
       "win_rate_ci95": [
-       0.6788,
-       0.7916
+       0.6801,
+       0.7925
       ],
-      "avg_net_per_trade_pct": -0.4519,
-      "total_net_pct": -66.39,
-      "max_drawdown_pct": 67.92,
+      "avg_net_per_trade_pct": -0.4469,
+      "total_net_pct": -66.15,
+      "max_drawdown_pct": 67.54,
       "exits": {
-       "target": 170,
+       "target": 171,
        "stop": 47,
        "time": 13,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 553,
-      "win_rate": 0.7505,
+      "trades": 559,
+      "win_rate": 0.7513,
       "win_rate_ci95": [
-       0.7127,
-       0.7847
+       0.7139,
+       0.7854
       ],
-      "avg_net_per_trade_pct": -0.4334,
-      "total_net_pct": -91.95,
-      "max_drawdown_pct": 92.32
+      "avg_net_per_trade_pct": -0.4235,
+      "total_net_pct": -91.72,
+      "max_drawdown_pct": 92.34
      }
     }
    }
   },
   "BNBUSDT": {
    "candles": 17519,
-   "from": 1733461200000,
-   "to": 1796526000000,
+   "from": 1734069600000,
+   "to": 1797134400000,
    "strategies": {
     "support_bounce": {
      "tested_in_sample": 48,
@@ -1100,44 +1100,44 @@
       "sl": 0.04,
       "tranche": true,
       "in_sample": {
-       "trades": 179,
-       "win_rate": 0.743,
+       "trades": 180,
+       "win_rate": 0.7333,
        "win_rate_ci95": [
-        0.6744,
-        0.8015
+        0.6643,
+        0.7926
        ],
-       "avg_net_per_trade_pct": -0.1853,
-       "total_net_pct": -30.3,
-       "max_drawdown_pct": 36.35
+       "avg_net_per_trade_pct": -0.22,
+       "total_net_pct": -34.71,
+       "max_drawdown_pct": 38.98
       }
      },
      "out_of_sample": {
-      "trades": 126,
-      "win_rate": 0.6349,
+      "trades": 121,
+      "win_rate": 0.6446,
       "win_rate_ci95": [
-       0.548,
-       0.7138
+       0.5561,
+       0.7243
       ],
-      "avg_net_per_trade_pct": -0.3415,
-      "total_net_pct": -36.43,
-      "max_drawdown_pct": 36.69,
+      "avg_net_per_trade_pct": -0.2689,
+      "total_net_pct": -29.19,
+      "max_drawdown_pct": 32.92,
       "exits": {
-       "target": 49,
-       "stop": 41,
+       "target": 47,
+       "stop": 38,
        "time": 36,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 302,
-      "win_rate": 0.6854,
+      "trades": 306,
+      "win_rate": 0.6895,
       "win_rate_ci95": [
-       0.631,
-       0.7352
+       0.6356,
+       0.7388
       ],
-      "avg_net_per_trade_pct": -0.3912,
-      "total_net_pct": -71.02,
-      "max_drawdown_pct": 72.04
+      "avg_net_per_trade_pct": -0.3728,
+      "total_net_pct": -69.8,
+      "max_drawdown_pct": 70.91
      }
     },
     "strict_support": {
@@ -1150,44 +1150,44 @@
       "sl": 0.04,
       "tranche": true,
       "in_sample": {
-       "trades": 176,
-       "win_rate": 0.5398,
+       "trades": 178,
+       "win_rate": 0.5449,
        "win_rate_ci95": [
-        0.4661,
-        0.6118
+        0.4716,
+        0.6164
        ],
-       "avg_net_per_trade_pct": -0.184,
-       "total_net_pct": -27.99,
-       "max_drawdown_pct": 28.17
+       "avg_net_per_trade_pct": -0.1918,
+       "total_net_pct": -29.26,
+       "max_drawdown_pct": 29.58
       }
      },
      "out_of_sample": {
-      "trades": 131,
-      "win_rate": 0.5267,
+      "trades": 125,
+      "win_rate": 0.52,
       "win_rate_ci95": [
-       0.4417,
-       0.6102
+       0.4331,
+       0.6057
       ],
-      "avg_net_per_trade_pct": -0.3561,
-      "total_net_pct": -37.75,
-      "max_drawdown_pct": 37.85,
+      "avg_net_per_trade_pct": -0.3389,
+      "total_net_pct": -34.97,
+      "max_drawdown_pct": 35.07,
       "exits": {
-       "target": 69,
-       "stop": 53,
+       "target": 65,
+       "stop": 51,
        "time": 9,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 841,
-      "win_rate": 0.5291,
+      "trades": 871,
+      "win_rate": 0.527,
       "win_rate_ci95": [
-       0.4953,
-       0.5627
+       0.4938,
+       0.5599
       ],
-      "avg_net_per_trade_pct": -0.3518,
-      "total_net_pct": -95.07,
-      "max_drawdown_pct": 95.09
+      "avg_net_per_trade_pct": -0.3406,
+      "total_net_pct": -95.11,
+      "max_drawdown_pct": 95.13
      }
     },
     "rsi_oversold": {
@@ -1200,44 +1200,44 @@
       "sl": 0.01,
       "tranche": false,
       "in_sample": {
-       "trades": 207,
-       "win_rate": 0.4541,
+       "trades": 203,
+       "win_rate": 0.468,
        "win_rate_ci95": [
-        0.3877,
-        0.5222
+        0.4006,
+        0.5366
        ],
-       "avg_net_per_trade_pct": -0.1656,
-       "total_net_pct": -30.16,
-       "max_drawdown_pct": 31.72
+       "avg_net_per_trade_pct": -0.131,
+       "total_net_pct": -24.54,
+       "max_drawdown_pct": 25.09
       }
      },
      "out_of_sample": {
-      "trades": 149,
-      "win_rate": 0.3893,
+      "trades": 146,
+      "win_rate": 0.3973,
       "win_rate_ci95": [
-       0.3147,
-       0.4694
+       0.3215,
+       0.4783
       ],
-      "avg_net_per_trade_pct": -0.2796,
-      "total_net_pct": -34.82,
-      "max_drawdown_pct": 35.59,
+      "avg_net_per_trade_pct": -0.2586,
+      "total_net_pct": -32.21,
+      "max_drawdown_pct": 33.81,
       "exits": {
        "target": 58,
-       "stop": 85,
+       "stop": 82,
        "time": 6,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 660,
-      "win_rate": 0.3864,
+      "trades": 667,
+      "win_rate": 0.3913,
       "win_rate_ci95": [
-       0.35,
-       0.4241
+       0.355,
+       0.4289
       ],
-      "avg_net_per_trade_pct": -0.3356,
-      "total_net_pct": -89.63,
-      "max_drawdown_pct": 90.0
+      "avg_net_per_trade_pct": -0.3232,
+      "total_net_pct": -89.01,
+      "max_drawdown_pct": 89.62
      }
     },
     "bollinger_reclaim": {
@@ -1248,44 +1248,44 @@
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 203,
-       "win_rate": 0.6946,
+       "trades": 205,
+       "win_rate": 0.6976,
        "win_rate_ci95": [
-        0.6281,
-        0.7538
+        0.6315,
+        0.7563
        ],
-       "avg_net_per_trade_pct": -0.1693,
-       "total_net_pct": -32.59,
-       "max_drawdown_pct": 36.73
+       "avg_net_per_trade_pct": -0.1559,
+       "total_net_pct": -30.97,
+       "max_drawdown_pct": 36.6
       }
      },
      "out_of_sample": {
-      "trades": 118,
-      "win_rate": 0.6102,
+      "trades": 114,
+      "win_rate": 0.6053,
       "win_rate_ci95": [
-       0.52,
-       0.6934
+       0.5135,
+       0.6902
       ],
-      "avg_net_per_trade_pct": -0.2015,
-      "total_net_pct": -23.07,
-      "max_drawdown_pct": 27.52,
+      "avg_net_per_trade_pct": -0.2024,
+      "total_net_pct": -22.43,
+      "max_drawdown_pct": 26.05,
       "exits": {
-       "target": 70,
-       "stop": 16,
+       "target": 67,
+       "stop": 15,
        "time": 32,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 280,
-      "win_rate": 0.575,
+      "trades": 281,
+      "win_rate": 0.5801,
       "win_rate_ci95": [
-       0.5165,
-       0.6315
+       0.5217,
+       0.6363
       ],
-      "avg_net_per_trade_pct": -0.4755,
-      "total_net_pct": -75.39,
-      "max_drawdown_pct": 76.26
+      "avg_net_per_trade_pct": -0.4506,
+      "total_net_pct": -73.73,
+      "max_drawdown_pct": 75.25
      }
     },
     "taker_flow": {
@@ -1299,44 +1299,44 @@
       "sl": 0.01,
       "tranche": false,
       "in_sample": {
-       "trades": 265,
-       "win_rate": 0.4038,
+       "trades": 268,
+       "win_rate": 0.3918,
        "win_rate_ci95": [
-        0.3465,
-        0.4638
+        0.3353,
+        0.4514
        ],
-       "avg_net_per_trade_pct": -0.1118,
-       "total_net_pct": -27.62,
+       "avg_net_per_trade_pct": -0.1516,
+       "total_net_pct": -35.17,
        "max_drawdown_pct": 38.06
       }
      },
      "out_of_sample": {
-      "trades": 165,
-      "win_rate": 0.303,
+      "trades": 166,
+      "win_rate": 0.3133,
       "win_rate_ci95": [
-       0.238,
-       0.377
+       0.2476,
+       0.3874
       ],
-      "avg_net_per_trade_pct": -0.3965,
-      "total_net_pct": -48.84,
-      "max_drawdown_pct": 49.7,
+      "avg_net_per_trade_pct": -0.3658,
+      "total_net_pct": -46.39,
+      "max_drawdown_pct": 49.42,
       "exits": {
-       "target": 45,
-       "stop": 111,
+       "target": 47,
+       "stop": 110,
        "time": 9,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 554,
-      "win_rate": 0.3267,
+      "trades": 559,
+      "win_rate": 0.3345,
       "win_rate_ci95": [
-       0.289,
-       0.3668
+       0.2967,
+       0.3747
       ],
-      "avg_net_per_trade_pct": -0.3399,
-      "total_net_pct": -85.61,
-      "max_drawdown_pct": 86.54
+      "avg_net_per_trade_pct": -0.3146,
+      "total_net_pct": -83.72,
+      "max_drawdown_pct": 84.86
      }
     },
     "poc_recover": {
@@ -1345,48 +1345,48 @@
       "params": {
        "d": 0.01
       },
-      "tp": 0.015,
+      "tp": 0.02,
       "sl": 0.04,
       "tranche": false,
       "in_sample": {
-       "trades": 123,
-       "win_rate": 0.6748,
+       "trades": 115,
+       "win_rate": 0.6087,
        "win_rate_ci95": [
-        0.5878,
-        0.7512
+        0.5174,
+        0.693
        ],
-       "avg_net_per_trade_pct": -0.1543,
-       "total_net_pct": -19.6,
-       "max_drawdown_pct": 25.93
+       "avg_net_per_trade_pct": -0.1628,
+       "total_net_pct": -19.8,
+       "max_drawdown_pct": 29.84
       }
      },
      "out_of_sample": {
-      "trades": 71,
-      "win_rate": 0.6197,
+      "trades": 69,
+      "win_rate": 0.5362,
       "win_rate_ci95": [
-       0.5034,
-       0.7237
+       0.4198,
+       0.6489
       ],
-      "avg_net_per_trade_pct": -0.1266,
-      "total_net_pct": -9.84,
-      "max_drawdown_pct": 19.91,
+      "avg_net_per_trade_pct": -0.1541,
+      "total_net_pct": -11.44,
+      "max_drawdown_pct": 19.34,
       "exits": {
-       "target": 43,
+       "target": 28,
        "stop": 9,
-       "time": 19,
+       "time": 32,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 280,
-      "win_rate": 0.575,
+      "trades": 244,
+      "win_rate": 0.5697,
       "win_rate_ci95": [
-       0.5165,
-       0.6315
+       0.5069,
+       0.6302
       ],
-      "avg_net_per_trade_pct": -0.4755,
-      "total_net_pct": -75.39,
-      "max_drawdown_pct": 76.26
+      "avg_net_per_trade_pct": -0.3407,
+      "total_net_pct": -59.48,
+      "max_drawdown_pct": 63.78
      }
     },
     "session_open": {
@@ -1400,43 +1400,43 @@
       "tranche": true,
       "in_sample": {
        "trades": 390,
-       "win_rate": 0.5513,
+       "win_rate": 0.5564,
        "win_rate_ci95": [
-        0.5017,
-        0.5999
+        0.5068,
+        0.6049
        ],
-       "avg_net_per_trade_pct": -0.1711,
-       "total_net_pct": -49.85,
-       "max_drawdown_pct": 51.16
+       "avg_net_per_trade_pct": -0.1684,
+       "total_net_pct": -49.32,
+       "max_drawdown_pct": 49.42
       }
      },
      "out_of_sample": {
-      "trades": 248,
-      "win_rate": 0.4758,
+      "trades": 247,
+      "win_rate": 0.4696,
       "win_rate_ci95": [
-       0.4145,
-       0.5379
+       0.4083,
+       0.5319
       ],
-      "avg_net_per_trade_pct": -0.3559,
-      "total_net_pct": -59.24,
-      "max_drawdown_pct": 60.05,
+      "avg_net_per_trade_pct": -0.3601,
+      "total_net_pct": -59.53,
+      "max_drawdown_pct": 60.56,
       "exits": {
-       "target": 54,
-       "stop": 188,
+       "target": 55,
+       "stop": 186,
        "time": 6,
        "open_end": 0
       }
      },
      "baseline_oos_same_exits": {
-      "trades": 669,
-      "win_rate": 0.4918,
+      "trades": 674,
+      "win_rate": 0.5,
       "win_rate_ci95": [
-       0.4541,
-       0.5296
+       0.4624,
+       0.5376
       ],
-      "avg_net_per_trade_pct": -0.3122,
-      "total_net_pct": -88.11,
-      "max_drawdown_pct": 88.35
+      "avg_net_per_trade_pct": -0.2951,
+      "total_net_pct": -86.87,
+      "max_drawdown_pct": 87.21
      }
     }
    }
