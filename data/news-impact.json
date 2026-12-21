@@ -10,37 +10,37 @@
    "unit": "news-impact",
    "value": {
     "sample": {
-     "rows": 53832,
-     "items": 6747,
+     "rows": 53912,
+     "items": 6756,
      "rows_per_item": 7.98,
-     "measured_items": 6729,
-     "banded_rows": 53768,
+     "measured_items": 6739,
+     "banded_rows": 53848,
      "no_baseline_rows": 64
     },
     "bands": [
      {
       "band": "normal",
       "band_ar": "طبيعي",
-      "n": 27663,
+      "n": 27706,
       "share_pct": 51.39
      },
      {
       "band": "notable",
       "band_ar": "ملحوظ",
-      "n": 20860,
+      "n": 20889,
       "share_pct": 38.75
      },
      {
       "band": "strong",
       "band_ar": "قوي",
-      "n": 4663,
-      "share_pct": 8.66
+      "n": 4666,
+      "share_pct": 8.65
      },
      {
       "band": "extreme",
       "band_ar": "شديد",
-      "n": 582,
-      "share_pct": 1.08
+      "n": 587,
+      "share_pct": 1.09
      },
      {
       "band": "no-baseline",
@@ -87,74 +87,74 @@
     },
     "latest": [
      {
-      "item_id": 527860,
+      "item_id": 528093,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 240,
-      "d_pct": 0.18314565029081412,
+      "d_pct": -0.13346001966201462,
       "band": "normal",
       "band_ar": "طبيعي",
-      "ratio": 0.7819219099200668,
+      "ratio": 0.5697941136269847,
       "p50": 0.2342249884128921,
       "p90": 0.9445238025828612,
       "p99": 2.16472203157172
      },
      {
-      "item_id": 527860,
+      "item_id": 528093,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 60,
-      "d_pct": 0.3643663462992754,
+      "d_pct": 0.28422041224316935,
       "band": "notable",
       "band_ar": "ملحوظ",
-      "ratio": 3.3274663476742425,
+      "ratio": 2.595557648687071,
       "p50": 0.10950263901360023,
       "p90": 0.4714656685510584,
       "p99": 1.1384842621293114
      },
      {
-      "item_id": 527860,
+      "item_id": 528093,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 15,
-      "d_pct": 0.13997167567270677,
-      "band": "notable",
-      "band_ar": "ملحوظ",
-      "ratio": 2.429006102574181,
+      "d_pct": -0.053823382415133056,
+      "band": "normal",
+      "band_ar": "طبيعي",
+      "ratio": 0.9340270002428402,
       "p50": 0.05762508193139959,
       "p90": 0.22718336318756183,
       "p99": 0.5251890653224418
      },
      {
-      "item_id": 527860,
+      "item_id": 528093,
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 5,
-      "d_pct": 0.016774601603215426,
+      "d_pct": -0.005492181879090114,
       "band": "normal",
       "band_ar": "طبيعي",
-      "ratio": 0.5417736129654664,
+      "ratio": 0.17738240764703203,
       "p50": 0.030962382075785343,
       "p90": 0.13251161530015496,
       "p99": 0.3129414900706326
      },
      {
-      "item_id": 527860,
+      "item_id": 528093,
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 240,
-      "d_pct": -0.17137373183438442,
+      "d_pct": 0.00990107179102488,
       "band": "normal",
       "band_ar": "طبيعي",
-      "ratio": 0.7316628895815616,
+      "ratio": 0.04227162890737882,
       "p50": 0.2342249884128921,
       "p90": 0.9445238025828612,
       "p99": 2.16472203157172
      }
     ],
     "pending": {
-     "due_backlog": 5,
-     "fail_items": 1,
+     "due_backlog": 2,
+     "fail_items": 0,
      "bf_missing": 0,
      "react_error": null
     },
@@ -166,7 +166,7 @@
        "strong",
        "extreme"
       ],
-      "n": 26105,
+      "n": 26142,
       "share_pct": 48.49
      },
      {
@@ -175,7 +175,7 @@
        "strong",
        "extreme"
       ],
-      "n": 5245,
+      "n": 5253,
       "share_pct": 9.74
      },
      {
@@ -183,18 +183,18 @@
       "bands": [
        "extreme"
       ],
-      "n": 582,
-      "share_pct": 1.08
+      "n": 587,
+      "share_pct": 1.09
      }
     ],
     "anchor_compare": {
      "pub": {
-      "ratio_min": 1.20838131694843,
-      "ratio_max": 1.2934226891711555
+      "ratio_min": 1.2092443913795488,
+      "ratio_max": 1.2903703704691536
      },
      "seen": {
       "ratio_min": 0.5016118482005398,
-      "ratio_max": 0.6237416857497361
+      "ratio_max": 0.6254127465997285
      }
     },
     "cells": [
@@ -202,45 +202,45 @@
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 5,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
-      "p90": 0.10227223403794752,
+      "p90": 0.1022531523461734,
       "p99": 0.2547106616534933,
-      "abs_p50": 0.03960936966468123,
-      "abs_p90": 0.14522690328382634,
+      "abs_p50": 0.03964240928765704,
+      "abs_p90": 0.14513434403879982,
       "abs_p99": 0.31144955473068825,
-      "neg_share": 0.492049338683311,
-      "ratio50": 1.2792739772970638,
-      "ratio90": 1.095956025853807,
+      "neg_share": 0.4925063065736756,
+      "ratio50": 1.280341066479509,
+      "ratio90": 1.0952575267462619,
       "ratio99": 0.9952325422250414,
       "bands": {
        "no-baseline": 8,
-       "notable": 3029,
-       "strong": 748,
+       "notable": 3035,
+       "strong": 749,
        "extreme": 67,
-       "normal": 2877
+       "normal": 2880
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 2877
+        "n": 2880
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 3029
+        "n": 3035
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 748
+        "n": 749
        },
        {
         "band": "extreme",
@@ -258,45 +258,45 @@
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 15,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
-      "p90": 0.15790714741798065,
+      "p90": 0.15780966734377935,
       "p99": 0.46366596561888745,
-      "abs_p50": 0.06963307239352583,
+      "abs_p50": 0.06968280712833193,
       "abs_p90": 0.2377824487651125,
       "abs_p99": 0.5549891181241774,
-      "neg_share": 0.49011740228860157,
-      "ratio50": 1.20838131694843,
+      "neg_share": 0.490280457041104,
+      "ratio50": 1.2092443913795488,
       "ratio90": 1.046654321112414,
       "ratio99": 1.0567415713109711,
       "bands": {
        "no-baseline": 8,
-       "strong": 646,
-       "notable": 3022,
+       "strong": 648,
+       "notable": 3028,
        "extreme": 74,
-       "normal": 2979
+       "normal": 2981
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 2979
+        "n": 2981
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 3022
+        "n": 3028
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 646
+        "n": 648
        },
        {
         "band": "extreme",
@@ -314,50 +314,50 @@
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 60,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": -0.0032470431613182684,
       "p90": 0.3284641638225311,
       "p99": 1.1089483644228164,
-      "abs_p50": 0.13613996573855605,
-      "abs_p90": 0.48254824139763913,
+      "abs_p50": 0.13631629743125567,
+      "abs_p90": 0.48186186446180673,
       "abs_p99": 1.2540250114810656,
-      "neg_share": 0.5101798186951999,
-      "ratio50": 1.2432573951176416,
-      "ratio90": 1.0235066380986775,
+      "neg_share": 0.5101647128654103,
+      "ratio50": 1.244867691401713,
+      "ratio90": 1.022050801583705,
       "ratio99": 1.1014864703844547,
       "bands": {
        "no-baseline": 8,
-       "normal": 2902,
-       "extreme": 85,
-       "notable": 3131,
-       "strong": 603
+       "normal": 2904,
+       "extreme": 88,
+       "notable": 3139,
+       "strong": 600
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 2902
+        "n": 2904
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 3131
+        "n": 3139
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 603
+        "n": 600
        },
        {
         "band": "extreme",
         "band_ar": "شديد",
-        "n": 85
+        "n": 88
        },
        {
         "band": "no-baseline",
@@ -370,35 +370,35 @@
       "anchor": "pub",
       "anchor_ar": "وقت النشر",
       "horizon_min": 240,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0.0013281341309269818,
-      "p90": 0.7229770809662859,
+      "p90": 0.7229712089145085,
       "p99": 2.4504731234425887,
-      "abs_p50": 0.30295191438408564,
-      "abs_p90": 1.054664761602374,
+      "abs_p50": 0.3022369850714768,
+      "abs_p90": 1.0534630481917038,
       "abs_p99": 2.4504731234425887,
-      "neg_share": 0.4971020954079358,
-      "ratio50": 1.2934226891711555,
-      "ratio90": 1.116610040655752,
+      "neg_share": 0.4971063956076569,
+      "ratio50": 1.2903703704691536,
+      "ratio90": 1.1153377451271649,
       "ratio99": 1.1320035957057248,
       "bands": {
        "no-baseline": 8,
        "notable": 2994,
-       "normal": 2887,
+       "normal": 2896,
        "strong": 745,
-       "extreme": 95
+       "extreme": 96
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 2887
+        "n": 2896
        },
        {
         "band": "notable",
@@ -413,7 +413,7 @@
        {
         "band": "extreme",
         "band_ar": "شديد",
-        "n": 95
+        "n": 96
        },
        {
         "band": "no-baseline",
@@ -426,45 +426,45 @@
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 5,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
       "p90": 0.08712157419670903,
       "p99": 0.2536829715305375,
-      "abs_p50": 0.019312528390777763,
+      "abs_p50": 0.019364268415287114,
       "abs_p90": 0.12888585340061168,
       "abs_p99": 0.30068170428723706,
-      "neg_share": 0.33140139693862386,
-      "ratio50": 0.6237416857497361,
+      "neg_share": 0.33194836029084435,
+      "ratio50": 0.6254127465997285,
       "ratio90": 0.9726381578601205,
       "ratio99": 0.9608240320558695,
       "bands": {
        "no-baseline": 8,
-       "normal": 3843,
-       "notable": 2243,
-       "strong": 585,
+       "normal": 3856,
+       "notable": 2239,
+       "strong": 586,
        "extreme": 50
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 3843
+        "n": 3856
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 2243
+        "n": 2239
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 585
+        "n": 586
        },
        {
         "band": "extreme",
@@ -482,7 +482,7 @@
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 15,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
       "p90": 0.13167595743928748,
@@ -490,37 +490,37 @@
       "abs_p50": 0.03318593024479394,
       "abs_p90": 0.2044406277269169,
       "abs_p99": 0.5251911473080294,
-      "neg_share": 0.3478971615396047,
+      "neg_share": 0.3479744769253598,
       "ratio50": 0.5758938492148348,
       "ratio90": 0.8998926015464055,
       "ratio99": 1.000003964259207,
       "bands": {
        "no-baseline": 8,
-       "normal": 4046,
-       "notable": 2116,
-       "strong": 498,
+       "normal": 4049,
+       "notable": 2122,
+       "strong": 499,
        "extreme": 61
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 4046
+        "n": 4049
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 2116
+        "n": 2122
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 498
+        "n": 499
        },
        {
         "band": "extreme",
@@ -538,40 +538,40 @@
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 60,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
       "p90": 0.27969231179426435,
       "p99": 1.1216813321723522,
-      "abs_p50": 0.06371618606201415,
+      "abs_p50": 0.06407658521090905,
       "abs_p90": 0.41790402988483394,
       "abs_p99": 1.3471524420429493,
-      "neg_share": 0.3722692822113241,
-      "ratio50": 0.5818689543555257,
+      "neg_share": 0.37216204184597124,
+      "ratio50": 0.5851601914630635,
       "ratio90": 0.8863933426354587,
       "ratio99": 1.183285959107915,
       "bands": {
        "no-baseline": 8,
-       "normal": 3953,
-       "notable": 2296,
+       "normal": 3957,
+       "notable": 2301,
        "strong": 378,
-       "extreme": 94
+       "extreme": 95
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 3953
+        "n": 3957
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 2296
+        "n": 2301
        },
        {
         "band": "strong",
@@ -581,7 +581,7 @@
        {
         "band": "extreme",
         "band_ar": "شديد",
-        "n": 94
+        "n": 95
        },
        {
         "band": "no-baseline",
@@ -594,45 +594,45 @@
       "anchor": "seen",
       "anchor_ar": "وقت الرصد",
       "horizon_min": 240,
-      "n": 6729,
+      "n": 6739,
       "nopx": 0,
       "p50": 0,
-      "p90": 0.5470091131386982,
+      "p90": 0.5466617741196724,
       "p99": 2.022441009845442,
       "abs_p50": 0.11749002933254084,
       "abs_p90": 0.8235824196829604,
       "abs_p99": 2.0933134626032617,
-      "neg_share": 0.3489374349829098,
+      "neg_share": 0.3490132067072266,
       "ratio50": 0.5016118482005398,
       "ratio90": 0.8719551772340953,
       "ratio99": 0.9670125919508421,
       "bands": {
        "no-baseline": 8,
-       "normal": 4176,
-       "notable": 2029,
-       "strong": 460,
+       "normal": 4183,
+       "notable": 2031,
+       "strong": 461,
        "extreme": 56
       },
       "baselines": {
        "skip:no-venue-baseline": 8,
-       "bl_gateio_v1": 6487,
-       "bl_kucoin_v1": 234
+       "bl_gateio_v1": 6496,
+       "bl_kucoin_v1": 235
       },
       "band_list": [
        {
         "band": "normal",
         "band_ar": "طبيعي",
-        "n": 4176
+        "n": 4183
        },
        {
         "band": "notable",
         "band_ar": "ملحوظ",
-        "n": 2029
+        "n": 2031
        },
        {
         "band": "strong",
         "band_ar": "قوي",
-        "n": 460
+        "n": 461
        },
        {
         "band": "extreme",
@@ -647,13 +647,13 @@
       ]
      }
     ],
-    "cells_at": "2026-12-21T06:25:47.179Z",
-    "cells_max_id": 53840,
+    "cells_at": "2026-12-21T08:25:52.588Z",
+    "cells_max_id": 53920,
     "cells_cached": false,
     "cells_age_min": 0,
     "cells_note_ar": "التجميع محسوب من صفوف القياس نفسها بلا تقدير، ويُعاد حسابه كل ساعة على الأكثر لا مع كل تحديث؛ الخلية بلا صفوف تُكتب «لم يُقس».",
     "lag_note_ar": "وقت الرصد هو أول لحظة وصلنا فيها الخبر، فتأخر الوصول يؤخر مرجع «وقت الرصد» فقط؛ مرجع «وقت النشر» محسوب من وقت النشر والشمعة التاريخية ولا يتأثر به. الطرف لا ينشر تأخر الوصول لكل صف، فالأثر مذكور كقاعدة ولا يُقاس لكل صف.",
-    "capture_at": "2026-12-21T06:15:12.771Z",
+    "capture_at": "2026-12-21T08:15:12.610Z",
     "not_measured_ar": [
      "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
      "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط."
@@ -663,7 +663,7 @@
     "name": "gd-news worker (gap 1+2), public endpoint",
     "url": "https://gd-news-7c29.t8e3mp.workers.dev/"
    },
-   "fetched_at": "2026-12-21T06:25:46Z",
+   "fetched_at": "2026-12-21T08:25:50Z",
    "label": "measured",
    "max_age_hours": 8,
    "checked_against": null
