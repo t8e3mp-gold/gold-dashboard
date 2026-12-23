@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T15:20:00Z",
+ "generated_at": "2026-12-23T15:35:16Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3560.12,
-  "candle_time": "2026-12-23T15:18:00Z",
-  "ref_60m": 3568.08,
-  "m1_pct": -0.022,
-  "m5_pct": -0.167,
-  "m15_pct": -0.12,
-  "m60_pct": -0.223
+  "last": 3566.99,
+  "candle_time": "2026-12-23T15:34:00Z",
+  "ref_60m": 3573.49,
+  "m1_pct": -0.029,
+  "m5_pct": 0.03,
+  "m15_pct": 0.182,
+  "m60_pct": -0.182
  },
  "price_ref": {
   "price": 3568.61,
@@ -24,13 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-23T13:47:36Z"
  },
- "last_eval_ts": "2026-12-23T15:18:00Z",
+ "last_eval_ts": "2026-12-23T15:34:00Z",
  "next_events": [],
  "in_event_window": false,
+ "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3560.12,
+   "last": 3566.99,
    "candles": 90
   },
   "fed": {
@@ -51,10 +52,22 @@
   },
   "events": {
    "ok": true,
-   "items": 2
+   "items": 1
   }
  },
  "headlines": [
+  {
+   "title": "England cricketer Carse reprimanded over nightclub incident but escapes ban",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/england-cricketer-carse-reprimanded-over-nightclub-incident-but-escapes-ban?traffic_source=rss",
+   "published": "2026-12-23T15:05:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Ukrainians shelter in Kyiv’s metro station before Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/ukrainians-shelter-in-kyivs-metro-station-before-christmas-ceasefire?traffic_source=rss",
+   "published": "2026-12-23T15:03:08Z",
+   "feed": "Al Jazeera English"
+  },
   {
    "title": "Argentine president mocks opposition members of parliament",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/argentine-president-mocks-opposition-members-of-parliament?traffic_source=rss",
@@ -71,18 +84,6 @@
    "title": "Jerusalem Daily: Eisenkot gifts Trump olive tree made from Gaza",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/jerusalem-daily-eisenkot-gifts-trump-olive-tree-made-from-gaza?traffic_source=rss",
    "published": "2026-12-23T14:16:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Man City’s Maresca defends under-fire Donnarumma as Newcastle trip looms",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/man-citys-maresca-defends-under-fire-keeper-donnarumma-mistakes-happen?traffic_source=rss",
-   "published": "2026-12-23T14:03:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Maradona fans relive Argentina icon’s death as doctors sentenced to prison",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/maradona-fans-relieve-argentina-icons-death-as-doctors-sentenced-to-prison?traffic_source=rss",
-   "published": "2026-12-23T14:03:25Z",
    "feed": "Al Jazeera English"
   },
   {
