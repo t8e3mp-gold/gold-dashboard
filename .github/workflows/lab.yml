@@ -23,6 +23,8 @@ jobs:
         run: python lab/run_lab.py --days 300 --full-log /tmp/lab-decisions.jsonl --events /tmp/lab-events.jsonl
       - name: The same rules over several windows
         run: python lab/windows.py --windows 7,14,30,60,95
+      - name: Controls (mirror, and maker fee with a longer hold)
+        run: python lab/controls.py
       - name: Refuse a record that contradicts itself
         run: python lab/check_record.py lab/records
       - name: Keep the full decision log as an artifact
