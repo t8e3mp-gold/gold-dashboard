@@ -15,4 +15,13 @@ from .s3_trend import TrendFollow
 
 
 def registry():
+    """The running set: what the daily record trades. One strategy, by the owner's decision of
+    23 Dec 2026, because the other two were measured and rejected: the dip buy is negative at
+    every size and horizon, the breakout never clears its own costs."""
+    return [TrendFollow()]
+
+
+def registry_all():
+    """Every strategy the lab has measured. Research and control runs use this, so the record
+    keeps the rejected ideas as evidence rather than deleting them."""
     return [DipBuy(), Breakout(), TrendFollow()]
