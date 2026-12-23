@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T22:25:08Z",
+ "generated_at": "2026-12-23T23:20:38Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3607.81,
-  "candle_time": "2026-12-23T22:24:00Z",
-  "ref_60m": 3608.32,
-  "m1_pct": -0.009,
-  "m5_pct": -0.009,
-  "m15_pct": -0.04,
-  "m60_pct": -0.014
+  "last": 3612.82,
+  "candle_time": "2026-12-23T23:19:00Z",
+  "ref_60m": 3608.13,
+  "m1_pct": 0.015,
+  "m5_pct": 0.028,
+  "m15_pct": 0.173,
+  "m60_pct": 0.13
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T22:24:00Z",
+ "last_eval_ts": "2026-12-23T23:19:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3607.81,
+   "last": 3612.82,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Chile shuts down major copper mine amid environmental contamination crisis",
+   "url": "https://www.aljazeera.com/economy/2026/12/23/chile-shuts-down-major-copper-mine-amid-environmental-contamination-crisis?traffic_source=rss",
+   "published": "2026-12-23T22:32:54Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/why-are-democrats-calling-out-trumps-25m-red-cross-building-deal?traffic_source=rss",
    "published": "2026-12-23T21:54:24Z",
@@ -78,12 +84,6 @@
    "title": "Borrowing to eat: How Yemeni families are surviving on credit",
    "url": "https://www.aljazeera.com/news/2026/12/23/borrowing-to-eat-how-yemeni-families-are-surviving-on-credit?traffic_source=rss",
    "published": "2026-12-23T21:34:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Beirut port blast: Are victims’ families closer to justice?",
-   "url": "https://www.aljazeera.com/news/2026/12/23/beirut-port-blast-are-victims-families-closer-to-justice?traffic_source=rss",
-   "published": "2026-12-23T21:33:30Z",
    "feed": "Al Jazeera English"
   },
   {
