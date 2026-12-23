@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T16:31:00Z",
+ "generated_at": "2026-12-23T17:26:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3575.37,
-  "candle_time": "2026-12-23T16:29:00Z",
-  "ref_60m": 3565.93,
-  "m1_pct": -0.001,
-  "m5_pct": 0.12,
-  "m15_pct": 0.262,
-  "m60_pct": 0.265
+  "last": 3590.73,
+  "candle_time": "2026-12-23T17:25:00Z",
+  "ref_60m": 3571.96,
+  "m1_pct": 0.0,
+  "m5_pct": 0.087,
+  "m15_pct": 0.211,
+  "m60_pct": 0.525
  },
  "price_ref": {
   "price": 3568.61,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-23T13:47:36Z"
  },
- "last_eval_ts": "2026-12-23T16:29:00Z",
+ "last_eval_ts": "2026-12-23T17:25:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3575.37,
+   "last": 3590.73,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "People in Lebanon adapt to protests and road closures",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/people-in-lebanon-adapt-to-protests-and-road-closures?traffic_source=rss",
+   "published": "2026-12-23T16:38:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
+   "url": "https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss",
+   "published": "2026-12-23T16:34:23Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Spain withdraws from Eurovision over Gaza for second consecutive year",
    "url": "https://www.aljazeera.com/news/2026/12/23/spain-withdraws-from-eurovision-over-gaza-for-second-consecutive-year?traffic_source=rss",
    "published": "2026-12-23T16:12:58Z",
@@ -72,18 +84,6 @@
    "title": "Iran’s strategy for a wider war and building economic resilience",
    "url": "https://www.aljazeera.com/opinions/2026/12/23/irans-strategy-for-a-wider-war-and-building-economic-resilience?traffic_source=rss",
    "published": "2026-12-23T15:43:05Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Chelsea’s Cole Palmer has home burgled during Premier League game",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/chelseas-cole-palmer-has-london-home-burgled-during-premier-league-game?traffic_source=rss",
-   "published": "2026-12-23T15:35:54Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "England cricketer Carse reprimanded over nightclub incident but escapes ban",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/england-cricketer-carse-reprimanded-over-nightclub-incident-but-escapes-ban?traffic_source=rss",
-   "published": "2026-12-23T15:05:33Z",
    "feed": "Al Jazeera English"
   },
   {
