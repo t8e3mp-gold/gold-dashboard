@@ -52,6 +52,23 @@ Every limit is an entry limit. Exits are checked only for structure: you may sel
 hold, and only that much. A gate that can refuse to close a losing position has turned a risk
 limit into a larger risk.
 
+## Shadow mode, and why the halt is still absolute
+
+A strategy that hits its 20 percent drawdown halt holds nothing and its book is frozen for good.
+But it keeps being evaluated on every closed candle, and what it would have done is recorded as a
+shadow trade: same entry, same exit, same fees, same stop, on a separate shadow book.
+
+The shadow book never touches equity, exposure, open positions or the drawdown calculation, and a
+test proves it: the same run with shadow on and shadow off produces identical book equity, byte
+for byte, and differs only in the shadow record. Shadow numbers are labelled as not money in the
+record, and the real numbers are labelled as the book, so nobody can later mistake one for the
+other.
+
+Why do this at all: a rule that cannot survive its own book still has something to teach, and a
+sample that stops at the halt can never reach a thousand trades. The thousand-trade count
+therefore includes shadow trades and says so on the line where it is printed. Shadow trades carry
+no capital and no risk; they are a measurement, not a position.
+
 ## Costs
 
 Fees are 0.1% per side, charged on both the entry and the exit, so a round trip costs 0.2% of
