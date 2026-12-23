@@ -32,7 +32,7 @@ dropped. The file is committed only when the queue, the next-events list or the 
 reference changed, or when the committed file is 55 minutes old, so a quiet market does not
 grow the repo; the digest is refreshed on those commits, not on every run.
 """
-import hashlib, json, os, re, sys, urllib.request
+import hashlib, json, math, os, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -105,6 +105,89 @@ def words_hit(text, words):
 
 
 # ---------- price ----------
+
+# The caution flag's inputs. The threshold and the five kinds are the measured specification in
+# docs/news-caution-flag.md; nothing here invents a signal it does not list.
+KINDS_FILE = os.path.join(ROOT, "modules", "news", "release_kinds.json")
+FLAG_KINDS = ("CPI", "NFP", "PCE", "PPI", "FOMC")
+WICK_MIN = 0.35
+R0_MIN_BPS = 5.0
+FLAG_LOOKBACK_MIN = 45
+
+
+def load_kinds(path=KINDS_FILE):
+    """Title fragment -> kind, longest fragment first. An unmapped title maps to nothing at all."""
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    pairs = [(str(p.get("match") or "").lower(), str(p.get("kind") or "")) for p in doc.get("kinds") or []]
+    return sorted([p for p in pairs if p[0] and p[1]], key=lambda p: -len(p[0]))
+
+
+def kind_of(title, pairs):
+    t = (title or "").lower()
+    for frag, kind in pairs:
+        if frag in t:
+            return kind
+    return None
+
+
+def parse_bars(raw):
+    """[[open_ms, open, high, low, close, ...], ...] -> [{"t": iso, "o","h","l","c"}, ...].
+    Kept separate from parse_klines so the closes every other reading uses stay exactly as they were."""
+    out = []
+    for k in json.loads(raw):
+        out.append({"t": ts(datetime.fromtimestamp(int(k[0]) / 1000, timezone.utc)),
+                    "o": float(k[1]), "h": float(k[2]), "l": float(k[3]), "c": float(k[4])})
+    return out
+
+
+def release_move(bars, event, now, kind):
+    """One release's first move, measured at T+15 and never earlier. Pure.
+
+    r0 is the move from the last pre-release close to the close of the fifteenth bar; the adverse wick
+    is how much of the sixteen-bar range the close gave back. A missing bar, a kind outside the five
+    measured kinds, or a range of zero means no flag, and the record says which. This records the
+    numbers on every pass near a release, fired or not, so a later reader can check the rule."""
+    start = parse_ts(event["start"])
+    rec = {"release": event["start"], "title": event.get("title", ""), "kind": kind,
+           "evaluated_at": ts(now), "fired": False}
+    if kind is None:
+        rec["why"] = "title not in the kind map"
+        return rec
+    if kind not in FLAG_KINDS:
+        rec["why"] = "kind is outside the five measured kinds"
+        return rec
+    if now < start + timedelta(minutes=15):
+        rec["why"] = "before T+15"
+        return rec
+    idx = {b["t"]: b for b in bars}
+    need = [idx.get(ts(start + timedelta(minutes=i))) for i in range(-1, 15)]
+    if any(b is None for b in need):
+        rec["why"] = "missing bars around the release"
+        return rec
+    prev, win = need[0], need[1:]
+    r0 = math.log(win[-1]["c"] / prev["c"])
+    hi = max(b["h"] for b in win)
+    lo = min(b["l"] for b in win)
+    range15 = hi - lo
+    rec.update({"r0_bps": round(r0 * 10000, 1), "range15": round(range15, 4)})
+    if range15 <= 0:
+        rec["why"] = "range is zero"
+        return rec
+    adverse = (hi - win[-1]["c"]) / range15 if r0 > 0 else (win[-1]["c"] - lo) / range15
+    rec["adverse"] = round(adverse, 3)
+    if abs(r0) * 10000 < R0_MIN_BPS:
+        rec["why"] = "move below 5 bps"
+        return rec
+    if adverse < WICK_MIN:
+        rec["why"] = "wick below 35%"
+        return rec
+    rec["fired"] = True
+    rec.pop("why", None)
+    return rec
+
 
 def parse_klines(raw):
     """[[open_ms, open, high, low, close, ...], ...] -> [(open_time_utc, close_float), ...]"""
@@ -346,12 +429,15 @@ def main():
     except Exception:
         old = {}
     sources, feeds_res, new = {}, [], []
+    bars = []
     new_ref = None
     old_ref = (old.get("price_ref") or {}).get("price")
     base_price = old_ref or None
 
     try:
-        candles = parse_klines(get(KLINE_URL))
+        raw_klines = get(KLINE_URL)
+        candles = parse_klines(raw_klines)
+        bars = parse_bars(raw_klines)
         price = price_block(candles)
         sources["binance"] = {"ok": True, "last": price["last"], "candles": len(candles)}
         old_ref_dir = (old.get("price_ref") or {}).get("direction")
@@ -393,11 +479,22 @@ def main():
     items, added = merge_items(old.get("items", []), new, now)
     price_ref = new_ref or old.get("price_ref") or {}
     upcoming = next_events(events, now)
+    # The flag's inputs, recorded on every pass that has a release in the last 45 minutes, fired or not.
+    kinds = load_kinds()
+    checks = dict(old.get("release_checks") or {})
+    for e in events:
+        start = parse_ts(e["start"])
+        if not (timedelta(0) <= now - start <= timedelta(minutes=FLAG_LOOKBACK_MIN)):
+            continue
+        checks[e["start"]] = release_move(bars, e, now, kind_of(e.get("title"), kinds))
+    if len(checks) > 40:
+        checks = dict(sorted(checks.items())[-40:])
+
     doc = {"schema_version": 1, "generated_at": ts(now), "symbol": SYMBOL,
            "thresholds": {"price_pct": PRICE_PCT, "reversal_pct": REVERSAL_PCT,
                           "price_cooldown_min": PRICE_COOLDOWN_MIN, "event_window_min": EVENT_WINDOW_MIN},
            "price": price, "price_ref": price_ref, "last_eval_ts": ts(candles[-2][0]), "next_events": upcoming,
-           "in_event_window": in_event_window(events, now),
+           "in_event_window": in_event_window(events, now), "release_checks": checks,
            "sources": sources, "headlines": headline_digest(feeds_res), "items": items}
 
     age_min = 9999
@@ -407,7 +504,7 @@ def main():
         except ValueError:
             pass
     changed = any(json.dumps(old.get(k), sort_keys=True) != json.dumps(doc.get(k), sort_keys=True)
-                  for k in ("items", "next_events", "price_ref"))
+                  for k in ("items", "next_events", "price_ref", "release_checks"))
     if not changed and age_min < HEARTBEAT_MIN:
         print("candidates: nothing new, %d item(s) queued, file is %.0f min old; left untouched" % (len(items), age_min))
     else:
