@@ -146,36 +146,43 @@ Three caveats that belong next to that result, not after it:
 
 ## Sizing: what the halt is really doing
 
-`sizing.json`. Only the position size changes between rows. Every other limit is scaled with the
-book so the rules stay identical in relative terms. PAXG 4h, 2020-08 to 2026-12.
+`sizing.json`. The book is 30 USDT per strategy, on the owner's instruction, so the sizes that
+exist are the ones the exchange will accept: 5 USDT (17 percent), 9 (30), 15 (50), 30 (100). Every
+other limit is scaled with the book, so the share is the only thing that moves. PAXG 4h,
+2020-08 to 2026-12. Halt untouched, nothing tuned.
 
-| book | share of book | position | strategy | real trades | net | net % | halted |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| his capital, 10 USDT | 50% | 5 USDT | s2 breakout | 129 | -0.193 | -1.93% | no |
-| his capital, 10 USDT | 50% | 5 USDT | s3 trend | 116 | +1.392 | +13.92% | no |
-| his capital, 10 USDT | 100% | 10 USDT | s2 breakout | 33 | -2.043 | -20.43% | yes |
-| his capital, 10 USDT | 100% | 10 USDT | s3 trend | 31 | -1.897 | -18.97% | yes |
-| scaled paper, 100 USDT | 10% | 10 USDT | s2 breakout | 129 | -0.386 | -0.39% | no |
-| scaled paper, 100 USDT | 10% | 10 USDT | s3 trend | 116 | +2.783 | +2.78% | no |
-| scaled paper, 100 USDT | 30% | 30 USDT | s2 breakout | 129 | -1.157 | -1.16% | no |
-| scaled paper, 100 USDT | 30% | 30 USDT | s3 trend | 116 | +8.349 | +8.35% | no |
-| scaled paper, 100 USDT | 100% | 100 USDT | s2 breakout | 33 | -20.433 | -20.43% | yes |
-| scaled paper, 100 USDT | 100% | 100 USDT | s3 trend | 31 | -18.972 | -18.97% | yes |
+| share | position | strategy | trades | net | net % | max drawdown | room below the halt | halted |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17% | 5 USDT | s1 dip buy | 263 | -3.036 | -10.12% | 11.96% | 8.04 | no |
+| 17% | 5 USDT | s2 breakout | 129 | -0.193 | -0.64% | 5.29% | 14.71 | no |
+| 17% | 5 USDT | s3 trend | 116 | +1.392 | +4.64% | 5.14% | 14.86 | no |
+| 30% | 9 USDT | s1 dip buy | 256 | -6.143 | -20.48% | 20.52% | -0.52 | yes |
+| 30% | 9 USDT | s2 breakout | 129 | -0.347 | -1.16% | 9.18% | 10.82 | no |
+| 30% | 9 USDT | s3 trend | 116 | +2.505 | +8.35% | 8.65% | 11.35 | no |
+| 50% | 15 USDT | s1 dip buy | 124 | -6.159 | -20.53% | 20.61% | -0.61 | yes |
+| 50% | 15 USDT | s2 breakout | 129 | -0.578 | -1.93% | 14.52% | 5.48 | no |
+| 50% | 15 USDT | s3 trend | 116 | +4.175 | +13.92% | 13.11% | 6.89 | no |
+| 100% | 30 USDT | s1 dip buy | 60 | -5.987 | -19.96% | 20.11% | -0.11 | yes |
+| 100% | 30 USDT | s2 breakout | 33 | -6.130 | -20.43% | 20.43% | -0.43 | yes |
+| 100% | 30 USDT | s3 trend | 31 | -5.692 | -18.97% | 20.79% | -0.79 | yes |
 
 What it shows
 
-- Position size decides survival, and the mechanism is arithmetic, not luck. The halt is a share
-  of the book, so a position at half the book draws down half as fast in book terms. The same
-  losing streak that ends a rule at 100 percent leaves it alive at 50 percent.
-- At his own capital the smallest order the exchange will accept is 5 USDT, which is already half
-  the book. Ten and thirty percent of his book are not order sizes that exist. So the only two
-  settings available to him are half and full, and they are the difference between a rule that
-  finishes +13.9 percent over six years and one that halts at -19 percent and never recovers.
-- s2 breakout is not rescued by any size: its gross edge of 19 bps is below the 30 bp round trip,
-  so smaller positions only make the same negative edge smaller. Sizing rescues a rule that has
-  an edge; it cannot create one.
-- Even the rescued rule, +13.9 percent over six and a quarter years, is far below simply holding
-  the metal (+82.6 percent). Surviving the halt is not the same as being worth trading.
+- Only the trend rule is positive at every size that survives: +4.64, +8.35 and +13.92 percent at
+  17, 30 and 50 percent of the book. At 100 percent it halts and never trades again.
+- The dip buy is negative at every size and halts from 9 USDT upward. The breakout is negative at
+  every size and halts at 30. Neither is rescued by sizing, because sizing rescales an edge and
+  cannot create one.
+- The halt is a share of the book, so the number that matters is the room left below it. At 15
+  USDT the deepest drawdown was 13.11 percent, leaving 6.89 points: a losing streak 1.5 times
+  worse than anything in six years ends the rule. At 9 USDT the deepest was 8.65 percent, leaving
+  11.35 points, room for a streak 2.3 times worse than the sample contains.
+- The share this record argues for is 9 USDT, 30 percent of the book, on the trend rule: it gives
+  up 5.6 points of six-year return against 15 USDT and buys a margin that survives a much worse
+  streak than the one we have seen.
+- The line that matters most: even at its best, the trend rule made +13.92 percent over six and a
+  quarter years while simply holding the metal made +82.6 percent. It is worth running as a
+  measurement, not as the way to make money.
 
 ## How big is the sample, really
 
