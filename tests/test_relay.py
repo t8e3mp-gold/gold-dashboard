@@ -195,3 +195,29 @@ class NoChurn(unittest.TestCase):
 
     def test_an_empty_file_is_always_a_change(self):
         self.assertTrue(R.changed({}, self.DOC))
+
+
+class PreviousReport(unittest.TestCase):
+    """A block recomposed in a later pass must not be compared with itself."""
+
+    def test_a_recomposed_block_is_not_compared_with_itself(self):
+        start = dt(2026, 12, 23, 14)
+        old = {"report": {"id": "report.2026-12-23T14:00:00Z", "numbers": {"close": 3595.17, "at": "20:00"}}}
+        self.assertIsNone(R.previous_numbers(old, start))
+
+    def test_a_recomposition_keeps_the_comparison_recorded_for_the_block(self):
+        start = dt(2026, 12, 23, 14)
+        carried = {"close": 3580.0, "at": "16:00"}
+        old = {"report": {"id": "report.2026-12-23T14:00:00Z", "previous": carried,
+                          "numbers": {"close": 3595.17, "at": "20:00"}}}
+        self.assertEqual(R.previous_numbers(old, start), carried)
+
+    def test_a_report_of_a_different_block_is_a_previous_report(self):
+        start = dt(2026, 12, 23, 18)
+        nums = {"close": 3595.17, "at": "20:00"}
+        old = {"report": {"id": "report.2026-12-23T14:00:00Z", "numbers": nums}}
+        self.assertEqual(R.previous_numbers(old, start), nums)
+
+    def test_no_report_at_all_gives_no_previous_report(self):
+        self.assertIsNone(R.previous_numbers({}, dt(2026, 12, 23, 14)))
+        self.assertIsNone(R.previous_numbers({"report": None}, dt(2026, 12, 23, 14)))
