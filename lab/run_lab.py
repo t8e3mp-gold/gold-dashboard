@@ -20,9 +20,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import criterion  # noqa: E402
 import data  # noqa: E402
 import engine  # noqa: E402
 import risk_gate as G  # noqa: E402
+import stats  # noqa: E402
 from strategies import registry  # noqa: E402
 
 REFUSAL_SAMPLE = 20
@@ -97,8 +99,25 @@ def main(argv=None):
     controls["solo"] = solo
     doc["controls"] = controls
 
+    # The standing gate line: the confidence in the mean, recomputed on every run so it visibly
+    # moves as trades accumulate instead of arriving as a verdict decades later.
+    every = doc["trades"] + doc["shadow"]["trades"]
+    years = doc["window"]["days"] / 365.25
+    gate_stats = stats.summary(every, years)
+    only = next(iter(doc["strategies"].values()))
+    doc["gate"] = {
+        "criterion": criterion.describe(),
+        "stats": gate_stats,
+        "beats_hold": only["beats_hold"],
+        "verdict": criterion.verdict(gate_stats["confidence_now_pct"], only["beats_hold"]),
+        "line": ("confidence the mean is positive: %s percent on %d trades (%d episodes), "
+                 "standing criterion 95 percent, keep-going line %s percent plus beating holding"
+                 % (gate_stats["confidence_now_pct"], gate_stats["trades"],
+                    gate_stats["episodes"], criterion.KEEP_GOING["confidence_pct"])),
+    }
+
     doc["data"] = meta
-    doc["tool"] = {"script": "lab/run_lab.py", "version": 2,
+    doc["tool"] = {"script": "lab/run_lab.py", "version": 3,
                    "sources": "Binance public mirror, then Gate.io, then OKX; closed candles only"}
 
     events = doc.pop("events")
@@ -139,8 +158,10 @@ def main(argv=None):
                   % ("", sh.get("trades", 0), sh.get("net", 0.0), sh.get("net_pct_of_book", 0.0),
                      sh.get("win_rate_pct", 0.0), sh.get("max_drawdown_pct", 0.0)))
     gate = doc["thousand_trade_gate"]
-    print("  thousand-trade gate: %d real + %d shadow = %d counted (shadow trades were never positions)"
+    print("  count: %d real + %d shadow = %d trades (shadow trades were never positions)"
           % (gate["real"], gate["shadow"], gate["counted"]))
+    print("  " + doc["gate"]["line"])
+    print("  verdict: " + doc["gate"]["verdict"])
     return 0
 
 
