@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-23T17:25:00Z",
+ "as_of": "2026-12-23T17:35:00Z",
  "data": {
   "count": 27359,
-  "fingerprint": "d6b7ff0c9a03f483",
-  "first": "2026-09-19T17:35:00Z",
+  "fingerprint": "2aff588197d6e5ff",
+  "first": "2026-09-19T17:45:00Z",
   "interval": "5m",
-  "last": "2026-12-23T17:25:00Z",
+  "last": "2026-12-23T17:35:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -13,10 +13,10 @@
  "note": "one row per window, same rules throughout; market_net_pct is the same book simply held over that window",
  "windows": [
   {
-   "account_net_pct": -8.2472,
+   "account_net_pct": -8.2607,
    "candles": 2017,
    "days": 7,
-   "market_net_pct": -0.8741,
+   "market_net_pct": -0.8041,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
@@ -35,25 +35,25 @@
     "s3_trend": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 9.12,
-     "net_pct": -8.4689,
+     "max_drawdown_pct": 9.15,
+     "net_pct": -8.592,
      "trades": 19
     }
    },
    "trades": 74
   },
   {
-   "account_net_pct": -15.493,
+   "account_net_pct": -15.6874,
    "candles": 4033,
    "days": 14,
-   "market_net_pct": -4.9779,
+   "market_net_pct": -4.8893,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
      "halted": false,
      "max_drawdown_pct": 17.06,
-     "net_pct": -16.0971,
-     "trades": 60
+     "net_pct": -16.7569,
+     "trades": 59
     },
     "s2_breakout": {
      "beats_hold": false,
@@ -65,18 +65,18 @@
     "s3_trend": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 14.77,
+     "max_drawdown_pct": 14.8,
      "net_pct": -14.6475,
      "trades": 37
     }
    },
-   "trades": 145
+   "trades": 144
   },
   {
    "account_net_pct": -19.7753,
    "candles": 8641,
    "days": 30,
-   "market_net_pct": -2.0639,
+   "market_net_pct": -2.0114,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
@@ -106,7 +106,7 @@
    "account_net_pct": -20.4815,
    "candles": 17281,
    "days": 60,
-   "market_net_pct": -10.2752,
+   "market_net_pct": -10.2127,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
@@ -136,7 +136,7 @@
    "account_net_pct": -20.0961,
    "candles": 27359,
    "days": 95,
-   "market_net_pct": -18.1913,
+   "market_net_pct": -18.1543,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
