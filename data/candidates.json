@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T18:42:26Z",
+ "generated_at": "2026-12-23T19:38:01Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3591.21,
-  "candle_time": "2026-12-23T18:41:00Z",
-  "ref_60m": 3592.58,
-  "m1_pct": -0.012,
-  "m5_pct": 0.009,
-  "m15_pct": 0.013,
-  "m60_pct": -0.038
+  "last": 3593.6,
+  "candle_time": "2026-12-23T19:37:00Z",
+  "ref_60m": 3591.27,
+  "m1_pct": -0.004,
+  "m5_pct": -0.004,
+  "m15_pct": 0.033,
+  "m60_pct": 0.065
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T18:41:00Z",
+ "last_eval_ts": "2026-12-23T19:37:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3591.21,
+   "last": 3593.6,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Did Anglo American bosses hide the cause of Chile’s toxic river spill?",
-   "url": "https://www.aljazeera.com/news/2026/12/23/did-anglo-american-bosses-hide-the-cause-of-chiles-toxic-river-spill?traffic_source=rss",
-   "published": "2026-12-23T18:27:32Z",
+   "title": "The ‘Arab Hunt’: Palestinians targeted amid pro-Netanyahu protests",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/the-arab-hunt-palestinians-targeted-amid-pro-netanyahu-protests?traffic_source=rss",
+   "published": "2026-12-23T19:10:14Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Argentina approves tax breaks to attract AI data centre investment",
-   "url": "https://www.aljazeera.com/economy/2026/12/23/argentina-approves-tax-breaks-to-attract-ai-data-centre-investment?traffic_source=rss",
-   "published": "2026-12-23T17:36:55Z",
+   "title": "England’s Ollie Robinson named cricket’s world number one Test bowler",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/englands-ollie-robinson-named-crickets-world-number-one-test-bowler?traffic_source=rss",
+   "published": "2026-12-23T19:01:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Is NATO still fit for purpose? Military chief on a changing threat",
-   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/23/is-nato-still-fit-for-purpose-military-chief-on-a-changing-threat?traffic_source=rss",
-   "published": "2026-12-23T17:00:00Z",
+   "title": "World’s richest man Elon Musk increases his wealth by $203bn in 2026",
+   "url": "https://www.aljazeera.com/news/2026/12/23/worlds-richest-man-elon-musk-increases-his-wealth-by-203bn-in-2026?traffic_source=rss",
+   "published": "2026-12-23T18:55:34Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "People in Lebanon adapt to protests and road closures",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/people-in-lebanon-adapt-to-protests-and-road-closures?traffic_source=rss",
-   "published": "2026-12-23T16:38:11Z",
+   "title": "US new home sales hit four-year low amid mortgage rate spike",
+   "url": "https://www.aljazeera.com/economy/2026/12/23/us-new-home-sales-hit-four-year-low-amid-mortgage-rate-spike?traffic_source=rss",
+   "published": "2026-12-23T18:53:07Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
-   "url": "https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss",
-   "published": "2026-12-23T16:34:23Z",
+   "title": "IBU ban on Russian athletes remains in place after CAS ruling",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/ibu-ban-on-russian-athletes-remains-in-place-after-cas-ruling?traffic_source=rss",
+   "published": "2026-12-23T18:39:31Z",
    "feed": "Al Jazeera English"
   },
   {
