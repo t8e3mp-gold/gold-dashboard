@@ -8,11 +8,28 @@ const srv = http.createServer((q, r) => {
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": types[path.extname(f)] || "text/plain" }); r.end(fs.readFileSync(f));
 }).listen(0); const base = "http://127.0.0.1:" + srv.address().port + "/";
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-async function load(mutate) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2 }); const p = await ctx.newPage();
+async function load(mutate, files, opts) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2, ...(opts || {}) }); const p = await ctx.newPage();
   if (mutate) await p.route("**/data/meta.json*", async rt => { const j = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8")); mutate(j); rt.fulfill({ contentType: "application/json", body: JSON.stringify(j) }); });
+  for (const [u, fn] of Object.entries(files || {})) await p.route("**/" + u + "*", async rt => {
+    const j = JSON.parse(fs.readFileSync(path.join(DATA, path.basename(u)), "utf8")); fn(j); rt.fulfill({ contentType: "application/json", body: JSON.stringify(j) }); });
   await p.goto(base); await p.waitForSelector(".card"); return p;
 }
+// Freshness as the page must compute it: each module's newest record, then the newest and oldest of those across
+// modules. Read from the data files, never from the build time in meta.json.
+const HEAVY = ["forward-log", "forward-score", "forward-archive", "rec-log"];
+function freshness() {
+  const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8")); const per = [];
+  for (const [id, m] of Object.entries(mj.modules)) {
+    const ts = [];
+    for (const o of m.outputs) { if (HEAVY.includes(o)) continue; const f = path.join(DATA, o + ".json"); if (!fs.existsSync(f)) continue;
+      for (const r of (JSON.parse(fs.readFileSync(f, "utf8")).records || [])) if (r.fetched_at) ts.push(Date.parse(r.fetched_at)); }
+    if (ts.length) per.push({ id, name: m.name_ar, frozen: m.status === "frozen", t: Math.max(...ts) });
+  }
+  return { per, newest: per.reduce((a, b) => (!a || b.t > a.t ? b : a), null), oldest: per.reduce((a, b) => (!a || b.t < a.t ? b : a), null),
+    flagged: per.filter(x => Date.now() - x.t > 36e5), meta: mj };
+}
+const cairoOf = ms => { const o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute + ":" + o.second; };
 // 1. fresh data: every card shows source, time, label, status; no overflow; timestamp not wrapped
 let p = await load(null);
 // open every section of every tab and collect what is on screen
@@ -53,6 +70,35 @@ ok(X.wrap, "timestamps do not wrap");
   const tj = JSON.parse(fs.readFileSync(path.join(DATA, "trade-journal.json"), "utf8"));
   const ownH = (Date.now() - Date.parse(tj.records[0].fetched_at)) / 36e5;
   ok(jc.includes("الوقت") && ag > 24 && Math.abs(ag - ownH) < 2, "hand-written demo journal keeps its own timestamp and true age (" + ag.toFixed(1) + "h, its own record " + ownH.toFixed(1) + "h ago, not the build) with no banner"); }
+{ // header freshness: the numbers describe the records, not the build
+  const F = freshness(), gt = await p.$eval("#gen", e => e.innerText);
+  ok(gt.includes("أحدث سجل في الوحدات") && gt.includes("أقدم سجل في الوحدات"), "header shows a newest-record line and an oldest-record line");
+  ok(gt.includes(cairoOf(F.newest.t)) && gt.includes(cairoOf(F.oldest.t)), "header times are the newest (" + cairoOf(F.newest.t) + ") and oldest (" + cairoOf(F.oldest.t) + ") record times in the data");
+  ok(!gt.includes("آخر تحديث للبيانات"), "the header no longer presents the build time as the data's last update");
+  ok(gt.includes(F.flagged.length + " وحدة أحدث سجل فيها أقدم من ساعة") || (F.flagged.length === 0 && gt.includes("كل الوحدات أحدث سجل فيها أقل من ساعة")),
+    "header count matches the modules whose newest record is over an hour old (" + F.flagged.length + ")");
+  ok(F.flagged.length > 4 ? gt.includes("تبويب النظام") : F.flagged.every(x => gt.includes(x.name)),
+    "header names the modules past an hour, or points at the system tab when there are many (" + F.flagged.length + ": " + F.flagged.map(x => x.id).join(",") + ")"); }
+{ // every record five minutes old except one module at three hours: only that module is flagged, on its own cards
+  const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
+  const near = new Date(Date.now() - 5 * 6e4).toISOString(), far = new Date(Date.now() - 3 * 36e5).toISOString();
+  const files = {};
+  for (const m of Object.values(mj.modules)) for (const o of m.outputs) {
+    if (HEAVY.includes(o) || !fs.existsSync(path.join(DATA, o + ".json"))) continue;
+    files["data/" + o + ".json"] = j => (j.records || []).forEach(r => { r.fetched_at = o === "price-spot" ? far : near; });
+  }
+  // The service worker takes control of a fresh page and its own fetches skip page routing, so block it here.
+  p = await load(null, files, { serviceWorkers: "block" });
+  const gt = await p.$eval("#gen", e => e.innerText);
+  ok(gt.includes("1 وحدة أحدث سجل فيها أقدم من ساعة") && gt.includes(cairoOf(Date.parse(far))), "with one module forced 3h old and the rest fresh, the header counts exactly 1 and its oldest line is that record");
+  await p.$$eval("details.sec", ds => ds.forEach(d => { d.open = true; }));
+  const rows = await p.$$eval(".card", cs => cs.map(c => ({ t: c.querySelector("h2").innerText, m: c.innerText.includes("أقدم من ساعة") })));
+  const ps = JSON.parse(fs.readFileSync(path.join(DATA, "price-spot.json"), "utf8")).records.filter(r => /XAUT/i.test(r.id));
+  ok(rows.filter(r => r.m).length === ps.length && rows.filter(r => r.m).every(r => /XAUT/.test(r.t)),
+    "the old module's own XAUT cards carry the أقدم من ساعة mark (" + rows.filter(r => r.m).map(r => r.t).join("، ") + ")");
+  ok(rows.filter(r => !r.m).every(r => !/^(سعر |تغيّر 24)/.test(r.t)), "no card of a fresh module carries the mark (" + rows.filter(r => !r.m).length + " cards checked)");
+  ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "freshness header: no horizontal overflow at 390px");
+  await p.screenshot({ path: "/tmp/ui-freshness.png" }); }
 ok(cards.length >= 55 && cards.some(c => c.includes("دفتر صفقات الحساب التجريبي")), "all 55 cards are reachable through the tabs (" + cards.length + ")");
 ok(await p.$$eval("nav button", bs => bs.map(b => b.innerText).join(",") === "XAUT,ETH,SOL,BNB,دفتر الصفقات,سجل القرارات,النظام"), "tab row: XAUT, ETH, SOL, BNB, journal, then system");
 const pc = cards.filter(t => t.startsWith("سعر "));
