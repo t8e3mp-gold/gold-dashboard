@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T15:35:16Z",
+ "generated_at": "2026-12-23T16:31:00Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3566.99,
-  "candle_time": "2026-12-23T15:34:00Z",
-  "ref_60m": 3573.49,
-  "m1_pct": -0.029,
-  "m5_pct": 0.03,
-  "m15_pct": 0.182,
-  "m60_pct": -0.182
+  "last": 3575.37,
+  "candle_time": "2026-12-23T16:29:00Z",
+  "ref_60m": 3565.93,
+  "m1_pct": -0.001,
+  "m5_pct": 0.12,
+  "m15_pct": 0.262,
+  "m60_pct": 0.265
  },
  "price_ref": {
   "price": 3568.61,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-23T13:47:36Z"
  },
- "last_eval_ts": "2026-12-23T15:34:00Z",
+ "last_eval_ts": "2026-12-23T16:29:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3566.99,
+   "last": 3575.37,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Spain withdraws from Eurovision over Gaza for second consecutive year",
+   "url": "https://www.aljazeera.com/news/2026/12/23/spain-withdraws-from-eurovision-over-gaza-for-second-consecutive-year?traffic_source=rss",
+   "published": "2026-12-23T16:12:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Kenya officially Ebola-free after 42 days with no new case: Health Ministry",
+   "url": "https://www.aljazeera.com/news/2026/12/23/kenya-officially-ebola-free-after-42-days-with-no-new-case-health-ministry?traffic_source=rss",
+   "published": "2026-12-23T15:52:23Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iran’s strategy for a wider war and building economic resilience",
+   "url": "https://www.aljazeera.com/opinions/2026/12/23/irans-strategy-for-a-wider-war-and-building-economic-resilience?traffic_source=rss",
+   "published": "2026-12-23T15:43:05Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Chelsea’s Cole Palmer has home burgled during Premier League game",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/chelseas-cole-palmer-has-london-home-burgled-during-premier-league-game?traffic_source=rss",
+   "published": "2026-12-23T15:35:54Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "England cricketer Carse reprimanded over nightclub incident but escapes ban",
    "url": "https://www.aljazeera.com/sports/2026/12/23/england-cricketer-carse-reprimanded-over-nightclub-incident-but-escapes-ban?traffic_source=rss",
    "published": "2026-12-23T15:05:33Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ukrainians shelter in Kyiv’s metro station before Christmas ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/ukrainians-shelter-in-kyivs-metro-station-before-christmas-ceasefire?traffic_source=rss",
-   "published": "2026-12-23T15:03:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Argentine president mocks opposition members of parliament",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/argentine-president-mocks-opposition-members-of-parliament?traffic_source=rss",
-   "published": "2026-12-23T14:39:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Man United’s Lammens says Forest game is ‘most important of our lives’",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/man-uniteds-lammens-says-forest-game-is-most-important-of-our-lives?traffic_source=rss",
-   "published": "2026-12-23T14:27:33Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jerusalem Daily: Eisenkot gifts Trump olive tree made from Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/jerusalem-daily-eisenkot-gifts-trump-olive-tree-made-from-gaza?traffic_source=rss",
-   "published": "2026-12-23T14:16:50Z",
    "feed": "Al Jazeera English"
   },
   {
