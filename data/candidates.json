@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T20:33:35Z",
+ "generated_at": "2026-12-23T21:29:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3603.87,
-  "candle_time": "2026-12-23T20:32:00Z",
-  "ref_60m": 3593.74,
-  "m1_pct": 0.022,
-  "m5_pct": 0.097,
-  "m15_pct": 0.08,
-  "m60_pct": 0.282
+  "last": 3609.77,
+  "candle_time": "2026-12-23T21:28:00Z",
+  "ref_60m": 3600.4,
+  "m1_pct": 0.024,
+  "m5_pct": 0.04,
+  "m15_pct": 0.068,
+  "m60_pct": 0.26
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T20:32:00Z",
+ "last_eval_ts": "2026-12-23T21:28:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3603.87,
+   "last": 3609.77,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Russia refuses to compromise ahead of Ukraine Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/russia-refuses-to-compromise-ahead-of-ukraine-christmas-ceasefire?traffic_source=rss",
+   "published": "2026-12-23T20:45:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russian strikes kill at least 7 in Kyiv hours before Christmas ceasefire",
+   "url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
+   "published": "2026-12-23T20:42:49Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Is Iran’s influence in the Middle East waning?",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/23/is-irans-influence-in-the-middle-east-waning?traffic_source=rss",
+   "published": "2026-12-23T20:29:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "‘Toyflation’ hits Christmas gift prices in US",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/toyflation-hits-christmas-gift-prices-in-us?traffic_source=rss",
    "published": "2026-12-23T20:01:07Z",
@@ -66,24 +84,6 @@
    "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
    "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
    "published": "2026-12-23T19:50:40Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Dozens dead in second landslide to hit Peru in a week",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/aje-onl-nf_dozens-dead-in-second-landslide-to-hit-peru-231226?traffic_source=rss",
-   "published": "2026-12-23T19:48:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US confirms death of Mahmood Habibi after more than four years missing",
-   "url": "https://www.aljazeera.com/news/2026/12/23/us-confirms-death-of-mahmood-habibi-after-more-than-four-years-missing?traffic_source=rss",
-   "published": "2026-12-23T19:40:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Q&A: Cuba’s top diplomat in Washington discusses US threats",
-   "url": "https://www.aljazeera.com/news/2026/12/23/qa-cubas-top-diplomat-in-washington-discusses-us-threats?traffic_source=rss",
-   "published": "2026-12-23T19:34:01Z",
    "feed": "Al Jazeera English"
   },
   {
