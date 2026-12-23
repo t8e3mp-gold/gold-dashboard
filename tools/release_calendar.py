@@ -28,6 +28,12 @@ UTC = ZoneInfo("UTC")
 UA = "Mozilla/5.0 (gold-dashboard release calendar; free public data)"
 
 BLS_SCHEDULE = "https://www.bls.gov/schedule/%d/home.htm"
+# When the BLS schedule pages refuse this runner, the release dates come from the gold Worker's calendar
+# feed instead, which reads the Internet Archive's snapshots of the same pages. Same releases, same
+# minutes, different road; the direct page is still tried first.
+FEED_URL = "https://gold-release-calendar.t8e3mp.workers.dev/"
+FEED_KINDS = {"CPI": ("Consumer Price Index", 3), "PPI": ("Producer Price Index", 2),
+              "NFP": ("Employment Situation", 3)}
 BEA_SCHEDULE = "https://www.bea.gov/news/schedule/full"
 FED_CALENDAR = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 
@@ -180,6 +186,27 @@ def dedupe(events: list[dict]) -> list[dict]:
     return [best[k] for k in sorted(best)]
 
 
+def parse_feed(doc: dict) -> list[dict]:
+    """CPI, PPI and Employment Situation releases from the Worker's calendar feed."""
+    out = []
+    for r in doc.get("releases") or []:
+        kind = r.get("kind")
+        if kind not in FEED_KINDS:
+            continue
+        utc = r.get("datetime_utc") or ""
+        try:
+            et = datetime.strptime(utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC).astimezone(ET)
+        except ValueError:
+            continue
+        name, impact = FEED_KINDS[kind]
+        ref = r.get("reference_month") or ""
+        out.append({"et": et, "kind": kind, "impact": impact,
+                    "title": (name + " (" + ref + ")") if ref else name,
+                    "source": "release calendar feed, Internet Archive snapshot of the BLS schedule",
+                    "url": r.get("source_url") or ""})
+    return out
+
+
 def build(year: int | None = None, years_back: int = 1) -> list[dict]:
     """Every known release, in UTC, sorted. A page that is unavailable is skipped, never guessed."""
     now = datetime.now(UTC)
@@ -190,6 +217,20 @@ def build(year: int | None = None, years_back: int = 1) -> list[dict]:
             events += parse_bls(fetch(BLS_SCHEDULE % y))
         except Exception as exc:                      # 403 outside the US, or a bad day
             errors.append({"source": "BLS", "year": y, "error": str(exc)[:200]})
+    if not any(e["kind"] in ("CPI", "PPI", "NFP") for e in events):
+        # No BLS release dates from the pages themselves: take them from the feed instead, and say so
+        # in the errors list so the state file carries the reason rather than a silent substitution.
+        try:
+            doc = json.loads(fetch(FEED_URL))
+            if doc.get("schema") != "gold-release-calendar/1":
+                raise ValueError("unexpected schema %r" % doc.get("schema"))
+            events += parse_feed(doc)
+            errors.append({"source": "BLS", "via": "release calendar feed",
+                           "error": "schedule pages refused; dates taken from the archive-snapshot feed",
+                           "feed_generated_at": doc.get("generated_at") or "",
+                           "feed_stale": bool(doc.get("stale"))})
+        except Exception as exc:
+            errors.append({"source": "BLS feed", "error": str(exc)[:200]})
     # The BEA full schedule is the current year's page and carries no year of its own, so it is read
     # once with the year being built. Reading it twice would stamp today's page onto last year.
     try:
