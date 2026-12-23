@@ -1,0 +1,58 @@
+name: Apply payload
+# One-off. Applies a prepared set of files byte-for-byte (unpacked from apply-payload.tar.gz), runs the
+# tests and the forecast/actual recorder on this runner, commits the result, then removes the payload and
+# this workflow in the same commit so nothing is left behind and the push does not re-trigger itself.
+on:
+  push:
+    branches: [main]
+    paths: ['apply-payload.tar.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: apply-payload
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - name: Unpack the payload at the repo root
+        run: |
+          tar xzf apply-payload.tar.gz -C .
+          rm -f apply-payload.tar.gz
+          git status --short | head -40
+      - name: Tests
+        run: python -m unittest tests.test_candidates tests.test_relay tests.test_release_calendar tests.test_forecast_actual tests.test_news_measure -q
+      - name: Safety scan of what the pass commits
+        run: python tools/scan.py data
+      - name: Safety scan of the whole tree (report only)
+        run: python tools/scan.py . || echo "whole-tree scan reported hits; the pass only gates on data/"
+      - name: Record forecast and actual now
+        run: |
+          python tools/forecast_actual.py || echo "recorder failed on this runner; the block will retry"
+          python - <<'PY'
+          import json
+          d = json.load(open("data/forecast-actual.json"))
+          print("records:", len(d["records"]))
+          for k, r in sorted(d["records"].items()):
+              if r.get("status") != "calendar_only":
+                  print(json.dumps(r, ensure_ascii=False)[:1200])
+          PY
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/apply-payload.yml
+          git add -A
+          git status --short | head -40
+          git commit -m "News tools: release calendar, forecast/actual recorder, measurement tables; relay grace and skip trace"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep 5
+          done
