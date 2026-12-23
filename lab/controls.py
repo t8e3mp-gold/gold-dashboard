@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import data  # noqa: E402
 import engine  # noqa: E402
 import risk_gate as G  # noqa: E402
-from strategies import registry  # noqa: E402
+from strategies import registry_all  # noqa: E402
 
 MAKER_FEE = 0.00075  # Binance spot maker fee at VIP 0 with the BNB discount: an assumption
 MIN_HOLD = 12
@@ -91,8 +91,8 @@ def main(argv=None):
     else:
         candles, meta = data.load(args.symbol, args.interval, args.days)
 
-    base = engine.Engine(registry(), limits=G.LIMITS, symbol=args.symbol).run(candles)
-    book = G.LIMITS["book_per_strategy_usdt"]
+    base = engine.Engine(registry_all(), limits=G.LIMITS_RESEARCH, symbol=args.symbol).run(candles)
+    book = G.LIMITS_RESEARCH["book_per_strategy_usdt"]
 
     # The mirror, computed on every trade the rules produced, real and shadow together, because
     # together they are the whole signal sample.
@@ -102,10 +102,10 @@ def main(argv=None):
         sample += [t for t in base["shadow"]["trades"] if t["strategy"] == sid]
         mirror[sid] = mirror_of(sample, book)
 
-    maker = dict(G.LIMITS)
+    maker = dict(G.LIMITS_RESEARCH)
     maker["fee_per_side"] = MAKER_FEE
     maker["slippage_per_side"] = 0.0
-    variant = engine.Engine(registry(), limits=maker, symbol=args.symbol,
+    variant = engine.Engine(registry_all(), limits=maker, symbol=args.symbol,
                             min_hold_bars=MIN_HOLD).run(candles)
 
     doc = {
