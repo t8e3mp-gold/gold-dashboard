@@ -1,0 +1,218 @@
+"""relay: composes the words the sending side only has to relay.
+
+Every pass this writes data/relay.json with two things:
+  report  the four-hour routine text for the block that just ended, once per block
+  alerts  one text per threshold crossing, newest first, the last ten
+
+The contract with the sender is the `id`: it sends the ids it has not sent yet and composes
+nothing. Every text is complete on its own, in Arabic, numbers and labels only: no analysis, no
+recommendation, and no judgement about whether a move is real or a trap. That judgement stays with
+the agent. Nothing here sends anything.
+
+The report is built from the same public data the dashboard uses: one-minute closes for the block
+(Binance public data mirror) and the levels file the pipeline already publishes. Crossings are
+found by replaying the feeder's own rule over those closes, so the report and the alerts agree with
+what the queue recorded.
+"""
+import json, os, sys
+from datetime import datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # Python < 3.9
+    ZoneInfo = None
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import candidates as C
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "relay.json")
+LEVELS = os.path.join(ROOT, "data", "levels.json")
+KLINE = ("https://data-api.binance.vision/api/v3/klines?symbol=%s&interval=1m&limit=1000"
+         "&startTime=%d&endTime=%d")
+CAIRO = ZoneInfo("Africa/Cairo") if ZoneInfo else timezone(timedelta(hours=2))
+BLOCK_HOURS = 4
+MAX_ALERTS = 10
+BOUNDARY_MIN = 5
+
+
+def local(dt):
+    return dt.astimezone(CAIRO)
+
+
+def hm(dt):
+    """Cairo clock time, HH:MM, for a person reading on a phone."""
+    return local(dt).strftime("%H:%M")
+
+
+def block_of(now):
+    """The four-hour Cairo block that contains `now`, as (start, end) in UTC."""
+    n = local(now)
+    start = n.replace(hour=(n.hour // BLOCK_HOURS) * BLOCK_HOURS, minute=0, second=0, microsecond=0)
+    return start.astimezone(timezone.utc), (start + timedelta(hours=BLOCK_HOURS)).astimezone(timezone.utc)
+
+
+def completed_block(now):
+    """The block that has just ended: its id is the report id."""
+    start, _ = block_of(now)
+    return start - timedelta(hours=BLOCK_HOURS), start
+
+
+def fetch_window(start, end):
+    """One-minute candles (time, open, high, low, close) between two instants."""
+    url = KLINE % (C.SYMBOL, int(start.timestamp() * 1000), int(end.timestamp() * 1000))
+    out = []
+    for k in json.loads(C.get(url)):
+        out.append((datetime.fromtimestamp(int(k[0]) / 1000, timezone.utc),
+                    float(k[1]), float(k[2]), float(k[3]), float(k[4])))
+    return out
+
+
+def crossings(candles, start_index=0):
+    """Threshold crossings inside the window, by replaying the feeder's rule at 5-minute
+    boundaries. Returns [{direction, pct, at, price, reference, reference_at}]. Pure."""
+    events = []
+    ref = ref_at = ref_dir = None
+    for i in range(start_index, len(candles)):
+        t, _, _, _, close = candles[i]
+        if i < start_index + 60:
+            continue
+        base = ref or candles[i - 60][4]
+        base_at = ref_at or candles[i - 60][0]
+        pct = (close / base - 1) * 100
+        direction = "up" if pct > 0 else "down"
+        need = C._need(direction, ref_dir)
+        if abs(pct) >= need:
+            events.append({"direction": direction, "pct": round(pct, 3), "at": t, "price": close,
+                           "reference": base, "reference_at": base_at, "need": need})
+            ref, ref_at, ref_dir = close, t, direction
+    return events
+
+
+def nearest_levels(price, path=LEVELS):
+    """The closest level above and below the price, from the levels file. Pure."""
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+        zones = doc["records"][0]["value"]["zones"]
+    except Exception:
+        return None, None
+    above = [z for z in zones if z.get("mid") and z["mid"] > price]
+    below = [z for z in zones if z.get("mid") and z["mid"] < price]
+    up = min(above, key=lambda z: z["mid"]) if above else None
+    down = max(below, key=lambda z: z["mid"]) if below else None
+    return up, down
+
+
+def money(x):
+    return "%.2f" % x
+
+
+def pct(x):
+    return "%+.2f%%" % x
+
+
+def report_text(now, block, lead, previous):
+    """The four-hour routine text for the block that has just ended. `block` holds the candles of the
+    block itself; `lead` the same range with an hour of lead-in, so a crossing in the first hour can
+    still be measured against a reference. Pure."""
+    start, end = completed_block(now)
+    if not block:
+        return None, None
+    closes = [c[4] for c in block]
+    highs = [c[2] for c in block]
+    lows = [c[3] for c in block]
+    close = closes[-1]
+    hi, lo = max(highs), min(lows)
+    hi_at = block[highs.index(hi)][0]
+    lo_at = block[lows.index(lo)][0]
+    up, down = nearest_levels(close)
+    moved = [m for m in crossings(lead) if start <= m["at"] <= end]
+    lines = ["تقرير XAUT، أربع ساعات (%s إلى %s القاهرة)" % (hm(start), hm(end)), ""]
+    lines.append("سعر إغلاق الفترة: %s USDT (%s)" % (money(close), hm(block[-1][0])))
+    if previous and previous.get("close"):
+        delta = (close / previous["close"] - 1) * 100
+        lines.append("التغير عن التقرير السابق: %s (كان %s USDT في تقرير %s)"
+                     % (pct(delta), money(previous["close"]), previous.get("at") or "غير مسجل"))
+    else:
+        lines.append("التغير عن التقرير السابق: لا يوجد تقرير سابق مسجل")
+    lines.append("أعلى الفترة: %s USDT (%s)" % (money(hi), hm(hi_at)))
+    lines.append("أدنى الفترة: %s USDT (%s)" % (money(lo), hm(lo_at)))
+    lines.append("مدى الفترة: %.2f%%" % ((hi / lo - 1) * 100))
+    lines.append("")
+    lines.append("أقرب المستويات:")
+    if up:
+        lines.append("مقاومة %s (%s فوق السعر، قوة %s)" % (money(up["mid"]), pct((up["mid"] / close - 1) * 100), up.get("strength") if up.get("strength") is not None else "غير محددة"))
+    else:
+        lines.append("مقاومة: لا يوجد مستوى أعلى مسجل")
+    if down:
+        lines.append("دعم %s (%s تحت السعر، قوة %s)" % (money(down["mid"]), pct((down["mid"] / close - 1) * 100), down.get("strength") if down.get("strength") is not None else "غير محددة"))
+    else:
+        lines.append("دعم: لا يوجد مستوى أدنى مسجل")
+    lines.append("")
+    if moved:
+        lines.append("عبور حدود في الفترة: %d" % len(moved))
+        for m in moved[-5:]:
+            lines.append("- %s %s %s%% (المرجع %s)" % (hm(m["at"]), "صعود" if m["direction"] == "up" else "هبوط",
+                                                      "%.2f" % abs(m["pct"]), money(m["reference"])))
+    else:
+        lines.append("عبور حدود في الفترة: لا شيء")
+    lines.append("")
+    lines.append("المصدر: Binance XAUTUSDT، والمستويات من ملف المستويات في المشروع")
+    return lines, {"close": close, "at": hm(end), "high": hi, "low": lo}
+
+
+def alert_text(m):
+    """One threshold crossing, ready to send. Pure."""
+    direction = "صعود" if m["direction"] == "up" else "هبوط"
+    need = m["need"]
+    lines = ["تنبيه سعر XAUT: %s %s%%" % (direction, "%.2f" % abs(m["pct"])),
+             "الوقت: %s القاهرة" % hm(m["at"]),
+             "السعر عند العبور: %s USDT" % money(m["price"]),
+             "المرجع: %s USDT (%s القاهرة)" % (money(m["reference"]), hm(m["reference_at"])),
+             "الحد المطبق: %.2f%%" % need,
+             "المصدر: Binance XAUTUSDT"]
+    return "\n".join(lines)
+
+
+def compose(now=None, previous=None):
+    """The whole relay document for this pass, and whether it differs from what was there. Pure."""
+    now = now or C.now_utc()
+    start, end = completed_block(now)
+    lead = fetch_window(start - timedelta(minutes=90), now)
+    window = [c for c in lead if start <= c[0] <= end]
+    lines, numbers = report_text(now, window, lead, previous)
+    doc = {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
+           "contract": ("كل نص هنا جاهز للإرسال كما هو. المعرّف id ثابت: أرسل ما لم ترسله بعد. "
+                        "لا تحليل ولا توصية ولا حكم على الحركة."),
+           "report": None, "alerts": []}
+    if lines:
+        doc["report"] = {"id": "report.%s" % C.ts(start), "ts": C.ts(now),
+                         "block": {"start": C.ts(start), "end": C.ts(end)},
+                         "numbers": numbers, "text": "\n".join(lines)}
+    for m in crossings(lead)[-MAX_ALERTS:]:
+        doc["alerts"].append({"id": "alert.%s" % C.ts(m["at"]), "ts": C.ts(m["at"]), "text": alert_text(m)})
+    doc["alerts"].reverse()
+    return doc
+
+
+def main():
+    now = C.now_utc()
+    old = {}
+    try:
+        old = json.load(open(OUT, encoding="utf-8"))
+    except Exception:
+        old = {}
+    previous = (old.get("report") or {}).get("numbers")
+    doc = compose(now, previous)
+    same_report = (doc.get("report") or {}).get("id") == (old.get("report") or {}).get("id")
+    same_alerts = [a["id"] for a in doc["alerts"]] == [a["id"] for a in old.get("alerts", [])]
+    if same_report and same_alerts and old.get("report"):
+        print("relay: nothing new (report %s, %d alert(s) already composed)"
+              % (old["report"]["id"], len(old.get("alerts", []))))
+        return 0
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    print("relay: wrote report %s and %d alert(s)" % ((doc.get("report") or {}).get("id"), len(doc["alerts"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
