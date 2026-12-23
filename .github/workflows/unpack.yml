@@ -21,7 +21,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64, io, os, posixpath, tarfile
-          ALLOW = ("site", "modules", "pipeline", "schemas", "tests", "docs", "tools")
+          ALLOW = ("site", "modules", "pipeline", "schemas", "tests", "docs", "tools", "lab")
           ROOT_OK = {"requirements.txt", "README.md"}
           raw = base64.b64decode(open("incoming/bundle.b64").read())
           assert len(raw) < 8_000_000, "bundle too large"
