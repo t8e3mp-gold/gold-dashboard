@@ -7,39 +7,52 @@ def dt(s): return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=time
 NOW = dt("2026-12-23T10:00:00Z")
 
 def candles(moves, start=1000.0):
-    """Closes that produce the requested percentage path, 5-minute spacing (13 closes: the last is now)."""
+    """One-minute closes that follow the requested percentage path (61+ closes so a 60-minute move exists)."""
     out, price = [], start
-    t = NOW - timedelta(minutes=5 * len(moves))
+    t = NOW - timedelta(minutes=len(moves))
     out.append((t, price))
     for m in moves:
         price = price * (1 + m / 100.0)
-        t = t + timedelta(minutes=5)
+        t = t + timedelta(minutes=1)
         out.append((t, price))
-    return out
+    return out + [(t + timedelta(minutes=1), price)]   # the still-forming minute, ignored by every reading
+
+FLAT = [0.0] * 70
 
 class Price(unittest.TestCase):
+    def test_the_forming_candle_is_not_read(self):
+        c = candles(FLAT) + [(NOW + timedelta(minutes=1), 2000.0)]
+        self.assertAlmostEqual(C.price_block(c)["last"], candles(FLAT)[-1][1], places=6)
+
     def test_quiet_market_does_not_qualify(self):
-        p = C.price_block(candles([0.05, 0.02, 0.01, 0.03, 0.0, 0.02, 0.01, 0.0, 0.02, 0.01, 0.0, 0.02]))
-        self.assertIsNone(C.price_move(p))
+        c = candles([0.02, -0.02] * 35)
+        b, x = C.price_moves(c, C.price_block(c))
+        self.assertIsNone(b); self.assertIsNone(x)
 
-    def test_one_hour_move_qualifies_against_the_60_minute_close(self):
-        p = C.price_block(candles([0.1] * 11 + [0.6]))
-        mv = C.price_move(p)
-        self.assertIsNotNone(mv); self.assertEqual(mv[0], "up"); self.assertEqual(mv[2], "last_60m")
+    def test_boundary_continuation_of_the_last_alert(self):
+        c = candles(FLAT + [0.55])
+        p = C.price_block(c)
+        b, x = C.price_moves(c, p, ref_price=p["ref_60m"], ref_direction="up")
+        self.assertIsNotNone(b); self.assertEqual(b[0], "up")
 
-    def test_move_against_the_last_alert_reference(self):
-        p = C.price_block(candles([0.0] * 12))
-        mv = C.price_move(p, ref_price=p["last"] / 1.006)
-        self.assertIsNotNone(mv); self.assertEqual(mv[0], "up"); self.assertEqual(mv[2], "since_last_alert")
+    def test_reversal_needs_the_larger_threshold(self):
+        c = candles(FLAT)
+        p = C.price_block(c)
+        ref = p["last"]
+        c2 = candles(FLAT + [-0.5])
+        self.assertIsNone(C.price_moves(c2, C.price_block(c2), ref_price=ref, ref_direction="up")[0])
+        c3 = candles(FLAT + [-0.8])
+        b, _ = C.price_moves(c3, C.price_block(c3), ref_price=ref, ref_direction="up")
+        self.assertIsNotNone(b); self.assertEqual(b[0], "down")
 
-    def test_reversal_counts_as_its_own_move(self):
-        p = C.price_block(candles([0.0] * 12))
-        mv = C.price_move(p, ref_price=p["last"] * 1.006)
-        self.assertIsNotNone(mv); self.assertEqual(mv[0], "down")
-
-    def test_small_move_against_the_reference_is_silent(self):
-        p = C.price_block(candles([0.0] * 12))
-        self.assertIsNone(C.price_move(p, ref_price=p["last"] / 1.002))
+    def test_a_crossing_that_reverts_inside_the_gap_is_caught(self):
+        # +0.6% three minutes before the boundary, flat again at the boundary: the watcher steps over it.
+        c = candles(FLAT + [0.6, -0.6, 0.0, 0.0])
+        p = C.price_block(c)
+        b, x = C.price_moves(c, p, ref_price=p["ref_60m"], last_eval_ts=C.ts(NOW - timedelta(minutes=5)))
+        self.assertIsNone(b, "the boundary close is back to the reference")
+        self.assertIsNotNone(x, "the crossing inside the gap must still be reported")
+        self.assertEqual(x[0], "up")
 
     def test_short_history_is_refused(self):
         with self.assertRaises(ValueError):
