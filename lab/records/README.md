@@ -102,3 +102,98 @@ Read together: cheaper execution buys about a quarter of the loss back and no mo
 a gross edge above 0.3 percent per trade to survive 0.1 percent per side, and none of these three
 has a gross edge at all. At this stake size, on this cost structure, better rules are not the
 lever. Cheaper execution and fewer, larger moves are.
+
+## Horizon: the same rules on 4-hour and 1-day candles
+
+`horizons.json`. No parameter was tuned for this. The three strategies run exactly as they run on
+5-minute candles, same bar counts, same bands, same stops, so the rule is the same rule and only
+its clock changes. PAXG is used for the long window because XAUT candles only start in late March
+2026: a different token for the same metal, on the same venue, and the record never mixes them.
+
+Per trade, in basis points of that trade's own notional, against a 30 bp round trip:
+
+| data | window | market | strategy | trades | gross | cost | net |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PAXG 4h | 2020-08 to 2026-12 | +82.6% | s1 dip buy | 282 | -6.0 | 30.0 | -26.0 |
+| PAXG 4h | | | s2 breakout | 128 | +19.1 | 30.0 | -0.9 |
+| PAXG 4h | | | s3 trend | 116 | +46.3 | 30.0 | +26.2 |
+| PAXG 1d | 2020-08 to 2026-12 | +84.1% | s1 dip buy | 48 | -8.5 | 30.0 | -28.5 |
+| PAXG 1d | | | s2 breakout | 24 | +203.0 | 30.0 | +182.8 |
+| PAXG 1d | | | s3 trend | 22 | +276.0 | 30.0 | +255.7 |
+| XAUT 4h | 2026-03 to 2026-12 | -19.4% | s1 / s2 / s3 | 62 / 19 / 12 | +5.5 / -54.1 / -86.3 | 30.0 | all negative |
+| XAUT 1d | 2026-03 to 2026-12 | -18.8% | s1 / s2 / s3 | 10 / 1 / 1 | -17.3 / +152.8 / -135.4 | 30.0 | too few to read |
+
+What this answers, stated before the run: is the gross edge positive at longer horizons?
+
+- s1 dip buy: no. Gross is negative at 5 minutes, 4 hours and 1 day. The idea is wrong, not the
+  cost, and no horizon rescues it. It should be retired rather than retuned.
+- s2 breakout and s3 trend: yes at 4h and 1d. Gross is +19 and +46 bps at 4h, and +203 and +276
+  at 1d, against a 30 bp round trip. So at these horizons cost stops being the binding constraint,
+  which is exactly the scenario the 5-minute run could not test.
+
+Three caveats that belong next to that result, not after it:
+
+- At 4h every strategy halted in the real book (about -2 USDT each) and the positive numbers are
+  shadow: s3's 85 shadow trades earned +4.84 USDT after the halt. So a trend rule is being killed
+  by its own losing streak before the trend that pays for it. A 20 percent halt and trend
+  following are structurally in conflict at this stake size. That is a design decision for the
+  owner, not a bug.
+- At 1d the results are real and positive (s2 +4.23, s3 +5.26 USDT) but they rest on 24 and 22
+  trades over six years. That is a sample of events, not of trades, and it cannot carry a
+  conclusion on its own.
+- Holding the same book over the same window returned +8.26 USDT. Even the best rule here made
+  less than simply owning the metal in a bull market, with far more work and risk.
+
+## Sizing: what the halt is really doing
+
+`sizing.json`. Only the position size changes between rows. Every other limit is scaled with the
+book so the rules stay identical in relative terms. PAXG 4h, 2020-08 to 2026-12.
+
+| book | share of book | position | strategy | real trades | net | net % | halted |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| his capital, 10 USDT | 50% | 5 USDT | s2 breakout | 129 | -0.193 | -1.93% | no |
+| his capital, 10 USDT | 50% | 5 USDT | s3 trend | 116 | +1.392 | +13.92% | no |
+| his capital, 10 USDT | 100% | 10 USDT | s2 breakout | 33 | -2.043 | -20.43% | yes |
+| his capital, 10 USDT | 100% | 10 USDT | s3 trend | 31 | -1.897 | -18.97% | yes |
+| scaled paper, 100 USDT | 10% | 10 USDT | s2 breakout | 129 | -0.386 | -0.39% | no |
+| scaled paper, 100 USDT | 10% | 10 USDT | s3 trend | 116 | +2.783 | +2.78% | no |
+| scaled paper, 100 USDT | 30% | 30 USDT | s2 breakout | 129 | -1.157 | -1.16% | no |
+| scaled paper, 100 USDT | 30% | 30 USDT | s3 trend | 116 | +8.349 | +8.35% | no |
+| scaled paper, 100 USDT | 100% | 100 USDT | s2 breakout | 33 | -20.433 | -20.43% | yes |
+| scaled paper, 100 USDT | 100% | 100 USDT | s3 trend | 31 | -18.972 | -18.97% | yes |
+
+What it shows
+
+- Position size decides survival, and the mechanism is arithmetic, not luck. The halt is a share
+  of the book, so a position at half the book draws down half as fast in book terms. The same
+  losing streak that ends a rule at 100 percent leaves it alive at 50 percent.
+- At his own capital the smallest order the exchange will accept is 5 USDT, which is already half
+  the book. Ten and thirty percent of his book are not order sizes that exist. So the only two
+  settings available to him are half and full, and they are the difference between a rule that
+  finishes +13.9 percent over six years and one that halts at -19 percent and never recovers.
+- s2 breakout is not rescued by any size: its gross edge of 19 bps is below the 30 bp round trip,
+  so smaller positions only make the same negative edge smaller. Sizing rescues a rule that has
+  an edge; it cannot create one.
+- Even the rescued rule, +13.9 percent over six and a quarter years, is far below simply holding
+  the metal (+82.6 percent). Surviving the halt is not the same as being worth trading.
+
+## How big is the sample, really
+
+A trade count is not a sample size when trades arrive in clusters. An episode here is a cluster of
+entries with no gap longer than 30 days.
+
+| data | strategy | trades | real | shadow | months with trades | episodes |
+| --- | --- | --- | --- | --- | --- | --- |
+| PAXG 4h | s1 dip buy | 282 | 60 | 222 | 75 | 5 |
+| PAXG 4h | s2 breakout | 128 | 33 | 95 | 69 | 16 |
+| PAXG 4h | s3 trend | 116 | 31 | 85 | 68 | 19 |
+| PAXG 1d | s1 dip buy | 48 | 48 | 0 | 31 | 24 |
+| PAXG 1d | s2 breakout | 24 | 24 | 0 | 22 | 21 |
+| PAXG 1d | s3 trend | 22 | 22 | 0 | 18 | 16 |
+| XAUT 4h | s1 / s2 / s3 | 62 / 19 / 12 | all real | 0 | 9 / 8 / 8 | 1 / 2 / 3 |
+| XAUT 1d | s1 / s2 / s3 | 10 / 1 / 1 | all real | 0 | 5 / 1 / 1 | 3 / 1 / 1 |
+
+Read the 1-day rows as events, not as a track record: 22 trades in 16 episodes over six years is
+22 decisions the rule made about the market, not evidence of a repeatable edge. The 4-hour rows
+are the only ones with enough independent episodes to argue about, and there the real trades are a
+minority because the halt arrived first.

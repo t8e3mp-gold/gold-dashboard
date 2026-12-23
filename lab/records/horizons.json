@@ -1,0 +1,476 @@
+{
+ "as_of": "2026-12-23T12:00:00Z",
+ "cost_bps_round_trip": 30.0,
+ "note": "same three rules, same bar counts, no parameter tuned for the horizon; gross_bps is the average move per trade before costs, against a 30 bp round trip",
+ "proxy_note": "PAXG is a different token for the same metal on the same venue: the long window needs it because XAUT candles start in late March 2026",
+ "rows": [
+  {
+   "candles": 13849,
+   "fingerprint": "b0374ae672472920",
+   "first": "2020-08-28T12:00:00Z",
+   "interval": "4h",
+   "last": "2026-12-23T12:00:00Z",
+   "market_net_pct": 82.5948,
+   "proxy": true,
+   "strategies": {
+    "s1_dip_buy": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -36.01,
+      "gross_bps": -6.01,
+      "net_bps": -26.01,
+      "trades": 282
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -47.24,
+      "gross_bps": -17.24,
+      "halted": true,
+      "net": -1.99558,
+      "net_bps": -37.22,
+      "net_pct_of_book": -19.9558,
+      "trades": 60,
+      "win_rate_pct": 55.0
+     },
+     "sample": {
+      "episodes": 5,
+      "first": "2020-09-02T16:00:00Z",
+      "last": "2026-12-16T16:00:00Z",
+      "months": 75,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 60,
+      "shadow": 222,
+      "trades": 282
+     },
+     "shadow": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -32.46,
+      "gross_bps": -2.46,
+      "net": -3.80909,
+      "net_bps": -22.46,
+      "trades": 222
+     }
+    },
+    "s2_breakout": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -10.85,
+      "gross_bps": 19.15,
+      "net_bps": -0.87,
+      "trades": 128
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -80.02,
+      "gross_bps": -50.02,
+      "halted": true,
+      "net": -2.043247,
+      "net_bps": -69.97,
+      "net_pct_of_book": -20.4325,
+      "trades": 33,
+      "win_rate_pct": 27.27
+     },
+     "sample": {
+      "episodes": 16,
+      "first": "2020-09-16T08:00:00Z",
+      "last": "2026-12-03T12:00:00Z",
+      "months": 69,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 33,
+      "shadow": 95,
+      "trades": 128
+     },
+     "shadow": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 10.44,
+      "gross_bps": 40.44,
+      "net": 1.934875,
+      "net_bps": 20.4,
+      "trades": 95
+     }
+    },
+    "s3_trend": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 16.28,
+      "gross_bps": 46.28,
+      "net_bps": 26.23,
+      "trades": 116
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -79.35,
+      "gross_bps": -49.35,
+      "halted": true,
+      "net": -1.897179,
+      "net_bps": -69.3,
+      "net_pct_of_book": -18.9718,
+      "trades": 31,
+      "win_rate_pct": 22.58
+     },
+     "sample": {
+      "episodes": 19,
+      "first": "2020-09-11T20:00:00Z",
+      "last": "2026-11-28T16:00:00Z",
+      "months": 68,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 31,
+      "shadow": 85,
+      "trades": 116
+     },
+     "shadow": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 47.08,
+      "gross_bps": 77.08,
+      "net": 4.843919,
+      "net_bps": 57.01,
+      "trades": 85
+     }
+    }
+   },
+   "symbol": "PAXGUSDT"
+  },
+  {
+   "candles": 2308,
+   "fingerprint": "2a7fe724734933a5",
+   "first": "2020-08-28T00:00:00Z",
+   "interval": "1d",
+   "last": "2026-12-22T00:00:00Z",
+   "market_net_pct": 84.073,
+   "proxy": true,
+   "strategies": {
+    "s1_dip_buy": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -38.47,
+      "gross_bps": -8.47,
+      "net_bps": -28.46,
+      "trades": 48
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -38.47,
+      "gross_bps": -8.47,
+      "halted": false,
+      "net": -1.29939,
+      "net_bps": -28.46,
+      "net_pct_of_book": -12.9939,
+      "trades": 48,
+      "win_rate_pct": 45.83
+     },
+     "sample": {
+      "episodes": 24,
+      "first": "2020-09-22T00:00:00Z",
+      "last": "2026-11-21T00:00:00Z",
+      "months": 31,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 48,
+      "shadow": 0,
+      "trades": 48
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s2_breakout": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 173.03,
+      "gross_bps": 203.03,
+      "net_bps": 182.83,
+      "trades": 24
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 173.03,
+      "gross_bps": 203.03,
+      "halted": false,
+      "net": 4.23188,
+      "net_bps": 182.83,
+      "net_pct_of_book": 42.3188,
+      "trades": 24,
+      "win_rate_pct": 41.67
+     },
+     "sample": {
+      "episodes": 21,
+      "first": "2020-11-06T00:00:00Z",
+      "last": "2026-08-06T00:00:00Z",
+      "months": 22,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 24,
+      "shadow": 0,
+      "trades": 24
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s3_trend": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 246.01,
+      "gross_bps": 276.01,
+      "net_bps": 255.73,
+      "trades": 22
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 246.01,
+      "gross_bps": 276.01,
+      "halted": false,
+      "net": 5.256112,
+      "net_bps": 255.73,
+      "net_pct_of_book": 52.5611,
+      "trades": 22,
+      "win_rate_pct": 31.82
+     },
+     "sample": {
+      "episodes": 16,
+      "first": "2020-12-28T00:00:00Z",
+      "last": "2026-08-10T00:00:00Z",
+      "months": 18,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 22,
+      "shadow": 0,
+      "trades": 22
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    }
+   },
+   "symbol": "PAXGUSDT"
+  },
+  {
+   "candles": 1633,
+   "fingerprint": "6ba918011579a79c",
+   "first": "2026-03-26T12:00:00Z",
+   "interval": "4h",
+   "last": "2026-12-23T12:00:00Z",
+   "market_net_pct": -19.4405,
+   "proxy": false,
+   "strategies": {
+    "s1_dip_buy": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -24.45,
+      "gross_bps": 5.55,
+      "net_bps": -14.46,
+      "trades": 62
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -24.45,
+      "gross_bps": 5.55,
+      "halted": false,
+      "net": -0.86363,
+      "net_bps": -14.46,
+      "net_pct_of_book": -8.6363,
+      "trades": 62,
+      "win_rate_pct": 59.68
+     },
+     "sample": {
+      "episodes": 1,
+      "first": "2026-04-06T00:00:00Z",
+      "last": "2026-12-16T16:00:00Z",
+      "months": 9,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 62,
+      "shadow": 0,
+      "trades": 62
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s2_breakout": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -84.13,
+      "gross_bps": -54.13,
+      "net_bps": -74.07,
+      "trades": 19
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -84.13,
+      "gross_bps": -54.13,
+      "halted": false,
+      "net": -1.339792,
+      "net_bps": -74.07,
+      "net_pct_of_book": -13.3979,
+      "trades": 19,
+      "win_rate_pct": 21.05
+     },
+     "sample": {
+      "episodes": 2,
+      "first": "2026-04-08T00:00:00Z",
+      "last": "2026-12-10T00:00:00Z",
+      "months": 8,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 19,
+      "shadow": 0,
+      "trades": 19
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s3_trend": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -116.31,
+      "gross_bps": -86.31,
+      "net_bps": -106.23,
+      "trades": 12
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -116.31,
+      "gross_bps": -86.31,
+      "halted": false,
+      "net": -1.200259,
+      "net_bps": -106.23,
+      "net_pct_of_book": -12.0026,
+      "trades": 12,
+      "win_rate_pct": 25.0
+     },
+     "sample": {
+      "episodes": 3,
+      "first": "2026-04-06T08:00:00Z",
+      "last": "2026-11-28T16:00:00Z",
+      "months": 8,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 12,
+      "shadow": 0,
+      "trades": 12
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    }
+   },
+   "symbol": "XAUTUSDT"
+  },
+  {
+   "candles": 272,
+   "fingerprint": "8fb7db86ca7d22d7",
+   "first": "2026-03-26T00:00:00Z",
+   "interval": "1d",
+   "last": "2026-12-22T00:00:00Z",
+   "market_net_pct": -18.7973,
+   "proxy": false,
+   "strategies": {
+    "s1_dip_buy": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -47.31,
+      "gross_bps": -17.31,
+      "net_bps": -37.29,
+      "trades": 10
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -47.31,
+      "gross_bps": -17.31,
+      "halted": false,
+      "net": -0.366993,
+      "net_bps": -37.29,
+      "net_pct_of_book": -3.6699,
+      "trades": 10,
+      "win_rate_pct": 40.0
+     },
+     "sample": {
+      "episodes": 3,
+      "first": "2026-04-29T00:00:00Z",
+      "last": "2026-11-21T00:00:00Z",
+      "months": 5,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 10,
+      "shadow": 0,
+      "trades": 10
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s2_breakout": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 122.81,
+      "gross_bps": 152.81,
+      "net_bps": 132.65,
+      "trades": 1
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": 122.81,
+      "gross_bps": 152.81,
+      "halted": false,
+      "net": 0.132522,
+      "net_bps": 132.65,
+      "net_pct_of_book": 1.3252,
+      "trades": 1,
+      "win_rate_pct": 100.0
+     },
+     "sample": {
+      "episodes": 1,
+      "first": "2026-08-06T00:00:00Z",
+      "last": "2026-08-06T00:00:00Z",
+      "months": 1,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 1,
+      "shadow": 0,
+      "trades": 1
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    },
+    "s3_trend": {
+     "all_signals": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -165.43,
+      "gross_bps": -135.43,
+      "net_bps": -155.3,
+      "trades": 1
+     },
+     "real": {
+      "cost_bps": 30.0,
+      "edge_over_cost": -165.43,
+      "gross_bps": -135.43,
+      "halted": false,
+      "net": -0.155141,
+      "net_bps": -155.3,
+      "net_pct_of_book": -1.5514,
+      "trades": 1,
+      "win_rate_pct": 0.0
+     },
+     "sample": {
+      "episodes": 1,
+      "first": "2026-08-10T00:00:00Z",
+      "last": "2026-08-10T00:00:00Z",
+      "months": 1,
+      "note": "an episode is a cluster of entries with no gap longer than 30 days",
+      "real": 1,
+      "shadow": 0,
+      "trades": 1
+     },
+     "shadow": {
+      "net": 0,
+      "trades": 0
+     }
+    }
+   },
+   "symbol": "XAUTUSDT"
+  }
+ ]
+}
