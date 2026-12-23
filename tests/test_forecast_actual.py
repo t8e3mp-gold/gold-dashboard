@@ -354,12 +354,27 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def fred_csv(levels):
+    """A FRED CSV body for the series id in the URL, from {series_id: (prev, new)}."""
+    import re as _re
+    def fetch(url, timeout=30):
+        sid = _re.search(r"id=([A-Z0-9]+)", url).group(1)
+        prev, new = levels.get(sid, (None, None))
+        if prev is None:
+            return "observation_date,%s\n" % sid
+        return "observation_date,%s\n2026-10-01,%s\n2026-11-01,%s\n" % (sid, prev, new)
+    return fetch
+
+
+FRED_AGREES = {"CPIAUCSL": (337.476, 337.196), "CPILFESL": (339.900, 340.732)}
+
+
 class BlsApiFill(unittest.TestCase):
     """The BLS API path: published series, figure computed from the published levels, cross-checked."""
 
     REL = "2026-12-10T13:30:00Z"          # the November CPI, released in December
 
-    def post(self, url, body):
+    def post(self, url, body, timeout=40):
         return {"status": "REQUEST_SUCCEEDED", "message": [], "Results": {"series": [
             {"seriesID": "CUSR0000SA0", "data": [
                 {"year": "2026", "period": "M11", "value": "337.196"},
@@ -368,6 +383,17 @@ class BlsApiFill(unittest.TestCase):
             {"seriesID": "CUSR0000SA0L1E", "data": [
                 {"year": "2026", "period": "M11", "value": "340.732"},
                 {"year": "2026", "period": "M10", "value": "339.900"}]}]}}
+
+    def setUp(self):
+        import unittest.mock as m
+        self._patches = [m.patch.object(fa, "post_json", self.post),
+                         m.patch.object(fa, "_fetch_text", fred_csv(FRED_AGREES))]
+        for p in self._patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self._patches:
+            p.stop()
 
     def rec(self):
         return {"key": self.REL + "|CPI", "release_utc": self.REL, "kind": "CPI", "title": "US CPI inflation",
@@ -402,24 +428,19 @@ class BlsApiFill(unittest.TestCase):
         self.assertNotIn("cpi_mm", r["fields"])
 
     def test_a_disagreement_with_fred_is_kept_as_a_conflict(self):
-        def fred(url, timeout=30):
-            return {"release_indexes": [{"series_id": "CPIAUCSL",
-                                         "derived": {"mom_pct": {"value": 0.4}},
-                                         "latest": {"date": "2026-11-01"}}]}
+        import unittest.mock as m
+        levels = {"CPIAUCSL": (337.476, 338.900), "CPILFESL": (339.900, 340.732)}
         r = self.rec()
-        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, fred)
+        with m.patch.object(fa, "_fetch_text", fred_csv(levels)):
+            fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, lambda url, timeout=30: {})
         self.assertEqual(r["fields"]["cpi_mm"]["value"], -0.08)      # BLS keeps the field
         fields = [c["field"] for c in r["conflicts"]]
         self.assertIn("cpi_mm_cross_check", fields)
         self.assertEqual(fa.settle_status(r, self.now()), "needs_review")
 
     def test_agreement_with_fred_is_not_a_conflict(self):
-        def fred(url, timeout=30):
-            return {"release_indexes": [{"series_id": "CPIAUCSL",
-                                         "derived": {"mom_pct": {"value": -0.08}},
-                                         "latest": {"date": "2026-11-01"}}]}
         r = self.rec()
-        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, fred)
+        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, lambda url, timeout=30: {})
         self.assertEqual(r["conflicts"], [])
 
     def test_it_does_not_query_again_within_the_hour_limit(self):
