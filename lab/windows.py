@@ -19,8 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import data  # noqa: E402
+import risk_gate as G  # noqa: E402
 import engine  # noqa: E402
-from strategies import registry  # noqa: E402
+from strategies import registry_all  # noqa: E402
 
 
 def main(argv=None):
@@ -52,7 +53,7 @@ def main(argv=None):
         if len(sub) < 500:
             rows.append({"days": d, "candles": len(sub), "skipped": "not enough candles"})
             continue
-        doc = engine.Engine(registry()).run(sub)
+        doc = engine.Engine(registry_all(), limits=G.LIMITS_RESEARCH).run(sub)
         st = doc["strategies"]
         hold = st[sorted(st)[0]]["baseline"]["hold"]["net_pct_of_book"]
         rows.append({
@@ -77,7 +78,7 @@ def main(argv=None):
         json.dump(doc_out, fh, indent=1, sort_keys=True)
         fh.write("\n")
 
-    print("%-6s %8s %9s  %s" % ("days", "candles", "market", "  ".join("%-10s" % s.id for s in registry())))
+    print("%-6s %8s %9s  %s" % ("days", "candles", "market", "  ".join("%-10s" % s.id for s in registry_all())))
     for r in rows:
         if "skipped" in r:
             print("%-6d %8d  %s" % (r["days"], r["candles"], r["skipped"]))
