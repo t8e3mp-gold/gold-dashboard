@@ -272,6 +272,21 @@ def read_checks(path=CANDIDATES):
     return doc.get("release_checks") or {}
 
 
+def previous_numbers(old, start):
+    """The numbers a report is compared against, or None. Pure.
+
+    A report that is being recomposed for the same block must never be compared with itself: the
+    stored report for that block IS this report, not a previous one. Recomposition is normal (a
+    later pass sees a moved price or a new level), and a change line reading +0.00% against the
+    same close looks like a measurement while saying nothing. So the comparison carried forward is
+    the one recorded when the block was first composed; a report of a different block is a genuine
+    previous report."""
+    rep = (old or {}).get("report") or {}
+    if start is not None and rep.get("id") == "report.%s" % C.ts(start):
+        return rep.get("previous")
+    return rep.get("numbers")
+
+
 def compose(now=None, previous=None):
     """The whole relay document for this pass, and whether it differs from what was there. Pure."""
     now = now or C.now_utc()
@@ -315,8 +330,10 @@ def main():
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
         old = {}
-    previous = (old.get("report") or {}).get("numbers")
+    previous = previous_numbers(old, report_block(now)[0])
     doc = compose(now, previous)
+    if doc.get("report") is not None:
+        doc["report"]["previous"] = previous     # carried forward so a recomposition keeps it
     if doc.get("report") is None and old.get("report"):
         doc["report"] = old["report"]          # the last report stands until the next block ends
     skips = list(old.get("skips") or [])
