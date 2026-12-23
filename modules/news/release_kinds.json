@@ -1,0 +1,61 @@
+{
+ "_note": "Title fragment to release kind, for the caution flag in docs/news-caution-flag.md. A title that matches nothing produces no flag: silence is the default, never a guess. Add a line here when a new release title appears.",
+ "kinds": [
+  {
+   "match": "jobs report",
+   "kind": "NFP"
+  },
+  {
+   "match": "employment situation",
+   "kind": "NFP"
+  },
+  {
+   "match": "non-farm",
+   "kind": "NFP"
+  },
+  {
+   "match": "nfp",
+   "kind": "NFP"
+  },
+  {
+   "match": "cpi",
+   "kind": "CPI"
+  },
+  {
+   "match": "consumer price",
+   "kind": "CPI"
+  },
+  {
+   "match": "ppi",
+   "kind": "PPI"
+  },
+  {
+   "match": "producer price",
+   "kind": "PPI"
+  },
+  {
+   "match": "core pce",
+   "kind": "PCE"
+  },
+  {
+   "match": "pce",
+   "kind": "PCE"
+  },
+  {
+   "match": "personal income",
+   "kind": "PCE"
+  },
+  {
+   "match": "fomc",
+   "kind": "FOMC"
+  },
+  {
+   "match": "federal funds rate",
+   "kind": "FOMC"
+  },
+  {
+   "match": "gdp",
+   "kind": "GDP"
+  }
+ ]
+}
