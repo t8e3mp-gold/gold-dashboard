@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T10:05:58Z",
+ "generated_at": "2026-12-23T11:01:21Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,16 +10,16 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3589.93,
-  "candle_time": "2026-12-23T10:04:00Z",
-  "ref_60m": 3595.51,
-  "m1_pct": 0.0,
-  "m5_pct": 0.02,
-  "m15_pct": 0.0,
-  "m60_pct": -0.155
+  "last": 3592.1,
+  "candle_time": "2026-12-23T11:00:00Z",
+  "ref_60m": 3589.64,
+  "m1_pct": -0.02,
+  "m5_pct": 0.022,
+  "m15_pct": -0.03,
+  "m60_pct": 0.069
  },
  "price_ref": {},
- "last_eval_ts": "2026-12-23T10:04:00Z",
+ "last_eval_ts": "2026-12-23T11:00:00Z",
  "next_events": [
   {
    "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
@@ -44,7 +44,7 @@
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3589.93,
+   "last": 3592.1,
    "candles": 90
   },
   "fed": {
@@ -70,33 +70,33 @@
  },
  "headlines": [
   {
-   "title": "Deadly Russian strikes hit Ukraine ahead of Christmas ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/deadly-russian-strikes-hit-ukraine-ahead-of-christmas-ceasefire?traffic_source=rss",
-   "published": "2026-12-23T09:22:23Z",
+   "title": "Israeli attacks kill at least four people in Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
+   "published": "2026-12-23T10:39:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Jake Paul pledges to test ‘titanium jaw’ as barbs fly before Doumbe clash",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/jake-paul-pledges-to-test-titanium-jaw-as-barbs-fly-before-doumbe-clash?traffic_source=rss",
-   "published": "2026-12-23T09:11:30Z",
+   "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
+   "published": "2026-12-23T10:27:45Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "‘Outrageous’: Florida blacklists EU nations over Israeli settlement curbs",
-   "url": "https://www.aljazeera.com/news/2026/12/23/outrageous-florida-blacklists-eu-nations-over-israeli-settlement-curbs?traffic_source=rss",
-   "published": "2026-12-23T08:42:43Z",
+   "title": "First commercial flight departs from Rene Mouawad airport in Lebanon",
+   "url": "https://www.aljazeera.com/news/2026/12/23/first-commercial-flight-departs-from-rene-mouawad-airport-in-lebanon?traffic_source=rss",
+   "published": "2026-12-23T10:26:58Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Lights amid the rubble: Displaced Christians prepare for Christmas in Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/23/lights-amid-the-rubble-displaced-christians-prepare-for-christmas-in-gaza?traffic_source=rss",
-   "published": "2026-12-23T08:33:21Z",
+   "title": "Are the US and Israel shifting strategy in the war on Iran?",
+   "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
+   "published": "2026-12-23T10:07:28Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Christmas tree in Beirut’s Martyrs’ Square set ablaze",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/christmas-tree-in-beiruts-martyrs-square-set-ablaze?traffic_source=rss",
-   "published": "2026-12-23T07:55:34Z",
+   "title": "US backs Israel on Hamas: Key takeaways from Trump-Eisenkot meeting",
+   "url": "https://www.aljazeera.com/news/2026/12/23/us-backs-israel-on-hamas-key-takeaways-from-trump-eisenkot-meeting?traffic_source=rss",
+   "published": "2026-12-23T10:06:54Z",
    "feed": "Al Jazeera English"
   },
   {
