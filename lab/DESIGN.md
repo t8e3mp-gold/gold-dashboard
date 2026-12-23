@@ -87,6 +87,22 @@ absolute terms, decisive in a market where a scalping edge is a fraction of a pe
   taken) is written by the workflow as an artifact, not committed. It is megabytes per run
   and the repository already carries too much history.
 
+## The release criterion
+
+A rule is only good if two things hold: its mean net return per trade is positive at 95 percent
+confidence over the sample its own edge-to-noise ratio requires, and it beats holding the metal
+over the same window. The owner approved this on 23 December 2026.
+
+It replaced a bar of 1,000 trades at a 98 percent win rate. Both parts are kept in the record with
+their reasons rather than deleted: 1,000 trades is 54 years of forward record at this rule's rate
+of 18.4 a year, and 98 percent describes a small-target scalper, a family this lab measured losing
+at every horizon and size.
+
+The keep-going line is lower than the criterion on purpose: 80 percent confidence plus beating
+holding is enough to keep a rule running, and not enough to declare it good. Every daily record
+prints the confidence it currently stands at, so the number moves as trades accumulate instead of
+arriving as a verdict decades later.
+
 ## What this proves, and what it only assumes
 
 Proven by test: the gate refuses each limit at its boundary and allows exactly at it; exits
