@@ -25,6 +25,10 @@ jobs:
         run: python lab/windows.py --windows 7,14,30,60,95
       - name: Controls (mirror, and maker fee with a longer hold)
         run: python lab/controls.py
+      - name: The same rules on 4-hour and 1-day candles
+        run: python lab/horizons.py
+      - name: Sizing sensitivity
+        run: python lab/sizing.py
       - name: Refuse a record that contradicts itself
         run: python lab/check_record.py lab/records
       - name: Keep the full decision log as an artifact
