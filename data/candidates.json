@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T19:38:01Z",
+ "generated_at": "2026-12-23T20:33:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3593.6,
-  "candle_time": "2026-12-23T19:37:00Z",
-  "ref_60m": 3591.27,
-  "m1_pct": -0.004,
-  "m5_pct": -0.004,
-  "m15_pct": 0.033,
-  "m60_pct": 0.065
+  "last": 3603.87,
+  "candle_time": "2026-12-23T20:32:00Z",
+  "ref_60m": 3593.74,
+  "m1_pct": 0.022,
+  "m5_pct": 0.097,
+  "m15_pct": 0.08,
+  "m60_pct": 0.282
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T19:37:00Z",
+ "last_eval_ts": "2026-12-23T20:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3593.6,
+   "last": 3603.87,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "The ‘Arab Hunt’: Palestinians targeted amid pro-Netanyahu protests",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/the-arab-hunt-palestinians-targeted-amid-pro-netanyahu-protests?traffic_source=rss",
-   "published": "2026-12-23T19:10:14Z",
+   "title": "‘Toyflation’ hits Christmas gift prices in US",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/toyflation-hits-christmas-gift-prices-in-us?traffic_source=rss",
+   "published": "2026-12-23T20:01:07Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "England’s Ollie Robinson named cricket’s world number one Test bowler",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/englands-ollie-robinson-named-crickets-world-number-one-test-bowler?traffic_source=rss",
-   "published": "2026-12-23T19:01:05Z",
+   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+   "published": "2026-12-23T19:50:40Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "World’s richest man Elon Musk increases his wealth by $203bn in 2026",
-   "url": "https://www.aljazeera.com/news/2026/12/23/worlds-richest-man-elon-musk-increases-his-wealth-by-203bn-in-2026?traffic_source=rss",
-   "published": "2026-12-23T18:55:34Z",
+   "title": "Dozens dead in second landslide to hit Peru in a week",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/aje-onl-nf_dozens-dead-in-second-landslide-to-hit-peru-231226?traffic_source=rss",
+   "published": "2026-12-23T19:48:32Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "US new home sales hit four-year low amid mortgage rate spike",
-   "url": "https://www.aljazeera.com/economy/2026/12/23/us-new-home-sales-hit-four-year-low-amid-mortgage-rate-spike?traffic_source=rss",
-   "published": "2026-12-23T18:53:07Z",
+   "title": "US confirms death of Mahmood Habibi after more than four years missing",
+   "url": "https://www.aljazeera.com/news/2026/12/23/us-confirms-death-of-mahmood-habibi-after-more-than-four-years-missing?traffic_source=rss",
+   "published": "2026-12-23T19:40:49Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "IBU ban on Russian athletes remains in place after CAS ruling",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/ibu-ban-on-russian-athletes-remains-in-place-after-cas-ruling?traffic_source=rss",
-   "published": "2026-12-23T18:39:31Z",
+   "title": "Q&A: Cuba’s top diplomat in Washington discusses US threats",
+   "url": "https://www.aljazeera.com/news/2026/12/23/qa-cubas-top-diplomat-in-washington-discusses-us-threats?traffic_source=rss",
+   "published": "2026-12-23T19:34:01Z",
    "feed": "Al Jazeera English"
   },
   {
