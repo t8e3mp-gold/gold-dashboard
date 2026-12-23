@@ -170,3 +170,28 @@ class CautionFlagText(unittest.TestCase):
         flags = R.flags_from_checks({"a": self.REC, "b": older})
         self.assertEqual([f["id"] for f in flags],
                          ["flag.2026-04-03T12:30:00Z", "flag.2026-04-02T12:30:00Z"])
+
+
+class NoChurn(unittest.TestCase):
+    """A pass that composes the same words must not rewrite the file just to move generated_at."""
+
+    DOC = {"schema_version": 1, "generated_at": "2026-12-23T15:00:00Z", "symbol": "XAUTUSDT",
+           "contract": "c", "report": None, "alerts": [], "flags": [],
+           "skips": [{"block": {"start": "2026-12-23T06:00:00Z", "end": "2026-12-23T10:00:00Z"},
+                      "period": "p", "minutes_late": 214, "reason_ar": "r"}]}
+
+    def test_a_second_identical_pass_is_not_a_change(self):
+        later = dict(self.DOC, generated_at="2026-12-23T15:05:00Z")
+        self.assertFalse(R.changed(self.DOC, later))
+
+    def test_a_new_flag_is_a_change(self):
+        later = dict(self.DOC, flags=[{"id": "flag.2026-12-23T13:30:00Z", "ts": "2026-12-23T13:46:00Z", "text": "t"}])
+        self.assertTrue(R.changed(self.DOC, later))
+
+    def test_a_new_skip_is_a_change(self):
+        later = dict(self.DOC, skips=self.DOC["skips"] + [dict(self.DOC["skips"][0],
+                       block={"start": "2026-12-23T10:00:00Z", "end": "2026-12-23T14:00:00Z"})])
+        self.assertTrue(R.changed(self.DOC, later))
+
+    def test_an_empty_file_is_always_a_change(self):
+        self.assertTrue(R.changed({}, self.DOC))
