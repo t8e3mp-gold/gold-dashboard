@@ -31,7 +31,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/candidates.json
           if git diff --cached --quiet; then echo "no change to commit"; exit 0; fi
-          git commit -m "Candidates $(date -u +%FT%TZ)"
+          # [skip ci]: the feeder commits up to 26 times a day; the tests above already ran in this job,
+          # and a full CI run (pipeline + headless browser test) on every one of those commits is waste.
+          git commit -m "Candidates $(date -u +%FT%TZ) [skip ci]"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && exit 0
             sleep 5
