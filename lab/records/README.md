@@ -1,5 +1,68 @@
 # Records
 
+## The running book, as of 23 December 2026
+
+One strategy, the trend rule. A 30 USDT book, which is the whole account. 9 USDT per position, 30
+percent of the book. Four-hour candles on XAUT, the instrument he actually holds. The 20 percent
+halt untouched. The dip buy and the breakout are not in the running set any more: they stay in this
+record as measured and rejected, not as live books.
+
+Why 9 and not 15: at 15 USDT the same rule's deepest drawdown was 13.11 percent of the book,
+leaving 6.89 points before the halt, which one losing streak 1.5 times worse than anything in six
+years would end permanently. At 9 USDT the deepest was 8.65 percent, leaving 11.35 points, room for
+a streak 2.3 times worse than the sample contains.
+
+Running record, XAUT 4h since March 2026: 12 trades, -3.66 percent, deepest drawdown 5.76 percent,
+no halt. Holding the same book over the same window lost 19.44 percent. Twelve trades is a sample
+of events, not a track record; the longer evidence for the same rule, over six years on the PAXG
+proxy, is in `horizons.json`.
+
+## The release criterion, as approved on 23 December 2026
+
+A rule is only good if its mean net return per trade is positive at 95 percent confidence over the
+sample its own edge-to-noise ratio requires, and it beats holding the metal over the same window.
+
+The bar it replaced, withdrawn and kept here with its reasons rather than deleted: 1,000 trades
+and a 98 percent win rate. One thousand trades is 54 years of forward record at this rule's rate,
+and 139 years if the true edge is half the measured one. 98 percent describes a small-target
+scalper, a family this lab measured losing at every horizon and every size; a trend rule wins
+about 38 percent of its trades by design.
+
+The keep-going line: 80 percent confidence plus beating holding over the same window keeps a rule
+running. It does not make the rule good, and the record says which of the two it is claiming.
+
+Standing line on this run: confidence the mean is positive 14.16 percent on 12 trades and 3
+episodes, below the keep-going line, so the trend rule on XAUT is a measurement, not a candidate.
+On the six-year PAXG proxy the same rule reaches 79.8 percent confidence and fails the holding
+half: +13.92 percent against +82.6 percent for holding. By the new criterion, nothing in this lab
+is a candidate yet, and that is the honest state of it.
+
+## The arithmetic behind the retired bar
+
+`gate_math.json`. The trend rule at 9 USDT on PAXG 4h: 116 trades over 6.32 years, 18.4 a year, 19
+independent episodes. Mean net after fees 0.2399 percent per trade, standard deviation 3.0913
+percent, so the edge is 0.078 of the noise. Win rate 37.9 percent.
+
+| case | trades needed | years at 18.4 a year | episodes |
+| --- | --- | --- | --- |
+| 95 percent confidence, measured edge | 638 | 34.7 | 104 |
+| 99 percent confidence, measured edge | 1102 | 60.0 | 180 |
+| 95 percent confidence, edge at half | 2551 | 139.0 | 418 |
+| 99 percent confidence, edge at half | 4406 | 240.0 | 722 |
+
+What we have is 116 trades, which puts the confidence that the mean is positive at 79.8 percent,
+not 95. At 1,000 trades it would be 99.3 percent, so the count itself is not a foolish number for a
+99 percent test: it is simply 54 years away at this rule's trade rate, and 139 years away if the
+true edge is half of what the sample shows.
+
+The 98 percent part is the part that cannot be met. A trend rule wins 37.9 percent of its trades by
+design: few large wins, many small losses. A 98 percent win rate describes a different family, the
+small-target scalper, which is exactly the family this lab measured losing money at every horizon.
+
+So the replacement criterion, in one sentence: the rule must show a positive mean net return per
+trade at 95 percent confidence over the number of trades its own edge-to-noise ratio requires, and
+it must beat holding the metal over the same window.
+
 Two files, both written by `lab/run_lab.py` and both committed by the daily workflow:
 
 - `summary.json`: the numbers a person reads. Per strategy: trades, win rate, net after fees,
@@ -10,6 +73,11 @@ Two files, both written by `lab/run_lab.py` and both committed by the daily work
 
 Not here: the full per-candle decision log and the full event list. They are megabytes per run
 and the workflow keeps them as an artifact named `lab-decisions` for 30 days.
+
+Everything from here down was produced on the earlier comparison configuration: three books of
+10 USDT and two positions at a time, so the three strategies could be compared on equal terms. It is
+kept because it is the evidence for what was rejected, and every number in it is reproducible with
+the research limits pinned in `lab/risk_gate.py`.
 
 ## First run, 2026-12-23
 
