@@ -14,9 +14,16 @@
    "error": "HTTP Error 403: Forbidden",
    "source": "BLS",
    "year": 2027
+  },
+  {
+   "error": "schedule pages refused; dates taken from the archive-snapshot feed",
+   "feed_generated_at": "2026-12-23T16:38:26Z",
+   "feed_stale": false,
+   "source": "BLS",
+   "via": "release calendar feed"
   }
  ],
- "generated_at": "2026-12-23T16:51:14Z",
+ "generated_at": "2026-12-23T17:21:32Z",
  "records": {
   "2026-12-09T19:00:00Z|FOMC": {
    "attempts": {
@@ -67,7 +74,7 @@
    "impact": 3,
    "key": "2026-12-09T19:00:00Z|FOMC",
    "kind": "FOMC",
-   "last_run": "2026-12-23T16:51:14Z",
+   "last_run": "2026-12-23T17:21:32Z",
    "notes": [],
    "related": [],
    "release_utc": "2026-12-09T19:00:00Z",
@@ -154,7 +161,7 @@
    "impact": 2,
    "key": "2026-12-23T13:30:00Z|GDP",
    "kind": "GDP",
-   "last_run": "2026-12-23T16:51:14Z",
+   "last_run": "2026-12-23T17:21:32Z",
    "notes": [],
    "related": [
     {
@@ -314,7 +321,7 @@
    "impact": 3,
    "key": "2026-12-23T13:30:00Z|PCE",
    "kind": "PCE",
-   "last_run": "2026-12-23T16:51:14Z",
+   "last_run": "2026-12-23T17:21:32Z",
    "notes": [],
    "related": [
     {
@@ -363,6 +370,106 @@
    "release_utc": "2026-12-23T13:30:00Z",
    "status": "complete",
    "title": "Personal Income and Outlays, November 2026"
+  },
+  "2027-01-08T13:30:00Z|NFP": {
+   "attempts": {
+    "forecast": {
+     "at": "2026-12-23T17:21:32Z",
+     "detail": "no matching series",
+     "ok": false
+    }
+   },
+   "calendar_source": {
+    "name": "release calendar feed, Internet Archive snapshot of the BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+   },
+   "conflicts": [],
+   "fields": {},
+   "first_seen": "2026-12-23T17:21:32Z",
+   "impact": 3,
+   "key": "2027-01-08T13:30:00Z|NFP",
+   "kind": "NFP",
+   "last_run": "2026-12-23T17:21:32Z",
+   "notes": [],
+   "related": [],
+   "release_utc": "2027-01-08T13:30:00Z",
+   "status": "upcoming",
+   "title": "Employment Situation (December 2026)"
+  },
+  "2027-01-13T13:30:00Z|CPI": {
+   "attempts": {
+    "forecast": {
+     "at": "2026-12-23T17:21:32Z",
+     "detail": "no matching series",
+     "ok": false
+    }
+   },
+   "calendar_source": {
+    "name": "release calendar feed, Internet Archive snapshot of the BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "conflicts": [],
+   "fields": {},
+   "first_seen": "2026-12-23T17:21:32Z",
+   "impact": 3,
+   "key": "2027-01-13T13:30:00Z|CPI",
+   "kind": "CPI",
+   "last_run": "2026-12-23T17:21:32Z",
+   "notes": [],
+   "related": [],
+   "release_utc": "2027-01-13T13:30:00Z",
+   "status": "upcoming",
+   "title": "Consumer Price Index (December 2026)"
+  },
+  "2027-01-14T13:30:00Z|PPI": {
+   "attempts": {
+    "forecast": {
+     "at": "2026-12-23T17:21:32Z",
+     "detail": "no matching series",
+     "ok": false
+    }
+   },
+   "calendar_source": {
+    "name": "release calendar feed, Internet Archive snapshot of the BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/ppi.htm"
+   },
+   "conflicts": [],
+   "fields": {},
+   "first_seen": "2026-12-23T17:21:32Z",
+   "impact": 2,
+   "key": "2027-01-14T13:30:00Z|PPI",
+   "kind": "PPI",
+   "last_run": "2026-12-23T17:21:32Z",
+   "notes": [],
+   "related": [],
+   "release_utc": "2027-01-14T13:30:00Z",
+   "status": "upcoming",
+   "title": "Producer Price Index (December 2026)"
+  },
+  "2027-02-05T13:30:00Z|NFP": {
+   "attempts": {
+    "forecast": {
+     "at": "2026-12-23T17:21:32Z",
+     "detail": "no matching series",
+     "ok": false
+    }
+   },
+   "calendar_source": {
+    "name": "release calendar feed, Internet Archive snapshot of the BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+   },
+   "conflicts": [],
+   "fields": {},
+   "first_seen": "2026-12-23T17:21:32Z",
+   "impact": 3,
+   "key": "2027-02-05T13:30:00Z|NFP",
+   "kind": "NFP",
+   "last_run": "2026-12-23T17:21:32Z",
+   "notes": [],
+   "related": [],
+   "release_utc": "2027-02-05T13:30:00Z",
+   "status": "upcoming",
+   "title": "Employment Situation (January 2027)"
   }
  },
  "schema": 1
