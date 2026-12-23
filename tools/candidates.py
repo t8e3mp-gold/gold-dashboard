@@ -7,12 +7,15 @@ it was seen. The agent then runs once an hour and reads this queue instead of po
 sources itself.
 
 Sources (official, free, no account, no key):
-  price    Binance public data mirror, XAUTUSDT 5-minute candles
+  price    Binance public data mirror, XAUTUSDT 1-minute closes (90 of them)
   events   data/news.json (FOMC, BEA schedule, BLS calendar, built by the news module)
   news     Federal Reserve press RSS, ECB press RSS, BEA news releases RSS, Al Jazeera RSS
 
 What qualifies (the rules the agent applied by hand):
-  price_move       the price is 0.5% away from the last alert reference, either direction
+  price_move       a one-minute close is 0.5% away from the last alert reference (0.75% when the
+                   move is against the last alert, the agent's own rule). Two readings: the last
+                   completed close (the agent's own 5-minute test, which moves the reference) and
+                   every close since the previous run (a crossing that reverts inside the gap)
   event_upcoming   a high-impact release starts within the next 45 minutes
   event_passed     a high-impact release started within the last 45 minutes
   official_news    a gold-relevant headline seen for the first time
@@ -41,7 +44,10 @@ except ImportError:  # Python < 3.9
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "candidates.json")
 SYMBOL = "XAUTUSDT"
-KLINE_URL = "https://data-api.binance.vision/api/v3/klines?symbol=%s&interval=5m&limit=24" % SYMBOL
+# One-minute closes, 90 of them. The agent's watcher reads completed one-minute closes, so the
+# feeder reads the same granularity: a move that crosses the threshold and comes back inside a
+# 5-minute gap is still caught, because every 1-minute close in the window is checked.
+KLINE_URL = "https://data-api.binance.vision/api/v3/klines?symbol=%s&interval=1m&limit=90" % SYMBOL
 # (id, name, url, minimum keyword hits). An official release needs one market word to qualify;
 # a news outlet needs two, so a headline that merely mentions a word does not become a candidate.
 # BLS has no usable feed (it answers 403 to automated readers); BLS releases arrive through the
@@ -60,7 +66,8 @@ EVENT_WORDS = ["cpi", "consumer price", "ppi", "producer price", "employment sit
                "jobs report", "pce", "personal income and outlays", "gdp", "retail sales", "fomc",
                "federal funds rate", "interest rate decision", "unemployment rate", "jobless claims",
                "ism", "durable goods", "consumer confidence", "jolts"]
-PRICE_PCT = 0.5          # the agent's alert threshold on a real move
+PRICE_PCT = 0.5          # the agent's alert threshold on a continuation of the last move
+REVERSAL_PCT = 0.75      # a move against the last alert needs this much (the agent's own rule)
 PRICE_COOLDOWN_MIN = 10  # never two price alerts in the same direction inside this window
 EVENT_WINDOW_MIN = 45    # how far around a release the agent wants a 15-minute run
 NEWS_MAX_AGE_H = 12      # how far back a headline is still considered; a seen link is never queued twice
@@ -108,27 +115,56 @@ def parse_klines(raw):
 
 
 def price_block(candles):
-    """Last close, the closes behind the moves, and the percentage moves. Pure."""
-    if len(candles) < 13:
+    """Last completed close, the close an hour back, and the percentage moves. Pure.
+    The newest candle is still forming, so every reading uses the last completed one."""
+    closed = candles[:-1]
+    if len(closed) < 61:
         raise ValueError("not enough candles")
-    last = candles[-1][1]
+    last = closed[-1][1]
     def pct(back):
-        ref = candles[-1 - back][1]
+        ref = closed[-1 - back][1]
         return round((last / ref - 1) * 100, 3) if ref else None
-    return {"symbol": SYMBOL, "last": last, "candle_time": ts(candles[-1][0]), "ref_60m": candles[-13][1],
-            "m5_pct": pct(1), "m15_pct": pct(3), "m60_pct": pct(12)}
+    return {"symbol": SYMBOL, "last": last, "candle_time": ts(closed[-1][0]), "ref_60m": closed[-61][1],
+            "m1_pct": pct(1), "m5_pct": pct(5), "m15_pct": pct(15), "m60_pct": pct(60)}
 
 
-def price_move(price, ref_price=None):
-    """(direction, pct, basis) of the move that qualifies, or None. Pure.
-    The reference is the price at the last alert; on the first run it is the close 60 minutes ago."""
+def _need(direction, last_direction):
+    return PRICE_PCT if (last_direction is None or direction == last_direction) else REVERSAL_PCT
+
+
+def _move(c, base, last_direction):
+    """The qualifying move of one close against the reference, or None. Pure."""
+    pct = (c / base - 1) * 100
+    direction = "up" if pct > 0 else "down"
+    return (direction, round(pct, 3)) if abs(pct) >= _need(direction, last_direction) else None
+
+
+def price_moves(candles, price, ref_price=None, ref_direction=None, last_eval_ts=None):
+    """The two price moves that can qualify, as ((boundary move), (crossing move)). Pure.
+
+    boundary: the last completed one-minute close against the reference. This is exactly the test
+    the agent's watcher makes at its own 5-minute boundary, so a move it would have caught is
+    caught here too, and this is the only move that moves the reference (the same way the
+    watcher's reference moves).
+    crossing: any one-minute close since the previous evaluation against the same reference. This
+    is the finer reading the watcher does not make: a move that crosses the threshold and comes
+    back inside the 5-minute gap. It does not move the reference, so it can only add alerts.
+
+    A move that continues the last alert needs PRICE_PCT; a move against it needs REVERSAL_PCT."""
+    closed = candles[:-1]
     base = ref_price or price.get("ref_60m")
     if not base or not price.get("last"):
-        return None
-    pct = round((price["last"] / base - 1) * 100, 3)
-    if abs(pct) < PRICE_PCT:
-        return None
-    return ("up" if pct > 0 else "down", pct, "since_last_alert" if ref_price else "last_60m")
+        return None, None
+    t, c = closed[-1]
+    b = _move(c, base, ref_direction)
+    boundary = (b[0], b[1], ts(t), round(c, 2)) if b else None
+    pool = [x for x in closed if last_eval_ts is None or ts(x[0]) > last_eval_ts]
+    intra = None
+    for t2, c2 in pool:
+        m = _move(c2, base, ref_direction)
+        if m and (intra is None or abs(m[1]) > abs(intra[1])):
+            intra = (m[0], m[1], ts(t2), round(c2, 2))
+    return boundary, intra
 
 
 # ---------- scheduled events ----------
@@ -280,21 +316,32 @@ def main():
     except Exception:
         old = {}
     sources, feeds_res, new = {}, [], []
+    new_ref = None
     old_ref = (old.get("price_ref") or {}).get("price")
+    base_price = old_ref or None
 
     try:
-        price = price_block(parse_klines(get(KLINE_URL)))
-        sources["binance"] = {"ok": True, "last": price["last"]}
-        mv = price_move(price, old_ref)
+        candles = parse_klines(get(KLINE_URL))
+        price = price_block(candles)
+        sources["binance"] = {"ok": True, "last": price["last"], "candles": len(candles)}
+        old_ref_dir = (old.get("price_ref") or {}).get("direction")
+        boundary, crossing = price_moves(candles, price, old_ref, old_ref_dir, old.get("last_eval_ts"))
+        if boundary:
+            # The reference moves on every boundary move, even when the queue drops the item as a
+            # repeat, so it follows the same path the agent's own watcher follows.
+            new_ref = {"price": boundary[3], "ts": boundary[2], "direction": boundary[0], "set_at": ts(now)}
+        mv = boundary or crossing
         if mv:
-            direction, pct, basis = mv
-            new.append({"kind": "price_move", "fingerprint": "price_move:%s:%.2f" % (direction, price["last"]),
+            direction, pct, crossed_at, crossed_price = mv
+            new.append({"kind": "price_move", "fingerprint": "price_move:%s:%.2f:%s" % (direction, crossed_price, crossed_at),
                         "title": "XAUT %s %.2f%%" % ("up" if direction == "up" else "down", abs(pct)),
-                        "detail": "XAUT/USDT %s is %.2f%% %s (%s). 5m %s%%, 15m %s%%, 60m %s%%." % (
-                            SYMBOL, abs(pct), "up" if direction == "up" else "down",
-                            "since the last alert" if basis == "since_last_alert" else "against the close 60 minutes ago",
-                            price["m5_pct"], price["m15_pct"], price["m60_pct"]),
-                        "source": {"name": "Binance public data mirror", "url": KLINE_URL}, "numbers": price})
+                        "detail": "XAUT/USDT %s crossed %.2f%% %s at %s (%s USDT) against the reference %s. Now %s USDT: 1m %s%%, 5m %s%%, 15m %s%%, 60m %s%%." % (
+                            SYMBOL, abs(pct), "up" if direction == "up" else "down", crossed_at, crossed_price,
+                            old_ref if old_ref else "close 60 minutes ago (first run)",
+                            price["last"], price["m1_pct"], price["m5_pct"], price["m15_pct"], price["m60_pct"]),
+                        "source": {"name": "Binance public data mirror", "url": KLINE_URL},
+                        "numbers": dict(price, boundary=bool(boundary), crossed_at=crossed_at,
+                                        crossed_price=crossed_price, reference=base_price or price["ref_60m"])})
     except Exception as e:
         price = None
         sources["binance"] = {"ok": False, "error": type(e).__name__}
@@ -314,13 +361,12 @@ def main():
     new += news_items(feeds_res, now)
 
     items, added = merge_items(old.get("items", []), new, now)
-    price_ref = old.get("price_ref") or {}
-    if any(i["kind"] == "price_move" for i in added):
-        price_ref = {"price": price["last"], "ts": ts(now), "direction": added[-1]["fingerprint"].split(":")[1]}
+    price_ref = new_ref or old.get("price_ref") or {}
     upcoming = next_events(events, now)
     doc = {"schema_version": 1, "generated_at": ts(now), "symbol": SYMBOL,
-           "thresholds": {"price_pct": PRICE_PCT, "price_cooldown_min": PRICE_COOLDOWN_MIN, "event_window_min": EVENT_WINDOW_MIN},
-           "price": price, "price_ref": price_ref, "next_events": upcoming,
+           "thresholds": {"price_pct": PRICE_PCT, "reversal_pct": REVERSAL_PCT,
+                          "price_cooldown_min": PRICE_COOLDOWN_MIN, "event_window_min": EVENT_WINDOW_MIN},
+           "price": price, "price_ref": price_ref, "last_eval_ts": ts(candles[-2][0]), "next_events": upcoming,
            "in_event_window": in_event_window(events, now),
            "sources": sources, "headlines": headline_digest(feeds_res), "items": items}
 
