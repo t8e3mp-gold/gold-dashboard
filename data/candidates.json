@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T17:26:35Z",
+ "generated_at": "2026-12-23T17:46:46Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3590.73,
-  "candle_time": "2026-12-23T17:25:00Z",
-  "ref_60m": 3571.96,
-  "m1_pct": 0.0,
-  "m5_pct": 0.087,
-  "m15_pct": 0.211,
-  "m60_pct": 0.525
+  "last": 3597.66,
+  "candle_time": "2026-12-23T17:45:00Z",
+  "ref_60m": 3576.11,
+  "m1_pct": 0.047,
+  "m5_pct": 0.144,
+  "m15_pct": 0.239,
+  "m60_pct": 0.603
  },
  "price_ref": {
-  "price": 3568.61,
-  "ts": "2026-12-23T13:46:00Z",
-  "direction": "down",
-  "set_at": "2026-12-23T13:47:36Z"
+  "price": 3597.66,
+  "ts": "2026-12-23T17:45:00Z",
+  "direction": "up",
+  "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T17:25:00Z",
+ "last_eval_ts": "2026-12-23T17:45:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3590.73,
+   "last": 3597.66,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Is NATO still fit for purpose? Military chief on a changing threat",
+   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/23/is-nato-still-fit-for-purpose-military-chief-on-a-changing-threat?traffic_source=rss",
+   "published": "2026-12-23T17:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "People in Lebanon adapt to protests and road closures",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/people-in-lebanon-adapt-to-protests-and-road-closures?traffic_source=rss",
    "published": "2026-12-23T16:38:11Z",
@@ -78,12 +84,6 @@
    "title": "Kenya officially Ebola-free after 42 days with no new case: Health Ministry",
    "url": "https://www.aljazeera.com/news/2026/12/23/kenya-officially-ebola-free-after-42-days-with-no-new-case-health-ministry?traffic_source=rss",
    "published": "2026-12-23T15:52:23Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran’s strategy for a wider war and building economic resilience",
-   "url": "https://www.aljazeera.com/opinions/2026/12/23/irans-strategy-for-a-wider-war-and-building-economic-resilience?traffic_source=rss",
-   "published": "2026-12-23T15:43:05Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -248,6 +248,32 @@
    },
    "id": "price_move.2026-12-23T13:47:36Z",
    "ts": "2026-12-23T13:47:36Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3597.66:2026-12-23T17:45:00Z",
+   "title": "XAUT up 0.81%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.81% up at 2026-12-23T17:45:00Z (3597.66 USDT) against the reference 3568.61. Now 3597.66 USDT: 1m 0.047%, 5m 0.144%, 15m 0.239%, 60m 0.603%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3597.66,
+    "candle_time": "2026-12-23T17:45:00Z",
+    "ref_60m": 3576.11,
+    "m1_pct": 0.047,
+    "m5_pct": 0.144,
+    "m15_pct": 0.239,
+    "m60_pct": 0.603,
+    "boundary": true,
+    "crossed_at": "2026-12-23T17:45:00Z",
+    "crossed_price": 3597.66,
+    "reference": 3568.61
+   },
+   "id": "price_move.2026-12-23T17:46:46Z",
+   "ts": "2026-12-23T17:46:46Z"
   }
  ]
 }
