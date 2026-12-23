@@ -33,6 +33,25 @@ class Blocks(unittest.TestCase):
         start, _ = R.block_of(dt(2026, 12, 23, 10, 0))     # 12:00 Cairo exactly
         self.assertEqual(R.hm(start), "12:00")
 
+    def test_the_block_without_a_send_has_no_report(self):
+        # the routine sends are at 08:05, 12:05, 16:05, 20:05 and 00:05 Cairo, so the block that
+        # runs 00:00 to 04:00 has no send and must not compose anything
+        self.assertEqual(R.report_block(dt(2026, 12, 23, 3, 0))[0], None)    # 05:00 Cairo
+        self.assertEqual(R.report_block(dt(2026, 12, 23, 5, 30))[0], None)   # 07:30 Cairo
+        # 03:30 Cairo is still inside the block that ends at 00:00, which does have a send
+        self.assertEqual(R.hm(R.report_block(dt(2026, 12, 23, 1, 30))[1]), "00:00")
+
+    def test_the_five_sends_each_get_the_block_that_ends_at_them(self):
+        want = {dt(2026, 12, 23, 6, 5): ("04:00", "08:00"),    # 08:05 Cairo
+                dt(2026, 12, 23, 10, 5): ("08:00", "12:00"),   # 12:05 Cairo
+                dt(2026, 12, 23, 14, 5): ("12:00", "16:00"),   # 16:05 Cairo
+                dt(2026, 12, 23, 18, 5): ("16:00", "20:00"),   # 20:05 Cairo
+                dt(2026, 12, 23, 22, 5): ("20:00", "00:00")}   # 00:05 Cairo
+        for now, (hs, he) in want.items():
+            start, end = R.report_block(now)
+            self.assertEqual((R.hm(start), R.hm(end)), (hs, he), "wrong block at %s UTC" % now.isoformat())
+
+
 class Report(unittest.TestCase):
     def setUp(self):
         self.levels = R.nearest_levels
