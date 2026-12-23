@@ -95,6 +95,102 @@ class Headlines(unittest.TestCase):
     def feed(self, fid, name, min_hits, titles):
         items = [{"title": t, "link": "https://example.org/" + str(i), "published": C.ts(NOW)} for i, t in enumerate(titles)]
         return (fid, name, items, min_hits)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+from datetime import datetime, timedelta, timezone
+import candidates as C
+
+def dt(s): return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+NOW = dt("2026-12-23T10:00:00Z")
+
+def candles(moves, start=1000.0):
+    """One-minute closes that follow the requested percentage path (61+ closes so a 60-minute move exists)."""
+    out, price = [], start
+    t = NOW - timedelta(minutes=len(moves))
+    out.append((t, price))
+    for m in moves:
+        price = price * (1 + m / 100.0)
+        t = t + timedelta(minutes=1)
+        out.append((t, price))
+    return out + [(t + timedelta(minutes=1), price)]   # the still-forming minute, ignored by every reading
+
+FLAT = [0.0] * 70
+
+class Price(unittest.TestCase):
+    def test_the_forming_candle_is_not_read(self):
+        c = candles(FLAT) + [(NOW + timedelta(minutes=1), 2000.0)]
+        self.assertAlmostEqual(C.price_block(c)["last"], candles(FLAT)[-1][1], places=6)
+
+    def test_quiet_market_does_not_qualify(self):
+        c = candles([0.02, -0.02] * 35)
+        b, x = C.price_moves(c, C.price_block(c))
+        self.assertIsNone(b); self.assertIsNone(x)
+
+    def test_boundary_continuation_of_the_last_alert(self):
+        c = candles(FLAT + [0.55])
+        p = C.price_block(c)
+        b, x = C.price_moves(c, p, ref_price=p["ref_60m"], ref_direction="up")
+        self.assertIsNotNone(b); self.assertEqual(b[0], "up")
+
+    def test_reversal_needs_the_larger_threshold(self):
+        c = candles(FLAT)
+        p = C.price_block(c)
+        ref = p["last"]
+        c2 = candles(FLAT + [-0.5])
+        self.assertIsNone(C.price_moves(c2, C.price_block(c2), ref_price=ref, ref_direction="up")[0])
+        c3 = candles(FLAT + [-0.8])
+        b, _ = C.price_moves(c3, C.price_block(c3), ref_price=ref, ref_direction="up")
+        self.assertIsNotNone(b); self.assertEqual(b[0], "down")
+
+    def test_a_crossing_that_reverts_inside_the_gap_is_caught(self):
+        # +0.6% three minutes before the boundary, flat again at the boundary: the watcher steps over it.
+        c = candles(FLAT + [0.6, -0.6, 0.0, 0.0])
+        p = C.price_block(c)
+        b, x = C.price_moves(c, p, ref_price=p["ref_60m"], last_eval_ts=C.ts(NOW - timedelta(minutes=5)))
+        self.assertIsNone(b, "the boundary close is back to the reference")
+        self.assertIsNotNone(x, "the crossing inside the gap must still be reported")
+        self.assertEqual(x[0], "up")
+
+    def test_short_history_is_refused(self):
+        with self.assertRaises(ValueError):
+            C.price_block(candles([0.1, 0.1]))
+
+class Events(unittest.TestCase):
+    def test_upcoming_inside_window(self):
+        ev = [{"title": "US CPI inflation", "start": C.ts(NOW + timedelta(minutes=20)), "source": "BLS", "url": "https://www.bls.gov/cpi"}]
+        self.assertEqual([i["kind"] for i in C.event_items(ev, NOW)], ["event_upcoming"])
+
+    def test_passed_inside_window(self):
+        ev = [{"title": "US CPI inflation", "start": C.ts(NOW - timedelta(minutes=10)), "source": "BLS", "url": ""}]
+        self.assertEqual([i["kind"] for i in C.event_items(ev, NOW)], ["event_passed"])
+
+    def test_outside_window_is_silent(self):
+        ev = [{"title": "US CPI inflation", "start": C.ts(NOW + timedelta(hours=3)), "source": "BLS", "url": ""},
+              {"title": "FOMC statement day", "start": C.ts(NOW - timedelta(hours=4)), "source": "FOMC", "url": ""}]
+        self.assertEqual(C.event_items(ev, NOW), [])
+
+    def test_one_line_per_release(self):
+        ev = [{"title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026", "start": "2026-12-23T13:30:00Z", "source": "BEA", "url": ""},
+              {"title": "Personal Income and Outlays, November 2026", "start": "2026-12-23T13:30:00Z", "source": "BEA", "url": ""},
+              {"title": "US PCE (Personal Income and Outlays, November)", "start": "2026-12-23T13:30:00Z", "source": "official calendar", "url": "https://www.bea.gov/news/schedule/full"}]
+        out = C.dedupe_events(ev)
+        self.assertEqual(len(out), 2, "the same release listed twice must become one line")
+        self.assertEqual(out[1]["url"], "https://www.bea.gov/news/schedule/full", "the survivor keeps the link")
+
+    def test_different_releases_at_the_same_minute_are_both_kept(self):
+        ev = [{"title": "GDP (Third Estimate), 3rd Quarter 2026", "start": "2026-12-23T13:30:00Z", "source": "BEA", "url": ""},
+              {"title": "US jobs report (NFP)", "start": "2026-12-23T13:30:00Z", "source": "BLS", "url": ""}]
+        self.assertEqual(len(C.dedupe_events(ev)), 2)
+
+    def test_wait_window_covers_two_hours_before_one_after(self):
+        ev = [{"title": "US jobs report (NFP)", "start": C.ts(NOW + timedelta(minutes=90)), "source": "BLS", "url": ""}]
+        self.assertTrue(C.in_event_window(ev, NOW))
+        ev = [{"title": "US jobs report (NFP)", "start": C.ts(NOW - timedelta(minutes=90)), "source": "BLS", "url": ""}]
+        self.assertFalse(C.in_event_window(ev, NOW))
+
+class Headlines(unittest.TestCase):
+    def feed(self, fid, name, min_hits, titles):
+        items = [{"title": t, "link": "https://example.org/" + str(i), "published": C.ts(NOW)} for i, t in enumerate(titles)]
+        return (fid, name, items, min_hits)
 
     def test_official_release_needs_one_market_word(self):
         res = [self.feed("fed", "Federal Reserve press releases", 1, ["Federal Reserve issues FOMC statement on inflation"])]
