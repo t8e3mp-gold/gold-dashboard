@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T12:47:06Z",
+ "generated_at": "2026-12-23T13:32:27Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,41 +10,22 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3587.49,
-  "candle_time": "2026-12-23T12:46:00Z",
-  "ref_60m": 3588.5,
-  "m1_pct": 0.011,
-  "m5_pct": 0.08,
-  "m15_pct": 0.131,
-  "m60_pct": -0.028
+  "last": 3588.02,
+  "candle_time": "2026-12-23T13:31:00Z",
+  "ref_60m": 3582.81,
+  "m1_pct": -0.034,
+  "m5_pct": 0.016,
+  "m15_pct": 0.109,
+  "m60_pct": 0.145
  },
  "price_ref": {},
- "last_eval_ts": "2026-12-23T12:46:00Z",
- "next_events": [
-  {
-   "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "start": "2026-12-23T13:30:00Z",
-   "source": "BEA",
-   "url": ""
-  },
-  {
-   "title": "Personal Income and Outlays, November 2026",
-   "start": "2026-12-23T13:30:00Z",
-   "source": "BEA",
-   "url": ""
-  },
-  {
-   "title": "US PCE (Personal Income and Outlays, November)",
-   "start": "2026-12-23T13:30:00Z",
-   "source": "official calendar (checked 2026-11-28)",
-   "url": "https://www.bea.gov/news/schedule/full"
-  }
- ],
+ "last_eval_ts": "2026-12-23T13:31:00Z",
+ "next_events": [],
  "in_event_window": true,
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3587.49,
+   "last": 3588.02,
    "candles": 90
   },
   "fed": {
@@ -57,7 +38,7 @@
   },
   "bea": {
    "ok": true,
-   "items": 51
+   "items": 52
   },
   "aljazeera": {
    "ok": true,
@@ -70,33 +51,45 @@
  },
  "headlines": [
   {
-   "title": "Why sale of the US Red Cross building to Trump foundation prompted backlash",
-   "url": "https://www.aljazeera.com/news/2026/12/23/why-sale-of-the-us-red-cross-building-to-trump-foundation-prompted-backlash?traffic_source=rss",
-   "published": "2026-12-23T11:45:11Z",
+   "title": "Personal Income and Outlays, November 2026",
+   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+   "published": "2026-12-23T13:30:00Z",
+   "feed": "BEA news releases"
+  },
+  {
+   "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+   "published": "2026-12-23T13:30:00Z",
+   "feed": "BEA news releases"
+  },
+  {
+   "title": "Cooper Flagg leads Mavericks past Warriors as Stephen Curry misses out",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/cooper-flagg-leads-mavericks-past-warriors-as-stephen-curry-misses-out?traffic_source=rss",
+   "published": "2026-12-23T13:10:46Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Israeli attacks kill at least five people in Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
-   "published": "2026-12-23T10:39:05Z",
+   "title": "Japan’s Akira Santillan given record seven-year tennis doping ban",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/japans-akira-santillan-given-record-seven-year-tennis-doping-ban?traffic_source=rss",
+   "published": "2026-12-23T13:10:37Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
-   "published": "2026-12-23T10:27:45Z",
+   "title": "Nepal receives bodies of UN peacekeepers killed by Israel in Syria",
+   "url": "https://www.aljazeera.com/news/2026/12/23/nepal-receives-bodies-of-un-peacekeepers-killed-by-israel-in-syria?traffic_source=rss",
+   "published": "2026-12-23T12:58:12Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "First commercial flight departs from Rene Mouawad airport in Lebanon",
-   "url": "https://www.aljazeera.com/news/2026/12/23/first-commercial-flight-departs-from-rene-mouawad-airport-in-lebanon?traffic_source=rss",
-   "published": "2026-12-23T10:26:58Z",
+   "title": "After Eisenkot talks, Trump puts Israeli withdrawal from Syria on the table",
+   "url": "https://www.aljazeera.com/news/2026/12/23/after-eisenkot-talks-trump-puts-israeli-withdrawal-from-syria-on-the-table?traffic_source=rss",
+   "published": "2026-12-23T12:55:20Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Are the US and Israel shifting strategy in the war on Iran?",
-   "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
-   "published": "2026-12-23T10:07:28Z",
+   "title": "Israeli forces intensify occupied West Bank raids, arrest dozens",
+   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss",
+   "published": "2026-12-23T12:42:18Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -115,18 +108,6 @@
    "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
-  },
-  {
-   "title": "Philip R. Lane: The December 2026 monetary policy decision",
-   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
-   "published": "2026-12-21T00:00:00Z",
-   "feed": "ECB press"
-  },
-  {
-   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-   "published": "2026-12-18T14:00:00Z",
    "feed": "ECB press"
   }
  ],
@@ -175,6 +156,66 @@
    },
    "id": "event_upcoming.2026-12-23T12:47:06Z",
    "ts": "2026-12-23T12:47:06Z"
+  },
+  {
+   "kind": "event_passed",
+   "fingerprint": "event_passed:GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026:2026-12-23T13:30:00Z",
+   "title": "Released 2 min ago: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "detail": "Scheduled 2026-12-23T13:30:00Z (BEA). Measure the first reaction against the forecast.",
+   "source": {
+    "name": "BEA",
+    "url": ""
+   },
+   "numbers": {
+    "minutes_since_release": 2
+   },
+   "id": "event_passed.2026-12-23T13:32:27Z",
+   "ts": "2026-12-23T13:32:27Z"
+  },
+  {
+   "kind": "event_passed",
+   "fingerprint": "event_passed:Personal Income and Outlays, November 2026:2026-12-23T13:30:00Z",
+   "title": "Released 2 min ago: Personal Income and Outlays, November 2026",
+   "detail": "Scheduled 2026-12-23T13:30:00Z (BEA). Measure the first reaction against the forecast.",
+   "source": {
+    "name": "BEA",
+    "url": ""
+   },
+   "numbers": {
+    "minutes_since_release": 2
+   },
+   "id": "event_passed.2026-12-23T13:32:27Z",
+   "ts": "2026-12-23T13:32:27Z"
+  },
+  {
+   "kind": "event_passed",
+   "fingerprint": "event_passed:US PCE (Personal Income and Outlays, November):2026-12-23T13:30:00Z",
+   "title": "Released 2 min ago: US PCE (Personal Income and Outlays, November)",
+   "detail": "Scheduled 2026-12-23T13:30:00Z (official calendar (checked 2026-11-28)). Measure the first reaction against the forecast.",
+   "source": {
+    "name": "official calendar (checked 2026-11-28)",
+    "url": "https://www.bea.gov/news/schedule/full"
+   },
+   "numbers": {
+    "minutes_since_release": 2
+   },
+   "id": "event_passed.2026-12-23T13:32:27Z",
+   "ts": "2026-12-23T13:32:27Z"
+  },
+  {
+   "kind": "official_news",
+   "fingerprint": "news:642deecb2050f049",
+   "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "detail": "BEA news releases, published 2026-12-23T13:30:00Z. Matched: gdp.",
+   "source": {
+    "name": "BEA news releases",
+    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
+   },
+   "numbers": {
+    "published": "2026-12-23T13:30:00Z"
+   },
+   "id": "official_news.2026-12-23T13:32:27Z",
+   "ts": "2026-12-23T13:32:27Z"
   }
  ]
 }
