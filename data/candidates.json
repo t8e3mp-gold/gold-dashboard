@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T17:46:46Z",
+ "generated_at": "2026-12-23T18:42:26Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3597.66,
-  "candle_time": "2026-12-23T17:45:00Z",
-  "ref_60m": 3576.11,
-  "m1_pct": 0.047,
-  "m5_pct": 0.144,
-  "m15_pct": 0.239,
-  "m60_pct": 0.603
+  "last": 3591.21,
+  "candle_time": "2026-12-23T18:41:00Z",
+  "ref_60m": 3592.58,
+  "m1_pct": -0.012,
+  "m5_pct": 0.009,
+  "m15_pct": 0.013,
+  "m60_pct": -0.038
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T17:45:00Z",
+ "last_eval_ts": "2026-12-23T18:41:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3597.66,
+   "last": 3591.21,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Did Anglo American bosses hide the cause of Chile’s toxic river spill?",
+   "url": "https://www.aljazeera.com/news/2026/12/23/did-anglo-american-bosses-hide-the-cause-of-chiles-toxic-river-spill?traffic_source=rss",
+   "published": "2026-12-23T18:27:32Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Argentina approves tax breaks to attract AI data centre investment",
+   "url": "https://www.aljazeera.com/economy/2026/12/23/argentina-approves-tax-breaks-to-attract-ai-data-centre-investment?traffic_source=rss",
+   "published": "2026-12-23T17:36:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Is NATO still fit for purpose? Military chief on a changing threat",
    "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/23/is-nato-still-fit-for-purpose-military-chief-on-a-changing-threat?traffic_source=rss",
    "published": "2026-12-23T17:00:00Z",
@@ -72,18 +84,6 @@
    "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
    "url": "https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss",
    "published": "2026-12-23T16:34:23Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Spain withdraws from Eurovision over Gaza for second consecutive year",
-   "url": "https://www.aljazeera.com/news/2026/12/23/spain-withdraws-from-eurovision-over-gaza-for-second-consecutive-year?traffic_source=rss",
-   "published": "2026-12-23T16:12:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Kenya officially Ebola-free after 42 days with no new case: Health Ministry",
-   "url": "https://www.aljazeera.com/news/2026/12/23/kenya-officially-ebola-free-after-42-days-with-no-new-case-health-ministry?traffic_source=rss",
-   "published": "2026-12-23T15:52:23Z",
    "feed": "Al Jazeera English"
   },
   {
