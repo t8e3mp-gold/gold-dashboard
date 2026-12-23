@@ -498,6 +498,19 @@ def run(state_path: str, now: datetime | None = None, window_back: int = 21, win
         touched += 1
     state["generated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     state["calendar_errors"] = errors
+    # A calendar source that refuses the runner leaves releases missing, not guessed. Say so in words in
+    # the state file itself, so a reader a year from now sees a named gap instead of a silent absence.
+    bls_fail = [e for e in errors if e.get("source") == "BLS"]
+    if bls_fail:
+        why = "; ".join(sorted({str(e.get("error") or "no response") for e in bls_fail}))
+        state["calendar_note"] = (
+            "CPI, PPI and NFP release dates are unavailable from this runner: every BLS surface that "
+            "publishes the release schedule refuses it (%s). www.bls.gov and download.bls.gov return 403, "
+            "data.bls.gov/schedule redirects to www.bls.gov, and api.bls.gov answers but carries series "
+            "data only. These three releases are left out, not guessed; BEA and Fed releases are unaffected."
+            % why)
+    else:
+        state.pop("calendar_note", None)
     if not dry_run:
         tmp = state_path + ".tmp"
         os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
