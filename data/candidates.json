@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T13:47:36Z",
+ "generated_at": "2026-12-23T15:20:00Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3568.61,
-  "candle_time": "2026-12-23T13:46:00Z",
-  "ref_60m": 3587.49,
-  "m1_pct": -0.004,
-  "m5_pct": -0.219,
-  "m15_pct": -0.541,
-  "m60_pct": -0.526
+  "last": 3560.12,
+  "candle_time": "2026-12-23T15:18:00Z",
+  "ref_60m": 3568.08,
+  "m1_pct": -0.022,
+  "m5_pct": -0.167,
+  "m15_pct": -0.12,
+  "m60_pct": -0.223
  },
  "price_ref": {
   "price": 3568.61,
@@ -24,13 +24,13 @@
   "direction": "down",
   "set_at": "2026-12-23T13:47:36Z"
  },
- "last_eval_ts": "2026-12-23T13:46:00Z",
+ "last_eval_ts": "2026-12-23T15:18:00Z",
  "next_events": [],
- "in_event_window": true,
+ "in_event_window": false,
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3568.61,
+   "last": 3560.12,
    "candles": 90
   },
   "fed": {
@@ -56,6 +56,36 @@
  },
  "headlines": [
   {
+   "title": "Argentine president mocks opposition members of parliament",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/argentine-president-mocks-opposition-members-of-parliament?traffic_source=rss",
+   "published": "2026-12-23T14:39:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Man United’s Lammens says Forest game is ‘most important of our lives’",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/man-uniteds-lammens-says-forest-game-is-most-important-of-our-lives?traffic_source=rss",
+   "published": "2026-12-23T14:27:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jerusalem Daily: Eisenkot gifts Trump olive tree made from Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/jerusalem-daily-eisenkot-gifts-trump-olive-tree-made-from-gaza?traffic_source=rss",
+   "published": "2026-12-23T14:16:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Man City’s Maresca defends under-fire Donnarumma as Newcastle trip looms",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/man-citys-maresca-defends-under-fire-keeper-donnarumma-mistakes-happen?traffic_source=rss",
+   "published": "2026-12-23T14:03:45Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Maradona fans relive Argentina icon’s death as doctors sentenced to prison",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/maradona-fans-relieve-argentina-icons-death-as-doctors-sentenced-to-prison?traffic_source=rss",
+   "published": "2026-12-23T14:03:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Personal Income and Outlays, November 2026",
    "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
    "published": "2026-12-23T13:30:00Z",
@@ -66,36 +96,6 @@
    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
    "published": "2026-12-23T13:30:00Z",
    "feed": "BEA news releases"
-  },
-  {
-   "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
-   "published": "2026-12-23T13:27:48Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Kenya’s all-female biker group raise road safety awareness",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/kenyas-all-female-biker-group-raise-road-safety-awareness?traffic_source=rss",
-   "published": "2026-12-23T13:21:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jake Paul and his titanium jaw ready for boxing return",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/jake-paul-and-his-titanium-jaw-ready-for-boxing-return?traffic_source=rss",
-   "published": "2026-12-23T13:19:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cooper Flagg leads Mavericks past Warriors as Stephen Curry misses out",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/cooper-flagg-leads-mavericks-past-warriors-as-stephen-curry-misses-out?traffic_source=rss",
-   "published": "2026-12-23T13:10:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Japan’s Akira Santillan given record seven-year tennis doping ban",
-   "url": "https://www.aljazeera.com/sports/2026/12/23/japans-akira-santillan-given-record-seven-year-tennis-doping-ban?traffic_source=rss",
-   "published": "2026-12-23T13:10:37Z",
-   "feed": "Al Jazeera English"
   },
   {
    "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
