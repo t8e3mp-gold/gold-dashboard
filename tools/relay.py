@@ -35,6 +35,10 @@ BLOCK_HOURS = 4
 # report block starts at. The 00:00 to 04:00 block has no send and produces no report; the feeder
 # keeps capturing through it, only the text is not composed.
 REPORT_BLOCK_STARTS = (4, 8, 12, 16, 20)
+# A report is composed at the block end and not long after: the relay sends it at :05. Composing a
+# block that ended hours ago (after a gap in the passes) would send a stale report as if it were
+# new, so past this many minutes the block gets no report at all.
+REPORT_GRACE_MIN = 10
 MAX_ALERTS = 10
 BOUNDARY_MIN = 5
 CONTRACT = ("كل نص هنا جاهز للإرسال كما هو. المعرّف id ثابت: أرسل ما لم ترسله بعد. "
@@ -65,9 +69,29 @@ def completed_block(now):
 
 
 def report_block(now):
-    """The block a report is owed for, or (None, None) when that block has no send."""
+    """The block a report is owed for right now, or (None, None) when there is none. Pure."""
     start, end = completed_block(now)
-    return (start, end) if local(start).hour in REPORT_BLOCK_STARTS else (None, None)
+    if local(start).hour not in REPORT_BLOCK_STARTS:
+        return None, None
+    if (now - end).total_seconds() > REPORT_GRACE_MIN * 60:
+        return None, None
+    return start, end
+
+
+def skip_record(now):
+    """Why the last block produced no report, so a gap in the record is explainable later. Pure.
+    Returns None when a report is due."""
+    start, end = completed_block(now)
+    if report_block(now)[0] is not None:
+        return None
+    minutes = round((now - end).total_seconds() / 60)
+    if local(start).hour not in REPORT_BLOCK_STARTS:
+        reason = "هذه الفترة ليس لها إرسال مجدول، فلا يُبنى لها تقرير. الاستمرار في التسجيل لا يتوقف."
+    else:
+        reason = ("انتهت الفترة قبل %d دقيقة، أي بعد مهلة %d دقائق، فلا يُرسل تقرير متأخر كأنه حال السوق الآن."
+                  % (minutes, REPORT_GRACE_MIN))
+    return {"block": {"start": C.ts(start), "end": C.ts(end)}, "period": "%s إلى %s القاهرة" % (hm(start), hm(end)),
+            "minutes_late": minutes, "reason_ar": reason}
 
 
 def fetch_window(start, end):
@@ -190,14 +214,15 @@ def compose(now=None, previous=None):
     """The whole relay document for this pass, and whether it differs from what was there. Pure."""
     now = now or C.now_utc()
     start, end = report_block(now)
+    skip = skip_record(now)
     if start is None:
         return {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-                "contract": CONTRACT, "report": None, "alerts": []}
+                "contract": CONTRACT, "report": None, "skip": skip, "alerts": []}
     lead = fetch_window(start - timedelta(minutes=90), now)
     window = [c for c in lead if start <= c[0] <= end]
     lines, numbers = report_text(now, window, lead, previous)
     doc = {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-           "contract": CONTRACT, "report": None, "alerts": []}
+           "contract": CONTRACT, "report": None, "skip": None, "alerts": []}
     if lines:
         doc["report"] = {"id": "report.%s" % C.ts(start), "ts": C.ts(now),
                          "block": {"start": C.ts(start), "end": C.ts(end)},
@@ -219,9 +244,15 @@ def main():
     doc = compose(now, previous)
     if doc.get("report") is None and old.get("report"):
         doc["report"] = old["report"]          # the last report stands until the next block ends
+    skips = list(old.get("skips") or [])
+    if doc.get("skip") and all(s["block"]["start"] != doc["skip"]["block"]["start"] for s in skips):
+        skips.append(doc["skip"])
+    doc["skips"] = skips[-8:]                  # the last eight skipped blocks, newest last
+    doc.pop("skip", None)
     same_report = (doc.get("report") or {}).get("id") == (old.get("report") or {}).get("id")
     same_alerts = [a["id"] for a in doc["alerts"]] == [a["id"] for a in old.get("alerts", [])]
-    if same_report and same_alerts and old.get("report"):
+    same_skips = [s["block"]["start"] for s in doc.get("skips", [])] == [s["block"]["start"] for s in (old.get("skips") or [])]
+    if same_report and same_alerts and same_skips and old.get("report"):
         print("relay: nothing new (report %s, %d alert(s) already composed)"
               % (old["report"]["id"], len(old.get("alerts", []))))
         return 0

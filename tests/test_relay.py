@@ -38,8 +38,8 @@ class Blocks(unittest.TestCase):
         # runs 00:00 to 04:00 has no send and must not compose anything
         self.assertEqual(R.report_block(dt(2026, 12, 23, 3, 0))[0], None)    # 05:00 Cairo
         self.assertEqual(R.report_block(dt(2026, 12, 23, 5, 30))[0], None)   # 07:30 Cairo
-        # 03:30 Cairo is still inside the block that ends at 00:00, which does have a send
-        self.assertEqual(R.hm(R.report_block(dt(2026, 12, 23, 1, 30))[1]), "00:00")
+        # just after midnight Cairo the block that ended at 00:00 is reported
+        self.assertEqual(R.hm(R.report_block(dt(2026, 12, 22, 22, 5))[1]), "00:00")
 
     def test_the_five_sends_each_get_the_block_that_ends_at_them(self):
         want = {dt(2026, 12, 23, 6, 5): ("04:00", "08:00"),    # 08:05 Cairo
@@ -52,6 +52,25 @@ class Blocks(unittest.TestCase):
             self.assertEqual((R.hm(start), R.hm(end)), (hs, he), "wrong block at %s UTC" % now.isoformat())
 
 
+    def test_a_stale_block_is_not_reported(self):
+        # a report composed long after the block ended would be sent as if it were news
+        self.assertEqual(R.report_block(dt(2026, 12, 23, 6, 30))[0], None)    # 08:30 Cairo, block ended 08:00
+        self.assertIsNotNone(R.report_block(dt(2026, 12, 23, 6, 8))[0])       # 08:08 Cairo, inside the grace
+
+
+    def test_a_skipped_block_says_why(self):
+        # no send for this block: stated, not silent
+        no_send = R.skip_record(dt(2026, 12, 23, 3, 0))       # 05:00 Cairo, block 00:00-04:00
+        self.assertIsNotNone(no_send)
+        self.assertIn("ليس لها إرسال مجدول", no_send["reason_ar"])
+        # late passes: the block ended past the grace
+        late = R.skip_record(dt(2026, 12, 23, 6, 30))         # 08:30 Cairo, block ended 08:00
+        self.assertIn("بعد مهلة", late["reason_ar"])
+        self.assertEqual(late["minutes_late"], 30)
+        # a due block is not a skip
+        self.assertIsNone(R.skip_record(dt(2026, 12, 23, 6, 5)))
+
+
 class Report(unittest.TestCase):
     def setUp(self):
         self.levels = R.nearest_levels
@@ -62,7 +81,7 @@ class Report(unittest.TestCase):
         R.nearest_levels = self.levels
 
     def test_report_carries_the_numbers_and_no_placeholders(self):
-        now = dt(2026, 12, 23, 12, 5)
+        now = dt(2026, 12, 23, 10, 5)          # 12:05 Cairo, just after the 08:00-12:00 block ended
         start, end = R.completed_block(now)
         prices = [3580.0] * 240
         prices[60] = 3595.0
@@ -80,14 +99,14 @@ class Report(unittest.TestCase):
         self.assertEqual(numbers["close"], 3580.0)
 
     def test_no_previous_report_is_said_in_words(self):
-        now = dt(2026, 12, 23, 12, 5)
+        now = dt(2026, 12, 23, 10, 5)
         start, _ = R.completed_block(now)
         block = candles(start, [3580.0] * 240)
         lines, _ = R.report_text(now, block, block, None)
         self.assertIn("لا يوجد تقرير سابق مسجل", "\n".join(lines))
 
     def test_empty_block_composes_nothing(self):
-        self.assertEqual(R.report_text(dt(2026, 12, 23, 12, 5), [], [], None), (None, None))
+        self.assertEqual(R.report_text(dt(2026, 12, 23, 10, 5), [], [], None), (None, None))
 
 class Alerts(unittest.TestCase):
     def test_alert_text_is_complete_and_uses_the_applied_threshold(self):

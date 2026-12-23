@@ -1,0 +1,271 @@
+"""The recorder's contract, in tests.
+
+Three properties matter more than any single figure:
+  * a recorded value is never replaced by a different one — the first stays and the conflict is visible;
+  * a field no source can fill stays empty, with the failure written down, instead of being guessed;
+  * running twice changes nothing, so a schedule that fires late or twice is harmless.
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+
+import forecast_actual as fa  # noqa: E402
+
+
+def fixture(name):
+    with open(os.path.join(HERE, "fixtures", name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def rec(**kw):
+    r = {"key": "k", "release_utc": "2026-12-23T13:30:00Z", "kind": "PCE", "title": "PCE",
+         "impact": 3, "calendar_source": {}, "fields": {}, "related": [], "conflicts": [],
+         "notes": [], "attempts": {}, "status": "upcoming", "first_seen": None, "last_run": None}
+    r.update(kw)
+    return r
+
+
+class TestMergeRules(unittest.TestCase):
+    def test_a_field_is_filled_once(self):
+        r = rec()
+        self.assertTrue(fa.set_field(r, "forecast", "0.2%", source="FF", observed_at="t1"))
+        self.assertEqual(r["fields"]["forecast"]["value"], "0.2%")
+
+    def test_a_different_value_never_overwrites_the_first(self):
+        r = rec()
+        fa.set_field(r, "forecast", "0.2%", source="FF", observed_at="t1")
+        fa.set_field(r, "forecast", "0.3%", source="someone else", observed_at="t2")
+        self.assertEqual(r["fields"]["forecast"]["value"], "0.2%")
+        self.assertEqual(len(r["conflicts"]), 1)
+        self.assertEqual(r["conflicts"][0]["rejected"], "0.3%")
+        self.assertEqual(r["status"], "needs_review")
+
+    def test_the_same_value_from_another_source_is_evidence_not_a_change(self):
+        r = rec()
+        fa.set_field(r, "actual", "0.3", source="BEA", observed_at="t1")
+        fa.set_field(r, "actual", "0.3", source="BEA again", observed_at="t2")
+        self.assertEqual(r["conflicts"], [])
+        self.assertEqual(len(r["fields"]["actual"]["also_seen"]), 1)
+
+    def test_an_empty_value_is_never_recorded(self):
+        r = rec()
+        for empty in (None, "", []):
+            self.assertFalse(fa.set_field(r, "actual", empty, source="BEA"))
+        self.assertEqual(r["fields"], {})
+
+    def test_zero_is_a_real_value_and_is_recorded(self):
+        # A flat month is a real reading; only None and empty strings mean "no data".
+        r = rec()
+        self.assertTrue(fa.set_field(r, "pce_mm", "0.0", source="BEA"))
+
+
+class TestActuals(unittest.TestCase):
+    def test_pce_figures_and_signs(self):
+        v = fa.parse_actual("PCE", fixture("bea_pce.txt"))
+        self.assertEqual(v, {"core_pce_mm": "0.3", "core_pce_yy": "3.3", "pce_mm": "0.3", "pce_yy": "3.8"})
+
+    def test_gdp_annualised(self):
+        self.assertEqual(fa.parse_actual("GDP", fixture("bea_gdp.txt")), {"gdp_annualised": "4.3"})
+
+    def test_cpi_keeps_the_negative_sign(self):
+        v = fa.parse_actual("CPI", fixture("bls_cpi.txt"))
+        self.assertEqual(v["cpi_mm"], "-0.1")          # 'decreased 0.1 percent' must not become 0.1
+        self.assertEqual(v["cpi_yy"], "3.7")
+        self.assertEqual(v["core_cpi_mm"], "0.2")
+        self.assertEqual(v["core_cpi_yy"], "2.9")
+
+    def test_nfp_handles_the_unchanged_wording(self):
+        v = fa.parse_actual("NFP", fixture("bls_nfp.txt"))
+        self.assertEqual(v["payrolls_k"], "-6,000")
+        self.assertEqual(v["unemployment_rate"], "4.0")
+
+    def test_fomc_target_range_when_the_rate_moves(self):
+        v = fa.parse_actual("FOMC", fixture("fed_statement.txt"))
+        self.assertEqual(v, {"fed_target_low": "4", "fed_target_high": "4-1/4"})
+
+    def test_an_ambiguous_page_yields_nothing(self):
+        text = ("The Consumer Price Index for All Urban Consumers (CPI-U) rose 0.2 percent in May. "
+                "The Consumer Price Index for All Urban Consumers (CPI-U) rose 0.3 percent in June.")
+        self.assertIsNone(fa.parse_actual("CPI", text)["cpi_mm"])
+
+
+class TestEmbargo(unittest.TestCase):
+    def test_bea_wording(self):
+        self.assertEqual(fa.parse_embargo(fixture("bea_pce.txt")), "2026-11-25T13:30:00Z")
+
+    def test_bls_wording_with_a_release_id_between(self):
+        self.assertEqual(fa.parse_embargo(fixture("bls_nfp.txt")), "2026-12-04T13:30:00Z")
+        self.assertEqual(fa.parse_embargo(fixture("bls_cpi.txt")), "2026-12-10T13:30:00Z")
+
+    def test_summer_release_converts_to_twelve_thirty(self):
+        text = "embargoed until 8:30 a.m. (ET) Thursday, June 11, 2026"
+        self.assertEqual(fa.parse_embargo(text), "2026-06-11T12:30:00Z")
+
+    def test_no_embargo_line_is_none_not_a_guess(self):
+        self.assertIsNone(fa.parse_embargo("no embargo line here"))
+
+
+class TestBEAMatching(unittest.TestCase):
+    ITEMS = [{"title": "Personal Income and Outlays, November 2026", "link": "pce",
+              "pub_utc": "2026-12-23T13:30:00Z"},
+             {"title": "GDP, (Third Estimate) and Corporate Profits, 3rd Quarter 2026", "link": "gdp",
+              "pub_utc": "2026-12-23T13:30:00Z"}]
+
+    def test_pce_and_gdp_in_the_same_minute_are_told_apart_by_title(self):
+        self.assertEqual(fa.bea_release_for("2026-12-23T13:30:00Z", self.ITEMS, "PCE")["link"], "pce")
+        self.assertEqual(fa.bea_release_for("2026-12-23T13:30:00Z", self.ITEMS, "GDP")["link"], "gdp")
+
+    def test_a_minute_with_no_item_returns_none(self):
+        self.assertIsNone(fa.bea_release_for("2026-12-23T15:00:00Z", self.ITEMS, "PCE"))
+
+
+class TestWrongReleaseGuard(unittest.TestCase):
+    def test_a_page_for_another_release_is_refused(self):
+        # A CPI page published 10 December must not be recorded against a CPI released 13 November.
+        self.assertFalse(fa.describes_this_release("2026-12-10T13:30:00Z", "2026-11-13T13:30:00Z"))
+        self.assertTrue(fa.describes_this_release("2026-12-10T13:30:00Z", "2026-12-10T13:30:00Z"))
+        self.assertTrue(fa.describes_this_release("2026-12-10T14:05:00Z", "2026-12-10T13:30:00Z"))
+
+    def test_no_publication_time_cannot_be_confirmed(self):
+        self.assertFalse(fa.describes_this_release(None, "2026-12-10T13:30:00Z"))
+
+    def test_a_stale_bls_page_records_nothing(self):
+        def fetch_text(url):
+            return fixture("bls_cpi.txt")          # published 2026-12-10
+        def fetch_json(url):
+            return []
+        cal = [{"utc": "2026-11-13T13:30:00Z", "et": "2026-11-13T08:30:00", "kind": "CPI",
+                "impact": 3, "title": "CPI, October 2026", "source": "BLS", "url": "x"}]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 11, 20, 0, 0, tzinfo=fa.UTC), calendar=cal,
+                   fetch_text=fetch_text, fetch_json=fetch_json)
+            r = json.load(open(p))["records"]["2026-11-13T13:30:00Z|CPI"]
+        self.assertNotIn("actual", r["fields"])
+        self.assertIn("different release", r["attempts"]["actual"]["detail"])
+
+
+class TestForecastSelection(unittest.TestCase):
+    AT = [{"title": "Core PCE Price Index m/m", "forecast": "0.2%", "previous": "0.3%", "impact": "High"},
+          {"title": "Personal Income m/m", "forecast": "0.3%", "previous": "0.7%", "impact": "Low"}]
+
+    def test_pce_uses_core_pce(self):
+        primary, _ = fa.pick_primary("PCE", "Personal Income and Outlays, November 2026", self.AT)
+        self.assertEqual(primary["title"], "Core PCE Price Index m/m")
+
+    def test_gdp_picks_the_series_matching_the_estimate(self):
+        at = [{"title": "Final GDP q/q", "forecast": "4.3%", "previous": "4.3%", "impact": "High"},
+              {"title": "Prelim GDP q/q", "forecast": "4.1%", "previous": "4.0%", "impact": "High"}]
+        primary, method = fa.pick_primary("GDP", "GDP (Third Estimate), Industries, 3rd Quarter 2026", at)
+        self.assertEqual(primary["title"], "Final GDP q/q")
+        self.assertIn("mapped", method)
+
+    def test_no_series_returns_none(self):
+        primary, method = fa.pick_primary("PCE", "t", [])
+        self.assertIsNone(primary)
+        self.assertIn("no series", method)
+
+
+class TestRun(unittest.TestCase):
+    """The whole pass, with the network replaced by fixtures."""
+
+    CAL = [{"utc": "2026-12-23T13:30:00Z", "et": "2026-12-23T08:30:00", "kind": "PCE", "impact": 3,
+            "title": "Personal Income and Outlays, November 2026", "source": "BEA", "url": "bea"}]
+
+    def _fetchers(self, actual_ready):
+        ff = [{"title": "Core PCE Price Index m/m", "country": "USD", "impact": "High",
+               "date": "2026-12-23T08:30:00-05:00", "forecast": "0.2%", "previous": "0.3%"}]
+
+        def fetch_json(url):
+            return ff
+
+        def fetch_text(url):
+            if "rss" in url:
+                return ('<item><title>Personal Income and Outlays, November 2026</title>'
+                        '<link>https://www.bea.gov/news/2026/pce-nov</link>'
+                        '<pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate></item>')
+            if not actual_ready:
+                raise RuntimeError("not published yet")
+            # Same wording as the real page, dated to this test's release so the wrong-release guard
+            # sees the page it expects.
+            return fixture("bea_pce.txt").replace("Wednesday, November 25, 2026",
+                                                  "Wednesday, December 23, 2026")
+        return fetch_text, fetch_json
+
+    def test_first_run_records_the_forecast_before_the_release(self):
+        ft, fj = self._fetchers(actual_ready=False)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 12, 23, 13, 0, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=ft, fetch_json=fj)
+            r = json.load(open(p))["records"]["2026-12-23T13:30:00Z|PCE"]
+        self.assertEqual(r["fields"]["forecast"]["value"], "0.2%")
+        self.assertEqual(r["fields"]["previous"]["value"], "0.3%")
+        self.assertEqual(r["status"], "upcoming")
+        self.assertNotIn("actual", r["fields"])
+
+    def test_a_release_that_is_not_out_yet_leaves_the_actual_empty(self):
+        ft, fj = self._fetchers(actual_ready=False)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 12, 23, 14, 0, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=ft, fetch_json=fj)
+            r = json.load(open(p))["records"]["2026-12-23T13:30:00Z|PCE"]
+        self.assertEqual(r["status"], "awaiting_actual")
+        self.assertNotIn("actual", r["fields"])
+        self.assertFalse(r["attempts"]["actual"]["ok"])
+
+    def test_after_the_release_the_actual_and_its_publication_time_are_recorded(self):
+        ft, fj = self._fetchers(actual_ready=True)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 12, 23, 14, 0, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=ft, fetch_json=fj)
+            r = json.load(open(p))["records"]["2026-12-23T13:30:00Z|PCE"]
+        self.assertEqual(r["status"], "complete")
+        self.assertEqual(r["fields"]["actual"]["value"]["core_pce_mm"], "0.3")
+        self.assertEqual(r["fields"]["actual"]["confidence"], "official")
+        self.assertEqual(r["fields"]["published_at"]["value"], "2026-12-23T13:30:00Z")
+
+    def test_running_twice_changes_nothing(self):
+        ft, fj = self._fetchers(actual_ready=True)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 12, 23, 14, 0, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=ft, fetch_json=fj)
+            first = json.load(open(p))["records"]
+            fa.run(p, fa.datetime(2026, 12, 23, 14, 30, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=ft, fetch_json=fj)
+            second = json.load(open(p))["records"]
+        def values(recs):
+            return {k: {f: v["value"] for f, v in r["fields"].items()} for k, r in recs.items()}
+        self.assertEqual(values(first), values(second))
+
+    def test_bea_publication_time_is_read_from_the_rss_pubdate(self):
+        items = fa.parse_rss('<item><title>t</title><link>u</link>'
+                             '<pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate></item>')
+        self.assertEqual(items[0]["pub_utc"], "2026-12-23T13:30:00Z")
+        items = fa.parse_rss('<item><title>t</title><link>u</link>'
+                             '<pubDate>Thu, 11 Jun 2026 08:30:00 EDT</pubDate></item>')
+        self.assertEqual(items[0]["pub_utc"], "2026-06-11T12:30:00Z")
+
+    def test_a_broken_source_is_recorded_against_the_record(self):
+        def boom(url, timeout=30):
+            raise RuntimeError("503 from the source")
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 12, 23, 14, 0, tzinfo=fa.UTC), calendar=self.CAL,
+                   fetch_text=boom, fetch_json=boom)
+            r = json.load(open(p))["records"]["2026-12-23T13:30:00Z|PCE"]
+        self.assertIn("error", r["attempts"]["forecast"])
+        self.assertNotIn("forecast", r["fields"])
+        self.assertEqual(r["status"], "forecast_missing")
+
+
+if __name__ == "__main__":
+    unittest.main()
