@@ -134,3 +134,39 @@ class Alerts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CautionFlagText(unittest.TestCase):
+    """The flag text is the specification's wording with the measured numbers filled in."""
+
+    REC = {"release": "2026-04-03T12:30:00Z", "kind": "NFP", "r0_bps": -13.1, "adverse": 0.41,
+           "fired": True, "evaluated_at": "2026-04-03T12:46:00Z"}
+
+    def test_the_caution_and_its_disclaimer_are_in_the_headline(self):
+        text = R.flag_text(self.REC)
+        first = text.split("\n")[0]
+        self.assertIn("احتمال ارتداد", first)
+        self.assertIn("مش توصية", first)
+        self.assertIn("مش إشارة دخول أو خروج", first)
+        # the body no longer carries a separate disclaimer line
+        self.assertEqual(text.strip().split("\n")[-1][:2], "وN")
+
+    def test_the_wick_keeps_one_decimal(self):
+        self.assertIn("41.0%", R.flag_text(self.REC))
+
+    def test_the_numbers_and_the_prior_are_the_measured_ones(self):
+        text = R.flag_text(self.REC)
+        self.assertIn("هبوط 13.1 نقطة أساس", text)
+        self.assertIn("42% بس بتفضل (عينة 33)", text)
+
+    def test_a_kind_without_a_name_produces_nothing(self):
+        self.assertIsNone(R.flag_text(dict(self.REC, kind="GDP")))
+
+    def test_a_silent_check_produces_nothing(self):
+        self.assertEqual(R.flags_from_checks({"a": dict(self.REC, fired=False)}), [])
+
+    def test_one_flag_per_release_minute_newest_first(self):
+        older = dict(self.REC, release="2026-04-02T12:30:00Z", evaluated_at="2026-04-02T12:46:00Z")
+        flags = R.flags_from_checks({"a": self.REC, "b": older})
+        self.assertEqual([f["id"] for f in flags],
+                         ["flag.2026-04-03T12:30:00Z", "flag.2026-04-02T12:30:00Z"])
