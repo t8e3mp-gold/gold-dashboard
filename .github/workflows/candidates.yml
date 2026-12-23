@@ -1,0 +1,39 @@
+name: Candidates
+# The 5-minute feeder. It reads official public sources and records only what qualifies as
+# worth the agent's attention, so the gold agent runs once an hour and reads the queue
+# instead of polling every few minutes. Free: a public repository's Actions minutes are not
+# billed, and nothing here uses an account, a key or a paid API.
+# What it writes: data/candidates.json (see tools/candidates.py). Nothing else.
+on:
+  schedule: [{cron: "2-59/5 * * * *"}]   # every 5 minutes, off :00 where GitHub delays or drops runs
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: candidates
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - name: Tests for the feeder
+        run: python -m unittest tests.test_candidates -v
+      - name: Record only what qualifies
+        run: python tools/candidates.py
+      - name: Scan the queue for secrets and personal data
+        run: python tools/scan.py data
+      - name: Commit when the queue changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/candidates.json
+          if git diff --cached --quiet; then echo "no change to commit"; exit 0; fi
+          git commit -m "Candidates $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
