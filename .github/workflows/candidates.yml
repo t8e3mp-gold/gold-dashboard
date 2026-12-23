@@ -29,10 +29,8 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: "3.12"}
-      - name: Tests for the feeder and the relay texts
-        run: python -m unittest tests.test_candidates tests.test_relay -q
-      - name: Research tools tests (report only, never blocks the feeder)
-        run: python -m unittest tests.test_release_calendar tests.test_forecast_actual tests.test_news_measure -q || echo "research tool tests failed; the feeder still runs"
+      - name: Tests for the feeder, the relay texts and the research tools
+        run: python -m unittest tests.test_candidates tests.test_relay tests.test_release_calendar tests.test_forecast_actual tests.test_news_measure -q
       - name: A pass every five minutes for five and a half hours
         env:
           GH_TOKEN: ${{ github.token }}
