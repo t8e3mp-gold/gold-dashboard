@@ -15,7 +15,9 @@ import json
 import urllib.request
 from datetime import datetime, timezone
 
-INTERVAL_MS = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000}
+INTERVAL_MS = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000,
+               "1d": 86_400_000}
+OKX_BAR = {"1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1Dutc"}
 SOURCES = ("binance", "gate", "okx")
 
 
@@ -84,7 +86,7 @@ def fetch_okx(symbol, interval, start_ms, now_ms, get=get_json, max_pages=400):
     out, after, pages = [], None, 0
     while pages < max_pages:
         url = ("https://www.okx.com/api/v5/market/history-candles?instId=%s&bar=%s&limit=100"
-               % (inst, interval))
+               % (inst, OKX_BAR.get(interval, interval)))
         if after:
             url += "&after=%d" % after
         doc = get(url)
@@ -105,9 +107,9 @@ def fetch_okx(symbol, interval, start_ms, now_ms, get=get_json, max_pages=400):
 FETCHERS = {"binance": fetch_binance, "gate": fetch_gate, "okx": fetch_okx}
 
 
-def validate(candles, ms):
+def validate(candles, ms, min_candles=500):
     """Returns an error string, or None when the series is usable as a series."""
-    if len(candles) < 500:
+    if len(candles) < min_candles:
         return "only %d candles" % len(candles)
     for i, (t, o, h, l, c, v) in enumerate(candles):
         if min(o, h, l, c) <= 0 or v < 0:
@@ -127,7 +129,8 @@ def fingerprint(candles):
     return hashlib.sha256(payload).hexdigest()[:16]
 
 
-def load(symbol="XAUTUSDT", interval="5m", days=240, now_ms=None, sources=SOURCES, get=get_json):
+def load(symbol="XAUTUSDT", interval="5m", days=240, now_ms=None, sources=SOURCES, get=get_json,
+         min_candles=500):
     """Candles plus their provenance. Tries each source in order; a source that fails or
     returns a broken series is named in the meta and the next one is tried."""
     ms = INTERVAL_MS[interval]
@@ -142,7 +145,7 @@ def load(symbol="XAUTUSDT", interval="5m", days=240, now_ms=None, sources=SOURCE
             continue
         candles = sorted({c[0]: c for c in candles}.values())
         candles = [c for c in candles if c[0] >= start_ms]
-        err = validate(candles, ms)
+        err = validate(candles, ms, min_candles)
         if err:
             tried.append("%s: %s" % (src, err))
             continue
