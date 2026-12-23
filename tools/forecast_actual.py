@@ -60,11 +60,24 @@ BLS_SERIES = {                 # field -> (seasonally adjusted series id, how th
     "ppi_mm": ("WPSFD4", "pct"),
     "payrolls_k": ("CES0000000001", "diff"),
 }
-# The FRED series the Worker carries, for the cross-check only. PPI is deliberately absent: the Worker
-# carries all commodities (PPIACO) while the release is final demand (WPSFD4), so comparing them would
-# manufacture a disagreement out of two different measures.
-FRED_CROSS = {"cpi_mm": ("CPIAUCSL", "mom_pct"), "core_cpi_mm": ("CPILFESL", "mom_pct"),
-              "payrolls_k": ("PAYEMS", "mom_change_thousands")}
+# The cross-check series, read from FRED's public CSV endpoint (no key). Each is the seasonally adjusted
+# measure the release is about, which matters: all-commodities PPI (PPIACO) is a different measure from
+# the final-demand release, so comparing against it would manufacture a disagreement.
+#
+# How WPSFD4 was verified as the BLS final-demand SA series, rather than adopted from memory:
+#   1. the BLS API returns 159.731 for 2026-11 and 159.931 for 2026-10;
+#   2. FRED's PPIFIS (PPI final demand, seasonally adjusted) returns the same two levels, 159.731 and
+#      159.931, from a different surface;
+#   3. the change computed from those levels is -0.13%, which rounds to -0.1%, and BLS's own November
+#      release (ppi_12152026, "The Producer Price Index for final demand fell 0.1 percent in November,
+#      seasonally adjusted") and the secondary reports that day (AP, Reuters, Axios) all say -0.1%.
+# A series id that has not been through that check does not belong in this file.
+#
+# DBnomics is not used: no working endpoint shape could be verified, and a fallback that always fails
+# looks like coverage without being any. The order stays BLS API, then FRED derived, then a stated gap.
+FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=%s"
+FRED_CROSS = {"cpi_mm": ("CPIAUCSL", "pct"), "core_cpi_mm": ("CPILFESL", "pct"),
+              "ppi_mm": ("PPIFIS", "pct"), "payrolls_k": ("PAYEMS", "diff")}
 MACRO_FILL = {
     "CPI": [("cpi_mm", "CPIAUCSL", "mom_pct"), ("core_cpi_mm", "CPILFESL", "mom_pct")],
     "PPI": [("ppi_mm", "PPIACO", "mom_pct")],
@@ -434,8 +447,9 @@ def post_json(url: str, body: dict, timeout: int = 40) -> dict:
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
-def bls_observations(cache: dict, post=post_json) -> dict:
+def bls_observations(cache: dict, post=None) -> dict:
     """series_id -> [(period_date, value)] newest first, from one BLS API query per run."""
+    post = post or post_json
     if "doc" in cache:
         return cache["doc"]
     year = datetime.now(UTC).year
@@ -465,7 +479,33 @@ def bls_observations(cache: dict, post=post_json) -> dict:
     return cache["doc"]
 
 
-def fill_actual_from_bls_api(rec: dict, kind: str, now: datetime, cache: dict, fetch_json) -> str:
+def fred_pair(series_id: str, since: str, fetch_text=_fetch_text) -> tuple:
+    """The two newest monthly observations of a FRED series, as (date_new, v_new, date_prev, v_prev).
+
+    FRED's public CSV endpoint needs no key. A series that cannot be read returns () and the
+    cross-check is simply not made."""
+    try:
+        text = fetch_text(FRED_CSV % (series_id, since))
+    except Exception:
+        return ()
+    rows = []
+    for line in text.splitlines()[1:]:
+        parts = line.strip().split(",")
+        if len(parts) != 2 or not parts[1] or parts[1] == ".":
+            continue
+        try:
+            rows.append((parts[0], float(parts[1])))
+        except ValueError:
+            continue
+    rows.sort()
+    if len(rows) < 2:
+        return ()
+    (d_prev, v_prev), (d_new, v_new) = rows[-2], rows[-1]
+    return d_new, v_new, d_prev, v_prev
+
+
+def fill_actual_from_bls_api(rec: dict, kind: str, now: datetime, cache: dict, fetch_json,
+                             fetch_text=None) -> str:
     """Fill a release's actual from the BLS API, then cross-check it against FRED.
 
     The figure is formed from BLS's published levels, so the field says published series and computed
@@ -523,12 +563,17 @@ def fill_actual_from_bls_api(rec: dict, kind: str, now: datetime, cache: dict, f
         filled.append(field)
         cross = FRED_CROSS.get(field)
         if cross:
-            idx = macro_indexes(fetch_json, {})
-            r = idx.get(cross[0]) or {}
-            fred = ((r.get("derived") or {}).get(cross[1]) or {}).get("value")
+            pair = fred_pair(cross[0], (date_prev[:8] + "01"), fetch_text or _fetch_text)
+            fred = None
+            if pair and pair[0] == date_new:
+                if cross[1] == "pct" and pair[2]:
+                    fred = round((pair[1] / pair[3] - 1) * 100, 2)
+                elif cross[1] == "diff":
+                    fred = round(pair[1] - pair[3], 1)
             if fred is not None and abs(float(fred) - float(value)) > 0.05:
                 rec["conflicts"].append({"field": field + "_cross_check", "kept": value, "rejected": fred,
-                                         "source": "FRED %s via the gold Worker" % cross[0], "url": MACRO_URL,
+                                         "source": "FRED %s, cross-check" % cross[0],
+                                         "url": FRED_CSV % (cross[0], ""),
                                          "observed_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
     if filled:
         return "from the BLS API: " + ",".join(filled)
