@@ -52,9 +52,53 @@ percent, each rule lost about eight. That is not a regime effect and it is not d
 churn, cost and an exit that books a small loss each time. The halt lands inside 30 days in
 every window.
 
-Which exposes a tension worth naming: the risk gate ends the sample before the thousand-trade
-gate can be reached. About 200 to 250 trades is what the lab produces before all three
-strategies are halted. A rule that cannot survive its own book cannot be measured by trading
-it. The honest ways out are a shadow mode that keeps scoring signals after a halt without
-touching the book, or a smaller book per trade so a rule lives long enough to be measured.
-Both are decisions for the owner, not for the code.
+## Shadow results, after the halt
+
+Once a rule hits its halt it stops trading but keeps being scored, on a separate shadow book that
+never touches the account. That is the number that says whether these rules are merely
+unprofitable, or wrong in a way that carries information.
+
+| strategy | real trades | real net | shadow trades | shadow net on a 10 USDT book | shadow win rate |
+| --- | --- | --- | --- | --- | --- |
+| s1_dip_buy | 82 | -2.007 (-20.1%) | 1206 | -9.720 (-97.2%) | 5.1% |
+| s2_breakout | 69 | -1.987 (-19.9%) | 902 | -9.363 (-93.6%) | 9.8% |
+| s3_trend | 76 | -1.881 (-18.8%) | 697 | -8.933 (-89.3%) | 11.2% |
+
+Over 2,805 shadow trades the three rules lose between 89 and 97 percent of a book. With slippage
+set to zero they still lose 77 to 90 percent, so it is not slippage and it is not one bad window:
+these rules bleed continuously, and the loss is dominated by fees paid on a very large number of
+small trades. They are not uninformative; they are informative in the wrong direction, which is
+worth knowing before anyone spends a month tuning them.
+
+Shadow trades are not positions and carry no capital. The thousand-trade count includes them and
+prints both numbers on one line: 227 real trades plus 2,805 shadow trades, 3,032 counted. Without
+shadow mode the halt would have ended the sample at 227.
+
+## Controls: is it the rules or the cost
+
+`controls.json` holds two experiments that are not strategies and are never mixed into the
+results above.
+
+The mirror is the opposite side of the same entries, computed as arithmetic on the record. It is
+not tradeable: we are spot only and cannot short. Its value is diagnostic.
+
+| strategy | trades in the sample | the rules (long) | the mirror (opposite side) | before fees, long |
+| --- | --- | --- | --- | --- |
+| s1_dip_buy | 1288 | -11.726 | -4.410 | -3.658 |
+| s2_breakout | 971 | -11.351 | -3.087 | -4.132 |
+| s3_trend | 773 | -10.814 | -2.908 | -3.953 |
+
+The mirror loses too, and it loses even before fees. So the signal does not carry information we
+are reading backwards: it carries almost none at all, slightly negative, and the fees are what
+turn "almost none" into a steady bleed. That is the answer to the question the mirror was built
+to ask.
+
+The second control charges a 0.075 percent maker fee instead of 0.1, prices fills as resting
+limit orders with no slippage, and forbids the exit signal from acting in the first 12 candles.
+Stops still apply. Shadow results improve by a fifth to a quarter and stay solidly negative:
+s1 -9.720 to -7.915, s2 -9.363 to -7.021, s3 -8.933 to -6.554.
+
+Read together: cheaper execution buys about a quarter of the loss back and no more. A rule needs
+a gross edge above 0.3 percent per trade to survive 0.1 percent per side, and none of these three
+has a gross edge at all. At this stake size, on this cost structure, better rules are not the
+lever. Cheaper execution and fewer, larger moves are.
