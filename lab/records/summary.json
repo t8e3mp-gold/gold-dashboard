@@ -1,0 +1,1763 @@
+{
+ "account": {
+  "do_nothing": {
+   "end_equity": 30.0,
+   "net": 0.0,
+   "start_equity": 30.0,
+   "trades": 0
+  },
+  "end_equity": 24.125525,
+  "equity_digest": "18685d50c1228ebd",
+  "exposure_peak": 20.22413,
+  "net": -5.874475,
+  "net_pct": -19.5816,
+  "open_at_end": 0,
+  "start_equity": 30.0,
+  "trades": 227
+ },
+ "as_of": "2026-12-23T17:10:00Z",
+ "book_label": "REAL: positions on the paper account. These numbers are money (paper money), and they are what the risk gate governs.",
+ "candles": {
+  "count": 78375,
+  "first": "2026-03-26T14:00:00Z",
+  "last": "2026-12-23T17:10:00Z",
+  "split_index": 47025
+ },
+ "controls": {
+  "halt_removed": {
+   "s1_dip_buy": {
+    "beats_hold": false,
+    "max_drawdown_pct": 50.05,
+    "net": -5.00464,
+    "net_pct_of_book": -50.0464,
+    "refusals": 2847,
+    "shadow": {
+     "avg_net_per_trade": 0.0,
+     "max_drawdown_pct": 0.0,
+     "net": 0.0,
+     "net_pct_of_book": 0.0,
+     "trades": 0,
+     "win_rate_pct": 0.0
+    },
+    "trades": 247
+   },
+   "s2_breakout": {
+    "beats_hold": false,
+    "max_drawdown_pct": 50.3,
+    "net": -5.003201,
+    "net_pct_of_book": -50.032,
+    "refusals": 2144,
+    "shadow": {
+     "avg_net_per_trade": 0.0,
+     "max_drawdown_pct": 0.0,
+     "net": 0.0,
+     "net_pct_of_book": 0.0,
+     "trades": 0,
+     "win_rate_pct": 0.0
+    },
+    "trades": 208
+   },
+   "s3_trend": {
+    "beats_hold": false,
+    "max_drawdown_pct": 51.15,
+    "net": -5.028958,
+    "net_pct_of_book": -50.2896,
+    "refusals": 13993,
+    "shadow": {
+     "avg_net_per_trade": 0.0,
+     "max_drawdown_pct": 0.0,
+     "net": 0.0,
+     "net_pct_of_book": 0.0,
+     "trades": 0,
+     "win_rate_pct": 0.0
+    },
+    "trades": 209
+   }
+  },
+  "no_slippage": {
+   "s1_dip_buy": {
+    "beats_hold": false,
+    "max_drawdown_pct": 20.1,
+    "net": -2.009759,
+    "net_pct_of_book": -20.0976,
+    "refusals": 19,
+    "shadow": {
+     "avg_net_per_trade": -0.007833,
+     "max_drawdown_pct": 89.72,
+     "net": -8.969133,
+     "net_pct_of_book": -89.6913,
+     "trades": 1145,
+     "win_rate_pct": 14.15
+    },
+    "trades": 141
+   },
+   "s2_breakout": {
+    "beats_hold": false,
+    "max_drawdown_pct": 20.26,
+    "net": -1.963204,
+    "net_pct_of_book": -19.632,
+    "refusals": 1,
+    "shadow": {
+     "avg_net_per_trade": -0.009512,
+     "max_drawdown_pct": 83.26,
+     "net": -8.323197,
+     "net_pct_of_book": -83.232,
+     "trades": 875,
+     "win_rate_pct": 13.71
+    },
+    "trades": 96
+   },
+   "s3_trend": {
+    "beats_hold": true,
+    "max_drawdown_pct": 20.21,
+    "net": -1.86417,
+    "net_pct_of_book": -18.6417,
+    "refusals": 1,
+    "shadow": {
+     "avg_net_per_trade": -0.011534,
+     "max_drawdown_pct": 77.37,
+     "net": -7.693224,
+     "net_pct_of_book": -76.9322,
+     "trades": 667,
+     "win_rate_pct": 14.84
+    },
+    "trades": 106
+   }
+  },
+  "note": "controls, not results: they show what the rules and the gate cost or prevented",
+  "slippage_bps_per_side": 5.0,
+  "solo": {
+   "s1_dip_buy": {
+    "beats_hold": false,
+    "max_drawdown_pct": 20.32,
+    "net": -2.031999,
+    "net_pct_of_book": -20.32,
+    "refusals": 1,
+    "shadow": {
+     "avg_net_per_trade": -0.008047,
+     "max_drawdown_pct": 97.22,
+     "net": -9.720955,
+     "net_pct_of_book": -97.2096,
+     "trades": 1208,
+     "win_rate_pct": 5.05
+    },
+    "trades": 82
+   },
+   "s2_breakout": {
+    "beats_hold": false,
+    "max_drawdown_pct": 20.3,
+    "net": -1.98734,
+    "net_pct_of_book": -19.8734,
+    "refusals": 1,
+    "shadow": {
+     "avg_net_per_trade": -0.010381,
+     "max_drawdown_pct": 93.65,
+     "net": -9.363226,
+     "net_pct_of_book": -93.6323,
+     "trades": 902,
+     "win_rate_pct": 9.76
+    },
+    "trades": 69
+   },
+   "s3_trend": {
+    "beats_hold": true,
+    "max_drawdown_pct": 20.17,
+    "net": -1.880601,
+    "net_pct_of_book": -18.806,
+    "refusals": 1,
+    "shadow": {
+     "avg_net_per_trade": -0.012817,
+     "max_drawdown_pct": 89.34,
+     "net": -8.933128,
+     "net_pct_of_book": -89.3313,
+     "trades": 697,
+     "win_rate_pct": 11.19
+    },
+    "trades": 76
+   }
+  }
+ },
+ "data": {
+  "count": 78375,
+  "fingerprint": "70f1e270d449be55",
+  "first": "2026-03-26T14:00:00Z",
+  "interval": "5m",
+  "last": "2026-12-23T17:10:00Z",
+  "rejected_sources": [],
+  "source": "binance",
+  "symbol": "XAUTUSDT"
+ },
+ "limits": [
+  {
+   "limit": "book_per_strategy_usdt",
+   "note": "start capital split equally across three strategies",
+   "source": "DERIVED",
+   "value": 10.0
+  },
+  {
+   "limit": "fee_per_side",
+   "note": "0.1 percent per side measured on the demo account, 27 Nov 2026",
+   "source": "MEASURED",
+   "value": 0.001
+  },
+  {
+   "limit": "max_daily_loss_usdt",
+   "note": "a third of the 6 USDT total drawdown budget",
+   "source": "DERIVED",
+   "value": 2.0
+  },
+  {
+   "limit": "max_open_positions",
+   "note": "exposure cap divided by position cap",
+   "source": "DERIVED",
+   "value": 2
+  },
+  {
+   "limit": "max_position_usdt",
+   "note": "half the exposure cap, so one position cannot take the book",
+   "source": "DERIVED",
+   "value": 10.0
+  },
+  {
+   "limit": "max_strategy_drawdown_pct",
+   "note": "20 percent max strategy drawdown, stated 25 Nov 2026",
+   "source": "OWNER",
+   "value": 20.0
+  },
+  {
+   "limit": "max_total_exposure_usdt",
+   "note": "two thirds of capital, the cap applied on 22 Dec",
+   "source": "DERIVED",
+   "value": 20.0
+  },
+  {
+   "limit": "min_notional_usdt",
+   "note": "venue minimum order notional for the spot pair",
+   "source": "EXCHANGE",
+   "value": 5.0
+  },
+  {
+   "limit": "slippage_per_side",
+   "note": "5 basis points per side, reported as a sensitivity, not fitted",
+   "source": "ARBITRARY",
+   "value": 0.0005
+  },
+  {
+   "limit": "start_capital_usdt",
+   "note": "virtual capital is 30 USDT only, stated 25 Nov 2026",
+   "source": "OWNER",
+   "value": 30.0
+  }
+ ],
+ "refusals": {
+  "by_code": {
+   "R_EXPOSURE": 12,
+   "R_OPEN_COUNT": 12,
+   "R_STRATEGY_DRAWDOWN": 3
+  },
+  "sample": [
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.907347,
+     "price": 4497.86781,
+     "qty": 0.00220268,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.917255,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.099664
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.917255,
+      "s2_breakout": 9.904675,
+      "s3_trend": 10.035326
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 29.907143,
+     "equity": 29.857255,
+     "exposure": 19.952412,
+     "open_positions": [
+      {
+       "notional": 9.952412,
+       "qty": 0.00220318,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 10.0,
+       "qty": 0.00221008,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-27T20:50:00Z",
+    "why": "R_EXPOSURE: exposure 19.9524 plus 9.9073 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.826303,
+     "price": 4493.155455,
+     "qty": 0.00218695,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.83613,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.83613,
+      "s2_breakout": 9.79914,
+      "s3_trend": 9.933071
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 29.776047,
+     "equity": 29.568341,
+     "exposure": 19.761877,
+     "open_positions": [
+      {
+       "notional": 9.812575,
+       "qty": 0.00218199,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.949302,
+       "qty": 0.00221182,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-28T15:25:00Z",
+    "why": "R_EXPOSURE: exposure 19.7619 plus 9.8263 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.65873,
+     "price": 4488.012885,
+     "qty": 0.00215212,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.668389,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.668389,
+      "s2_breakout": 9.699689,
+      "s3_trend": 9.81983
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 29.392523,
+     "equity": 29.187908,
+     "exposure": 19.549871,
+     "open_positions": [
+      {
+       "notional": 9.714772,
+       "qty": 0.00216232,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.8351,
+       "qty": 0.00218911,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-29T09:50:00Z",
+    "why": "R_EXPOSURE: exposure 19.5499 plus 9.6587 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.61007,
+     "price": 4488.42309,
+     "qty": 0.00214108,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.61968,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.61968,
+      "s2_breakout": 9.595279,
+      "s3_trend": 9.730894
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 29.392523,
+     "equity": 28.945853,
+     "exposure": 19.43471,
+     "open_positions": [
+      {
+       "notional": 9.649166,
+       "qty": 0.00213885,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.785543,
+       "qty": 0.00216908,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-29T22:10:00Z",
+    "why": "R_EXPOSURE: exposure 19.4347 plus 9.6101 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.61007,
+     "price": 4486.512135,
+     "qty": 0.00214199,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.61968,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.61968,
+      "s2_breakout": 9.591193,
+      "s3_trend": 9.726751
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 29.392523,
+     "equity": 28.937625,
+     "exposure": 19.43471,
+     "open_positions": [
+      {
+       "notional": 9.649166,
+       "qty": 0.00213885,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.785543,
+       "qty": 0.00216908,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-29T22:50:00Z",
+    "why": "R_EXPOSURE: exposure 19.4347 plus 9.6101 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.452751,
+     "price": 4554.91632,
+     "qty": 0.00207529,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.462204,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.462204,
+      "s2_breakout": 9.323333,
+      "s3_trend": 9.662881
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 28.64204,
+     "equity": 28.448418,
+     "exposure": 19.026323,
+     "open_positions": [
+      {
+       "notional": 9.340391,
+       "qty": 0.0020479,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.685933,
+       "qty": 0.00212248,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-03-31T09:30:00Z",
+    "why": "R_EXPOSURE: exposure 19.0263 plus 9.4528 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 9.396783,
+     "price": 4711.43454,
+     "qty": 0.00199446,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 9.40618,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 9.40618,
+      "s2_breakout": 9.202743,
+      "s3_trend": 9.722974
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 28.483412,
+     "equity": 28.331897,
+     "exposure": 19.058956,
+     "open_positions": [
+      {
+       "notional": 9.265512,
+       "qty": 0.00195425,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.793444,
+       "qty": 0.00206473,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-02T01:05:00Z",
+    "why": "R_EXPOSURE: exposure 19.0590 plus 9.3968 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.79281,
+     "price": 4605.40155,
+     "qty": 0.00190924,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 8.801603,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 8.801603,
+      "s2_breakout": 8.882588,
+      "s3_trend": 9.272697
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 27.320699,
+     "equity": 26.956887,
+     "exposure": 18.20554,
+     "open_positions": [
+      {
+       "notional": 8.909927,
+       "qty": 0.0019297,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.295613,
+       "qty": 0.00201445,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-05T22:10:00Z",
+    "why": "R_EXPOSURE: exposure 18.2055 plus 8.7928 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.786489,
+     "price": 4658.658165,
+     "qty": 0.00188606,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 8.795275,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 8.795275,
+      "s2_breakout": 8.732786,
+      "s3_trend": 9.345601
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 26.918645,
+     "equity": 26.873662,
+     "exposure": 17.982856,
+     "open_positions": [
+      {
+       "notional": 8.724693,
+       "qty": 0.00187547,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.258163,
+       "qty": 0.00200707,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-06T10:15:00Z",
+    "why": "R_EXPOSURE: exposure 17.9829 plus 8.7865 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.713999,
+     "price": 4607.932815,
+     "qty": 0.00189109,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 8.722713,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 8.722713,
+      "s2_breakout": 8.622839,
+      "s3_trend": 9.182905
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 26.696319,
+     "equity": 26.528457,
+     "exposure": 17.884649,
+     "open_positions": [
+      {
+       "notional": 8.670721,
+       "qty": 0.00187224,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 9.213928,
+       "qty": 0.00199384,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-07T05:30:00Z",
+    "why": "R_EXPOSURE: exposure 17.8846 plus 8.7140 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.052412,
+     "price": 4687.792725,
+     "qty": 0.00171774,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 8.060464,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 8.060464,
+      "s2_breakout": 8.260905,
+      "s3_trend": 8.88812
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 25.200047,
+     "equity": 25.209488,
+     "exposure": 17.12246,
+     "open_positions": [
+      {
+       "notional": 8.2224,
+       "qty": 0.0017631,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 8.90006,
+       "qty": 0.00189696,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-13T02:50:00Z",
+    "why": "R_EXPOSURE: exposure 17.1225 plus 8.0524 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_EXPOSURE",
+     "R_OPEN_COUNT"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.052412,
+     "price": 4700.959305,
+     "qty": 0.00171293,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 8.060464,
+      "s2_breakout": 0.0,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 8.060464,
+      "s2_breakout": 8.239666,
+      "s3_trend": 8.913084
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 25.200047,
+     "equity": 25.213214,
+     "exposure": 17.140337,
+     "open_positions": [
+      {
+       "notional": 8.240277,
+       "qty": 0.00175364,
+       "strategy": "s2_breakout",
+       "symbol": "XAUTUSDT"
+      },
+      {
+       "notional": 8.90006,
+       "qty": 0.00189696,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-13T08:45:00Z",
+    "why": "R_EXPOSURE: exposure 17.1403 plus 8.0524 is above the 20.00 account cap; R_OPEN_COUNT: 2 positions already open, limit 2"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_STRATEGY_DRAWDOWN"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 7.985479,
+     "price": 4742.880255,
+     "qty": 0.00168368,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.13465,
+      "s3_trend": 0.0
+     },
+     "book_equity": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.13465,
+      "s3_trend": 8.782982
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 25.040281,
+     "equity": 24.911097,
+     "exposure": 8.833419,
+     "open_positions": [
+      {
+       "notional": 8.833419,
+       "qty": 0.00185275,
+       "strategy": "s3_trend",
+       "symbol": "XAUTUSDT"
+      }
+     ]
+    },
+    "strategy": "s1_dip_buy",
+    "ts": "2026-04-14T10:40:00Z",
+    "why": "R_STRATEGY_DRAWDOWN: s1_dip_buy drawdown 20.07% has reached the 20.0% halt"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_STRATEGY_DRAWDOWN"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.004655,
+     "price": 4809.08334,
+     "qty": 0.00166449,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.012659,
+      "s3_trend": 8.753025
+     },
+     "book_equity": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.012659,
+      "s3_trend": 8.753025
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 24.891459,
+     "equity": 24.759149,
+     "exposure": 0.0,
+     "open_positions": []
+    },
+    "strategy": "s2_breakout",
+    "ts": "2026-04-15T05:20:00Z",
+    "why": "R_STRATEGY_DRAWDOWN: s2_breakout drawdown 20.30% has reached the 20.0% halt"
+   },
+   {
+    "action": "entry",
+    "codes": [
+     "R_STRATEGY_DRAWDOWN"
+    ],
+    "kind": "refusal",
+    "order": {
+     "notional": 8.11129,
+     "price": 4689.813735,
+     "qty": 0.00172955,
+     "side": "buy"
+    },
+    "state": {
+     "book_cash": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.012659,
+      "s3_trend": 8.119401
+     },
+     "book_equity": {
+      "s1_dip_buy": 7.993465,
+      "s2_breakout": 8.012659,
+      "s3_trend": 8.119401
+     },
+     "book_peak_equity": {
+      "s1_dip_buy": 10.0,
+      "s2_breakout": 10.053118,
+      "s3_trend": 10.171012
+     },
+     "day_start_equity": 24.156198,
+     "equity": 24.125525,
+     "exposure": 0.0,
+     "open_positions": []
+    },
+    "strategy": "s3_trend",
+    "ts": "2026-04-24T00:10:00Z",
+    "why": "R_STRATEGY_DRAWDOWN: s3_trend drawdown 20.17% has reached the 20.0% halt"
+   }
+  ],
+  "total": 15
+ },
+ "shadow": {
+  "enabled": true,
+  "strategies": {
+   "s1_dip_buy": {
+    "avg_net_per_trade": -0.00806,
+    "best_trade": 0.032389,
+    "decisions_by_reason": {
+     "below_the_band_without_volume": 632,
+     "inside_the_band": 53742,
+     "waiting_for_the_mean": 16161
+    },
+    "exit_mix": {
+     "signal": 1201,
+     "stop": 5,
+     "time": 0
+    },
+    "fees_paid": 6.6029,
+    "first_shadow_ts": "2026-04-14T10:45:00Z",
+    "in_sample": {
+     "losses": 668,
+     "net": -8.722419,
+     "net_pct_of_book": -87.2242,
+     "trades": 696,
+     "win_rate_pct": 4.02,
+     "wins": 28
+    },
+    "losses": 1145,
+    "max_drawdown_pct": 97.21,
+    "net": -9.719835,
+    "net_pct_of_book": -97.1983,
+    "out_of_sample": {
+     "losses": 477,
+     "net": -0.997416,
+     "net_pct_of_book": -9.9742,
+     "trades": 510,
+     "win_rate_pct": 6.47,
+     "wins": 33
+    },
+    "trades": 1206,
+    "win_rate_pct": 5.06,
+    "wins": 61,
+    "worst_trade": -0.109294
+   },
+   "s2_breakout": {
+    "avg_net_per_trade": -0.010381,
+    "best_trade": 0.092104,
+    "decisions_by_reason": {
+     "above_the_high_without_volume": 848,
+     "inside_the_channel": 49855,
+     "waiting_for_the_channel_to_break": 20210
+    },
+    "exit_mix": {
+     "signal": 902,
+     "stop": 0,
+     "time": 0
+    },
+    "fees_paid": 5.982952,
+    "first_shadow_ts": "2026-04-15T09:00:00Z",
+    "in_sample": {
+     "losses": 472,
+     "net": -7.983247,
+     "net_pct_of_book": -79.8325,
+     "trades": 526,
+     "win_rate_pct": 10.27,
+     "wins": 54
+    },
+    "losses": 814,
+    "max_drawdown_pct": 93.65,
+    "net": -9.363226,
+    "net_pct_of_book": -93.6323,
+    "out_of_sample": {
+     "losses": 342,
+     "net": -1.379979,
+     "net_pct_of_book": -13.7998,
+     "trades": 376,
+     "win_rate_pct": 9.04,
+     "wins": 34
+    },
+    "trades": 902,
+    "win_rate_pct": 9.76,
+    "wins": 88,
+    "worst_trade": -0.074455
+   },
+   "s3_trend": {
+    "avg_net_per_trade": -0.012817,
+    "best_trade": 0.158033,
+    "decisions_by_reason": {
+     "close_below_the_fast_mean": 259,
+     "fast_mean_below_slow": 35998,
+     "fast_mean_not_rising": 460,
+     "trend_still_up": 32077
+    },
+    "exit_mix": {
+     "signal": 697,
+     "stop": 0,
+     "time": 0
+    },
+    "fees_paid": 5.474676,
+    "first_shadow_ts": "2026-04-24T00:15:00Z",
+    "in_sample": {
+     "losses": 342,
+     "net": -7.007089,
+     "net_pct_of_book": -70.0709,
+     "trades": 389,
+     "win_rate_pct": 12.08,
+     "wins": 47
+    },
+    "losses": 619,
+    "max_drawdown_pct": 89.34,
+    "net": -8.933128,
+    "net_pct_of_book": -89.3313,
+    "out_of_sample": {
+     "losses": 277,
+     "net": -1.926039,
+     "net_pct_of_book": -19.2604,
+     "trades": 308,
+     "win_rate_pct": 10.06,
+     "wins": 31
+    },
+    "trades": 697,
+    "win_rate_pct": 11.19,
+    "wins": 78,
+    "worst_trade": -0.12046
+   }
+  },
+  "totals": {
+   "fees_paid": 18.060528,
+   "net": -28.016189,
+   "sample": [
+    {
+     "bars_held": 5,
+     "entry_fee": 0.00999,
+     "entry_index": 5433,
+     "entry_price": 4745.89176,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-14T10:45:00Z",
+     "exit_fee": 0.010001,
+     "exit_kind": "signal",
+     "exit_price": 4751.16323,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-14T11:10:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.008895,
+     "net_pct": -0.089,
+     "notional": 9.99001,
+     "qty": 0.00210498,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 12,
+     "entry_fee": 0.009981,
+     "entry_index": 5557,
+     "entry_price": 4814.70615,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-14T21:05:00Z",
+     "exit_fee": 0.009992,
+     "exit_kind": "signal",
+     "exit_price": 4819.86886,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-14T22:05:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.00927,
+     "net_pct": -0.0929,
+     "notional": 9.981124,
+     "qty": 0.00207305,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 6,
+     "entry_fee": 0.009972,
+     "entry_index": 5600,
+     "entry_price": 4805.94177,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T00:40:00Z",
+     "exit_fee": 0.009985,
+     "exit_kind": "signal",
+     "exit_price": 4812.042775,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T01:10:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.007297,
+     "net_pct": -0.0732,
+     "notional": 9.971863,
+     "qty": 0.0020749,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 32,
+     "entry_fee": 0.009965,
+     "entry_index": 5660,
+     "entry_price": 4799.908755,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T05:40:00Z",
+     "exit_fee": 0.009938,
+     "exit_kind": "signal",
+     "exit_price": 4787.295155,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T08:20:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.046089,
+     "net_pct": -0.4625,
+     "notional": 9.964573,
+     "qty": 0.00207599,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 3,
+     "entry_fee": 0.00999,
+     "entry_index": 5700,
+     "entry_price": 4798.07784,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-15T09:00:00Z",
+     "exit_fee": 0.009953,
+     "exit_kind": "signal",
+     "exit_price": 4780.12874,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-15T09:15:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": -0.057314,
+     "net_pct": -0.5737,
+     "notional": 9.99001,
+     "qty": 0.00208209,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 15,
+     "entry_fee": 0.009919,
+     "entry_index": 5706,
+     "entry_price": 4778.778195,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T09:30:00Z",
+     "exit_fee": 0.009914,
+     "exit_kind": "signal",
+     "exit_price": 4776.4106,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T10:45:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.024746,
+     "net_pct": -0.2495,
+     "notional": 9.91853,
+     "qty": 0.00207554,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 12,
+     "entry_fee": 0.009933,
+     "entry_index": 5756,
+     "entry_price": 4803.170385,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-15T13:40:00Z",
+     "exit_fee": 0.009908,
+     "exit_kind": "signal",
+     "exit_price": 4791.26317,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-15T14:40:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": -0.044464,
+     "net_pct": -0.4477,
+     "notional": 9.932753,
+     "qty": 0.00206796,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 13,
+     "entry_fee": 0.009894,
+     "entry_index": 5774,
+     "entry_price": 4788.1929,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T15:10:00Z",
+     "exit_fee": 0.009885,
+     "exit_kind": "signal",
+     "exit_price": 4784.056775,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T16:15:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.028326,
+     "net_pct": -0.2863,
+     "notional": 9.893809,
+     "qty": 0.00206629,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 2,
+     "entry_fee": 0.009866,
+     "entry_index": 5799,
+     "entry_price": 4779.48855,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T17:15:00Z",
+     "exit_fee": 0.009873,
+     "exit_kind": "signal",
+     "exit_price": 4782.917345,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T17:25:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.012661,
+     "net_pct": -0.1283,
+     "notional": 9.865512,
+     "qty": 0.00206414,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 10,
+     "entry_fee": 0.009853,
+     "entry_index": 5805,
+     "entry_price": 4775.62662,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-15T17:45:00Z",
+     "exit_fee": 0.009853,
+     "exit_kind": "signal",
+     "exit_price": 4775.71095,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-15T18:35:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.019532,
+     "net_pct": -0.1982,
+     "notional": 9.852864,
+     "qty": 0.00206316,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 38,
+     "entry_fee": 0.009888,
+     "entry_index": 5861,
+     "entry_price": 4782.319965,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-15T22:25:00Z",
+     "exit_fee": 0.00992,
+     "exit_kind": "signal",
+     "exit_price": 4797.669965,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-16T01:35:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": 0.011931,
+     "net_pct": 0.1207,
+     "notional": 9.888333,
+     "qty": 0.00206769,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 16,
+     "entry_fee": 0.009833,
+     "entry_index": 5900,
+     "entry_price": 4793.93577,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-16T01:40:00Z",
+     "exit_fee": 0.009837,
+     "exit_kind": "signal",
+     "exit_price": 4795.86087,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-16T03:00:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.015722,
+     "net_pct": -0.1599,
+     "notional": 9.833351,
+     "qty": 0.00205121,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 13,
+     "entry_fee": 0.0099,
+     "entry_index": 5936,
+     "entry_price": 4810.30395,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-16T04:40:00Z",
+     "exit_fee": 0.009884,
+     "exit_kind": "signal",
+     "exit_price": 4802.647475,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-16T05:45:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": -0.035543,
+     "net_pct": -0.359,
+     "notional": 9.900252,
+     "qty": 0.00205813,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 4,
+     "entry_fee": 0.009818,
+     "entry_index": 5958,
+     "entry_price": 4797.77769,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-16T06:30:00Z",
+     "exit_fee": 0.009832,
+     "exit_kind": "signal",
+     "exit_price": 4804.966315,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-16T06:50:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.00494,
+     "net_pct": -0.0503,
+     "notional": 9.817645,
+     "qty": 0.00204629,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 13,
+     "entry_fee": 0.009813,
+     "entry_index": 5977,
+     "entry_price": 4796.51706,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-16T08:05:00Z",
+     "exit_fee": 0.009809,
+     "exit_kind": "signal",
+     "exit_price": 4794.94133,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-16T09:10:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.022846,
+     "net_pct": -0.2328,
+     "notional": 9.81271,
+     "qty": 0.0020458,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 35,
+     "entry_fee": 0.009865,
+     "entry_index": 6012,
+     "entry_price": 4800.388995,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-16T11:00:00Z",
+     "exit_fee": 0.00981,
+     "exit_kind": "signal",
+     "exit_price": 4773.73194,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-16T13:55:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": -0.074455,
+     "net_pct": -0.7548,
+     "notional": 9.864744,
+     "qty": 0.00205499,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 13,
+     "entry_fee": 0.00979,
+     "entry_index": 6048,
+     "entry_price": 4780.118865,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-16T14:00:00Z",
+     "exit_fee": 0.009793,
+     "exit_kind": "signal",
+     "exit_price": 4781.78791,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-16T15:05:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.016165,
+     "net_pct": -0.1651,
+     "notional": 9.789887,
+     "qty": 0.00204804,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 6,
+     "entry_fee": 0.009774,
+     "entry_index": 6169,
+     "entry_price": 4772.034825,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-17T00:05:00Z",
+     "exit_fee": 0.00978,
+     "exit_kind": "signal",
+     "exit_price": 4774.981315,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-17T00:35:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.013519,
+     "net_pct": -0.1383,
+     "notional": 9.773738,
+     "qty": 0.00204813,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 7,
+     "entry_fee": 0.00979,
+     "entry_index": 6175,
+     "entry_price": 4779.758685,
+     "entry_reason": "close_above_the_high_on_volume",
+     "entry_ts": "2026-04-17T00:35:00Z",
+     "exit_fee": 0.009756,
+     "exit_kind": "signal",
+     "exit_price": 4762.91735,
+     "exit_reason": "close_below_the_trailing_channel",
+     "exit_ts": "2026-04-17T01:10:00Z",
+     "halted_on": "2026-04-15T05:20:00Z",
+     "net": -0.054042,
+     "net_pct": -0.552,
+     "notional": 9.790364,
+     "qty": 0.0020483,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s2_breakout",
+     "symbol": "XAUTUSDT"
+    },
+    {
+     "bars_held": 10,
+     "entry_fee": 0.00976,
+     "entry_index": 6182,
+     "entry_price": 4767.68265,
+     "entry_reason": "close_below_lower_band_on_volume",
+     "entry_ts": "2026-04-17T01:10:00Z",
+     "exit_fee": 0.00976,
+     "exit_kind": "signal",
+     "exit_price": 4767.43509,
+     "exit_reason": "close_back_at_the_mean",
+     "exit_ts": "2026-04-17T02:00:00Z",
+     "halted_on": "2026-04-14T10:40:00Z",
+     "net": -0.020027,
+     "net_pct": -0.2052,
+     "notional": 9.760233,
+     "qty": 0.00204716,
+     "shadow": true,
+     "shadow_reason": "strategy_halted",
+     "strategy": "s1_dip_buy",
+     "symbol": "XAUTUSDT"
+    }
+   ],
+   "trades": 2805
+  }
+ },
+ "shadow_label": "SHADOW: signals scored after a strategy hit its halt. No position, no capital, no effect on equity, exposure or drawdown. These numbers are not money and must never be read as money.",
+ "strategies": {
+  "s1_dip_buy": {
+   "avg_net_per_trade": -0.02447,
+   "baseline": {
+    "cash": {
+     "net": 0.0,
+     "net_pct_of_book": 0.0
+    },
+    "hold": {
+     "net": -1.903217,
+     "net_pct_of_book": -19.0322
+    }
+   },
+   "beats_hold": false,
+   "best_trade": 0.060132,
+   "decisions_by_reason": {
+    "below_the_band_without_volume": 68,
+    "inside_the_band": 4170,
+    "waiting_for_the_mean": 997,
+    "warmup": 21
+   },
+   "end_equity": 7.993465,
+   "exit_mix": {
+    "signal": 81,
+    "stop": 1,
+    "time": 0
+   },
+   "fees_paid": 1.465089,
+   "halted": true,
+   "halted_at": "2026-04-14T10:40:00Z",
+   "in_sample": {
+    "losses": 74,
+    "net": -2.006534,
+    "net_pct_of_book": -20.0653,
+    "trades": 82,
+    "win_rate_pct": 9.76,
+    "wins": 8
+   },
+   "losses": 74,
+   "max_drawdown_pct": 20.1,
+   "net": -2.006534,
+   "net_pct_of_book": -20.0653,
+   "note": "lower Bollinger band (20, 2sd) plus volume above 1.2x its 20-candle median; exit back at the mean; 2 percent stop, 96 candle time stop; all ARBITRARY, not fitted",
+   "out_of_sample": {
+    "losses": 0,
+    "net": 0.0,
+    "net_pct_of_book": 0.0,
+    "trades": 0,
+    "win_rate_pct": 0.0,
+    "wins": 0
+   },
+   "refusals": 13,
+   "refusals_by_code": {
+    "R_EXPOSURE": 12,
+    "R_OPEN_COUNT": 12,
+    "R_STRATEGY_DRAWDOWN": 1
+   },
+   "trades": 82,
+   "win_rate_pct": 9.76,
+   "wins": 8,
+   "worst_trade": -0.20827
+  },
+  "s2_breakout": {
+   "avg_net_per_trade": -0.028802,
+   "baseline": {
+    "cash": {
+     "net": 0.0,
+     "net_pct_of_book": 0.0
+    },
+    "hold": {
+     "net": -1.903217,
+     "net_pct_of_book": -19.0322
+    }
+   },
+   "beats_hold": false,
+   "best_trade": 0.159606,
+   "decisions_by_reason": {
+    "above_the_high_without_volume": 64,
+    "inside_the_channel": 3773,
+    "waiting_for_the_channel_to_break": 1635,
+    "warmup": 45
+   },
+   "end_equity": 8.012659,
+   "exit_mix": {
+    "signal": 69,
+    "stop": 0,
+    "time": 0
+   },
+   "fees_paid": 1.235598,
+   "halted": true,
+   "halted_at": "2026-04-15T05:20:00Z",
+   "in_sample": {
+    "losses": 62,
+    "net": -1.98734,
+    "net_pct_of_book": -19.8734,
+    "trades": 69,
+    "win_rate_pct": 10.14,
+    "wins": 7
+   },
+   "losses": 62,
+   "max_drawdown_pct": 20.3,
+   "net": -1.98734,
+   "net_pct_of_book": -19.8734,
+   "note": "close above the 24-candle high on 1.5x median volume; trailing exit on the 12-candle low; 2 percent stop, 288 candle time stop; all ARBITRARY, not fitted",
+   "out_of_sample": {
+    "losses": 0,
+    "net": 0.0,
+    "net_pct_of_book": 0.0,
+    "trades": 0,
+    "win_rate_pct": 0.0,
+    "wins": 0
+   },
+   "refusals": 1,
+   "refusals_by_code": {
+    "R_STRATEGY_DRAWDOWN": 1
+   },
+   "trades": 69,
+   "win_rate_pct": 10.14,
+   "wins": 7,
+   "worst_trade": -0.099462
+  },
+  "s3_trend": {
+   "avg_net_per_trade": -0.024745,
+   "baseline": {
+    "cash": {
+     "net": 0.0,
+     "net_pct_of_book": 0.0
+    },
+    "hold": {
+     "net": -1.903217,
+     "net_pct_of_book": -19.0322
+    }
+   },
+   "beats_hold": true,
+   "best_trade": 0.209794,
+   "decisions_by_reason": {
+    "close_below_the_fast_mean": 17,
+    "fast_mean_below_slow": 4065,
+    "fast_mean_not_rising": 69,
+    "trend_still_up": 3820,
+    "warmup": 62
+   },
+   "end_equity": 8.119401,
+   "exit_mix": {
+    "signal": 76,
+    "stop": 0,
+    "time": 0
+   },
+   "fees_paid": 1.386405,
+   "halted": true,
+   "halted_at": "2026-04-24T00:10:00Z",
+   "in_sample": {
+    "losses": 63,
+    "net": -1.880601,
+    "net_pct_of_book": -18.806,
+    "trades": 76,
+    "win_rate_pct": 17.11,
+    "wins": 13
+   },
+   "losses": 63,
+   "max_drawdown_pct": 20.17,
+   "net": -1.880601,
+   "net_pct_of_book": -18.806,
+   "note": "20-candle mean above the 60-candle mean and rising, close above the fast mean; exit on the cross back; 2.5 percent stop, 288 candle time stop; family already negative in R1b; all ARBITRARY, not fitted",
+   "out_of_sample": {
+    "losses": 0,
+    "net": 0.0,
+    "net_pct_of_book": 0.0,
+    "trades": 0,
+    "win_rate_pct": 0.0,
+    "wins": 0
+   },
+   "refusals": 1,
+   "refusals_by_code": {
+    "R_STRATEGY_DRAWDOWN": 1
+   },
+   "trades": 76,
+   "win_rate_pct": 17.11,
+   "wins": 13,
+   "worst_trade": -0.182256
+  }
+ },
+ "thousand_trade_gate": {
+  "counted": 3032,
+  "note": "the 1,000-trade gate counts shadow trades too, and they were never positions: they carry no capital and no risk",
+  "real": 227,
+  "shadow": 2805
+ },
+ "tool": {
+  "script": "lab/run_lab.py",
+  "sources": "Binance public mirror, then Gate.io, then OKX; closed candles only",
+  "version": 2
+ },
+ "window": {
+  "days": 272.1,
+  "note": "one window, one regime: a result over these candles describes this market, not the strategy's future"
+ }
+}
