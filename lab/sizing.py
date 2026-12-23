@@ -29,9 +29,7 @@ sys.path.insert(0, HERE)
 import data  # noqa: E402
 import engine  # noqa: E402
 import risk_gate as G  # noqa: E402
-from strategies import s2_breakout, s3_trend  # noqa: E402
-
-KEEP = ("s2_breakout", "s3_trend")
+from strategies import registry  # noqa: E402
 
 
 def scaled_limits(book, fraction):
@@ -50,6 +48,9 @@ def main(argv=None):
     ap.add_argument("--symbol", default="PAXGUSDT")
     ap.add_argument("--interval", default="4h")
     ap.add_argument("--days", type=int, default=2600)
+    ap.add_argument("--book", type=float, default=30.0, help="paper book per strategy, USDT")
+    ap.add_argument("--sizes", default="5,9,15,30",
+                    help="position sizes in USDT; only sizes the exchange will accept")
     ap.add_argument("--out", default=os.path.join(HERE, "records", "sizing.json"))
     ap.add_argument("--cache", default=None)
     args = ap.parse_args(argv)
@@ -63,28 +64,28 @@ def main(argv=None):
     else:
         candles, meta = data.load(args.symbol, args.interval, args.days, min_candles=500)
 
+    sizes = [float(x) for x in args.sizes.split(",") if x.strip()]
     rows = []
-    # The owner's own capital first, where only 50 percent and 100 percent are order sizes that
-    # the venue will accept. Then a scaled paper book, where 10, 30 and 100 percent all exist.
-    for label, book, fractions in (("owner capital, 10 USDT book", 10.0, (0.5, 1.0)),
-                                   ("scaled paper book, 100 USDT", 100.0, (0.1, 0.3, 1.0))):
-        for f in fractions:
-            limits = scaled_limits(book, f)
-            doc = engine.Engine([s2_breakout.Breakout(), s3_trend.TrendFollow()],
-                                limits=limits, symbol=args.symbol).run(candles)
-            for sid in KEEP:
-                s = doc["strategies"][sid]
-                sh = doc["shadow"]["strategies"].get(sid, {})
-                rows.append({
-                    "label": label, "book": book, "fraction": f,
-                    "position_usdt": round(book * f, 4), "strategy": sid,
-                    "real_trades": s["trades"], "real_net": s["net"],
-                    "real_net_pct": s["net_pct_of_book"],
-                    "halted": s["halted"], "halted_at": s["halted_at"],
-                    "max_drawdown_pct": s["max_drawdown_pct"],
-                    "shadow_trades": sh.get("trades", 0), "shadow_net": sh.get("net", 0.0),
-                    "shadow_net_pct": sh.get("net_pct_of_book", 0.0),
-                })
+    for size in sizes:
+        limits = scaled_limits(args.book, size / args.book)
+        limits["max_position_usdt"] = size  # the size itself, not a rounded share
+        doc = engine.Engine(registry(), limits=limits, symbol=args.symbol).run(candles)
+        for sid in sorted(doc["strategies"]):
+            st = doc["strategies"][sid]
+            sh = doc["shadow"]["strategies"].get(sid, {})
+            rows.append({
+                "book": args.book, "position_usdt": size,
+                "share_pct": round(size / args.book * 100.0, 1),
+                "strategy": sid,
+                "real_trades": st["trades"], "real_net": st["net"],
+                "real_net_pct": st["net_pct_of_book"],
+                "halted": st["halted"], "halted_at": st["halted_at"],
+                "max_drawdown_pct": st["max_drawdown_pct"],
+                "headroom_below_halt_pct": round(G.LIMITS["max_strategy_drawdown_pct"] - st["max_drawdown_pct"], 2),
+                "shadow_trades": sh.get("trades", 0), "shadow_net": sh.get("net", 0.0),
+                "shadow_net_pct": sh.get("net_pct_of_book", 0.0),
+                "beats_hold": st["beats_hold"],
+            })
 
     doc_out = {
         "as_of": engine.iso(candles[-1][0]),
@@ -102,13 +103,15 @@ def main(argv=None):
         json.dump(doc_out, fh, indent=1, sort_keys=True)
         fh.write("\n")
 
-    print("%-28s %6s %8s %-12s %6s %9s %8s %-6s %8s"
-          % ("book", "share", "position", "strategy", "trades", "net", "net%", "halt", "shadow"))
+    print("book %.0f USDT per strategy, PAXG 4h, halt 20%%, nothing tuned" % args.book)
+    print("%6s %7s %-12s %6s %9s %8s %8s %8s %-5s %9s"
+          % ("share", "pos", "strategy", "trades", "net", "net%", "maxdd", "headroom", "halt", "shadow%"))
     for r in rows:
-        print("%-28s %5.0f%% %7.2fu %-12s %6d %9.4f %7.2f%% %-6s %8.4f"
-              % (r["label"], r["fraction"] * 100, r["position_usdt"], r["strategy"],
-                 r["real_trades"], r["real_net"], r["real_net_pct"],
-                 "yes" if r["halted"] else "no", r["shadow_net"]))
+        print("%5.1f%% %6.0fu %-12s %6d %9.4f %7.2f%% %7.2f%% %7.2f%% %-5s %8.2f%%"
+              % (r["share_pct"], r["position_usdt"], r["strategy"], r["real_trades"],
+                 r["real_net"], r["real_net_pct"], r["max_drawdown_pct"],
+                 r["headroom_below_halt_pct"], "yes" if r["halted"] else "no",
+                 r["shadow_net_pct"]))
     return 0
 
 
