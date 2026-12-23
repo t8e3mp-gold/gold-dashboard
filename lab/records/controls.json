@@ -1,0 +1,142 @@
+{
+ "as_of": "2026-12-23T17:10:00Z",
+ "baseline_for_comparison": {
+  "s1_dip_buy": {
+   "real": {
+    "net": -2.006534,
+    "net_pct_of_book": -20.0653,
+    "trades": 82,
+    "win_rate_pct": 9.76
+   },
+   "shadow": {
+    "net": -9.719835,
+    "net_pct_of_book": -97.1983,
+    "trades": 1206,
+    "win_rate_pct": 5.06
+   }
+  },
+  "s2_breakout": {
+   "real": {
+    "net": -1.98734,
+    "net_pct_of_book": -19.8734,
+    "trades": 69,
+    "win_rate_pct": 10.14
+   },
+   "shadow": {
+    "net": -9.363226,
+    "net_pct_of_book": -93.6323,
+    "trades": 902,
+    "win_rate_pct": 9.76
+   }
+  },
+  "s3_trend": {
+   "real": {
+    "net": -1.880601,
+    "net_pct_of_book": -18.806,
+    "trades": 76,
+    "win_rate_pct": 17.11
+   },
+   "shadow": {
+    "net": -8.933128,
+    "net_pct_of_book": -89.3313,
+    "trades": 697,
+    "win_rate_pct": 11.19
+   }
+  }
+ },
+ "data": {
+  "count": 78375,
+  "fingerprint": "70f1e270d449be55",
+  "first": "2026-03-26T14:00:00Z",
+  "interval": "5m",
+  "last": "2026-12-23T17:10:00Z",
+  "rejected_sources": [],
+  "source": "binance",
+  "symbol": "XAUTUSDT"
+ },
+ "labels": {
+  "maker_longer_hold": "CONTROL: the same rules with zero slippage, a 0.075 percent maker fee (an assumption, not a measurement) and a 12 candle minimum hold. Stops still apply.",
+  "mirror": "CONTROL, NOT TRADEABLE: the opposite side of the same entries, computed as arithmetic on the record. Spot only means we cannot short, so this measures whether the signal carries information, not a strategy."
+ },
+ "maker_longer_hold": {
+  "s1_dip_buy": {
+   "real": {
+    "net": -2.003267,
+    "net_pct_of_book": -20.0327,
+    "trades": 148,
+    "win_rate_pct": 22.3
+   },
+   "shadow": {
+    "net": -7.914519,
+    "net_pct_of_book": -79.1452,
+    "trades": 1050,
+    "win_rate_pct": 22.1
+   }
+  },
+  "s2_breakout": {
+   "real": {
+    "net": -1.943907,
+    "net_pct_of_book": -19.4391,
+    "trades": 150,
+    "win_rate_pct": 18.0
+   },
+   "shadow": {
+    "net": -7.020663,
+    "net_pct_of_book": -70.2066,
+    "trades": 754,
+    "win_rate_pct": 17.9
+   }
+  },
+  "s3_trend": {
+   "real": {
+    "net": -1.843518,
+    "net_pct_of_book": -18.4352,
+    "trades": 134,
+    "win_rate_pct": 20.9
+   },
+   "shadow": {
+    "net": -6.553595,
+    "net_pct_of_book": -65.536,
+    "trades": 625,
+    "win_rate_pct": 16.8
+   }
+  }
+ },
+ "maker_longer_hold_settings": {
+  "fee_per_side": 0.00075,
+  "min_hold_bars": 12,
+  "slippage_per_side": 0.0
+ },
+ "mirror": {
+  "s1_dip_buy": {
+   "fees": 8.067989,
+   "gross_before_fees": -3.65838,
+   "long_net": -11.726369,
+   "net": -4.409609,
+   "net_pct_of_book": -44.0961,
+   "tradeable": false,
+   "trades": 1288,
+   "win_rate_pct": 18.17
+  },
+  "s2_breakout": {
+   "fees": 7.21855,
+   "gross_before_fees": -4.132016,
+   "long_net": -11.350566,
+   "net": -3.086534,
+   "net_pct_of_book": -30.8653,
+   "tradeable": false,
+   "trades": 971,
+   "win_rate_pct": 36.46
+  },
+  "s3_trend": {
+   "fees": 6.861081,
+   "gross_before_fees": -3.952648,
+   "long_net": -10.813729,
+   "net": -2.908433,
+   "net_pct_of_book": -29.0843,
+   "tradeable": false,
+   "trades": 773,
+   "win_rate_pct": 41.79
+  }
+ }
+}
