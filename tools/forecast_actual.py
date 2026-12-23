@@ -39,6 +39,37 @@ UTC = timezone.utc
 UA = "Mozilla/5.0 (gold-dashboard forecast/actual recorder; free public data)"
 
 FF_WEEK = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+# The gold Cloudflare Worker's macro payload. FRED is not blocked where BLS is, so when the BLS release
+# page refuses this runner the actual is computed from FRED's index instead of being left empty. It is
+# recorded as computed, with the series and the observation date, and a published BLS figure always wins.
+MACRO_URL = "https://gold-release-calendar.t8e3mp.workers.dev/macro"
+# Order of authority for a CPI, PPI or Employment Situation actual, and why:
+#   1. the BLS public API (api.bls.gov, keyless) — the published series, and the block is on the web
+#      pages, not the API. The API carries index levels, not the headline percentage, so a percentage is
+#      computed from BLS's own published levels and the record says exactly that.
+#   2. FRED's index through the gold Worker — also computed, and only a fallback when the API fails.
+#   3. a gap. A missing figure stays missing rather than becoming a guess.
+# The BLS web release page, when it is readable at all, still wins over both: it carries the published
+# percentage itself, and a real disagreement between it and a computed figure becomes a conflict.
+BLS_API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+BLS_API_MIN_HOURS = 6          # at most four queries a day, well inside the keyless 25
+BLS_FIELDS = {"CPI": ["cpi_mm", "core_cpi_mm"], "PPI": ["ppi_mm"], "NFP": ["payrolls_k"]}
+BLS_SERIES = {                 # field -> (seasonally adjusted series id, how the figure is formed)
+    "cpi_mm": ("CUSR0000SA0", "pct"),
+    "core_cpi_mm": ("CUSR0000SA0L1E", "pct"),
+    "ppi_mm": ("WPSFD4", "pct"),
+    "payrolls_k": ("CES0000000001", "diff"),
+}
+# The FRED series the Worker carries, for the cross-check only. PPI is deliberately absent: the Worker
+# carries all commodities (PPIACO) while the release is final demand (WPSFD4), so comparing them would
+# manufacture a disagreement out of two different measures.
+FRED_CROSS = {"cpi_mm": ("CPIAUCSL", "mom_pct"), "core_cpi_mm": ("CPILFESL", "mom_pct"),
+              "payrolls_k": ("PAYEMS", "mom_change_thousands")}
+MACRO_FILL = {
+    "CPI": [("cpi_mm", "CPIAUCSL", "mom_pct"), ("core_cpi_mm", "CPILFESL", "mom_pct")],
+    "PPI": [("ppi_mm", "PPIACO", "mom_pct")],
+    "NFP": [("payrolls_k", "PAYEMS", "mom_change_thousands")],
+}
 BEA_RSS = "https://apps.bea.gov/rss/rss.xml"
 BLS_RELEASE = {"CPI": "https://www.bls.gov/news.release/cpi.nr0.htm",
                "PPI": "https://www.bls.gov/news.release/ppi.nr0.htm",
@@ -395,9 +426,190 @@ def settle_status(rec: dict, now: datetime) -> str:
     return "forecast_missing"
 
 
+def post_json(url: str, body: dict, timeout: int = 40) -> dict:
+    """One POST, JSON in and JSON out. BLS's API takes the series list in the body."""
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def bls_observations(cache: dict, post=post_json) -> dict:
+    """series_id -> [(period_date, value)] newest first, from one BLS API query per run."""
+    if "doc" in cache:
+        return cache["doc"]
+    year = datetime.now(UTC).year
+    ids = sorted({sid for sid, _ in BLS_SERIES.values()})
+    out = {}
+    try:
+        doc = post(BLS_API, {"seriesid": ids, "startyear": str(year - 1), "endyear": str(year)})
+        if doc.get("status") != "REQUEST_SUCCEEDED":
+            raise ValueError("BLS API status %r: %s" % (doc.get("status"), doc.get("message")))
+        for series in (doc.get("Results") or {}).get("series") or []:
+            rows = []
+            for d in series.get("data") or []:
+                period = d.get("period") or ""
+                if not period.startswith("M") or period == "M13":
+                    continue                  # annual averages are not monthly observations
+                try:
+                    rows.append(("%s-%02d-01" % (d["year"], int(period[1:])), float(d["value"])))
+                except (TypeError, ValueError, KeyError):
+                    continue
+            out[series.get("seriesID")] = rows
+        cache["doc"] = out
+        cache["at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception as exc:
+        cache["doc"] = {}
+        cache["error"] = str(exc)[:200]
+        cache["at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return cache["doc"]
+
+
+def fill_actual_from_bls_api(rec: dict, kind: str, now: datetime, cache: dict, fetch_json) -> str:
+    """Fill a release's actual from the BLS API, then cross-check it against FRED.
+
+    The figure is formed from BLS's published levels, so the field says published series and computed
+    figure, never that BLS published this percentage. Returns a short detail, or "" when nothing was
+    filled."""
+    if kind not in BLS_FIELDS:
+        return ""
+    last = (rec.get("attempts") or {}).get("bls_api") or {}
+    if last.get("at"):
+        try:
+            age = (now - datetime.strptime(last["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)).total_seconds() / 3600
+            if age < BLS_API_MIN_HOURS:
+                return ""
+        except ValueError:
+            pass
+    obs = bls_observations(cache)
+    rec["attempts"]["bls_api"] = {"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": bool(obs),
+                                  "detail": cache.get("error") or "%d series" % len(obs)}
+    if not obs:
+        return ""
+    want = expected_observation(rec["release_utc"])
+    filled, why = [], []
+    for field in BLS_FIELDS[kind]:
+        series_id, how = BLS_SERIES[field]
+        rows = obs.get(series_id) or []
+        if len(rows) < 2:
+            why.append("%s returned %d observations" % (series_id, len(rows)))
+            continue
+        (date_new, val_new), (date_prev, val_prev) = rows[0], rows[1]
+        if date_new != want:
+            why.append("%s newest observation is %s, this release needs %s" % (series_id, date_new, want))
+            continue
+        if how == "pct":
+            if not val_prev:
+                why.append("%s previous value is zero" % series_id)
+                continue
+            value = round((val_new / val_prev - 1) * 100, 2)
+            method = ("(latest / previous - 1) * 100 from the BLS published seasonally adjusted index "
+                      "levels %s and %s; the API carries the levels, so the percentage is computed here"
+                      % (date_prev, date_new))
+        else:
+            value = round(val_new - val_prev, 1)
+            method = ("latest - previous from the BLS published levels %s and %s, in thousands of "
+                      "persons" % (date_prev, date_new))
+        set_field(rec, field, value, source="BLS public API (keyless), series %s" % series_id,
+                  url=BLS_API, method=method, confidence="official",
+                  observed_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        cur = rec["fields"].get(field) or {}
+        cur.setdefault("series_id", series_id)
+        cur.setdefault("observation_date", date_new)
+        cur.setdefault("value_raw", val_new)
+        cur.setdefault("previous_value_raw", val_prev)
+        cur.setdefault("fetch_time", cache.get("at") or "")
+        cur.setdefault("value_basis", "computed from the published index level")
+        filled.append(field)
+        cross = FRED_CROSS.get(field)
+        if cross:
+            idx = macro_indexes(fetch_json, {})
+            r = idx.get(cross[0]) or {}
+            fred = ((r.get("derived") or {}).get(cross[1]) or {}).get("value")
+            if fred is not None and abs(float(fred) - float(value)) > 0.05:
+                rec["conflicts"].append({"field": field + "_cross_check", "kept": value, "rejected": fred,
+                                         "source": "FRED %s via the gold Worker" % cross[0], "url": MACRO_URL,
+                                         "observed_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    if filled:
+        return "from the BLS API: " + ",".join(filled)
+    return "no fill: " + "; ".join(why)
+
+
+def macro_indexes(fetch_json, cache: dict) -> dict:
+    """series_id -> record from the Worker's macro payload, fetched once per run."""
+    if "doc" not in cache:
+        try:
+            cache["doc"] = fetch_json(MACRO_URL) or {}
+        except Exception as exc:
+            cache["doc"] = {}
+            cache["error"] = str(exc)[:200]
+    doc = cache["doc"]
+    return {r.get("series_id"): r for r in (doc.get("release_indexes") or []) if r.get("series_id")}
+
+
+def expected_observation(release_utc: str) -> str:
+    """The month a release reports on: the month before the one it is published in, as FRED dates it."""
+    rel = datetime.strptime(release_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+    first = rel.replace(day=1)
+    prev = (first - timedelta(days=1)).replace(day=1)
+    return prev.strftime("%Y-%m-%d")
+
+
+def fill_actual_from_macro(rec: dict, kind: str, now: datetime, fetch_json, cache: dict) -> str:
+    """Fill a release's actual from FRED's index when the issuing page cannot be read.
+
+    Recorded as computed, never as published: the field carries the series id, the observation date,
+    the fetch time and the method, so a reader can see in one line that the number is FRED's level
+    divided out here. Returns a short detail string, or "" when nothing was filled."""
+    if kind not in MACRO_FILL:
+        return ""
+    idx = macro_indexes(fetch_json, cache)
+    if not idx:
+        return "macro payload unavailable: %s" % cache.get("error", "no release_indexes")
+    want = expected_observation(rec["release_utc"])
+    filled, why = [], []
+    for field, series_id, derived_key in MACRO_FILL[kind]:
+        r = idx.get(series_id)
+        if not r:
+            why.append("%s missing from the payload" % series_id)
+            continue
+        latest = (r.get("latest") or {})
+        obs = latest.get("date") or ""
+        if obs != want:
+            # An index for an earlier month is not this release's actual, and a guess here would look
+            # exactly like a measurement.
+            why.append("%s newest observation is %s, this release needs %s" % (series_id, obs or "none", want))
+            continue
+        d = (r.get("derived") or {}).get(derived_key) or {}
+        value = d.get("value")
+        if value is None:
+            why.append("%s carries no %s" % (series_id, derived_key))
+            continue
+        got = set_field(rec, field, value,
+                        source="FRED %s via the gold Worker, computed" % series_id,
+                        url=MACRO_URL,
+                        method="%s (%s); computed by us from the published index, not a BLS figure"
+                               % (d.get("method") or derived_key, derived_key),
+                        confidence="computed", observed_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        cur = rec["fields"].get(field) or {}
+        cur.setdefault("series_id", series_id)
+        cur.setdefault("observation_date", obs)
+        cur.setdefault("value_raw", latest.get("value_raw"))
+        cur.setdefault("fetch_time", (cache.get("doc") or {}).get("generated_at") or "")
+        cur.setdefault("derived_note", (r.get("derived") or {}).get("note") or "")
+        if got:
+            filled.append(field)
+    if filled:
+        return "computed from FRED: " + ",".join(filled)
+    return "no fill: " + "; ".join(why)
+
+
 def collect(rec: dict, now: datetime, *, fetch_text=_fetch_text, fetch_json=_fetch_json,
-            ff_cache: dict | None = None, rss_cache: dict | None = None) -> dict:
+            ff_cache: dict | None = None, rss_cache: dict | None = None,
+            macro_cache: dict | None = None, bls_cache: dict | None = None) -> dict:
     """One pass over one record. Every network failure is recorded against the source, never guessed."""
+    macro_cache = {} if macro_cache is None else macro_cache
+    bls_cache = {} if bls_cache is None else bls_cache
     now_s = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     rec["last_run"] = now_s
     rel = datetime.strptime(rec["release_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
@@ -479,21 +691,36 @@ def collect(rec: dict, now: datetime, *, fetch_text=_fetch_text, fetch_json=_fet
                         rec["attempts"]["actual"] = {"at": now_s, "ok": True, "detail": ",".join(filled)}
             elif kind in BLS_RELEASE:
                 url = BLS_RELEASE[kind]
-                page = fetch_text(url)
-                values = parse_actual(kind, page)
-                pub = parse_embargo(page) or ""
-                if not describes_this_release(pub or None, rec["release_utc"]):
-                    rec["attempts"]["actual"] = {
-                        "at": now_s, "ok": False,
-                        "detail": "page describes a different release (published %s)" % (pub or "unknown")}
-                    rec["status"] = settle_status(rec, now)
-                    return rec
-                filled = [k for k, v in values.items()
-                          if set_field(rec, k, v, source="BLS release page", url=url,
-                                       method="regex on the release text", confidence="official",
-                                       observed_at=now_s, published_at=pub)]
-                rec["attempts"]["actual"] = {"at": now_s, "ok": bool(filled),
-                                             "detail": ",".join(filled) or "no figure matched"}
+                filled = []
+                try:
+                    page = fetch_text(url)
+                    values = parse_actual(kind, page)
+                    pub = parse_embargo(page) or ""
+                    if not describes_this_release(pub or None, rec["release_utc"]):
+                        rec["attempts"]["actual"] = {
+                            "at": now_s, "ok": False,
+                            "detail": "page describes a different release (published %s)" % (pub or "unknown")}
+                    else:
+                        filled = [k for k, v in values.items()
+                                  if set_field(rec, k, v, source="BLS release page", url=url,
+                                               method="regex on the release text", confidence="official",
+                                               observed_at=now_s, published_at=pub)]
+                        rec["attempts"]["actual"] = {"at": now_s, "ok": bool(filled),
+                                                     "detail": ",".join(filled) or "no figure matched"}
+                except Exception as exc:
+                    rec["attempts"]["actual"] = {"at": now_s, "ok": False, "error": str(exc)[:200]}
+                if not filled:
+                    # The published page could not be read: BLS API first, then FRED's index, and a gap
+                    # if both fail. See the order-of-authority note next to BLS_API.
+                    detail = fill_actual_from_bls_api(rec, kind, now, bls_cache, fetch_json)
+                    if detail:
+                        rec["attempts"]["bls_api_fill"] = {"at": now_s, "ok": detail.startswith("from the BLS API"),
+                                                           "detail": detail}
+                    if not any(f in rec["fields"] for f in BLS_FIELDS.get(kind, [])):
+                        detail = fill_actual_from_macro(rec, kind, now, fetch_json, macro_cache)
+                        if detail:
+                            rec["attempts"]["macro_actual"] = {"at": now_s, "ok": detail.startswith("computed"),
+                                                               "detail": detail}
             elif kind == "FOMC":
                 url = FED_STATEMENT % rel.astimezone(ET).strftime("%Y%m%da")
                 page = fetch_text(url)
@@ -528,7 +755,7 @@ def run(state_path: str, now: datetime | None = None, window_back: int = 21, win
     if calendar is None:
         calendar, errors = cal.build(year=now.year)
     lo, hi = now - timedelta(days=window_back), now + timedelta(days=window_fwd)
-    ff_cache, rss_cache = {}, {}
+    ff_cache, rss_cache, macro_cache, bls_cache = {}, {}, {}, {}
     touched = 0
     for ev in calendar:
         rel = datetime.strptime(ev["utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
@@ -541,7 +768,7 @@ def run(state_path: str, now: datetime | None = None, window_back: int = 21, win
             rec["first_seen"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             state["records"][key] = rec
         collect(rec, now, fetch_text=fetch_text, fetch_json=fetch_json,
-                ff_cache=ff_cache, rss_cache=rss_cache)
+                ff_cache=ff_cache, rss_cache=rss_cache, macro_cache=macro_cache, bls_cache=bls_cache)
         touched += 1
     state["generated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     state["calendar_errors"] = errors
