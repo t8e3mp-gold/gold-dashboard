@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T09:10:36Z",
+ "generated_at": "2026-12-23T10:05:58Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,16 +10,16 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3594.57,
-  "candle_time": "2026-12-23T09:09:00Z",
-  "ref_60m": 3592.33,
-  "m1_pct": -0.001,
-  "m5_pct": -0.026,
-  "m15_pct": 0.057,
-  "m60_pct": 0.062
+  "last": 3589.93,
+  "candle_time": "2026-12-23T10:04:00Z",
+  "ref_60m": 3595.51,
+  "m1_pct": 0.0,
+  "m5_pct": 0.02,
+  "m15_pct": 0.0,
+  "m60_pct": -0.155
  },
  "price_ref": {},
- "last_eval_ts": "2026-12-23T09:09:00Z",
+ "last_eval_ts": "2026-12-23T10:04:00Z",
  "next_events": [
   {
    "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
@@ -44,7 +44,7 @@
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3594.57,
+   "last": 3589.93,
    "candles": 90
   },
   "fed": {
@@ -70,6 +70,18 @@
  },
  "headlines": [
   {
+   "title": "Deadly Russian strikes hit Ukraine ahead of Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/deadly-russian-strikes-hit-ukraine-ahead-of-christmas-ceasefire?traffic_source=rss",
+   "published": "2026-12-23T09:22:23Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jake Paul pledges to test ‘titanium jaw’ as barbs fly before Doumbe clash",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/jake-paul-pledges-to-test-titanium-jaw-as-barbs-fly-before-doumbe-clash?traffic_source=rss",
+   "published": "2026-12-23T09:11:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "‘Outrageous’: Florida blacklists EU nations over Israeli settlement curbs",
    "url": "https://www.aljazeera.com/news/2026/12/23/outrageous-florida-blacklists-eu-nations-over-israeli-settlement-curbs?traffic_source=rss",
    "published": "2026-12-23T08:42:43Z",
@@ -85,18 +97,6 @@
    "title": "Christmas tree in Beirut’s Martyrs’ Square set ablaze",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/christmas-tree-in-beiruts-martyrs-square-set-ablaze?traffic_source=rss",
    "published": "2026-12-23T07:55:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Did Trump and Eisenkot strike a chord on Iran war in first meeting?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/did-trump-and-eisenkot-strike-a-chord-on-iran-war-in-first-meeting?traffic_source=rss",
-   "published": "2026-12-23T07:55:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Qatar’s hedge against Hormuz, and the opportunity beyond it",
-   "url": "https://www.aljazeera.com/opinions/2026/12/23/qatars-hedge-against-hormuz-and-the-opportunity-beyond-it?traffic_source=rss",
-   "published": "2026-12-23T07:23:19Z",
    "feed": "Al Jazeera English"
   },
   {
