@@ -1,22 +1,25 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T08:14:09Z",
+ "generated_at": "2026-12-23T09:10:36Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
+  "reversal_pct": 0.75,
   "price_cooldown_min": 10,
   "event_window_min": 45
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3594.5,
-  "candle_time": "2026-12-23T08:10:00Z",
-  "ref_60m": 3580.45,
-  "m5_pct": 0.06,
-  "m15_pct": -0.066,
-  "m60_pct": 0.392
+  "last": 3594.57,
+  "candle_time": "2026-12-23T09:09:00Z",
+  "ref_60m": 3592.33,
+  "m1_pct": -0.001,
+  "m5_pct": -0.026,
+  "m15_pct": 0.057,
+  "m60_pct": 0.062
  },
  "price_ref": {},
+ "last_eval_ts": "2026-12-23T09:09:00Z",
  "next_events": [
   {
    "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
@@ -41,7 +44,8 @@
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3594.5
+   "last": 3594.57,
+   "candles": 90
   },
   "fed": {
    "ok": true,
@@ -66,6 +70,18 @@
  },
  "headlines": [
   {
+   "title": "‘Outrageous’: Florida blacklists EU nations over Israeli settlement curbs",
+   "url": "https://www.aljazeera.com/news/2026/12/23/outrageous-florida-blacklists-eu-nations-over-israeli-settlement-curbs?traffic_source=rss",
+   "published": "2026-12-23T08:42:43Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Lights amid the rubble: Displaced Christians prepare for Christmas in Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/23/lights-amid-the-rubble-displaced-christians-prepare-for-christmas-in-gaza?traffic_source=rss",
+   "published": "2026-12-23T08:33:21Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Christmas tree in Beirut’s Martyrs’ Square set ablaze",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/christmas-tree-in-beiruts-martyrs-square-set-ablaze?traffic_source=rss",
    "published": "2026-12-23T07:55:34Z",
@@ -81,18 +97,6 @@
    "title": "Qatar’s hedge against Hormuz, and the opportunity beyond it",
    "url": "https://www.aljazeera.com/opinions/2026/12/23/qatars-hedge-against-hormuz-and-the-opportunity-beyond-it?traffic_source=rss",
    "published": "2026-12-23T07:23:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Pakistan launches deadly air raids on Afghanistan",
-   "url": "https://www.aljazeera.com/news/2026/12/23/afghan-taliban-says-12-killed-in-pakistani-air-strike?traffic_source=rss",
-   "published": "2026-12-23T07:05:53Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US military kills two people in strike on alleged drug boat in Caribbean",
-   "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
-   "published": "2026-12-23T06:49:52Z",
    "feed": "Al Jazeera English"
   },
   {
