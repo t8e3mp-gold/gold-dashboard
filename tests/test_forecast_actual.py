@@ -15,6 +15,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 
 import forecast_actual as fa  # noqa: E402
+from datetime import datetime, timezone
+
+
+def dt(x):
+    return datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
 def fixture(name):
@@ -347,3 +352,97 @@ class TestRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BlsApiFill(unittest.TestCase):
+    """The BLS API path: published series, figure computed from the published levels, cross-checked."""
+
+    REL = "2026-12-10T13:30:00Z"          # the November CPI, released in December
+
+    def post(self, url, body):
+        return {"status": "REQUEST_SUCCEEDED", "message": [], "Results": {"series": [
+            {"seriesID": "CUSR0000SA0", "data": [
+                {"year": "2026", "period": "M11", "value": "337.196"},
+                {"year": "2026", "period": "M10", "value": "337.476"},
+                {"year": "2026", "period": "M13", "value": "336.000"}]},
+            {"seriesID": "CUSR0000SA0L1E", "data": [
+                {"year": "2026", "period": "M11", "value": "340.732"},
+                {"year": "2026", "period": "M10", "value": "339.900"}]}]}}
+
+    def rec(self):
+        return {"key": self.REL + "|CPI", "release_utc": self.REL, "kind": "CPI", "title": "US CPI inflation",
+                "impact": "high", "calendar_source": {}, "fields": {}, "related": [], "conflicts": [],
+                "notes": [], "attempts": {}, "status": "awaiting_actual", "first_seen": None, "last_run": None}
+
+    def now(self):
+        return dt("2026-12-10T14:00:00Z")
+
+    def test_monthly_observations_are_parsed_and_annual_averages_skipped(self):
+        cache = {}
+        obs = fa.bls_observations(cache, post=self.post)
+        self.assertEqual([d for d, _ in obs["CUSR0000SA0"]], ["2026-11-01", "2026-10-01"])
+
+    def test_the_percentage_is_computed_from_the_published_levels(self):
+        r = self.rec()
+        detail = fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, lambda url, timeout=30: {})
+        self.assertIn("from the BLS API", detail)
+        f = r["fields"]["cpi_mm"]
+        self.assertEqual(f["value"], -0.08)
+        self.assertEqual(f["series_id"], "CUSR0000SA0")
+        self.assertEqual(f["observation_date"], "2026-11-01")
+        self.assertIn("computed here", f["method"])
+        self.assertIn("published index level", f["value_basis"])
+        self.assertEqual(r["fields"]["core_cpi_mm"]["value"], 0.24)
+
+    def test_an_observation_from_the_wrong_month_is_not_used(self):
+        r = self.rec()
+        r["release_utc"] = "2027-01-13T13:30:00Z"     # needs the December observation
+        detail = fa.fill_actual_from_bls_api(r, "CPI", dt("2027-01-13T14:00:00Z"), {}, lambda url, timeout=30: {})
+        self.assertIn("no fill", detail)
+        self.assertNotIn("cpi_mm", r["fields"])
+
+    def test_a_disagreement_with_fred_is_kept_as_a_conflict(self):
+        def fred(url, timeout=30):
+            return {"release_indexes": [{"series_id": "CPIAUCSL",
+                                         "derived": {"mom_pct": {"value": 0.4}},
+                                         "latest": {"date": "2026-11-01"}}]}
+        r = self.rec()
+        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, fred)
+        self.assertEqual(r["fields"]["cpi_mm"]["value"], -0.08)      # BLS keeps the field
+        fields = [c["field"] for c in r["conflicts"]]
+        self.assertIn("cpi_mm_cross_check", fields)
+        self.assertEqual(fa.settle_status(r, self.now()), "needs_review")
+
+    def test_agreement_with_fred_is_not_a_conflict(self):
+        def fred(url, timeout=30):
+            return {"release_indexes": [{"series_id": "CPIAUCSL",
+                                         "derived": {"mom_pct": {"value": -0.08}},
+                                         "latest": {"date": "2026-11-01"}}]}
+        r = self.rec()
+        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, fred)
+        self.assertEqual(r["conflicts"], [])
+
+    def test_it_does_not_query_again_within_the_hour_limit(self):
+        r = self.rec()
+        fa.fill_actual_from_bls_api(r, "CPI", self.now(), {}, lambda url, timeout=30: {})
+        detail = fa.fill_actual_from_bls_api(r, "CPI", dt("2026-12-10T15:00:00Z"), {}, lambda url, timeout=30: {})
+        self.assertEqual(detail, "")
+
+    def test_payrolls_are_a_difference_not_a_percentage(self):
+        def post(url, body):
+            return {"status": "REQUEST_SUCCEEDED", "Results": {"series": [
+                {"seriesID": "CES0000000001", "data": [
+                    {"year": "2026", "period": "M11", "value": "159209"},
+                    {"year": "2026", "period": "M10", "value": "159215"}]}]}}
+        r = {"key": "x", "release_utc": "2026-12-04T13:30:00Z", "kind": "NFP", "fields": {}, "conflicts": [],
+             "attempts": {}, "status": "awaiting_actual", "notes": [], "related": []}
+        fa.bls_observations({}, post=post)
+        cache = {}
+        obs = fa.bls_observations(cache, post=post)
+        self.assertEqual(obs["CES0000000001"][0][1], 159209.0)
+        r2 = dict(r)
+        # the shared cache means the fake post is used once, then the parsed rows are reused
+        import unittest.mock as m
+        with m.patch.object(fa, "bls_observations", lambda cache, post=None: obs):
+            fa.fill_actual_from_bls_api(r2, "NFP", dt("2026-12-04T14:00:00Z"), {}, lambda url, timeout=30: {})
+        self.assertEqual(r2["fields"]["payrolls_k"]["value"], -6.0)
