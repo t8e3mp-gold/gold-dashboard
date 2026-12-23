@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23T17:10:00Z",
+ "as_of": "2026-12-23T18:25:00Z",
  "baseline_for_comparison": {
   "s1_dip_buy": {
    "real": {
@@ -10,7 +10,7 @@
    },
    "shadow": {
     "net": -9.719835,
-    "net_pct_of_book": -97.1983,
+    "net_pct_of_book": -97.1984,
     "trades": 1206,
     "win_rate_pct": 5.06
    }
@@ -45,11 +45,11 @@
   }
  },
  "data": {
-  "count": 78375,
-  "fingerprint": "70f1e270d449be55",
+  "count": 78390,
+  "fingerprint": "c21c80b784238d41",
   "first": "2026-03-26T14:00:00Z",
   "interval": "5m",
-  "last": "2026-12-23T17:10:00Z",
+  "last": "2026-12-23T18:25:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -96,7 +96,7 @@
    },
    "shadow": {
     "net": -6.553595,
-    "net_pct_of_book": -65.536,
+    "net_pct_of_book": -65.5359,
     "trades": 625,
     "win_rate_pct": 16.8
    }
