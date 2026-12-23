@@ -49,3 +49,6 @@ table.nt .ktxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.nt .kraw{color:#777;font-size:.68rem;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.nt .ktxtw{white-space:normal;overflow-wrap:anywhere} table.nt.series{font-size:.62rem} table.nt.series th,table.nt.series td{padding:2px 3px}
 
+
+/* Header freshness: one line per number, so two record ages never run together on a phone. */
+.genline{display:block}

@@ -1,5 +1,7 @@
 "use strict";
-const APP_VERSION = 36; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 37; // bump when the page code changes; data files carry the version they expect
+// Freshness is read from the records themselves. A module whose newest record is older than this is flagged.
+const STALE_H = 1;
 // All data is rendered with textContent only. No HTML from data files is ever injected.
 const LABELS = {measured:"مقاس", simulated:"محاكاة", live:"حي", hypothesis:"فرضية", ai:"ذكاء اصطناعي"};
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -622,6 +624,7 @@ function recCard(mod, rec, sym) {
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(rec.fetched_at)));
   s.append(" | العمر: " + b.a.toFixed(1) + " ساعة ");
   s.append(b.wrap);
+  if (mod.newestRec != null && (nowMs() - mod.newestRec) / 36e5 > STALE_H) s.append($("span", "pill " + (mod.status === "frozen" ? "p-lbl" : "p-bad"), "أقدم من ساعة"));
   if (mod.status === "frozen") s.append($("div", "src", "لا تتحدث: " + ((mod.frozen && mod.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + " | تاريخ السجل: " + cairoStr(Date.parse(rec.fetched_at))));
   else if (mod.status !== "ok") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (mod.status === "failed" ? "فشل" : "قديم") + (mod.detail ? " (" + mod.detail + ")" : "")));
   const ck = rec.checked_against;
@@ -777,8 +780,9 @@ function startOb(anchor) {
 async function main() {
   const meta = await getJSON("data/meta.json", true);
   bust = meta.generated_at;
-  const g = ageH(meta.generated_at);
-  document.getElementById("gen").textContent = "آخر تحديث للبيانات: \u2066" + cairoStr(Date.parse(meta.generated_at)) + " بتوقيت القاهرة (UTC " + meta.generated_at.slice(11, 19) + ")\u2069 (قبل " + g.toFixed(1) + " ساعة)" + (g > 26 ? " تحذير: البيانات قديمة" : "");
+  const g = ageH(meta.generated_at);   // age of the last pipeline run: the banner's signal only, never the data's age
+  const gen = document.getElementById("gen");
+  gen.textContent = "جارٍ تحميل السجلات وحساب عمرها...";
   const failed = Object.entries(meta.modules).filter(([, m]) => m.status === "failed").map(([id]) => id);
   const staleMods = Object.entries(meta.modules).filter(([, m]) => m.status === "stale").map(([id]) => id);
   const msgs = [];
@@ -802,6 +806,32 @@ async function main() {
       try { const d = await getJSON("data/" + o + ".json"); d.records.forEach(r => all.push({m, r})); }
       catch (e) { all.push({m, err: o}); }
     }
+  }
+  // Header freshness (the numbers describe the data, not the build). A module's newest record is its current
+  // reading, so the header shows the newest and the oldest of those, and flags every module past STALE_H.
+  const ageOf = t => (nowMs() - t) / 36e5;
+  const fresh = [];
+  for (const m of Object.values(meta.modules)) {
+    const ts = all.filter(x => x.m === m && x.r && x.r.fetched_at).map(x => Date.parse(x.r.fetched_at)).filter(t => !isNaN(t));
+    m.newestRec = ts.length ? Math.max(...ts) : null;
+    if (m.newestRec != null) fresh.push({m, t: m.newestRec});
+  }
+  const newestRec = fresh.reduce((a, b) => (!a || b.t > a.t ? b : a), null);
+  const oldestRec = fresh.reduce((a, b) => (!a || b.t < a.t ? b : a), null);
+  const flaggedMods = fresh.filter(x => ageOf(x.t) > STALE_H);
+  {
+    gen.replaceChildren();
+    const line = () => { const s = $("span", "genline"); gen.append(s); return s; };
+    if (!fresh.length) gen.append("تعذّر حساب عمر السجلات: لم يُحمّل أي سجل");
+    if (newestRec) { const l = line(); l.append("أحدث سجل في الوحدات: "); l.append(timeEl(newestRec.t)); l.append(" | قبل " + ageOf(newestRec.t).toFixed(1) + " ساعة"); }
+    if (oldestRec) { const l = line(); l.append("أقدم سجل في الوحدات: "); l.append(timeEl(oldestRec.t)); l.append(" | قبل " + ageOf(oldestRec.t).toFixed(1) + " ساعة | الوحدة: " + oldestRec.m.name_ar + (oldestRec.m.status === "frozen" ? " (مجمّدة بقرار)" : "")); }
+    if (fresh.length && flaggedMods.length) {
+      const l = line(), nFroz = flaggedMods.filter(x => x.m.status === "frozen").length;
+      l.append($("span", "pill p-bad", flaggedMods.length + " وحدة أحدث سجل فيها أقدم من ساعة"), " ");
+      // Name them when there are few; past that the header would run a full screen, so it points at the marks.
+      if (flaggedMods.length <= 4) l.append(flaggedMods.map(x => x.m.name_ar + (x.m.status === "frozen" ? " (مجمّدة بقرار)" : "")).join("، "));
+      else l.append("العلامة على كل بطاقة، والأسماء والأعمار في تبويب النظام" + (nFroz ? " (منها " + nFroz + " مجمّدة بقرار)" : ""));
+    } else if (fresh.length) line().append($("span", "pill p-ok", "كل الوحدات أحدث سجل فيها أقل من ساعة"));
   }
   const coinOf = r => { const x = /(xaut|bnb|eth|sol)usdt/.exec(r.id); return x ? x[1].toUpperCase() : null; };
   const SECS = [
@@ -844,7 +874,7 @@ async function main() {
     const rx = find(c, r => /^recommendation\./.test(r.id))[0], sv = rx ? rx.r.value : null, st = $("div"); st.append("الحالة المقاسة: ", $("span", "pill " + (sv && sv.stance !== "wait" ? "p-ok" : "p-warn"), sv ? STANCEAR[sv.stance] : "لا إشارة مقاسة"), $("span", "pill p-lbl", "فرضية"));
     if (sv && !sv.edge.proven) st.append($("span", "pill " + (sv.edge.stage > 0 ? "p-warn" : "p-bad"), stageLabel(sv.edge))); h.append(st);
     h.append($("div", "src", sv ? "لا تُعرض حالة إيجابية حتى تثبت قاعدة ميزتها خارج العينة بعد الرسوم. التفاصيل والأسباب في قسم المستويات." : "لا قياس متاح الآن."));
-    h.append($("div", "src", "حالة النظام: " + modOk + " من " + modAll + " وحدات سليمة | عمر البيانات المحفوظة " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
+    h.append($("div", "src", "حالة النظام: " + modOk + " من " + modAll + " وحدات سليمة | أحدث سجل قبل " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "?") + " ساعة"));
     return h;
   }
   function updateHeadImpl() { const v = document.getElementById("headprice"); if (!v) return; const l = live.ok; v.textContent = l && curSym && l.prices[curSym] != null ? String(l.prices[curSym]) : "..."; }
@@ -881,9 +911,9 @@ async function main() {
       xs.forEach(x => main.append(recCard(x.m, x.r)));
     } else {
       const h = $("div", "head"); h.append($("h2", null, "حالة النظام"));
-      h.append($("div", "src", "آخر تحديث للبيانات: ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
+      h.append($("div", "src", "آخر تشغيل للمشغّل (وقت البناء، وليس وقت البيانات): ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
       const modFrozen = Object.values(meta.modules).filter(m => m.status === "frozen").length;
-      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + (modFrozen ? " | مجمّدة بقرار: " + modFrozen : "") + " | عمر البيانات: " + ageH(meta.generated_at).toFixed(1) + " ساعة"));
+      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + (modFrozen ? " | مجمّدة بقرار: " + modFrozen : "") + " | أحدث سجل: " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "-") + " ساعة | أقدم سجل: " + (oldestRec ? ageOf(oldestRec.t).toFixed(1) + " ساعة (" + oldestRec.m.name_ar + ")" : "-")));
       for (const [id, m] of Object.entries(meta.modules)) {
         const r = $("div", "src"); r.append(m.name_ar + ": ");
         r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : m.status === "frozen" ? "p-lbl" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : m.status === "frozen" ? "مجمّدة" : "فشلت"));
