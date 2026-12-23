@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T13:32:27Z",
+ "generated_at": "2026-12-23T13:47:36Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,22 +10,27 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3588.02,
-  "candle_time": "2026-12-23T13:31:00Z",
-  "ref_60m": 3582.81,
-  "m1_pct": -0.034,
-  "m5_pct": 0.016,
-  "m15_pct": 0.109,
-  "m60_pct": 0.145
+  "last": 3568.61,
+  "candle_time": "2026-12-23T13:46:00Z",
+  "ref_60m": 3587.49,
+  "m1_pct": -0.004,
+  "m5_pct": -0.219,
+  "m15_pct": -0.541,
+  "m60_pct": -0.526
  },
- "price_ref": {},
- "last_eval_ts": "2026-12-23T13:31:00Z",
+ "price_ref": {
+  "price": 3568.61,
+  "ts": "2026-12-23T13:46:00Z",
+  "direction": "down",
+  "set_at": "2026-12-23T13:47:36Z"
+ },
+ "last_eval_ts": "2026-12-23T13:46:00Z",
  "next_events": [],
  "in_event_window": true,
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3588.02,
+   "last": 3568.61,
    "candles": 90
   },
   "fed": {
@@ -46,7 +51,7 @@
   },
   "events": {
    "ok": true,
-   "items": 3
+   "items": 2
   }
  },
  "headlines": [
@@ -63,6 +68,24 @@
    "feed": "BEA news releases"
   },
   {
+   "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
+   "published": "2026-12-23T13:27:48Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Kenya’s all-female biker group raise road safety awareness",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/kenyas-all-female-biker-group-raise-road-safety-awareness?traffic_source=rss",
+   "published": "2026-12-23T13:21:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jake Paul and his titanium jaw ready for boxing return",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/jake-paul-and-his-titanium-jaw-ready-for-boxing-return?traffic_source=rss",
+   "published": "2026-12-23T13:19:08Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Cooper Flagg leads Mavericks past Warriors as Stephen Curry misses out",
    "url": "https://www.aljazeera.com/sports/2026/12/23/cooper-flagg-leads-mavericks-past-warriors-as-stephen-curry-misses-out?traffic_source=rss",
    "published": "2026-12-23T13:10:46Z",
@@ -72,24 +95,6 @@
    "title": "Japan’s Akira Santillan given record seven-year tennis doping ban",
    "url": "https://www.aljazeera.com/sports/2026/12/23/japans-akira-santillan-given-record-seven-year-tennis-doping-ban?traffic_source=rss",
    "published": "2026-12-23T13:10:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Nepal receives bodies of UN peacekeepers killed by Israel in Syria",
-   "url": "https://www.aljazeera.com/news/2026/12/23/nepal-receives-bodies-of-un-peacekeepers-killed-by-israel-in-syria?traffic_source=rss",
-   "published": "2026-12-23T12:58:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "After Eisenkot talks, Trump puts Israeli withdrawal from Syria on the table",
-   "url": "https://www.aljazeera.com/news/2026/12/23/after-eisenkot-talks-trump-puts-israeli-withdrawal-from-syria-on-the-table?traffic_source=rss",
-   "published": "2026-12-23T12:55:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli forces intensify occupied West Bank raids, arrest dozens",
-   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss",
-   "published": "2026-12-23T12:42:18Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -216,6 +221,32 @@
    },
    "id": "official_news.2026-12-23T13:32:27Z",
    "ts": "2026-12-23T13:32:27Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3568.61:2026-12-23T13:46:00Z",
+   "title": "XAUT down 0.53%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.53% down at 2026-12-23T13:46:00Z (3568.61 USDT) against the reference close 60 minutes ago (first run). Now 3568.61 USDT: 1m -0.004%, 5m -0.219%, 15m -0.541%, 60m -0.526%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3568.61,
+    "candle_time": "2026-12-23T13:46:00Z",
+    "ref_60m": 3587.49,
+    "m1_pct": -0.004,
+    "m5_pct": -0.219,
+    "m15_pct": -0.541,
+    "m60_pct": -0.526,
+    "boundary": true,
+    "crossed_at": "2026-12-23T13:46:00Z",
+    "crossed_price": 3568.61,
+    "reference": 3587.49
+   },
+   "id": "price_move.2026-12-23T13:47:36Z",
+   "ts": "2026-12-23T13:47:36Z"
   }
  ]
 }
