@@ -1,0 +1,98 @@
+import os, sys, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+from datetime import datetime, timedelta, timezone
+import relay as R
+
+UTC = timezone.utc
+
+def dt(y, mo, d, h, mi=0):
+    return datetime(y, mo, d, h, mi, tzinfo=UTC)
+
+def candles(start, prices, highs=None, lows=None):
+    out = []
+    for i, p in enumerate(prices):
+        t = start + timedelta(minutes=i)
+        out.append((t, p, (highs[i] if highs else p), (lows[i] if lows else p), p))
+    return out
+
+class Blocks(unittest.TestCase):
+    def test_block_covering_now_is_four_hours_of_cairo_time(self):
+        start, end = R.block_of(dt(2026, 12, 23, 13, 6))   # 15:06 Cairo
+        self.assertEqual((R.hm(start), R.hm(end)), ("12:00", "16:00"))
+
+    def test_completed_block_is_the_one_before_it(self):
+        start, end = R.completed_block(dt(2026, 12, 23, 13, 6))
+        self.assertEqual((R.hm(start), R.hm(end)), ("08:00", "12:00"))
+
+    def test_first_block_of_the_day_completes_the_previous_day(self):
+        start, end = R.completed_block(dt(2026, 12, 23, 0, 30))   # 02:30 Cairo
+        self.assertEqual((R.hm(start), R.hm(end)), ("20:00", "00:00"))
+        self.assertEqual(start.date().isoformat(), "2026-12-22")
+
+    def test_block_boundaries_are_exact(self):
+        start, _ = R.block_of(dt(2026, 12, 23, 10, 0))     # 12:00 Cairo exactly
+        self.assertEqual(R.hm(start), "12:00")
+
+class Report(unittest.TestCase):
+    def setUp(self):
+        self.levels = R.nearest_levels
+        R.nearest_levels = lambda price, path=None: (
+            {"mid": 3610.0, "strength": 5}, {"mid": 3560.0, "strength": 6})
+
+    def tearDown(self):
+        R.nearest_levels = self.levels
+
+    def test_report_carries_the_numbers_and_no_placeholders(self):
+        now = dt(2026, 12, 23, 12, 5)
+        start, end = R.completed_block(now)
+        prices = [3580.0] * 240
+        prices[60] = 3595.0
+        prices[120] = 3570.0
+        block = candles(start, prices, highs=[p + 1 for p in prices], lows=[p - 1 for p in prices])
+        lines, numbers = R.report_text(now, block, block, {"close": 3570.0, "at": "08:00"})
+        text = "\n".join(lines)
+        self.assertIn("3595.00", text)            # the period high
+        self.assertIn("3569.00", text)            # the period low
+        self.assertIn("التغير عن التقرير السابق", text)
+        self.assertIn("مقاومة 3610.00", text)
+        self.assertIn("دعم 3560.00", text)
+        for bad in ("{", "}", "[", "]", "TODO", "—"):
+            self.assertNotIn(bad, text, "a text that is sent verbatim must not carry a placeholder")
+        self.assertEqual(numbers["close"], 3580.0)
+
+    def test_no_previous_report_is_said_in_words(self):
+        now = dt(2026, 12, 23, 12, 5)
+        start, _ = R.completed_block(now)
+        block = candles(start, [3580.0] * 240)
+        lines, _ = R.report_text(now, block, block, None)
+        self.assertIn("لا يوجد تقرير سابق مسجل", "\n".join(lines))
+
+    def test_empty_block_composes_nothing(self):
+        self.assertEqual(R.report_text(dt(2026, 12, 23, 12, 5), [], [], None), (None, None))
+
+class Alerts(unittest.TestCase):
+    def test_alert_text_is_complete_and_uses_the_applied_threshold(self):
+        m = {"direction": "up", "pct": 0.852, "at": dt(2026, 12, 22, 14, 46), "price": 3604.5,
+             "reference": 3574.05, "reference_at": dt(2026, 12, 22, 13, 40), "need": 0.5}
+        text = R.alert_text(m)
+        self.assertIn("تنبيه سعر XAUT", text)
+        self.assertIn("صعود 0.85%", text)
+        self.assertIn("3604.50", text)
+        self.assertIn("الحد المطبق: 0.50%", text)
+        for bad in ("{", "}", "[", "]", "—"):
+            self.assertNotIn(bad, text)
+
+    def test_a_crossing_is_found_by_the_feeder_rule(self):
+        start = dt(2026, 12, 23, 8, 0)
+        prices = [1000.0] * 70 + [1000.0 * 1.006] + [1000.0 * 1.006] * 5
+        found = R.crossings(candles(start, prices))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["direction"], "up")
+        self.assertAlmostEqual(found[0]["need"], R.C.PRICE_PCT)
+
+    def test_a_quiet_window_has_no_crossing(self):
+        start = dt(2026, 12, 23, 8, 0)
+        self.assertEqual(R.crossings(candles(start, [1000.0] * 80)), [])
+
+if __name__ == "__main__":
+    unittest.main()
