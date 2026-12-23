@@ -36,6 +36,7 @@ jobs:
       - name: A pass every five minutes for five and a half hours
         env:
           GH_TOKEN: ${{ github.token }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
         run: |
           set +e
           git config user.name "github-actions[bot]"
