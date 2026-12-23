@@ -44,8 +44,11 @@ def brief(doc):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    # The running configuration from 23 Dec 2026: his own instrument, the horizon the research
+    # record found an edge on, one strategy, 9 USDT of a 30 USDT book. PAXG is used only for the
+    # long-window research, never for the running record.
     ap.add_argument("--symbol", default="XAUTUSDT")
-    ap.add_argument("--interval", default="5m")
+    ap.add_argument("--interval", default="4h")
     ap.add_argument("--days", type=int, default=300)
     ap.add_argument("--out", default=os.path.join(HERE, "records"))
     ap.add_argument("--full-log", default=None, help="write every candle decision here")
