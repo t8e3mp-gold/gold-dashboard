@@ -29,13 +29,13 @@ sys.path.insert(0, HERE)
 import data  # noqa: E402
 import engine  # noqa: E402
 import risk_gate as G  # noqa: E402
-from strategies import registry  # noqa: E402
+from strategies import registry_all  # noqa: E402
 
 
 def scaled_limits(book, fraction):
     """Every limit scaled with the book, except the position cap, which is set by fraction.
     The venue minimum stays where the venue puts it, because it is not our number to scale."""
-    return dict(G.LIMITS,
+    return dict(G.LIMITS_RESEARCH,
                 book_per_strategy_usdt=book,
                 max_position_usdt=round(book * fraction, 6),
                 max_total_exposure_usdt=book * 2,        # two thirds of the three-book capital
@@ -69,7 +69,7 @@ def main(argv=None):
     for size in sizes:
         limits = scaled_limits(args.book, size / args.book)
         limits["max_position_usdt"] = size  # the size itself, not a rounded share
-        doc = engine.Engine(registry(), limits=limits, symbol=args.symbol).run(candles)
+        doc = engine.Engine(registry_all(), limits=limits, symbol=args.symbol).run(candles)
         for sid in sorted(doc["strategies"]):
             st = doc["strategies"][sid]
             sh = doc["shadow"]["strategies"].get(sid, {})
@@ -81,7 +81,7 @@ def main(argv=None):
                 "real_net_pct": st["net_pct_of_book"],
                 "halted": st["halted"], "halted_at": st["halted_at"],
                 "max_drawdown_pct": st["max_drawdown_pct"],
-                "headroom_below_halt_pct": round(G.LIMITS["max_strategy_drawdown_pct"] - st["max_drawdown_pct"], 2),
+                "headroom_below_halt_pct": round(limits["max_strategy_drawdown_pct"] - st["max_drawdown_pct"], 2),
                 "shadow_trades": sh.get("trades", 0), "shadow_net": sh.get("net", 0.0),
                 "shadow_net_pct": sh.get("net_pct_of_book", 0.0),
                 "beats_hold": st["beats_hold"],
