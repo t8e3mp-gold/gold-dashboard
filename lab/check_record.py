@@ -85,6 +85,19 @@ def main(argv=None):
         if "CONTROL" not in controls.get("labels", {}).get("maker_longer_hold", "").upper():
             problems.append("the maker control is not labelled as a control")
 
+    # The standing gate line must be present in every record, and the criterion with it.
+    gate = summary.get("gate", {})
+    if "confidence" not in gate.get("line", ""):
+        problems.append("the record does not carry the standing confidence line")
+    if "95 percent confidence" not in gate.get("criterion", {}).get("standing", ""):
+        problems.append("the standing criterion is missing from the record")
+    retired = [r.get("criterion") for r in gate.get("criterion", {}).get("retired", [])]
+    for name in ("1,000 trades", "98 percent win rate"):
+        if name not in retired:
+            problems.append("the retired criterion %r is missing" % name)
+    if gate.get("stats", {}).get("confidence_now_pct") is None:
+        problems.append("the record has no confidence figure")
+
     if summary["account"]["start_equity"] != 30.0:
         problems.append("start equity is %.2f, expected the owner's 30 USDT"
                         % summary["account"]["start_equity"])
