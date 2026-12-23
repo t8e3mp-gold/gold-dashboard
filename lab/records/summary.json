@@ -7,7 +7,7 @@
    "trades": 0
   },
   "end_equity": 24.125525,
-  "equity_digest": "18685d50c1228ebd",
+  "equity_digest": "56be6081a5c9677f",
   "exposure_peak": 20.22413,
   "net": -5.874475,
   "net_pct": -19.5816,
@@ -15,13 +15,13 @@
   "start_equity": 30.0,
   "trades": 227
  },
- "as_of": "2026-12-23T17:10:00Z",
+ "as_of": "2026-12-23T18:10:00Z",
  "book_label": "REAL: positions on the paper account. These numbers are money (paper money), and they are what the risk gate governs.",
  "candles": {
-  "count": 78375,
+  "count": 78387,
   "first": "2026-03-26T14:00:00Z",
-  "last": "2026-12-23T17:10:00Z",
-  "split_index": 47025
+  "last": "2026-12-23T18:10:00Z",
+  "split_index": 47032
  },
  "controls": {
   "halt_removed": {
@@ -46,7 +46,7 @@
     "max_drawdown_pct": 50.3,
     "net": -5.003201,
     "net_pct_of_book": -50.032,
-    "refusals": 2144,
+    "refusals": 2145,
     "shadow": {
      "avg_net_per_trade": 0.0,
      "max_drawdown_pct": 0.0,
@@ -62,7 +62,7 @@
     "max_drawdown_pct": 51.15,
     "net": -5.028958,
     "net_pct_of_book": -50.2896,
-    "refusals": 13993,
+    "refusals": 13999,
     "shadow": {
      "avg_net_per_trade": 0.0,
      "max_drawdown_pct": 0.0,
@@ -115,7 +115,7 @@
     "refusals": 1,
     "shadow": {
      "avg_net_per_trade": -0.011534,
-     "max_drawdown_pct": 77.37,
+     "max_drawdown_pct": 77.4,
      "net": -7.693224,
      "net_pct_of_book": -76.9322,
      "trades": 667,
@@ -167,7 +167,7 @@
     "refusals": 1,
     "shadow": {
      "avg_net_per_trade": -0.012817,
-     "max_drawdown_pct": 89.34,
+     "max_drawdown_pct": 89.36,
      "net": -8.933128,
      "net_pct_of_book": -89.3313,
      "trades": 697,
@@ -178,11 +178,11 @@
   }
  },
  "data": {
-  "count": 78375,
-  "fingerprint": "70f1e270d449be55",
+  "count": 78387,
+  "fingerprint": "dceeb21aee8197eb",
   "first": "2026-03-26T14:00:00Z",
   "interval": "5m",
-  "last": "2026-12-23T17:10:00Z",
+  "last": "2026-12-23T18:10:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -997,7 +997,7 @@
     "best_trade": 0.032389,
     "decisions_by_reason": {
      "below_the_band_without_volume": 632,
-     "inside_the_band": 53742,
+     "inside_the_band": 53754,
      "waiting_for_the_mean": 16161
     },
     "exit_mix": {
@@ -1018,7 +1018,7 @@
     "losses": 1145,
     "max_drawdown_pct": 97.21,
     "net": -9.719835,
-    "net_pct_of_book": -97.1983,
+    "net_pct_of_book": -97.1984,
     "out_of_sample": {
      "losses": 477,
      "net": -0.997416,
@@ -1038,7 +1038,7 @@
     "decisions_by_reason": {
      "above_the_high_without_volume": 848,
      "inside_the_channel": 49855,
-     "waiting_for_the_channel_to_break": 20210
+     "waiting_for_the_channel_to_break": 20222
     },
     "exit_mix": {
      "signal": 902,
@@ -1077,9 +1077,9 @@
     "best_trade": 0.158033,
     "decisions_by_reason": {
      "close_below_the_fast_mean": 259,
-     "fast_mean_below_slow": 35998,
+     "fast_mean_below_slow": 36000,
      "fast_mean_not_rising": 460,
-     "trend_still_up": 32077
+     "trend_still_up": 32086
     },
     "exit_mix": {
      "signal": 697,
@@ -1097,7 +1097,7 @@
      "wins": 47
     },
     "losses": 619,
-    "max_drawdown_pct": 89.34,
+    "max_drawdown_pct": 89.36,
     "net": -8.933128,
     "net_pct_of_book": -89.3313,
     "out_of_sample": {
@@ -1572,8 +1572,8 @@
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -1.903217,
-     "net_pct_of_book": -19.0322
+     "net": -1.89179,
+     "net_pct_of_book": -18.9179
     }
    },
    "beats_hold": false,
@@ -1633,8 +1633,8 @@
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -1.903217,
-     "net_pct_of_book": -19.0322
+     "net": -1.89179,
+     "net_pct_of_book": -18.9179
     }
    },
    "beats_hold": false,
@@ -1692,8 +1692,8 @@
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -1.903217,
-     "net_pct_of_book": -19.0322
+     "net": -1.89179,
+     "net_pct_of_book": -18.9179
     }
    },
    "beats_hold": true,
@@ -1757,7 +1757,7 @@
   "version": 2
  },
  "window": {
-  "days": 272.1,
+  "days": 272.2,
   "note": "one window, one regime: a result over these candles describes this market, not the strategy's future"
  }
 }
