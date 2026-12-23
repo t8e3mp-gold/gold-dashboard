@@ -28,25 +28,36 @@ from dataclasses import dataclass
 EPS = 1e-9
 
 LIMITS = {
+    # The running book, from 23 Dec 2026: one strategy, the whole account, 9 USDT positions.
     "start_capital_usdt": 30.0,
-    "book_per_strategy_usdt": 10.0,
-    "max_position_usdt": 10.0,
-    "max_total_exposure_usdt": 20.0,
-    "max_open_positions": 2,
-    "max_daily_loss_usdt": 2.0,
+    "book_per_strategy_usdt": 30.0,
+    "max_position_usdt": 9.0,
+    "max_total_exposure_usdt": 30.0,
+    "max_open_positions": 1,
+    "max_daily_loss_usdt": 6.0,
     "max_strategy_drawdown_pct": 20.0,
     "min_notional_usdt": 5.0,
     "fee_per_side": 0.001,
     "slippage_per_side": 0.0005,
 }
 
+# The comparison configuration the research records were produced with: three books of 10, two
+# positions at a time. It is kept so every number in windows.json, controls.json, horizons.json
+# and sizing.json stays reproducible after the running book changed. Nothing live uses it.
+LIMITS_RESEARCH = dict(LIMITS,
+                       book_per_strategy_usdt=10.0,
+                       max_position_usdt=10.0,
+                       max_total_exposure_usdt=20.0,
+                       max_open_positions=2,
+                       max_daily_loss_usdt=2.0)
+
 LIMIT_SOURCE = {
-    "start_capital_usdt": ("OWNER", "virtual capital is 30 USDT only, stated 25 Nov 2026"),
-    "book_per_strategy_usdt": ("DERIVED", "start capital split equally across three strategies"),
-    "max_position_usdt": ("DERIVED", "half the exposure cap, so one position cannot take the book"),
-    "max_total_exposure_usdt": ("DERIVED", "two thirds of capital, the cap applied on 22 Dec"),
-    "max_open_positions": ("DERIVED", "exposure cap divided by position cap"),
-    "max_daily_loss_usdt": ("DERIVED", "a third of the 6 USDT total drawdown budget"),
+    "start_capital_usdt": ("OWNER", "the whole demo account is 30 USDT, stated 25 Nov 2026"),
+    "book_per_strategy_usdt": ("OWNER", "one strategy at a time runs the whole 30 USDT account, 23 Dec 2026"),
+    "max_position_usdt": ("DERIVED", "30 percent of the book: the sizing record chose 9 over 15 because the drawdown leaves 11.35 of the 20 points unused"),
+    "max_total_exposure_usdt": ("DERIVED", "the whole account, so the book can never be levered"),
+    "max_open_positions": ("DERIVED", "one book, one position"),
+    "max_daily_loss_usdt": ("DERIVED", "a fifth of capital, the same share as before"),
     "max_strategy_drawdown_pct": ("OWNER", "20 percent max strategy drawdown, stated 25 Nov 2026"),
     "min_notional_usdt": ("EXCHANGE", "venue minimum order notional for the spot pair"),
     "fee_per_side": ("MEASURED", "0.1 percent per side measured on the demo account, 27 Nov 2026"),
