@@ -40,6 +40,22 @@ REPORT_BLOCK_STARTS = (4, 8, 12, 16, 20)
 # new, so past this many minutes the block gets no report at all.
 REPORT_GRACE_MIN = 10
 MAX_ALERTS = 10
+MAX_FLAGS = 8
+CANDIDATES = os.path.join(ROOT, "data", "candidates.json")
+# The caution flag's Arabic names, one per kind the measured specification covers. A kind with no
+# name here produces no flag, so a new release kind is a one-line change and never a guess.
+FLAG_TITLES = {"CPI": "مؤشر أسعار المستهلك الأمريكي", "NFP": "تقرير الوظائف الأمريكي",
+               "PCE": "التضخم المفضّل للفيدرالي (PCE)", "PPI": "أسعار المنتجين الأمريكي",
+               "FOMC": "قرار الفائدة الفيدرالي"}
+# The measured priors, verbatim from docs/news-caution-flag.md. These are the specification's numbers
+# and are printed as they are; they are not recomputed here.
+FLAG_PRIORS = {
+    "CPI": "CPI بيثبت أكتر من غيره: 72% من حركاته الأولى بتفضل (عينة 32).",
+    "NFP": "NFP أقلها ثباتاً: 42% بس بتفضل (عينة 33).",
+    "PCE": "PCE بيثبت غالباً: 80% (عينة 10).",
+    "FOMC": "FOMC بيثبت في 67% من الحالات (عينة 21).",
+    "PPI": "PPI قريب من النص: 54% (عينة 24).",
+}
 BOUNDARY_MIN = 5
 CONTRACT = ("كل نص هنا جاهز للإرسال كما هو. المعرّف id ثابت: أرسل ما لم ترسله بعد. "
             "لا تحليل ولا توصية ولا حكم على الحركة. التقرير يُبنى مرة واحدة لكل فترة وينتهي عند "
@@ -210,6 +226,52 @@ def alert_text(m):
     return "\n".join(lines)
 
 
+def flag_text(rec):
+    """One caution flag, ready to send. The wording is the specification's, filled with the numbers
+    the feeder measured; the caution and its disclaimer sit in the headline, the body carries the
+    numbers. Pure."""
+    kind = rec.get("kind")
+    title = FLAG_TITLES.get(kind)
+    prior = FLAG_PRIORS.get(kind)
+    if not title or not prior:
+        return None
+    r0 = float(rec.get("r0_bps") or 0)
+    wick = float(rec.get("adverse") or 0) * 100
+    direction = "صعود" if r0 > 0 else "هبوط"
+    return (
+        "⚠️ احتمال ارتداد — %s — ده تحذير مش توصية، ومش إشارة دخول أو خروج.\n"
+        "الحركة الأولى بعد الخبر: %s %.1f نقطة أساس في أول 15 دقيقة،\n"
+        "لكن الشمعة أغلقت راجعة %.1f%% من مداها — يعني السعر اخترق وتراجع جوّه.\n\n"
+        "في البيانات المقاسة، الحركات اللي شكلها كده بترتد بالكامل في 31%% من الحالات\n"
+        "على PAXG (عينة 45) و23%% على XAUT (عينة 13)، مقابل 24%% و18%% للحركات العادية.\n"
+        "و%s"
+    ) % (title, direction, abs(r0), wick, prior)
+
+
+def flags_from_checks(checks):
+    """The flags the feeder recorded, newest first, one per release minute. A check that stayed
+    silent produces nothing here: silence is the correct output, not a message."""
+    out = []
+    for key, rec in (checks or {}).items():
+        if not isinstance(rec, dict) or not rec.get("fired"):
+            continue
+        text = flag_text(rec)
+        if not text:
+            continue
+        out.append({"id": "flag.%s" % rec.get("release", key), "ts": rec.get("evaluated_at"),
+                    "release": rec.get("release", key), "kind": rec.get("kind"), "text": text})
+    out.sort(key=lambda f: f["ts"] or "", reverse=True)
+    return out[:MAX_FLAGS]
+
+
+def read_checks(path=CANDIDATES):
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+    return doc.get("release_checks") or {}
+
+
 def compose(now=None, previous=None):
     """The whole relay document for this pass, and whether it differs from what was there. Pure."""
     now = now or C.now_utc()
@@ -217,12 +279,14 @@ def compose(now=None, previous=None):
     skip = skip_record(now)
     if start is None:
         return {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-                "contract": CONTRACT, "report": None, "skip": skip, "alerts": []}
+                "contract": CONTRACT, "report": None, "skip": skip, "alerts": [],
+                "flags": flags_from_checks(read_checks())}
     lead = fetch_window(start - timedelta(minutes=90), now)
     window = [c for c in lead if start <= c[0] <= end]
     lines, numbers = report_text(now, window, lead, previous)
     doc = {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-           "contract": CONTRACT, "report": None, "skip": None, "alerts": []}
+           "contract": CONTRACT, "report": None, "skip": None, "alerts": [],
+           "flags": flags_from_checks(read_checks())}
     if lines:
         doc["report"] = {"id": "report.%s" % C.ts(start), "ts": C.ts(now),
                          "block": {"start": C.ts(start), "end": C.ts(end)},
@@ -252,13 +316,15 @@ def main():
     same_report = (doc.get("report") or {}).get("id") == (old.get("report") or {}).get("id")
     same_alerts = [a["id"] for a in doc["alerts"]] == [a["id"] for a in old.get("alerts", [])]
     same_skips = [s["block"]["start"] for s in doc.get("skips", [])] == [s["block"]["start"] for s in (old.get("skips") or [])]
-    if same_report and same_alerts and same_skips and old.get("report"):
+    same_flags = [f["id"] for f in doc.get("flags", [])] == [f["id"] for f in (old.get("flags") or [])]
+    if same_report and same_alerts and same_skips and same_flags and old.get("report"):
         print("relay: nothing new (report %s, %d alert(s) already composed)"
               % (old["report"]["id"], len(old.get("alerts", []))))
         return 0
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
-    print("relay: wrote report %s and %d alert(s)" % ((doc.get("report") or {}).get("id"), len(doc["alerts"])))
+    print("relay: wrote report %s, %d alert(s), %d flag(s)"
+          % ((doc.get("report") or {}).get("id"), len(doc["alerts"]), len(doc.get("flags") or [])))
     return 0
 
 
