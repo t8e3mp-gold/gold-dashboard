@@ -29,6 +29,8 @@ jobs:
         run: python lab/horizons.py
       - name: Sizing sensitivity
         run: python lab/sizing.py
+      - name: What the thousand-trade bar would have to be
+        run: python lab/gate_math.py
       - name: Refuse a record that contradicts itself
         run: python lab/check_record.py lab/records
       - name: Keep the full decision log as an artifact
