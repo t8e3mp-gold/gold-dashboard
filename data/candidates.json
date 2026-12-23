@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T21:29:35Z",
+ "generated_at": "2026-12-23T22:25:08Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3609.77,
-  "candle_time": "2026-12-23T21:28:00Z",
-  "ref_60m": 3600.4,
-  "m1_pct": 0.024,
-  "m5_pct": 0.04,
-  "m15_pct": 0.068,
-  "m60_pct": 0.26
+  "last": 3607.81,
+  "candle_time": "2026-12-23T22:24:00Z",
+  "ref_60m": 3608.32,
+  "m1_pct": -0.009,
+  "m5_pct": -0.009,
+  "m15_pct": -0.04,
+  "m60_pct": -0.014
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T21:28:00Z",
+ "last_eval_ts": "2026-12-23T22:24:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3609.77,
+   "last": 3607.81,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Russia refuses to compromise ahead of Ukraine Christmas ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/russia-refuses-to-compromise-ahead-of-ukraine-christmas-ceasefire?traffic_source=rss",
-   "published": "2026-12-23T20:45:07Z",
+   "title": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/why-are-democrats-calling-out-trumps-25m-red-cross-building-deal?traffic_source=rss",
+   "published": "2026-12-23T21:54:24Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Russian strikes kill at least 7 in Kyiv hours before Christmas ceasefire",
-   "url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
-   "published": "2026-12-23T20:42:49Z",
+   "title": "South Korean students protest ousting of Supreme Court chief justice",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/south-korean-students-protest-ousting-of-supreme-court-chief-justice?traffic_source=rss",
+   "published": "2026-12-23T21:43:40Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Is Iran’s influence in the Middle East waning?",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/23/is-irans-influence-in-the-middle-east-waning?traffic_source=rss",
-   "published": "2026-12-23T20:29:35Z",
+   "title": "International force to deploy to Gaza by February: Board of Peace official",
+   "url": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
+   "published": "2026-12-23T21:43:13Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "‘Toyflation’ hits Christmas gift prices in US",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/toyflation-hits-christmas-gift-prices-in-us?traffic_source=rss",
-   "published": "2026-12-23T20:01:07Z",
+   "title": "Borrowing to eat: How Yemeni families are surviving on credit",
+   "url": "https://www.aljazeera.com/news/2026/12/23/borrowing-to-eat-how-yemeni-families-are-surviving-on-credit?traffic_source=rss",
+   "published": "2026-12-23T21:34:45Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
-   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
-   "published": "2026-12-23T19:50:40Z",
+   "title": "Beirut port blast: Are victims’ families closer to justice?",
+   "url": "https://www.aljazeera.com/news/2026/12/23/beirut-port-blast-are-victims-families-closer-to-justice?traffic_source=rss",
+   "published": "2026-12-23T21:33:30Z",
    "feed": "Al Jazeera English"
   },
   {
