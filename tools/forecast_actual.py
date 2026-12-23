@@ -52,7 +52,11 @@ MACRO_URL = "https://gold-release-calendar.t8e3mp.workers.dev/macro"
 # The BLS web release page, when it is readable at all, still wins over both: it carries the published
 # percentage itself, and a real disagreement between it and a computed figure becomes a conflict.
 BLS_API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
-BLS_API_MIN_HOURS = 6          # at most four queries a day, well inside the keyless 25
+# A free registration key from the gold Gmail raises the daily cap from 25 queries to 500 and
+# counts them per key instead of per address. It arrives as the Actions secret BLS_API_KEY and is
+# only ever read from the environment; without it the same call still runs keyless, just capped lower.
+BLS_API_KEY = os.environ.get("BLS_API_KEY", "").strip()
+BLS_API_MIN_HOURS = 6          # at most four queries a day, inside both the keyless 25 and the keyed 500
 BLS_FIELDS = {"CPI": ["cpi_mm", "core_cpi_mm"], "PPI": ["ppi_mm"], "NFP": ["payrolls_k"]}
 BLS_SERIES = {                 # field -> (seasonally adjusted series id, how the figure is formed)
     "cpi_mm": ("CUSR0000SA0", "pct"),
@@ -456,7 +460,10 @@ def bls_observations(cache: dict, post=None) -> dict:
     ids = sorted({sid for sid, _ in BLS_SERIES.values()})
     out = {}
     try:
-        doc = post(BLS_API, {"seriesid": ids, "startyear": str(year - 1), "endyear": str(year)})
+        body = {"seriesid": ids, "startyear": str(year - 1), "endyear": str(year)}
+        if BLS_API_KEY:
+            body["registrationkey"] = BLS_API_KEY
+        doc = post(BLS_API, body)
         if doc.get("status") != "REQUEST_SUCCEEDED":
             raise ValueError("BLS API status %r: %s" % (doc.get("status"), doc.get("message")))
         for series in (doc.get("Results") or {}).get("series") or []:
