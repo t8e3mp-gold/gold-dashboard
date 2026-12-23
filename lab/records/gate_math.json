@@ -1,0 +1,160 @@
+{
+ "criterion": {
+  "approved": {
+   "at": "2026-12-23",
+   "by": "owner",
+   "channel": "app chat"
+  },
+  "keep_going": {
+   "also_required": "beating holding the metal over the same window",
+   "confidence_pct": 80.0,
+   "meaning": "enough to keep the rule running, not enough to declare it good"
+  },
+  "retired": [
+   {
+    "criterion": "1,000 trades",
+    "reason": "at 18.4 trades a year that is 54 years of forward record, and 139 years if the true edge is half the measured one; unreachable as a gate"
+   },
+   {
+    "criterion": "98 percent win rate",
+    "reason": "describes a small-target scalper, a family this lab measured losing at every horizon and size; a trend rule wins about 38 percent by design"
+   }
+  ],
+  "standing": "a positive mean net return per trade at 95 percent confidence over the sample its own edge-to-noise ratio requires, and it must beat holding the metal over the same window"
+ },
+ "jobs": [
+  {
+   "beats_hold": true,
+   "confidence_at_1000_pct": 0.0,
+   "confidence_at_200_pct": 0.0,
+   "confidence_now_pct": 14.16,
+   "data": {
+    "count": 1633,
+    "fingerprint": "6ba918011579a79c",
+    "first": "2026-03-26T12:00:00Z",
+    "interval": "4h",
+    "last": "2026-12-23T12:00:00Z",
+    "rejected_sources": [],
+    "source": "binance",
+    "symbol": "XAUTUSDT"
+   },
+   "edge_to_noise": -0.30982,
+   "episodes": 3,
+   "episodes_needed_95": null,
+   "holding_net_pct": -19.4405,
+   "interval": "4h",
+   "mean_net_pct_per_trade": -1.01682,
+   "role": "running",
+   "sample_size": [
+    {
+     "assumed_mean_pct": -1.01682,
+     "case": "95 percent, measured edge",
+     "episodes": null,
+     "trades_needed": null,
+     "years": null
+    },
+    {
+     "assumed_mean_pct": -1.01682,
+     "case": "99 percent, measured edge",
+     "episodes": null,
+     "trades_needed": null,
+     "years": null
+    },
+    {
+     "assumed_mean_pct": -0.50841,
+     "case": "95 percent, edge at half",
+     "episodes": null,
+     "trades_needed": null,
+     "years": null
+    },
+    {
+     "assumed_mean_pct": -0.50841,
+     "case": "99 percent, edge at half",
+     "episodes": null,
+     "trades_needed": null,
+     "years": null
+    }
+   ],
+   "stdev_net_pct_per_trade": 3.28195,
+   "strategy_net_pct": -3.6606,
+   "symbol": "XAUTUSDT",
+   "trades": 12,
+   "trades_needed_95": null,
+   "trades_needed_99": null,
+   "trades_per_episode": 4.0,
+   "trades_per_year": 16.11,
+   "verdict": "below the keep-going line: a measurement, not a candidate",
+   "win_rate_pct": 25.0,
+   "years": 0.74,
+   "years_needed_95": null,
+   "years_needed_99": null
+  },
+  {
+   "beats_hold": false,
+   "confidence_at_1000_pct": 99.29,
+   "confidence_at_200_pct": 86.38,
+   "confidence_now_pct": 79.84,
+   "data": {
+    "count": 13849,
+    "fingerprint": "b0374ae672472920",
+    "first": "2020-08-28T12:00:00Z",
+    "interval": "4h",
+    "last": "2026-12-23T12:00:00Z",
+    "rejected_sources": [],
+    "source": "binance",
+    "symbol": "PAXGUSDT"
+   },
+   "edge_to_noise": 0.07761,
+   "episodes": 19,
+   "episodes_needed_95": 104.0,
+   "holding_net_pct": 82.5948,
+   "interval": "4h",
+   "mean_net_pct_per_trade": 0.23992,
+   "role": "long-window proxy",
+   "sample_size": [
+    {
+     "assumed_mean_pct": 0.23992,
+     "case": "95 percent, measured edge",
+     "episodes": 104.0,
+     "trades_needed": 638,
+     "years": 34.7
+    },
+    {
+     "assumed_mean_pct": 0.23992,
+     "case": "99 percent, measured edge",
+     "episodes": 180.0,
+     "trades_needed": 1102,
+     "years": 60.0
+    },
+    {
+     "assumed_mean_pct": 0.11996,
+     "case": "95 percent, edge at half",
+     "episodes": 418.0,
+     "trades_needed": 2551,
+     "years": 138.9
+    },
+    {
+     "assumed_mean_pct": 0.11996,
+     "case": "99 percent, edge at half",
+     "episodes": 721.0,
+     "trades_needed": 4407,
+     "years": 240.0
+    }
+   ],
+   "stdev_net_pct_per_trade": 3.09131,
+   "strategy_net_pct": 8.3492,
+   "symbol": "PAXGUSDT",
+   "trades": 116,
+   "trades_needed_95": 638,
+   "trades_needed_99": 1102,
+   "trades_per_episode": 6.11,
+   "trades_per_year": 18.36,
+   "verdict": "fails the holding half of the criterion",
+   "win_rate_pct": 37.93,
+   "years": 6.32,
+   "years_needed_95": 34.7,
+   "years_needed_99": 60.0
+  }
+ ],
+ "standing_line": "confidence the mean is positive: 14.16 percent on 12 trades (3 episodes); the standing criterion needs 95 percent, the keep-going line is 80.0 percent plus beating holding"
+}
