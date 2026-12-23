@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 import data  # noqa: E402
 import engine  # noqa: E402
 import risk_gate as G  # noqa: E402
-from strategies import registry  # noqa: E402
+from strategies import registry_all  # noqa: E402
 
 COST_BPS = 2 * (G.LIMITS["fee_per_side"] + G.LIMITS["slippage_per_side"]) * 10000  # 30.0
 JOBS = [("PAXGUSDT", "4h", 2600), ("PAXGUSDT", "1d", 2600),
@@ -105,7 +105,7 @@ def main(argv=None):
         except Exception as exc:
             rows.append({"symbol": symbol, "interval": interval, "skipped": str(exc)})
             continue
-        doc = engine.Engine(registry(), limits=G.LIMITS, symbol=symbol).run(candles)
+        doc = engine.Engine(registry_all(), limits=G.LIMITS_RESEARCH, symbol=symbol).run(candles)
         row = {"symbol": symbol, "interval": interval, "candles": meta["count"],
                "first": meta["first"], "last": meta["last"],
                "fingerprint": meta["fingerprint"],
