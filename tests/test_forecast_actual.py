@@ -69,6 +69,14 @@ class TestActuals(unittest.TestCase):
         v = fa.parse_actual("PCE", fixture("bea_pce.txt"))
         self.assertEqual(v, {"core_pce_mm": "0.3", "core_pce_yy": "3.3", "pce_mm": "0.3", "pce_yy": "3.8"})
 
+    def test_core_pce_survives_the_wording_change(self):
+        # November dropped the word 'also' that October used; both must still parse, with the right
+        # figure in each field.
+        november = ("Excluding food and energy, the PCE price index increased 0.2 percent in November. "
+                    "Excluding food and energy, the PCE price index increased 3.2 percent from one year ago.")
+        self.assertEqual(fa.parse_core_pce(november), ("0.2", "3.2"))
+        self.assertEqual(fa.parse_core_pce(fa.page_text(fixture("bea_pce.txt"))), ("0.3", "3.3"))
+
     def test_gdp_annualised(self):
         self.assertEqual(fa.parse_actual("GDP", fixture("bea_gdp.txt")), {"gdp_annualised": "4.3"})
 
@@ -108,6 +116,76 @@ class TestEmbargo(unittest.TestCase):
 
     def test_no_embargo_line_is_none_not_a_guess(self):
         self.assertIsNone(fa.parse_embargo("no embargo line here"))
+
+
+class TestSecondLook(unittest.TestCase):
+    def test_a_figure_missed_on_the_first_pass_is_filled_on_a_later_one(self):
+        # First pass: the page yields only the headline figures. Later the same page yields the core
+        # pair too; the record must pick them up rather than stopping at its first snapshot.
+        # A page carrying only the headline figures, then the real page with the core pair as well.
+        first_page = ("EMBARGOED UNTIL RELEASE AT 8:30 a.m. EST, Wednesday, November 25, 2026\n"
+                      "From the preceding month, the PCE price index for October increased 0.3 percent. "
+                      "From the same month one year ago, the PCE price index for October increased 3.8 percent.")
+        pages = [first_page, fixture("bea_pce.txt")]
+
+        def fetch_text(url):
+            if "rss" in url:
+                return ('<item><title>Personal Income and Outlays, October 2026</title>'
+                        '<link>https://www.bea.gov/news/2026/pce-oct</link>'
+                        '<pubDate>Wed, 25 Nov 2026 08:30:00 EST</pubDate></item>')
+            return pages.pop(0) if pages else fixture("bea_pce.txt")
+
+        cal = [{"utc": "2026-11-25T13:30:00Z", "et": "2026-11-25T08:30:00", "kind": "PCE",
+                "impact": 3, "title": "Personal Income and Outlays, October 2026", "source": "BEA",
+                "url": "x"}]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            fa.run(p, fa.datetime(2026, 11, 25, 14, 0, tzinfo=fa.UTC), calendar=cal,
+                   fetch_text=fetch_text, fetch_json=lambda u: [])
+            first = json.load(open(p))["records"]["2026-11-25T13:30:00Z|PCE"]
+            self.assertNotIn("core_pce_mm", first["fields"])
+            fa.run(p, fa.datetime(2026, 11, 25, 16, 0, tzinfo=fa.UTC), calendar=cal,
+                   fetch_text=fetch_text, fetch_json=lambda u: [])
+            second = json.load(open(p))["records"]["2026-11-25T13:30:00Z|PCE"]
+        self.assertEqual(second["fields"]["core_pce_mm"]["value"], "0.3")
+        self.assertIn("core_pce_mm", second["fields"]["actual"]["value"])
+
+    def test_it_does_not_re_ask_more_than_hourly(self):
+        calls = {"n": 0}
+
+        def fetch_text(url):
+            if "rss" in url:
+                return ('<item><title>t</title><link>https://www.bea.gov/news/2026/pce-oct</link>'
+                        '<pubDate>Wed, 25 Nov 2026 08:30:00 EST</pubDate></item>')
+            calls["n"] += 1
+            return "no figures here"
+
+        cal = [{"utc": "2026-11-25T13:30:00Z", "et": "2026-11-25T08:30:00", "kind": "PCE",
+                "impact": 3, "title": "Personal Income and Outlays, October 2026", "source": "BEA",
+                "url": "x"}]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.json")
+            for minute in (0, 10, 20):
+                fa.run(p, fa.datetime(2026, 11, 25, 14, minute, tzinfo=fa.UTC), calendar=cal,
+                       fetch_text=fetch_text, fetch_json=lambda u: [])
+        self.assertEqual(calls["n"], 1)
+
+
+class TestStatus(unittest.TestCase):
+    def test_an_actual_without_a_forecast_is_marked_apart(self):
+        now = fa.datetime(2026, 12, 24, tzinfo=fa.UTC)
+        r = rec(fields={"actual": {"value": {"core_pce_mm": "0.3"}}})
+        self.assertEqual(fa.settle_status(r, now), "actual_no_forecast")
+        r["fields"]["forecast"] = {"value": "0.2%"}
+        self.assertEqual(fa.settle_status(r, now), "complete")
+
+    def test_a_past_release_with_a_forecast_waits_for_its_actual(self):
+        r = rec(fields={"forecast": {"value": "0.2%"}})
+        self.assertEqual(fa.settle_status(r, fa.datetime(2026, 12, 24, tzinfo=fa.UTC)), "awaiting_actual")
+
+    def test_a_missed_forecast_is_named_as_such(self):
+        r = rec(fields={})
+        self.assertEqual(fa.settle_status(r, fa.datetime(2026, 12, 24, tzinfo=fa.UTC)), "forecast_missing")
 
 
 class TestBEAMatching(unittest.TestCase):
