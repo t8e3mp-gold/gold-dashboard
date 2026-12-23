@@ -88,3 +88,48 @@ class FeedMerge(unittest.TestCase):
     def test_an_unknown_schema_is_refused(self):
         with self.assertRaises(ValueError):
             C.fetch_feed("file:///dev/null")
+
+
+class SnapshotAge(unittest.TestCase):
+    def test_age_in_days_from_the_snapshot_time(self):
+        self.assertEqual(C.snapshot_age_days("2026-12-13T09:41:58Z", date(2026, 12, 23)), 10)
+        self.assertIsNone(C.snapshot_age_days("", date(2026, 12, 23)))
+        self.assertIsNone(C.snapshot_age_days("not a time", date(2026, 12, 23)))
+
+    def test_every_feed_event_carries_the_age_of_its_snapshot(self):
+        events, _ = C.feed_events(FEED, TODAY)
+        self.assertEqual([e["source_snapshot_age_days"] for e in events], [2, 10, 13])
+
+
+class MovedDate(unittest.TestCase):
+    CAL = {"checked": "x", "note": "n", "events": [
+        {"title": "US CPI inflation", "date": "2027-01-13", "source": "https://www.bls.gov/cpi",
+         "verified": True}]}
+
+    def feed(self, date):
+        return {"schema": "gold-release-calendar/1", "generated_at": "2026-12-23T16:29:08Z", "stale": False,
+                "releases": [dict(FEED["releases"][1], date=date)]}
+
+    def test_a_date_that_moves_by_a_day_is_flagged_not_swallowed(self):
+        events, _ = C.feed_events(self.feed("2027-01-14"), TODAY)
+        out, counts = C.merge_feed(self.CAL, events, TODAY, "2026-12-23T16:29:08Z")
+        self.assertEqual(counts["moved"], 1)
+        self.assertEqual(len(out["events"]), 1)
+        e = out["events"][0]
+        self.assertEqual(e["date"], "2027-01-14")
+        self.assertEqual(e["date_changed"]["from"], "2027-01-13")
+        self.assertEqual(e["date_changed"]["to"], "2027-01-14")
+        self.assertEqual(e["previous_dates"], [{"date": "2027-01-13", "replaced_at": "2026-12-23"}])
+
+    def test_the_same_date_is_not_a_move(self):
+        events, _ = C.feed_events(self.feed("2027-01-13"), TODAY)
+        out, counts = C.merge_feed(self.CAL, events, TODAY, "2026-12-23T16:29:08Z")
+        self.assertEqual(counts["moved"], 0)
+        self.assertNotIn("date_changed", out["events"][0])
+
+    def test_a_date_far_away_is_a_new_release_not_a_move(self):
+        events, _ = C.feed_events(self.feed("2027-03-13"), TODAY)
+        out, counts = C.merge_feed(self.CAL, events, TODAY, "2026-12-23T16:29:08Z")
+        self.assertEqual(counts["moved"], 0)
+        self.assertEqual(counts["added"], 1)
+        self.assertEqual(len(out["events"]), 2)
