@@ -56,6 +56,35 @@ def main(argv=None):
             if not t.get(key):
                 problems.append("a trade is missing %s" % key)
 
+    # Shadow and real must stay apart, and the label must say which is which.
+    shadow = summary.get("shadow", {})
+    if "not money" not in summary.get("shadow_label", "").lower():
+        problems.append("the shadow section does not say its numbers are not money")
+    if "REAL" not in summary.get("book_label", ""):
+        problems.append("the book section is not labelled as real")
+    gate = summary.get("thousand_trade_gate", {})
+    if gate.get("counted") != gate.get("real", 0) + gate.get("shadow", 0):
+        problems.append("the thousand-trade count does not add up")
+    if gate.get("shadow", 0) and "shadow" not in gate.get("note", ""):
+        problems.append("the thousand-trade note does not say shadow trades are counted")
+    for t in trades:
+        if t.get("shadow"):
+            problems.append("a shadow trade is sitting in the real trades file")
+    for t in shadow.get("totals", {}).get("sample", []):
+        if not t.get("shadow_reason"):
+            problems.append("a shadow trade does not say why it was shadow")
+
+    controls_path = os.path.join(out, "controls.json")
+    if os.path.exists(controls_path):
+        controls = json.load(open(controls_path, encoding="utf-8"))
+        if "NOT TRADEABLE" not in controls.get("labels", {}).get("mirror", "").upper():
+            problems.append("the mirror control does not say it is not tradeable")
+        for sid, m in controls.get("mirror", {}).items():
+            if m.get("trades") and m.get("tradeable") is not False:
+                problems.append("%s: the mirror is not labelled as untradeable" % sid)
+        if "CONTROL" not in controls.get("labels", {}).get("maker_longer_hold", "").upper():
+            problems.append("the maker control is not labelled as a control")
+
     if summary["account"]["start_equity"] != 30.0:
         problems.append("start equity is %.2f, expected the owner's 30 USDT"
                         % summary["account"]["start_equity"])
