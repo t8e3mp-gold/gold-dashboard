@@ -242,3 +242,88 @@ class Queue(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CautionFlag(unittest.TestCase):
+    """The measured rule in docs/news-caution-flag.md, on a hand-built sixteen-bar window."""
+
+    T = "2026-12-23T13:30:00Z"
+
+    def bars(self, closes, highs=None, lows=None, drop=None):
+        """Bars from T-1 to T+14 at one-minute spacing, with the high and the low given or implied."""
+        out, t0 = [], dt(self.T) - timedelta(minutes=1)
+        for i, c in enumerate(closes):
+            h = highs[i] if highs else max(c, closes[i - 1] if i else c)
+            l = lows[i] if lows else min(c, closes[i - 1] if i else c)
+            out.append({"t": C.ts(t0 + timedelta(minutes=i)), "o": c, "h": h, "l": l, "c": c})
+        if drop is not None:
+            out = [b for i, b in enumerate(out) if i != drop]
+        return out
+
+    def ev(self, title="US CPI inflation", kind_start=None):
+        return {"title": title, "start": kind_start or self.T}
+
+    def test_parse_bars_keeps_the_whole_bar(self):
+        raw = '[["%d", "100.0", "105.0", "99.0", "104.0", "0"]]' % (int(dt(self.T).timestamp() * 1000))
+        b = C.parse_bars(raw)[0]
+        self.assertEqual((b["o"], b["h"], b["l"], b["c"]), (100.0, 105.0, 99.0, 104.0))
+        self.assertEqual(b["t"], self.T)
+
+    def test_fires_when_the_close_gives_back_forty_percent(self):
+        # 16 bars: T-1 at 4000, T..T+14 rising to 4012, high 4020, low 4000.
+        closes = [4000.0] + [4000.0 + i for i in range(15)]
+        closes[-1] = 4012.0
+        highs = [c for c in closes]
+        highs[7] = 4020.0
+        lows = [4000.0] * 16
+        rec = C.release_move(self.bars(closes, highs, lows), self.ev(), dt("2026-12-23T13:46:00Z"), "CPI")
+        self.assertTrue(rec["fired"])
+        self.assertAlmostEqual(rec["r0_bps"], 30.0, places=1)
+        self.assertAlmostEqual(rec["adverse"], 0.4, places=2)
+
+    def test_silent_when_the_wick_is_short(self):
+        closes = [4000.0] + [4000.0 + i for i in range(15)]
+        closes[-1] = 4018.0
+        highs = [c for c in closes]
+        highs[7] = 4020.0
+        lows = [4000.0] * 16
+        rec = C.release_move(self.bars(closes, highs, lows), self.ev(), dt("2026-12-23T13:46:00Z"), "CPI")
+        self.assertFalse(rec["fired"])
+        self.assertEqual(rec["why"], "wick below 35%")
+
+    def test_no_flag_without_all_sixteen_bars(self):
+        closes = [4000.0] + [4000.0 + i for i in range(15)]
+        rec = C.release_move(self.bars(closes, drop=9), self.ev(), dt("2026-12-23T13:46:00Z"), "CPI")
+        self.assertFalse(rec["fired"])
+        self.assertEqual(rec["why"], "missing bars around the release")
+
+    def test_never_before_the_fifteenth_minute(self):
+        closes = [4000.0] + [4000.0 + i for i in range(15)]
+        rec = C.release_move(self.bars(closes), self.ev(), dt("2026-12-23T13:40:00Z"), "CPI")
+        self.assertFalse(rec["fired"])
+        self.assertEqual(rec["why"], "before T+15")
+
+    def test_gdp_is_outside_the_five(self):
+        closes = [4000.0] + [4000.0 + i for i in range(15)]
+        rec = C.release_move(self.bars(closes), self.ev("Q3 GDP third estimate"), dt("2026-12-23T13:46:00Z"), "GDP")
+        self.assertFalse(rec["fired"])
+        self.assertIn("five measured kinds", rec["why"])
+
+    def test_an_unmapped_title_produces_no_flag(self):
+        kinds = C.load_kinds()
+        self.assertIsNone(C.kind_of("Something nobody has seen before", kinds))
+        self.assertEqual(C.kind_of("US jobs report (NFP)", kinds), "NFP")
+        self.assertEqual(C.kind_of("US CPI inflation", kinds), "CPI")
+        self.assertEqual(C.kind_of("US PCE (Personal Income and Outlays, November)", kinds), "PCE")
+
+    def test_a_small_move_is_not_judged(self):
+        # Half a dollar on 4000 is about 1.25 bps: a real range, but no move worth judging.
+        closes = [4000.0] + [4000.0 + 0.5 * i / 15 for i in range(15)]
+        rec = C.release_move(self.bars(closes), self.ev(), dt("2026-12-23T13:46:00Z"), "CPI")
+        self.assertFalse(rec["fired"])
+        self.assertIn("below 5 bps", rec["why"])
+
+    def test_a_flat_range_is_not_judged(self):
+        rec = C.release_move(self.bars([4000.0] * 16), self.ev(), dt("2026-12-23T13:46:00Z"), "CPI")
+        self.assertFalse(rec["fired"])
+        self.assertEqual(rec["why"], "range is zero")
