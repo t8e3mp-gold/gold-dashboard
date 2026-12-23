@@ -35,7 +35,10 @@ def run_once(candles, limits, symbol, strategies=None, full_log=None):
 def brief(doc):
     return {sid: {"trades": s["trades"], "net": s["net"], "net_pct_of_book": s["net_pct_of_book"],
                   "max_drawdown_pct": s["max_drawdown_pct"], "refusals": s["refusals"],
-                  "beats_hold": s["beats_hold"]}
+                  "beats_hold": s["beats_hold"],
+                  "shadow": {k: v for k, v in doc["shadow"]["strategies"].get(sid, {}).items()
+                             if k in ("trades", "net", "net_pct_of_book", "win_rate_pct",
+                                      "avg_net_per_trade", "max_drawdown_pct")}}
             for sid, s in doc["strategies"].items()}
 
 
@@ -99,6 +102,7 @@ def main(argv=None):
     refusals = [e for e in events if e["kind"] == "refusal"]
     doc["refusals"]["sample"] = refusals[:REFUSAL_SAMPLE]
     trades = doc.pop("trades")
+    shadow_trades = doc["shadow"].pop("trades", [])
 
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "summary.json"), "w", encoding="utf-8") as fh:
@@ -112,6 +116,8 @@ def main(argv=None):
         with open(args.events, "w", encoding="utf-8") as fh:
             for e in events:
                 fh.write(json.dumps(e, sort_keys=True) + "\n")
+            for t in shadow_trades:
+                fh.write(json.dumps(dict(t, kind="shadow_trade"), sort_keys=True) + "\n")
 
     acct = doc["account"]
     hold = doc["strategies"][sorted(doc["strategies"])[0]]["baseline"]["hold"]
@@ -121,9 +127,17 @@ def main(argv=None):
     print("  holding the same book: %+.4f USDT (%+.2f%%), cash: 0.00" % (hold["net"], hold["net_pct_of_book"]))
     for sid in sorted(doc["strategies"]):
         s = doc["strategies"][sid]
-        print("  %-12s trades %3d net %8.4f (%+6.2f%%) win %5.1f%% dd %5.2f%% vs hold %s  refusals %d"
+        sh = doc["shadow"]["strategies"].get(sid, {})
+        print("  %-12s real: %3d trades net %8.4f (%+6.2f%%) win %5.1f%% dd %5.2f%% vs hold %s"
               % (sid, s["trades"], s["net"], s["net_pct_of_book"], s["win_rate_pct"],
-                 s["max_drawdown_pct"], "better" if s["beats_hold"] else "worse", s["refusals"]))
+                 s["max_drawdown_pct"], "better" if s["beats_hold"] else "worse"))
+        if sh:
+            print("  %-12s shadow: %3d trades net %8.4f (%+6.2f%%) win %5.1f%% dd %5.2f%%"
+                  % ("", sh.get("trades", 0), sh.get("net", 0.0), sh.get("net_pct_of_book", 0.0),
+                     sh.get("win_rate_pct", 0.0), sh.get("max_drawdown_pct", 0.0)))
+    gate = doc["thousand_trade_gate"]
+    print("  thousand-trade gate: %d real + %d shadow = %d counted (shadow trades were never positions)"
+          % (gate["real"], gate["shadow"], gate["counted"]))
     return 0
 
 
