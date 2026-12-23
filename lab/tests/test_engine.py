@@ -143,10 +143,13 @@ class TestFillsAndStops(unittest.TestCase):
 
 
 class TestGateInPath(unittest.TestCase):
+    # The shared-gate tests belong to the three-book comparison configuration; the running book
+    # is one strategy at a time, where the exposure cap can never be reached.
+    LIMITS = G.LIMITS_RESEARCH
     def test_third_strategy_is_refused_by_the_shared_gate(self):
         plan = {10: enter(0.02, 0)}
         three = [Scripted("s1", plan), Scripted("s2", plan), Scripted("s3", plan)]
-        doc, _ = run(three, FLAT)
+        doc, _ = run(three, FLAT, limits=self.LIMITS)
         refused = [e for e in doc["events"] if e["kind"] == "refusal"]
         self.assertTrue(refused)
         codes = {c for e in refused for c in e["codes"]}
@@ -156,7 +159,7 @@ class TestGateInPath(unittest.TestCase):
     def test_refusal_keeps_the_order_and_the_state(self):
         plan = {10: enter(0.02, 0)}
         three = [Scripted("s1", plan), Scripted("s2", plan), Scripted("s3", plan)]
-        doc, _ = run(three, FLAT)
+        doc, _ = run(three, FLAT, limits=self.LIMITS)
         ev = [e for e in doc["events"] if e["kind"] == "refusal"][0]
         self.assertIn("order", ev)
         self.assertIn("state", ev)
@@ -168,7 +171,7 @@ class TestGateInPath(unittest.TestCase):
     def test_refusals_are_counted_per_strategy_and_per_rule(self):
         plan = {10: enter(0.02, 0)}
         three = [Scripted("s1", plan), Scripted("s2", plan), Scripted("s3", plan)]
-        doc, _ = run(three, FLAT)
+        doc, _ = run(three, FLAT, limits=self.LIMITS)
         self.assertGreater(doc["refusals"]["by_code"].get("R_EXPOSURE", 0), 0)
         self.assertGreater(doc["strategies"]["s3"]["refusals"], 0)
         self.assertEqual(doc["strategies"]["s3"]["trades"], 0)
@@ -218,7 +221,7 @@ class TestEngineLimitsReachTheGate(unittest.TestCase):
         # The daily loss stop is disabled in both runs so this test isolates the drawdown rule.
         closes = [3600.0 - i * 20 for i in range(140)]
         plan = {i: enter(0.5, 6) for i in range(10, 139, 12)}
-        base_limits = dict(G.LIMITS, max_daily_loss_usdt=1000.0)
+        base_limits = dict(G.LIMITS_RESEARCH, max_daily_loss_usdt=1000.0)
         base, _ = run([Scripted("s1", plan)], closes, limits=base_limits)
         relaxed = dict(base_limits, max_strategy_drawdown_pct=100.0)
         loose, _ = run([Scripted("s1", plan)], closes, limits=relaxed)
@@ -230,7 +233,7 @@ class TestEngineLimitsReachTheGate(unittest.TestCase):
 class TestShadow(unittest.TestCase):
     """After the halt the rule keeps scoring, and the book never notices."""
 
-    LIMITS = dict(G.LIMITS, max_daily_loss_usdt=1000.0)  # isolate the drawdown halt
+    LIMITS = dict(G.LIMITS_RESEARCH, max_daily_loss_usdt=1000.0)  # isolate the drawdown halt
 
     def losing(self, shadow):
         closes = [3600.0 - i * 36 for i in range(140)]  # about one percent per candle
