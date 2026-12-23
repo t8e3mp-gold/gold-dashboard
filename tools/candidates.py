@@ -201,7 +201,37 @@ def load_events(root=ROOT):
             continue
         keep.append({"title": e["title"], "start": ts(dt), "source": e.get("source", ""), "url": e.get("url", "")})
     keep.sort(key=lambda e: e["start"])
-    return keep
+    return dedupe_events(keep)
+
+
+STOP = {"us", "the", "and", "of", "for", "in", "on", "a", "to", "by"}
+
+
+def _significant(title):
+    return [w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if w not in STOP]
+
+
+def dedupe_events(events):
+    """One line per release. The calendar the repo keeps and the BEA schedule can name the same
+    release twice ("US PCE (Personal Income and Outlays, November)" and "Personal Income and
+    Outlays, November 2026"), so a second event at the same start whose first three significant
+    words all appear in the other's title is dropped; the survivor keeps a link when one has it. Pure."""
+    out = []
+    for e in events:
+        words = _significant(e["title"])
+        twin = None
+        for k in out:
+            if k["start"] != e["start"]:
+                continue
+            other = _significant(k["title"])
+            if (len(words) >= 3 and all(w in other for w in words[:3])) or                (len(other) >= 3 and all(w in words for w in other[:3])):
+                twin = k
+                break
+        if twin is None:
+            out.append(e)
+        elif not twin.get("url") and e.get("url"):
+            out[out.index(twin)] = e
+    return out
 
 
 def event_items(events, now):
