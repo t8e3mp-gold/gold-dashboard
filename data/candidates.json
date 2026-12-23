@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T11:01:21Z",
+ "generated_at": "2026-12-23T11:56:44Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,16 +10,16 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3592.1,
-  "candle_time": "2026-12-23T11:00:00Z",
-  "ref_60m": 3589.64,
-  "m1_pct": -0.02,
-  "m5_pct": 0.022,
-  "m15_pct": -0.03,
-  "m60_pct": 0.069
+  "last": 3588.31,
+  "candle_time": "2026-12-23T11:55:00Z",
+  "ref_60m": 3591.32,
+  "m1_pct": 0.007,
+  "m5_pct": -0.021,
+  "m15_pct": -0.018,
+  "m60_pct": -0.084
  },
  "price_ref": {},
- "last_eval_ts": "2026-12-23T11:00:00Z",
+ "last_eval_ts": "2026-12-23T11:55:00Z",
  "next_events": [
   {
    "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
@@ -40,11 +40,11 @@
    "url": "https://www.bea.gov/news/schedule/full"
   }
  ],
- "in_event_window": false,
+ "in_event_window": true,
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3592.1,
+   "last": 3588.31,
    "candles": 90
   },
   "fed": {
@@ -70,7 +70,13 @@
  },
  "headlines": [
   {
-   "title": "Israeli attacks kill at least four people in Gaza",
+   "title": "Why sale of the US Red Cross building to Trump foundation prompted backlash",
+   "url": "https://www.aljazeera.com/news/2026/12/23/why-sale-of-the-us-red-cross-building-to-trump-foundation-prompted-backlash?traffic_source=rss",
+   "published": "2026-12-23T11:45:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israeli attacks kill at least five people in Gaza",
    "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
    "published": "2026-12-23T10:39:05Z",
    "feed": "Al Jazeera English"
@@ -91,12 +97,6 @@
    "title": "Are the US and Israel shifting strategy in the war on Iran?",
    "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
    "published": "2026-12-23T10:07:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US backs Israel on Hamas: Key takeaways from Trump-Eisenkot meeting",
-   "url": "https://www.aljazeera.com/news/2026/12/23/us-backs-israel-on-hamas-key-takeaways-from-trump-eisenkot-meeting?traffic_source=rss",
-   "published": "2026-12-23T10:06:54Z",
    "feed": "Al Jazeera English"
   },
   {
