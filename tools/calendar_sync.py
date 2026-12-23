@@ -25,7 +25,8 @@ FEED_URL = "https://gold-release-calendar.t8e3mp.workers.dev/"
 FEED_TITLES = {"NFP": "US jobs report (NFP)", "CPI": "US CPI inflation", "PPI": "US PPI inflation"}
 TITLE_KINDS = {v: k for k, v in FEED_TITLES.items()}
 TITLE_KINDS["US jobs report (NFP)"] = "NFP"
-PROVENANCE = ("source", "source_path", "source_snapshot_url", "source_snapshot_time", "feed_generated_at")
+PROVENANCE = ("source", "source_path", "source_snapshot_url", "source_snapshot_time",
+              "source_snapshot_age_days", "feed_generated_at")
 KINDS = [("Employment Situation", "US jobs report (NFP)", "https://www.bls.gov/schedule/news_release/empsit.htm"),
          ("Consumer Price Index", "US CPI inflation", "https://www.bls.gov/schedule/news_release/cpi.htm")]
 
@@ -83,14 +84,50 @@ def feed_events(payload, today):
         if not date or date < today.isoformat():
             continue
         kinds.add(kind)
+        snap = r.get("source_snapshot_time") or ""
         out.append({"title": title, "date": date, "time_et": r.get("time_local") or "",
                     "verified": True,
                     "source": r.get("source_url") or "",
                     "source_path": r.get("source_path") or "",
                     "source_snapshot_url": r.get("source_snapshot_url") or "",
-                    "source_snapshot_time": r.get("source_snapshot_time") or "",
+                    "source_snapshot_time": snap,
+                    # How old the page this date came from is, in days. A date a year out read from a
+                    # ten-day-old snapshot is still a good date; it must not look fresher than it is.
+                    "source_snapshot_age_days": snapshot_age_days(snap, today),
                     "feed_generated_at": gen})
     return out, kinds
+
+
+def snapshot_age_days(snapshot_time, today):
+    """Whole days between the snapshot the date came from and today, or None if unparseable."""
+    if not snapshot_time:
+        return None
+    try:
+        then = datetime.strptime(snapshot_time[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return (today - then).days
+
+
+def match_entry(events, event, window_days=14):
+    """Find the entry this event belongs to. Returns (entry, moved).
+
+    An exact date and title is the same release. The same title within a fortnight is the same release
+    with a moved date: BLS does move a release by a day now and then, and a moved date silently
+    overwritten would fire the caution flag on the wrong morning."""
+    same = [x for x in events if x.get("title") == event["title"]]
+    for x in same:
+        if x.get("date") == event["date"]:
+            return x, False
+    best = None
+    for x in same:
+        try:
+            gap = abs((date.fromisoformat(x.get("date") or "") - date.fromisoformat(event["date"])).days)
+        except ValueError:
+            continue
+        if gap <= window_days and (best is None or gap < best[0]):
+            best = (gap, x)
+    return (best[1], True) if best else (None, False)
 
 
 def merge_feed(cal, new, today, feed_generated_at, stale_reason=None, missing_kinds=()):
@@ -98,22 +135,26 @@ def merge_feed(cal, new, today, feed_generated_at, stale_reason=None, missing_ki
     refreshes the provenance of the ones it does. Entries for a missing kind, or every BLS entry when
     the payload is stale, are kept and marked as coming from a previous fetch."""
     events = [dict(e) for e in cal.get("events") or []]
-    index = {(e.get("date"), e.get("title")): e for e in events}
-    added = updated = 0
+    added = updated = moved = 0
     for e in new:
-        key = (e["date"], e["title"])
-        hit = index.get(key)
+        hit, was_moved = match_entry(events, e)
         if hit is None:
             events.append(e)
-            index[key] = e
             added += 1
-        else:
-            for f in PROVENANCE:
-                if e.get(f):
-                    hit[f] = e[f]
-            hit.pop("fetch_state", None)
-            hit.pop("fetch_state_reason", None)
-            updated += 1
+            continue
+        if was_moved:
+            # Keep the old date as evidence rather than losing it, and say on the entry that it moved.
+            hit.setdefault("previous_dates", []).append({"date": hit.get("date"), "replaced_at": today.isoformat()})
+            hit["date_changed"] = {"from": hit.get("date"), "to": e["date"], "noticed_at": today.isoformat(),
+                                   "source_snapshot_url": e.get("source_snapshot_url") or ""}
+            hit["date"] = e["date"]
+            moved += 1
+        for f in PROVENANCE:
+            if e.get(f):
+                hit[f] = e[f]
+        hit.pop("fetch_state", None)
+        hit.pop("fetch_state_reason", None)
+        updated += 1
     for e in events:
         if (e.get("date") or "") < today.isoformat():
             continue
@@ -139,7 +180,7 @@ def merge_feed(cal, new, today, feed_generated_at, stale_reason=None, missing_ki
                    "(Internet Archive snapshots of the BLS schedule pages), merged additively by "
                    "tools/calendar_sync.py on %s; the direct BLS iCal path is still tried first. "
                    "Times as BLS states them, US Eastern." % today.isoformat())
-    return cal, {"added": added, "updated": updated}
+    return cal, {"added": added, "updated": updated, "moved": moved}
 
 
 def sync_feed(path, today):
@@ -158,8 +199,8 @@ def sync_feed(path, today):
     cal = json.load(open(path, encoding="utf-8"))
     out, counts = merge_feed(cal, new, today, payload.get("generated_at") or "", stale_reason, missing)
     json.dump(out, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    return True, ("merged %d added, %d updated, %d future events in the file%s"
-                  % (counts["added"], counts["updated"], len(out["events"]),
+    return True, ("merged %d added, %d updated, %d moved, %d future events in the file%s"
+                  % (counts["added"], counts["updated"], counts["moved"], len(out["events"]),
                      ("; stale: " + stale_reason) if stale_reason else ""))
 
 
