@@ -30,8 +30,16 @@ KLINE = ("https://data-api.binance.vision/api/v3/klines?symbol=%s&interval=1m&li
          "&startTime=%d&endTime=%d")
 CAIRO = ZoneInfo("Africa/Cairo") if ZoneInfo else timezone(timedelta(hours=2))
 BLOCK_HOURS = 4
+# The routine sends are at 08:05, 12:05, 16:05, 20:05 and 00:05 Cairo, five a day. A report is
+# composed for the four hours that end at each of those times, so these are the Cairo hours a
+# report block starts at. The 00:00 to 04:00 block has no send and produces no report; the feeder
+# keeps capturing through it, only the text is not composed.
+REPORT_BLOCK_STARTS = (4, 8, 12, 16, 20)
 MAX_ALERTS = 10
 BOUNDARY_MIN = 5
+CONTRACT = ("كل نص هنا جاهز للإرسال كما هو. المعرّف id ثابت: أرسل ما لم ترسله بعد. "
+            "لا تحليل ولا توصية ولا حكم على الحركة. التقرير يُبنى مرة واحدة لكل فترة وينتهي عند "
+            "موعد الإرسال: 08:05 و12:05 و16:05 و20:05 و00:05 بتوقيت القاهرة.")
 
 
 def local(dt):
@@ -51,9 +59,15 @@ def block_of(now):
 
 
 def completed_block(now):
-    """The block that has just ended: its id is the report id."""
+    """The four-hour block that has just ended, as (start, end) in UTC."""
     start, _ = block_of(now)
     return start - timedelta(hours=BLOCK_HOURS), start
+
+
+def report_block(now):
+    """The block a report is owed for, or (None, None) when that block has no send."""
+    start, end = completed_block(now)
+    return (start, end) if local(start).hour in REPORT_BLOCK_STARTS else (None, None)
 
 
 def fetch_window(start, end):
@@ -113,8 +127,8 @@ def report_text(now, block, lead, previous):
     """The four-hour routine text for the block that has just ended. `block` holds the candles of the
     block itself; `lead` the same range with an hour of lead-in, so a crossing in the first hour can
     still be measured against a reference. Pure."""
-    start, end = completed_block(now)
-    if not block:
+    start, end = report_block(now)
+    if not block or start is None:
         return None, None
     closes = [c[4] for c in block]
     highs = [c[2] for c in block]
@@ -175,14 +189,15 @@ def alert_text(m):
 def compose(now=None, previous=None):
     """The whole relay document for this pass, and whether it differs from what was there. Pure."""
     now = now or C.now_utc()
-    start, end = completed_block(now)
+    start, end = report_block(now)
+    if start is None:
+        return {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
+                "contract": CONTRACT, "report": None, "alerts": []}
     lead = fetch_window(start - timedelta(minutes=90), now)
     window = [c for c in lead if start <= c[0] <= end]
     lines, numbers = report_text(now, window, lead, previous)
     doc = {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-           "contract": ("كل نص هنا جاهز للإرسال كما هو. المعرّف id ثابت: أرسل ما لم ترسله بعد. "
-                        "لا تحليل ولا توصية ولا حكم على الحركة."),
-           "report": None, "alerts": []}
+           "contract": CONTRACT, "report": None, "alerts": []}
     if lines:
         doc["report"] = {"id": "report.%s" % C.ts(start), "ts": C.ts(now),
                          "block": {"start": C.ts(start), "end": C.ts(end)},
@@ -202,6 +217,8 @@ def main():
         old = {}
     previous = (old.get("report") or {}).get("numbers")
     doc = compose(now, previous)
+    if doc.get("report") is None and old.get("report"):
+        doc["report"] = old["report"]          # the last report stands until the next block ends
     same_report = (doc.get("report") or {}).get("id") == (old.get("report") or {}).get("id")
     same_alerts = [a["id"] for a in doc["alerts"]] == [a["id"] for a in old.get("alerts", [])]
     if same_report and same_alerts and old.get("report"):
