@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-23T08:14:09Z",
+ "symbol": "XAUTUSDT",
+ "thresholds": {
+  "price_pct": 0.5,
+  "price_cooldown_min": 10,
+  "event_window_min": 45
+ },
+ "price": {
+  "symbol": "XAUTUSDT",
+  "last": 3594.5,
+  "candle_time": "2026-12-23T08:10:00Z",
+  "ref_60m": 3580.45,
+  "m5_pct": 0.06,
+  "m15_pct": -0.066,
+  "m60_pct": 0.392
+ },
+ "price_ref": {},
+ "next_events": [
+  {
+   "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "start": "2026-12-23T13:30:00Z",
+   "source": "BEA",
+   "url": ""
+  },
+  {
+   "title": "Personal Income and Outlays, November 2026",
+   "start": "2026-12-23T13:30:00Z",
+   "source": "BEA",
+   "url": ""
+  },
+  {
+   "title": "US PCE (Personal Income and Outlays, November)",
+   "start": "2026-12-23T13:30:00Z",
+   "source": "official calendar (checked 2026-11-28)",
+   "url": "https://www.bea.gov/news/schedule/full"
+  }
+ ],
+ "in_event_window": false,
+ "sources": {
+  "binance": {
+   "ok": true,
+   "last": 3594.5
+  },
+  "fed": {
+   "ok": true,
+   "items": 20
+  },
+  "ecb": {
+   "ok": true,
+   "items": 15
+  },
+  "bea": {
+   "ok": true,
+   "items": 51
+  },
+  "aljazeera": {
+   "ok": true,
+   "items": 25
+  },
+  "events": {
+   "ok": true,
+   "items": 3
+  }
+ },
+ "headlines": [
+  {
+   "title": "Christmas tree in Beirut’s Martyrs’ Square set ablaze",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/christmas-tree-in-beiruts-martyrs-square-set-ablaze?traffic_source=rss",
+   "published": "2026-12-23T07:55:34Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Did Trump and Eisenkot strike a chord on Iran war in first meeting?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/did-trump-and-eisenkot-strike-a-chord-on-iran-war-in-first-meeting?traffic_source=rss",
+   "published": "2026-12-23T07:55:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Qatar’s hedge against Hormuz, and the opportunity beyond it",
+   "url": "https://www.aljazeera.com/opinions/2026/12/23/qatars-hedge-against-hormuz-and-the-opportunity-beyond-it?traffic_source=rss",
+   "published": "2026-12-23T07:23:19Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Pakistan launches deadly air raids on Afghanistan",
+   "url": "https://www.aljazeera.com/news/2026/12/23/afghan-taliban-says-12-killed-in-pakistani-air-strike?traffic_source=rss",
+   "published": "2026-12-23T07:05:53Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US military kills two people in strike on alleged drug boat in Caribbean",
+   "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+   "published": "2026-12-23T06:49:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "published": "2026-12-21T21:00:00Z",
+   "feed": "Federal Reserve press releases"
+  },
+  {
+   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+   "published": "2026-12-21T11:00:00Z",
+   "feed": "ECB press"
+  },
+  {
+   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+   "published": "2026-12-21T11:00:00Z",
+   "feed": "ECB press"
+  },
+  {
+   "title": "Philip R. Lane: The December 2026 monetary policy decision",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+   "published": "2026-12-21T00:00:00Z",
+   "feed": "ECB press"
+  },
+  {
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+   "published": "2026-12-18T14:00:00Z",
+   "feed": "ECB press"
+  }
+ ],
+ "items": []
+}
