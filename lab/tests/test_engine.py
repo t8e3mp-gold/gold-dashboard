@@ -53,8 +53,8 @@ def exit_():
     return E.Decision("exit", "scripted_exit")
 
 
-def run(strategies, closes, limits=None):
-    eng = E.Engine(strategies, limits=limits)
+def run(strategies, closes, limits=None, shadow=True):
+    eng = E.Engine(strategies, limits=limits, shadow=shadow)
     log = io.StringIO()
     doc = eng.run(series(closes), full_log=log)
     return doc, log.getvalue()
@@ -225,3 +225,60 @@ class TestEngineLimitsReachTheGate(unittest.TestCase):
         self.assertGreater(loose["account"]["trades"], base["account"]["trades"])
         self.assertIn("R_STRATEGY_DRAWDOWN", base["refusals"]["by_code"])
         self.assertNotIn("R_STRATEGY_DRAWDOWN", loose["refusals"]["by_code"])
+
+
+class TestShadow(unittest.TestCase):
+    """After the halt the rule keeps scoring, and the book never notices."""
+
+    LIMITS = dict(G.LIMITS, max_daily_loss_usdt=1000.0)  # isolate the drawdown halt
+
+    def losing(self, shadow):
+        closes = [3600.0 - i * 36 for i in range(140)]  # about one percent per candle
+        plan = {i: enter(0.5, 4) for i in range(10, 139, 8)}
+        return run([Scripted("s1", plan)], closes, limits=self.LIMITS, shadow=shadow)[0]
+
+    BOOK_FIELDS = ("trades", "wins", "losses", "win_rate_pct", "net", "net_pct_of_book",
+                   "fees_paid", "avg_net_per_trade", "best_trade", "worst_trade",
+                   "max_drawdown_pct", "exit_mix", "in_sample", "out_of_sample",
+                   "end_equity", "halted", "halted_at", "baseline", "beats_hold", "note")
+
+    def test_shadow_does_not_change_the_book(self):
+        on, off = self.losing(True), self.losing(False)
+        self.assertEqual(on["account"], off["account"])
+        self.assertEqual(on["account"]["equity_digest"], off["account"]["equity_digest"])
+        for field in self.BOOK_FIELDS:
+            self.assertEqual(on["strategies"]["s1"][field], off["strategies"]["s1"][field], field)
+        self.assertEqual(on["trades"], off["trades"])
+
+    def test_shadow_starts_only_after_the_halt_and_records_its_reason(self):
+        doc = self.losing(True)
+        self.assertTrue(doc["strategies"]["s1"]["halted"])
+        trades = doc["shadow"]["totals"]["trades"]
+        self.assertGreater(trades, 0)
+        for t in doc["shadow"]["totals"]["sample"]:
+            self.assertTrue(t["shadow"])
+            self.assertEqual(t["shadow_reason"], "strategy_halted")
+            self.assertEqual(t["halted_on"], doc["strategies"]["s1"]["halted_at"])
+            self.assertGreaterEqual(t["entry_ts"], doc["strategies"]["s1"]["halted_at"])
+
+    def test_shadow_never_appears_in_the_real_trades(self):
+        doc = self.losing(True)
+        self.assertGreater(len(doc["trades"]), 0)
+        for t in doc["trades"]:
+            self.assertNotIn("shadow", t)
+        self.assertEqual(doc["account"]["trades"], len(doc["trades"]))
+
+    def test_shadow_disabled_records_nothing_and_still_halts(self):
+        doc = self.losing(False)
+        self.assertFalse(doc["shadow"]["enabled"])
+        self.assertEqual(doc["shadow"]["totals"]["trades"], 0)
+        self.assertTrue(doc["strategies"]["s1"]["halted"])
+
+    def test_thousand_trade_gate_counts_both_and_says_which(self):
+        doc = self.losing(True)
+        gate = doc["thousand_trade_gate"]
+        self.assertEqual(gate["counted"], gate["real"] + gate["shadow"])
+        self.assertGreater(gate["shadow"], 0)
+        self.assertIn("shadow", gate["note"])
+        self.assertIn("not money", doc["shadow_label"].lower())
+        self.assertIn("REAL", doc["book_label"])
