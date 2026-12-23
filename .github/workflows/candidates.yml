@@ -1,0 +1,79 @@
+name: Candidates
+# The 5-minute feeder.
+#
+# Why it is shaped like this: GitHub's own scheduler on this repository fires scheduled runs 10-40
+# minutes late and coalesces slots (measured today: five scheduled refresh runs landed at 03:15,
+# 04:06, 05:33, 06:15 and 07:27 for slots at :17, :32 and :47). A 5-minute cron therefore cannot be
+# trusted, so one run keeps itself open for five and a half hours, takes a pass every five minutes,
+# then hands the next block to a fresh run. The 15-minute cron is only the seed that restarts the
+# chain if it ever breaks.
+#
+# What it writes: data/candidates.json (see tools/candidates.py), data/relay.json (see
+# tools/relay.py, the texts the sending side relays verbatim) and data/forecast-actual.json (see
+# tools/forecast_actual.py, the forecast/actual record; it runs on the runner because bls.gov
+# refuses requests from outside the US). Nothing else.
+# Free: a public repository's Actions minutes are not billed; no account, key or paid API is used.
+on:
+  schedule: [{cron: "7,22,37,52 * * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: candidates
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - name: Tests for the feeder and the relay texts
+        run: python -m unittest tests.test_candidates tests.test_relay -q
+      - name: Research tools tests (report only, never blocks the feeder)
+        run: python -m unittest tests.test_release_calendar tests.test_forecast_actual tests.test_news_measure -q || echo "research tool tests failed; the feeder still runs"
+      - name: A pass every five minutes for five and a half hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$((SECONDS + 19800))
+          n=0
+          while [ "$SECONDS" -lt "$end" ]; do
+            echo "pass $(date -u +%FT%TZ)"
+            python tools/candidates.py || echo "feeder pass failed; the next pass retries"
+            python tools/relay.py || echo "relay pass failed; the next pass retries"
+            n=$((n + 1))
+            if [ $((n % 6)) -eq 1 ] || python -c "import json,sys; sys.exit(0 if json.load(open('data/candidates.json')).get('in_event_window') else 1)"; then
+              python tools/forecast_actual.py || echo "recorder pass failed; the next one retries"
+            else
+              echo "recorder not due this pass"
+            fi
+            if ! python tools/scan.py data; then echo "scan failed; nothing is committed this pass"; sleep 300; continue; fi
+            git add data/candidates.json data/relay.json data/forecast-actual.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Candidates $(date -u +%FT%TZ) [skip ci]"
+              for i in 1 2 3; do
+                git pull --rebase --autostash origin main && git push && break
+                sleep 5
+              done
+            fi
+            sleep 300
+          done
+      - name: Hand the next block to a fresh run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/candidates.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "next run dispatch: HTTP $code"
+          test "$code" = "204"
