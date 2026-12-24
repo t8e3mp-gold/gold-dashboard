@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:30:34Z",
+ "generated_at": "2026-12-24T16:26:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.65,
-  "candle_time": "2026-12-24T15:29:00Z",
-  "ref_60m": 3622.5,
-  "m1_pct": 0.003,
-  "m5_pct": -0.111,
-  "m15_pct": -0.119,
-  "m60_pct": 0.142
+  "last": 3618.6,
+  "candle_time": "2026-12-24T16:25:00Z",
+  "ref_60m": 3630.12,
+  "m1_pct": 0.001,
+  "m5_pct": -0.058,
+  "m15_pct": -0.063,
+  "m60_pct": -0.317
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T15:29:00Z",
+ "last_eval_ts": "2026-12-24T16:25:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.65,
+   "last": 3618.6,
    "candles": 90
   },
   "fed": {
@@ -51,13 +51,25 @@
    "items": 25
   },
   "events": {
-   "ok": true,
-   "items": 1
+   "ok": false,
+   "items": 0
   }
  },
  "headlines": [
   {
-   "title": "Two killed, several injured in car explosion in Syria’s Damascus",
+   "title": "Two Indian crew missing after tankers struck off Oman coast",
+   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
+   "published": "2026-12-24T16:04:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jerusalem Cardinal delivers peace message on Christmas Eve",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-cardinal-delivers-peace-message-on-christmas-eve?traffic_source=rss",
+   "published": "2026-12-24T15:55:10Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Three killed, seven injured in car explosion in Syria’s Damascus",
    "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss",
    "published": "2026-12-24T15:00:34Z",
    "feed": "Al Jazeera English"
@@ -72,18 +84,6 @@
    "title": "Turkiye drops S-400s for F-35s: Is Russia losing the global arms market?",
    "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-drops-s-400s-for-f-35s-is-russia-losing-the-global-arms-market?traffic_source=rss",
    "published": "2026-12-24T14:39:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Musk confirms Ukraine Starlink slowdown: Did Kyiv breach SpaceX contract?",
-   "url": "https://www.aljazeera.com/news/2026/12/24/musk-confirms-ukraine-starlink-slowdown-did-kyiv-breach-spacex-contract?traffic_source=rss",
-   "published": "2026-12-24T14:36:36Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘Ebola hard to contain due to DRC fighting’, says Africa CDC",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/ebola-hard-to-contain-due-to-drc-fighting-says-africa-cdc?traffic_source=rss",
-   "published": "2026-12-24T14:19:26Z",
    "feed": "Al Jazeera English"
   },
   {
