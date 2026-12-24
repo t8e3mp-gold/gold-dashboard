@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T03:43:33Z",
+ "generated_at": "2026-12-24T04:39:02Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3619.13,
-  "candle_time": "2026-12-24T03:42:00Z",
-  "ref_60m": 3609.11,
-  "m1_pct": 0.012,
-  "m5_pct": -0.013,
-  "m15_pct": 0.066,
-  "m60_pct": 0.278
+  "last": 3623.62,
+  "candle_time": "2026-12-24T04:38:00Z",
+  "ref_60m": 3619.6,
+  "m1_pct": 0.011,
+  "m5_pct": -0.006,
+  "m15_pct": -0.025,
+  "m60_pct": 0.111
  },
  "price_ref": {
   "price": 3616.14,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T02:48:03Z"
  },
- "last_eval_ts": "2026-12-24T03:42:00Z",
+ "last_eval_ts": "2026-12-24T04:38:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3619.13,
+   "last": 3623.62,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Finland shoots down flying object, probes suspected airspace violation",
+   "url": "https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation?traffic_source=rss",
+   "published": "2026-12-24T03:46:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump signs $1.4 trillion farm bill into law",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
+   "published": "2026-12-24T03:43:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Bolivia floods destroy homes as El Nino brings heavy rains",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya?traffic_source=rss",
    "published": "2026-12-24T03:25:47Z",
@@ -72,18 +84,6 @@
    "title": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
    "url": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use?traffic_source=rss",
    "published": "2026-12-24T02:10:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US judge halts Trump administration’s bid to expel Somali refugees",
-   "url": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
-   "published": "2026-12-24T01:12:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Catherine Pollard becomes first woman to lead UN on interim basis",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-catherine-pollard-first-woman-un-leader?traffic_source=rss",
-   "published": "2026-12-24T00:40:39Z",
    "feed": "Al Jazeera English"
   },
   {
