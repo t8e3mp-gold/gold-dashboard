@@ -52,7 +52,7 @@ jobs:
               echo "recorder not due this pass"
             fi
             if ! python tools/scan.py data; then echo "scan failed; nothing is committed this pass"; sleep 300; continue; fi
-            git add data/candidates.json data/relay.json data/forecast-actual.json
+            git add data/candidates.json data/relay.json data/forecast-actual.json data/alerts-log.json
             if ! git diff --cached --quiet; then
               git commit -m "Candidates $(date -u +%FT%TZ) [skip ci]"
               for i in 1 2 3; do
