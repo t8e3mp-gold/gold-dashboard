@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T04:39:02Z",
+ "generated_at": "2026-12-24T05:34:33Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3623.62,
-  "candle_time": "2026-12-24T04:38:00Z",
-  "ref_60m": 3619.6,
-  "m1_pct": 0.011,
-  "m5_pct": -0.006,
-  "m15_pct": -0.025,
-  "m60_pct": 0.111
+  "last": 3630.0,
+  "candle_time": "2026-12-24T05:33:00Z",
+  "ref_60m": 3623.85,
+  "m1_pct": 0.015,
+  "m5_pct": -0.041,
+  "m15_pct": -0.022,
+  "m60_pct": 0.17
  },
  "price_ref": {
   "price": 3616.14,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T02:48:03Z"
  },
- "last_eval_ts": "2026-12-24T04:38:00Z",
+ "last_eval_ts": "2026-12-24T05:33:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3623.62,
+   "last": 3630.0,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
+   "published": "2026-12-24T04:36:40Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Finland shoots down flying object, probes suspected airspace violation",
    "url": "https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation?traffic_source=rss",
    "published": "2026-12-24T03:46:57Z",
@@ -78,12 +84,6 @@
    "title": "Can West Africa stay economically united after the Sahel split?",
    "url": "https://www.aljazeera.com/news/2026/12/24/can-west-africa-stay-economically-united-after-the-sahel-split?traffic_source=rss",
    "published": "2026-12-24T02:33:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
-   "url": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use?traffic_source=rss",
-   "published": "2026-12-24T02:10:17Z",
    "feed": "Al Jazeera English"
   },
   {
