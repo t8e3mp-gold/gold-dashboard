@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T23:20:38Z",
+ "generated_at": "2026-12-24T00:16:09Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3612.82,
-  "candle_time": "2026-12-23T23:19:00Z",
-  "ref_60m": 3608.13,
-  "m1_pct": 0.015,
-  "m5_pct": 0.028,
-  "m15_pct": 0.173,
-  "m60_pct": 0.13
+  "last": 3602.79,
+  "candle_time": "2026-12-24T00:15:00Z",
+  "ref_60m": 3612.89,
+  "m1_pct": 0.019,
+  "m5_pct": -0.042,
+  "m15_pct": -0.015,
+  "m60_pct": -0.28
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-23T23:19:00Z",
+ "last_eval_ts": "2026-12-24T00:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3612.82,
+   "last": 3602.79,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Chile shuts down major copper mine amid environmental contamination crisis",
-   "url": "https://www.aljazeera.com/economy/2026/12/23/chile-shuts-down-major-copper-mine-amid-environmental-contamination-crisis?traffic_source=rss",
-   "published": "2026-12-23T22:32:54Z",
+   "title": "Malaysia’s Anwar survives Barisan Nasional exit, but tough tests lie ahead",
+   "url": "https://www.aljazeera.com/news/2026/12/24/malaysias-anwar-survives-barisan-nasional-exit-but-tough-tests-lie-ahead?traffic_source=rss",
+   "published": "2026-12-24T00:01:20Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why are Democrats calling out Trump’s $25m Red Cross building deal?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/why-are-democrats-calling-out-trumps-25m-red-cross-building-deal?traffic_source=rss",
-   "published": "2026-12-23T21:54:24Z",
+   "title": "Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss",
+   "published": "2026-12-24T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "South Korean students protest ousting of Supreme Court chief justice",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/south-korean-students-protest-ousting-of-supreme-court-chief-justice?traffic_source=rss",
-   "published": "2026-12-23T21:43:40Z",
+   "title": "Myanmar to pause offensives over Christmas as air strikes continue",
+   "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?traffic_source=rss",
+   "published": "2026-12-23T23:37:15Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "International force to deploy to Gaza by February: Board of Peace official",
-   "url": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
-   "published": "2026-12-23T21:43:13Z",
+   "title": "Catherine Pollard sworn in as interim UN chief amid leadership deadlock",
+   "url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock?traffic_source=rss",
+   "published": "2026-12-23T23:36:16Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Borrowing to eat: How Yemeni families are surviving on credit",
-   "url": "https://www.aljazeera.com/news/2026/12/23/borrowing-to-eat-how-yemeni-families-are-surviving-on-credit?traffic_source=rss",
-   "published": "2026-12-23T21:34:45Z",
+   "title": "Zelenskyy condemns Russian strikes ahead of Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/zelenskyy-condemns-russian-strikes-ahead-of-christmas-ceasefire?traffic_source=rss",
+   "published": "2026-12-23T23:23:27Z",
    "feed": "Al Jazeera English"
   },
   {
