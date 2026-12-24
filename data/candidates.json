@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:26:07Z",
+ "generated_at": "2026-12-24T17:21:41Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3618.6,
-  "candle_time": "2026-12-24T16:25:00Z",
-  "ref_60m": 3630.12,
-  "m1_pct": 0.001,
-  "m5_pct": -0.058,
-  "m15_pct": -0.063,
-  "m60_pct": -0.317
+  "last": 3620.68,
+  "candle_time": "2026-12-24T17:20:00Z",
+  "ref_60m": 3620.69,
+  "m1_pct": 0.016,
+  "m5_pct": 0.022,
+  "m15_pct": 0.051,
+  "m60_pct": -0.0
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T16:25:00Z",
+ "last_eval_ts": "2026-12-24T17:20:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3618.6,
+   "last": 3620.68,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "26 miners rescued from flooded gold mine in northern Bolivia",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_26-bolivian-miners-rescued-from-flooded-gold-mine-241226?traffic_source=rss",
+   "published": "2026-12-24T16:36:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Two Indian crew missing after tankers struck off Oman coast",
    "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
    "published": "2026-12-24T16:04:11Z",
@@ -78,12 +84,6 @@
    "title": "Man City, Arsenal footballers top list of most matches and minutes in 2026",
    "url": "https://www.aljazeera.com/sports/2026/12/24/man-city-arsenal-footballers-top-list-of-most-matches-and-minutes-in-2026?traffic_source=rss",
    "published": "2026-12-24T14:47:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Turkiye drops S-400s for F-35s: Is Russia losing the global arms market?",
-   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-drops-s-400s-for-f-35s-is-russia-losing-the-global-arms-market?traffic_source=rss",
-   "published": "2026-12-24T14:39:19Z",
    "feed": "Al Jazeera English"
   },
   {
