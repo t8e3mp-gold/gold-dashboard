@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T21:03:56Z",
+ "generated_at": "2026-12-24T21:59:24Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3620.59,
-  "candle_time": "2026-12-24T21:02:00Z",
-  "ref_60m": 3620.94,
-  "m1_pct": 0.0,
+  "last": 3620.65,
+  "candle_time": "2026-12-24T21:58:00Z",
+  "ref_60m": 3620.59,
+  "m1_pct": -0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.007,
-  "m60_pct": -0.01
+  "m15_pct": 0.002,
+  "m60_pct": 0.002
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T21:02:00Z",
+ "last_eval_ts": "2026-12-24T21:58:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3620.59,
+   "last": 3620.65,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
+   "published": "2026-12-24T21:29:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Jerusalem Daily: Palestinians mark a muted Christmas Eve",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-daily-palestinians-mark-a-muted-christmas-eve?traffic_source=rss",
    "published": "2026-12-24T20:30:39Z",
@@ -78,12 +84,6 @@
    "title": "Al Jazeera reporter shares Christmas Eve in her hometown Bethlehem",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_inside-bethlehem-on-christmas-eve-with-nida-ibrahim-241226?traffic_source=rss",
    "published": "2026-12-24T19:52:23Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Explosion hits vehicles in former Kataib Hezbollah stronghold in Iraq",
-   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
-   "published": "2026-12-24T19:36:19Z",
    "feed": "Al Jazeera English"
   },
   {
