@@ -4,7 +4,7 @@ The worker measures, for each news item, the price move (d_pct) at four horizons
 and classifies every row into a band against baselines built from one-minute closes. This module copies
 what the endpoint publishes, and nothing else: no aggregation the endpoint does not expose, no inference.
 Anything missing is listed in not_measured so the page can say so instead of guessing."""
-import json, os, urllib.request
+import json, os, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 URL = "https://gd-news-7c29.t8e3mp.workers.dev/"
@@ -36,6 +36,41 @@ def pick_baseline(baselines):
         if b.get("per"):
             return key, b
     return None, {}
+
+
+def fetch_status(url=URL, timeout=20):
+    """(payload, status). payload is None when the worker did not answer with JSON."""
+    try:
+        return fetch(url, timeout), None
+    except urllib.error.HTTPError as e:
+        return None, int(e.code)
+    except Exception:
+        return None, 0
+
+
+def not_measured_doc(previous, status, now):
+    """Keep the last good measurement and record that this pass was not measured.
+
+    A 5xx from the worker (the news source refused the request upstream) is not a reason to fail the
+    whole refresh or to throw the last measurement away: the page keeps the numbers it already had,
+    with their own date, and says this pass was not measured."""
+    ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    note = ("عامل gd-news رجّع %s في هذه الدورة (مصدر الأخبار رفض الطلب)، فالقياس لم يتكرر هذه المرة. "
+            "الأرقام المعروضة هي آخر قياس ناجح بتاريخها." % (status if status else "بلا رد"))
+    attempt = {"at": ts, "worker_status": status, "not_measured": True, "note_ar": note}
+    if previous and previous.get("records"):
+        rec = previous["records"][0]
+        rec.setdefault("value", {})
+        rec["value"]["last_attempt"] = attempt
+        rec["checked_against"] = {"worker_status": status, "not_measured_at": ts}
+        return previous
+    return {"meta": {"module": "news-impact", "version": "1.0.0"},
+            "records": [{"id": "news.impact", "title_ar": "أثر الأخبار: قياس الحركة بعد الخبر",
+                         "unit": "news-impact",
+                         "value": {"not_measured_ar": [note], "worker_status": status, "last_attempt_at": ts},
+                         "source": {"name": "gd-news worker (gap 1+2), public endpoint", "url": URL},
+                         "fetched_at": ts, "label": "measured", "max_age_hours": 8,
+                         "checked_against": {"worker_status": status, "not_measured_at": ts}}]}
 
 
 def build(worker, now, agg=None):
@@ -141,6 +176,21 @@ def build(worker, now, agg=None):
 
 
 if __name__ == "__main__":
-    doc = build(fetch(), datetime.now(timezone.utc), fetch_agg())
-    with open(os.path.join(os.environ["OUT_DIR"], "news-impact.json"), "w", encoding="utf-8") as f:
+    now = datetime.now(timezone.utc)
+    worker, status = fetch_status()
+    out = os.path.join(os.environ["OUT_DIR"], "news-impact.json")
+    if worker is None:
+        previous = None
+        p = os.path.join(os.environ.get("DATA_DIR", ""), "news-impact.json")
+        if os.path.exists(p):
+            try:
+                previous = json.load(open(p, encoding="utf-8"))
+            except Exception:
+                previous = None
+        doc = not_measured_doc(previous, status, now)
+        print("news-impact: worker answered %s, so this pass is recorded as not_measured; "
+              "the last measurement is kept as it was" % (status or "nothing"))
+    else:
+        doc = build(worker, now, fetch_agg())
+    with open(out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
