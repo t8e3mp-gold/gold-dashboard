@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T01:11:42Z",
+ "generated_at": "2026-12-24T02:07:15Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3598.64,
-  "candle_time": "2026-12-24T01:10:00Z",
-  "ref_60m": 3604.3,
-  "m1_pct": 0.004,
-  "m5_pct": -0.006,
-  "m15_pct": 0.011,
-  "m60_pct": -0.157
+  "last": 3606.79,
+  "candle_time": "2026-12-24T02:06:00Z",
+  "ref_60m": 3598.87,
+  "m1_pct": -0.111,
+  "m5_pct": -0.068,
+  "m15_pct": 0.002,
+  "m60_pct": 0.22
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-24T01:10:00Z",
+ "last_eval_ts": "2026-12-24T02:06:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3598.64,
+   "last": 3606.79,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "US judge halts Trump administration’s bid to expel Somali refugees",
+   "url": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
+   "published": "2026-12-24T01:12:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Catherine Pollard becomes first woman to lead UN on interim basis",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-catherine-pollard-first-woman-un-leader?traffic_source=rss",
    "published": "2026-12-24T00:40:39Z",
@@ -78,12 +84,6 @@
    "title": "Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss",
    "published": "2026-12-24T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Myanmar to pause offensives over Christmas as air strikes continue",
-   "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?traffic_source=rss",
-   "published": "2026-12-23T23:37:15Z",
    "feed": "Al Jazeera English"
   },
   {
