@@ -29,11 +29,11 @@
    "confidence_at_200_pct": 0.0,
    "confidence_now_pct": 14.16,
    "data": {
-    "count": 1633,
-    "fingerprint": "6ba918011579a79c",
+    "count": 1636,
+    "fingerprint": "8b226ae4d92e291a",
     "first": "2026-03-26T12:00:00Z",
     "interval": "4h",
-    "last": "2026-12-23T12:00:00Z",
+    "last": "2026-12-24T00:00:00Z",
     "rejected_sources": [],
     "source": "binance",
     "symbol": "XAUTUSDT"
@@ -41,7 +41,7 @@
    "edge_to_noise": -0.30982,
    "episodes": 3,
    "episodes_needed_95": null,
-   "holding_net_pct": -19.4405,
+   "holding_net_pct": -18.2481,
    "interval": "4h",
    "mean_net_pct_per_trade": -1.01682,
    "role": "running",
@@ -82,10 +82,10 @@
    "trades_needed_95": null,
    "trades_needed_99": null,
    "trades_per_episode": 4.0,
-   "trades_per_year": 16.11,
+   "trades_per_year": 16.08,
    "verdict": "below the keep-going line: a measurement, not a candidate",
    "win_rate_pct": 25.0,
-   "years": 0.74,
+   "years": 0.75,
    "years_needed_95": null,
    "years_needed_99": null
   },
@@ -95,11 +95,11 @@
    "confidence_at_200_pct": 86.38,
    "confidence_now_pct": 79.84,
    "data": {
-    "count": 13849,
-    "fingerprint": "b0374ae672472920",
+    "count": 13852,
+    "fingerprint": "83b6fc8d98b7e68f",
     "first": "2020-08-28T12:00:00Z",
     "interval": "4h",
-    "last": "2026-12-23T12:00:00Z",
+    "last": "2026-12-24T00:00:00Z",
     "rejected_sources": [],
     "source": "binance",
     "symbol": "PAXGUSDT"
@@ -107,7 +107,7 @@
    "edge_to_noise": 0.07761,
    "episodes": 19,
    "episodes_needed_95": 104.0,
-   "holding_net_pct": 82.5948,
+   "holding_net_pct": 85.1807,
    "interval": "4h",
    "mean_net_pct_per_trade": 0.23992,
    "role": "long-window proxy",
@@ -117,7 +117,7 @@
      "case": "95 percent, measured edge",
      "episodes": 104.0,
      "trades_needed": 638,
-     "years": 34.7
+     "years": 34.8
     },
     {
      "assumed_mean_pct": 0.23992,
@@ -131,14 +131,14 @@
      "case": "95 percent, edge at half",
      "episodes": 418.0,
      "trades_needed": 2551,
-     "years": 138.9
+     "years": 139.0
     },
     {
      "assumed_mean_pct": 0.11996,
      "case": "99 percent, edge at half",
      "episodes": 721.0,
      "trades_needed": 4407,
-     "years": 240.0
+     "years": 240.1
     }
    ],
    "stdev_net_pct_per_trade": 3.09131,
@@ -148,7 +148,7 @@
    "trades_needed_95": 638,
    "trades_needed_99": 1102,
    "trades_per_episode": 6.11,
-   "trades_per_year": 18.36,
+   "trades_per_year": 18.35,
    "verdict": "fails the holding half of the criterion",
    "win_rate_pct": 37.93,
    "years": 6.32,
