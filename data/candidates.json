@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T10:52:43Z",
+ "generated_at": "2026-12-24T11:48:15Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3631.95,
-  "candle_time": "2026-12-24T10:51:00Z",
-  "ref_60m": 3636.11,
-  "m1_pct": -0.001,
-  "m5_pct": -0.001,
-  "m15_pct": 0.082,
-  "m60_pct": -0.114
+  "last": 3628.0,
+  "candle_time": "2026-12-24T11:47:00Z",
+  "ref_60m": 3632.78,
+  "m1_pct": 0.0,
+  "m5_pct": -0.023,
+  "m15_pct": -0.035,
+  "m60_pct": -0.132
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T10:51:00Z",
+ "last_eval_ts": "2026-12-24T11:47:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3631.95,
+   "last": 3628.0,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Pakistan Super League: Multan Sultans retain Australian batter Steve Smith",
+   "url": "https://www.aljazeera.com/sports/2026/12/24/pakistan-super-league-multan-sultans-retain-australian-batter-steve-smith?traffic_source=rss",
+   "published": "2026-12-24T11:11:38Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
+   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss",
+   "published": "2026-12-24T10:46:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "International Stabilisation Force to deploy in Gaza by February",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/international-stabilisation-force-to-deploy-in-gaza-by-february?traffic_source=rss",
+   "published": "2026-12-24T10:44:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Russia-Ukraine ceasefire begins. History suggests these deals rarely hold",
    "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold?traffic_source=rss",
    "published": "2026-12-24T10:34:32Z",
@@ -66,24 +84,6 @@
    "title": "Holiday travellers face delays as storms sweep across US",
    "url": "https://www.aljazeera.com/news/2026/12/24/holiday-travellers-face-delays-as-storms-sweep-across-us?traffic_source=rss",
    "published": "2026-12-24T09:59:33Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Death toll from Nepal flood disaster rises to 4,568",
-   "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568?traffic_source=rss",
-   "published": "2026-12-24T08:57:40Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Suicide attack kills several at funeral in Pakistan",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan?traffic_source=rss",
-   "published": "2026-12-24T08:46:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What’s an FP-7, Ukraine’s first locally produced ballistic missile?",
-   "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
-   "published": "2026-12-24T08:25:13Z",
    "feed": "Al Jazeera English"
   },
   {
