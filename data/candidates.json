@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T07:10:28Z",
+ "generated_at": "2026-12-24T08:06:12Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3634.23,
-  "candle_time": "2026-12-24T07:09:00Z",
-  "ref_60m": 3635.56,
-  "m1_pct": -0.039,
+  "last": 3636.41,
+  "candle_time": "2026-12-24T08:05:00Z",
+  "ref_60m": 3637.6,
+  "m1_pct": -0.014,
   "m5_pct": -0.093,
-  "m15_pct": -0.095,
-  "m60_pct": -0.037
+  "m15_pct": -0.066,
+  "m60_pct": -0.033
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T07:09:00Z",
+ "last_eval_ts": "2026-12-24T08:05:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3634.23,
+   "last": 3636.41,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "‘It wasn’t easy’: The Rohingya who went to ICJ to win rare genocide ruling",
+   "url": "https://www.aljazeera.com/news/2026/12/24/it-wasnt-easy-the-rohingya-who-went-to-icj-to-win-rare-genocide-ruling?traffic_source=rss",
+   "published": "2026-12-24T07:33:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Malaysia king orders ministers who resigned to stay on amid political row",
+   "url": "https://www.aljazeera.com/news/2026/12/24/malaysia-king-orders-ministers-who-resigned-to-stay-on-amid-political-row?traffic_source=rss",
+   "published": "2026-12-24T07:13:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
    "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
    "published": "2026-12-24T07:00:00Z",
@@ -78,18 +90,6 @@
    "title": "‘He wants to tell stories again’: How reading sessions help Gaza children",
    "url": "https://www.aljazeera.com/news/2026/12/24/he-wants-to-tell-stories-again-how-reading-sessions-help-gaza-children?traffic_source=rss",
    "published": "2026-12-24T06:29:52Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
-   "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes?traffic_source=rss",
-   "published": "2026-12-24T05:45:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
-   "url": "https://www.aljazeera.com/news/2026/12/24/serbias-ex-central-bank-chief-dejan-soskic-asked-to-form-next-government?traffic_source=rss",
-   "published": "2026-12-24T05:21:14Z",
    "feed": "Al Jazeera English"
   },
   {
