@@ -40,6 +40,8 @@ REPORT_BLOCK_STARTS = (4, 8, 12, 16, 20)
 # new, so past this many minutes the block gets no report at all.
 REPORT_GRACE_MIN = 10
 MAX_ALERTS = 10
+MAX_LOG = 200
+ALERT_LOG = os.path.join(ROOT, "data", "alerts-log.json")
 MAX_FLAGS = 8
 CANDIDATES = os.path.join(ROOT, "data", "candidates.json")
 # The caution flag's Arabic names, one per kind the measured specification covers. A kind with no
@@ -272,6 +274,73 @@ def read_checks(path=CANDIDATES):
     return doc.get("release_checks") or {}
 
 
+def read_items(path=CANDIDATES):
+    """The committed items from the feeder's file. Read, never recomputed.
+
+    The crossing line is built from what was committed, so it says the same thing on every pass and
+    can be checked against the file, instead of comparing the price again and inventing a new line."""
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    return list(doc.get("items") or [])
+
+
+def read_log(path=ALERT_LOG):
+    """The committed alert log, oldest first. Missing or unreadable reads as empty."""
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    rows = doc.get("alerts") if isinstance(doc, dict) else doc
+    return list(rows or [])
+
+
+def merge_log(log, fresh, keep=MAX_LOG):
+    """The log with the new alerts appended once, by id, oldest first. Pure."""
+    have = {a.get("id") for a in log if isinstance(a, dict)}
+    out = list(log)
+    for a in fresh or []:
+        if not isinstance(a, dict) or not a.get("id") or a["id"] in have:
+            continue
+        have.add(a["id"])
+        out.append(a)
+    out.sort(key=lambda a: a.get("ts") or "")
+    return out[-keep:]
+
+
+def crossing_line(items):
+    """One line for the newest committed price_move, with the anchor it moved away from named. Pure.
+
+    Two moves in a row share one anchor: the price the first one crossed at is the reference of the
+    second. Printing that anchor with the move it came from is what stops the pair reading as two
+    separate events. Nothing here compares prices: every number comes from a committed item."""
+    moves = [i for i in (items or []) if isinstance(i, dict) and i.get("kind") == "price_move"]
+    if not moves:
+        return None
+    moves.sort(key=lambda i: i.get("ts") or "")
+    last = moves[-1]
+    num = last.get("numbers") or {}
+    ref, crossed = num.get("reference"), num.get("crossed_price")
+    if not isinstance(ref, (int, float)) or not isinstance(crossed, (int, float)) or not ref:
+        return None
+    pct = (crossed / ref - 1) * 100
+    prev = moves[-2] if len(moves) > 1 else None
+    pnum = (prev or {}).get("numbers") or {}
+    if prev is not None and pnum.get("crossed_price") == ref:
+        anchor = {"price": ref, "ts": pnum.get("crossed_at"), "from": "price_move", "id": prev.get("id")}
+        anchor_ar = "عبور %.2f عند %s" % (ref, pnum.get("crossed_at"))
+    else:
+        anchor = {"price": ref, "ts": None, "from": "ref_60m", "id": None}
+        anchor_ar = "إغلاق 60 دقيقة قبل أول تنبيه"
+    return {"id": "crossing.%s" % (last.get("ts") or ""), "ts": last.get("ts"),
+            "direction": "up" if pct > 0 else "down", "pct": round(pct, 3),
+            "crossed_price": crossed, "crossed_at": num.get("crossed_at"),
+            "anchor": anchor, "item_id": last.get("id"),
+            "text": "عبر %.2f عند %s (%+.2f%%). المرجع %.2f جاء من %s، وهو نفس مرجع الحركة السابقة، فالتنبيهان حركة واحدة لا حركتان."
+                    % (crossed, num.get("crossed_at"), pct, ref, anchor_ar)}
+
+
 def previous_numbers(old, start):
     """The numbers a report is compared against, or None. Pure.
 
@@ -287,14 +356,18 @@ def previous_numbers(old, start):
     return rep.get("numbers")
 
 
-def compose(now=None, previous=None):
+def compose(now=None, previous=None, alert_log=None, items=None):
     """The whole relay document for this pass, and whether it differs from what was there. Pure."""
     now = now or C.now_utc()
     start, end = report_block(now)
     skip = skip_record(now)
+    log = read_log() if alert_log is None else list(alert_log)
+    line = crossing_line(read_items() if items is None else items)
     if start is None:
         return {"schema_version": 1, "generated_at": C.ts(now), "symbol": C.SYMBOL,
-                "contract": CONTRACT, "report": None, "skip": skip, "alerts": [],
+                "contract": CONTRACT, "report": None, "skip": skip,
+                "alerts": list(reversed(log[-MAX_ALERTS:])), "crossing": line,
+                "alert_log": {"count": len(log), "path": "data/alerts-log.json"},
                 "flags": flags_from_checks(read_checks())}
     lead = fetch_window(start - timedelta(minutes=90), now)
     window = [c for c in lead if start <= c[0] <= end]
@@ -306,9 +379,12 @@ def compose(now=None, previous=None):
         doc["report"] = {"id": "report.%s" % C.ts(start), "ts": C.ts(now),
                          "block": {"start": C.ts(start), "end": C.ts(end)},
                          "numbers": numbers, "text": "\n".join(lines)}
-    for m in crossings(lead)[-MAX_ALERTS:]:
-        doc["alerts"].append({"id": "alert.%s" % C.ts(m["at"]), "ts": C.ts(m["at"]), "text": alert_text(m)})
-    doc["alerts"].reverse()
+    fresh = [{"id": "alert.%s" % C.ts(m["at"]), "ts": C.ts(m["at"]), "text": alert_text(m)}
+             for m in crossings(lead)]
+    log = merge_log(log, fresh)
+    doc["alerts"] = list(reversed(log[-MAX_ALERTS:]))
+    doc["crossing"] = line
+    doc["alert_log"] = {"count": len(log), "path": "data/alerts-log.json"}
     return doc
 
 
@@ -331,7 +407,9 @@ def main():
     except Exception:
         old = {}
     previous = previous_numbers(old, report_block(now)[0])
-    doc = compose(now, previous)
+    log = read_log()
+    doc = compose(now, previous, alert_log=log, items=read_items())
+    log = merge_log(log, doc.get("alerts") or [])
     if doc.get("report") is not None:
         doc["report"]["previous"] = previous     # carried forward so a recomposition keeps it
     if doc.get("report") is None and old.get("report"):
@@ -347,8 +425,10 @@ def main():
         return 0
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
-    print("relay: wrote report %s, %d alert(s), %d flag(s)"
-          % ((doc.get("report") or {}).get("id"), len(doc["alerts"]), len(doc.get("flags") or [])))
+    with open(ALERT_LOG, "w", encoding="utf-8") as f:
+        json.dump({"schema_version": 1, "generated_at": C.ts(now), "alerts": log}, f, ensure_ascii=False, indent=1)
+    print("relay: wrote report %s, %d alert(s) (%d in the log), %d flag(s)"
+          % ((doc.get("report") or {}).get("id"), len(doc["alerts"]), len(log), len(doc.get("flags") or [])))
     return 0
 
 
