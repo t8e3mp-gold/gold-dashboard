@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:17:18Z",
+ "generated_at": "2026-12-24T19:13:04Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3618.53,
-  "candle_time": "2026-12-24T18:16:00Z",
-  "ref_60m": 3619.79,
-  "m1_pct": 0.02,
-  "m5_pct": 0.019,
-  "m15_pct": 0.011,
-  "m60_pct": -0.035
+  "last": 3621.0,
+  "candle_time": "2026-12-24T19:12:00Z",
+  "ref_60m": 3617.54,
+  "m1_pct": -0.035,
+  "m5_pct": -0.033,
+  "m15_pct": -0.013,
+  "m60_pct": 0.096
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T18:16:00Z",
+ "last_eval_ts": "2026-12-24T19:12:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3618.53,
+   "last": 3621.0,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Astronauts spacewalk to fix International Space Station cooling equipment",
+   "url": "https://www.aljazeera.com/news/2026/12/24/astronauts-spacewalk-to-fix-international-space-station-cooling-equipment?traffic_source=rss",
+   "published": "2026-12-24T18:51:14Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah pauses protests for Christmas as Lebanon’s PM condemns rioters",
+   "url": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
+   "published": "2026-12-24T18:38:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Ethiopia’s Abiy warns Sudan’s paramilitary RSF to stay away from border",
+   "url": "https://www.aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border?traffic_source=rss",
+   "published": "2026-12-24T18:01:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0",
+   "url": "https://www.aljazeera.com/sports/2026/12/24/india-beat-sri-lanka-by-30-runs-to-seal-t20-series-2-0?traffic_source=rss",
+   "published": "2026-12-24T17:56:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Yemen’s children take on the burden of feeding families as war rages",
    "url": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
    "published": "2026-12-24T17:38:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
-   "url": "https://www.aljazeera.com/sports/2026/12/24/pochettino-says-man-utd-need-warriors-in-transfer-window?traffic_source=rss",
-   "published": "2026-12-24T17:21:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
-   "url": "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears?traffic_source=rss",
-   "published": "2026-12-24T17:00:29Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can India challenge China’s manufacturing dominance?",
-   "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/24/can-india-challenge-chinas-manufacturing-dominance?traffic_source=rss",
-   "published": "2026-12-24T17:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why is Ethiopia demanding Egypt pay $22.5bn for Nile water projects?",
-   "url": "https://www.aljazeera.com/news/2026/12/24/why-is-ethiopia-demanding-egypt-pay-22-5bn-for-nile-water-projects?traffic_source=rss",
-   "published": "2026-12-24T16:57:21Z",
    "feed": "Al Jazeera English"
   },
   {
