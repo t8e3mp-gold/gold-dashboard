@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T09:57:07Z",
+ "generated_at": "2026-12-24T10:52:43Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3636.47,
-  "candle_time": "2026-12-24T09:56:00Z",
-  "ref_60m": 3639.34,
-  "m1_pct": 0.022,
-  "m5_pct": 0.01,
-  "m15_pct": 0.039,
-  "m60_pct": -0.079
+  "last": 3631.95,
+  "candle_time": "2026-12-24T10:51:00Z",
+  "ref_60m": 3636.11,
+  "m1_pct": -0.001,
+  "m5_pct": -0.001,
+  "m15_pct": 0.082,
+  "m60_pct": -0.114
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T09:56:00Z",
+ "last_eval_ts": "2026-12-24T10:51:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3636.47,
+   "last": 3631.95,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Russia-Ukraine ceasefire begins. History suggests these deals rarely hold",
+   "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold?traffic_source=rss",
+   "published": "2026-12-24T10:34:32Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Holiday travellers face delays as storms sweep across US",
+   "url": "https://www.aljazeera.com/news/2026/12/24/holiday-travellers-face-delays-as-storms-sweep-across-us?traffic_source=rss",
+   "published": "2026-12-24T09:59:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Death toll from Nepal flood disaster rises to 4,568",
    "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568?traffic_source=rss",
    "published": "2026-12-24T08:57:40Z",
@@ -72,18 +84,6 @@
    "title": "What’s an FP-7, Ukraine’s first locally produced ballistic missile?",
    "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
    "published": "2026-12-24T08:25:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Church vandalised ahead of Christmas in Syria",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/church-vandalised-ahead-of-christmas-in-syria?traffic_source=rss",
-   "published": "2026-12-24T08:22:59Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "South Korean students protest against chief justice’s impeachment",
-   "url": "https://www.aljazeera.com/news/2026/12/24/south-korean-students-protest-against-chief-justices-impeachment?traffic_source=rss",
-   "published": "2026-12-24T08:07:24Z",
    "feed": "Al Jazeera English"
   },
   {
