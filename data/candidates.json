@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T00:16:09Z",
+ "generated_at": "2026-12-24T01:11:42Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3602.79,
-  "candle_time": "2026-12-24T00:15:00Z",
-  "ref_60m": 3612.89,
-  "m1_pct": 0.019,
-  "m5_pct": -0.042,
-  "m15_pct": -0.015,
-  "m60_pct": -0.28
+  "last": 3598.64,
+  "candle_time": "2026-12-24T01:10:00Z",
+  "ref_60m": 3604.3,
+  "m1_pct": 0.004,
+  "m5_pct": -0.006,
+  "m15_pct": 0.011,
+  "m60_pct": -0.157
  },
  "price_ref": {
   "price": 3597.66,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-23T17:46:46Z"
  },
- "last_eval_ts": "2026-12-24T00:15:00Z",
+ "last_eval_ts": "2026-12-24T01:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3602.79,
+   "last": 3598.64,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Catherine Pollard becomes first woman to lead UN on interim basis",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-catherine-pollard-first-woman-un-leader?traffic_source=rss",
+   "published": "2026-12-24T00:40:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US and China extend trade truce by 6 months, Trump administration says",
+   "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+   "published": "2026-12-24T00:30:20Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Malaysia’s Anwar survives Barisan Nasional exit, but tough tests lie ahead",
    "url": "https://www.aljazeera.com/news/2026/12/24/malaysias-anwar-survives-barisan-nasional-exit-but-tough-tests-lie-ahead?traffic_source=rss",
    "published": "2026-12-24T00:01:20Z",
@@ -72,18 +84,6 @@
    "title": "Myanmar to pause offensives over Christmas as air strikes continue",
    "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?traffic_source=rss",
    "published": "2026-12-23T23:37:15Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Catherine Pollard sworn in as interim UN chief amid leadership deadlock",
-   "url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock?traffic_source=rss",
-   "published": "2026-12-23T23:36:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Zelenskyy condemns Russian strikes ahead of Christmas ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/zelenskyy-condemns-russian-strikes-ahead-of-christmas-ceasefire?traffic_source=rss",
-   "published": "2026-12-23T23:23:27Z",
    "feed": "Al Jazeera English"
   },
   {
