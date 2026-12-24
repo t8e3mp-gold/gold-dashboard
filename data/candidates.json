@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T05:34:33Z",
+ "generated_at": "2026-12-24T06:09:54Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3630.0,
-  "candle_time": "2026-12-24T05:33:00Z",
-  "ref_60m": 3623.85,
-  "m1_pct": 0.015,
-  "m5_pct": -0.041,
-  "m15_pct": -0.022,
-  "m60_pct": 0.17
+  "last": 3633.86,
+  "candle_time": "2026-12-24T06:08:00Z",
+  "ref_60m": 3627.5,
+  "m1_pct": -0.024,
+  "m5_pct": 0.03,
+  "m15_pct": 0.097,
+  "m60_pct": 0.175
  },
  "price_ref": {
   "price": 3616.14,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T02:48:03Z"
  },
- "last_eval_ts": "2026-12-24T05:33:00Z",
+ "last_eval_ts": "2026-12-24T06:08:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3630.0,
+   "last": 3633.86,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
+   "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes?traffic_source=rss",
+   "published": "2026-12-24T05:45:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
+   "url": "https://www.aljazeera.com/news/2026/12/24/serbias-ex-central-bank-chief-dejan-soskic-asked-to-form-next-government?traffic_source=rss",
+   "published": "2026-12-24T05:21:14Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
    "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
    "published": "2026-12-24T04:36:40Z",
@@ -72,18 +84,6 @@
    "title": "Trump signs $1.4 trillion farm bill into law",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
    "published": "2026-12-24T03:43:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Bolivia floods destroy homes as El Nino brings heavy rains",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya?traffic_source=rss",
-   "published": "2026-12-24T03:25:47Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can West Africa stay economically united after the Sahel split?",
-   "url": "https://www.aljazeera.com/news/2026/12/24/can-west-africa-stay-economically-united-after-the-sahel-split?traffic_source=rss",
-   "published": "2026-12-24T02:33:44Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -300,6 +300,32 @@
    },
    "id": "price_move.2026-12-24T02:48:03Z",
    "ts": "2026-12-24T02:48:03Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3634.99:2026-12-24T06:05:00Z",
+   "title": "XAUT up 0.52%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.52% up at 2026-12-24T06:05:00Z (3634.99 USDT) against the reference 3616.14. Now 3633.86 USDT: 1m -0.024%, 5m 0.03%, 15m 0.097%, 60m 0.175%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3633.86,
+    "candle_time": "2026-12-24T06:08:00Z",
+    "ref_60m": 3627.5,
+    "m1_pct": -0.024,
+    "m5_pct": 0.03,
+    "m15_pct": 0.097,
+    "m60_pct": 0.175,
+    "boundary": false,
+    "crossed_at": "2026-12-24T06:05:00Z",
+    "crossed_price": 3634.99,
+    "reference": 3616.14
+   },
+   "id": "price_move.2026-12-24T06:09:54Z",
+   "ts": "2026-12-24T06:09:54Z"
   }
  ]
 }
