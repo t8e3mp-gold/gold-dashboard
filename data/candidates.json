@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T02:07:15Z",
+ "generated_at": "2026-12-24T02:48:03Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3606.79,
-  "candle_time": "2026-12-24T02:06:00Z",
-  "ref_60m": 3598.87,
-  "m1_pct": -0.111,
-  "m5_pct": -0.068,
-  "m15_pct": 0.002,
-  "m60_pct": 0.22
+  "last": 3616.14,
+  "candle_time": "2026-12-24T02:47:00Z",
+  "ref_60m": 3608.8,
+  "m1_pct": 0.115,
+  "m5_pct": 0.195,
+  "m15_pct": 0.181,
+  "m60_pct": 0.203
  },
  "price_ref": {
-  "price": 3597.66,
-  "ts": "2026-12-23T17:45:00Z",
+  "price": 3616.14,
+  "ts": "2026-12-24T02:47:00Z",
   "direction": "up",
-  "set_at": "2026-12-23T17:46:46Z"
+  "set_at": "2026-12-24T02:48:03Z"
  },
- "last_eval_ts": "2026-12-24T02:06:00Z",
+ "last_eval_ts": "2026-12-24T02:47:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3606.79,
+   "last": 3616.14,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+   "url": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use?traffic_source=rss",
+   "published": "2026-12-24T02:10:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "US judge halts Trump administration’s bid to expel Somali refugees",
    "url": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
    "published": "2026-12-24T01:12:41Z",
@@ -78,12 +84,6 @@
    "title": "Malaysia’s Anwar survives Barisan Nasional exit, but tough tests lie ahead",
    "url": "https://www.aljazeera.com/news/2026/12/24/malaysias-anwar-survives-barisan-nasional-exit-but-tough-tests-lie-ahead?traffic_source=rss",
    "published": "2026-12-24T00:01:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss",
-   "published": "2026-12-24T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -274,6 +274,32 @@
    },
    "id": "price_move.2026-12-23T17:46:46Z",
    "ts": "2026-12-23T17:46:46Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3616.14:2026-12-24T02:47:00Z",
+   "title": "XAUT up 0.51%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.51% up at 2026-12-24T02:47:00Z (3616.14 USDT) against the reference 3597.66. Now 3616.14 USDT: 1m 0.115%, 5m 0.195%, 15m 0.181%, 60m 0.203%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3616.14,
+    "candle_time": "2026-12-24T02:47:00Z",
+    "ref_60m": 3608.8,
+    "m1_pct": 0.115,
+    "m5_pct": 0.195,
+    "m15_pct": 0.181,
+    "m60_pct": 0.203,
+    "boundary": true,
+    "crossed_at": "2026-12-24T02:47:00Z",
+    "crossed_price": 3616.14,
+    "reference": 3597.66
+   },
+   "id": "price_move.2026-12-24T02:48:03Z",
+   "ts": "2026-12-24T02:48:03Z"
   }
  ]
 }
