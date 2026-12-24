@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T09:01:38Z",
+ "generated_at": "2026-12-24T09:57:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3639.64,
-  "candle_time": "2026-12-24T09:00:00Z",
-  "ref_60m": 3639.78,
-  "m1_pct": 0.021,
-  "m5_pct": -0.007,
-  "m15_pct": 0.029,
-  "m60_pct": -0.004
+  "last": 3636.47,
+  "candle_time": "2026-12-24T09:56:00Z",
+  "ref_60m": 3639.34,
+  "m1_pct": 0.022,
+  "m5_pct": 0.01,
+  "m15_pct": 0.039,
+  "m60_pct": -0.079
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T09:00:00Z",
+ "last_eval_ts": "2026-12-24T09:56:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3639.64,
+   "last": 3636.47,
    "candles": 90
   },
   "fed": {
@@ -57,7 +57,19 @@
  },
  "headlines": [
   {
-   "title": "What’s an FP-7, Ukraine’s first indigenously produced ballistic missile?",
+   "title": "Death toll from Nepal flood disaster rises to 4,568",
+   "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568?traffic_source=rss",
+   "published": "2026-12-24T08:57:40Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Suicide attack kills several at funeral in Pakistan",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan?traffic_source=rss",
+   "published": "2026-12-24T08:46:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "What’s an FP-7, Ukraine’s first locally produced ballistic missile?",
    "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
    "published": "2026-12-24T08:25:13Z",
    "feed": "Al Jazeera English"
@@ -72,18 +84,6 @@
    "title": "South Korean students protest against chief justice’s impeachment",
    "url": "https://www.aljazeera.com/news/2026/12/24/south-korean-students-protest-against-chief-justices-impeachment?traffic_source=rss",
    "published": "2026-12-24T08:07:24Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "The Arab world must tame the panther of identity",
-   "url": "https://www.aljazeera.com/opinions/2026/12/24/the-arab-world-must-tame-the-panther-of-identity?traffic_source=rss",
-   "published": "2026-12-24T08:04:35Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can India challenge China’s manufacturing dominance?",
-   "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/24/can-india-challenge-chinas-manufacturing-dominance?traffic_source=rss",
-   "published": "2026-12-24T07:46:27Z",
    "feed": "Al Jazeera English"
   },
   {
