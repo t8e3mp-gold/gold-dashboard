@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T06:14:58Z",
+ "generated_at": "2026-12-24T07:10:28Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3636.82,
-  "candle_time": "2026-12-24T06:13:00Z",
-  "ref_60m": 3627.9,
-  "m1_pct": -0.007,
-  "m5_pct": 0.081,
-  "m15_pct": 0.093,
-  "m60_pct": 0.246
+  "last": 3634.23,
+  "candle_time": "2026-12-24T07:09:00Z",
+  "ref_60m": 3635.56,
+  "m1_pct": -0.039,
+  "m5_pct": -0.093,
+  "m15_pct": -0.095,
+  "m60_pct": -0.037
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T06:13:00Z",
+ "last_eval_ts": "2026-12-24T07:09:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3636.82,
+   "last": 3634.23,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,30 @@
  },
  "headlines": [
   {
+   "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+   "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "published": "2026-12-24T07:00:00Z",
+   "feed": "ECB press"
+  },
+  {
+   "title": "Chilean police clash with protestors over copper mine spill",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/chilean-police-clash-with-protestors-over-copper-mine-spill?traffic_source=rss",
+   "published": "2026-12-24T06:55:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why I find little comfort in the Christmas truce in Ukraine",
+   "url": "https://www.aljazeera.com/opinions/2026/12/24/why-i-find-little-comfort-in-the-christmas-truce-in-ukraine?traffic_source=rss",
+   "published": "2026-12-24T06:46:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "‘He wants to tell stories again’: How reading sessions help Gaza children",
+   "url": "https://www.aljazeera.com/news/2026/12/24/he-wants-to-tell-stories-again-how-reading-sessions-help-gaza-children?traffic_source=rss",
+   "published": "2026-12-24T06:29:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
    "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes?traffic_source=rss",
    "published": "2026-12-24T05:45:04Z",
@@ -66,24 +90,6 @@
    "title": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government",
    "url": "https://www.aljazeera.com/news/2026/12/24/serbias-ex-central-bank-chief-dejan-soskic-asked-to-form-next-government?traffic_source=rss",
    "published": "2026-12-24T05:21:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-   "published": "2026-12-24T04:36:40Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Finland shoots down flying object, probes suspected airspace violation",
-   "url": "https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation?traffic_source=rss",
-   "published": "2026-12-24T03:46:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump signs $1.4 trillion farm bill into law",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
-   "published": "2026-12-24T03:43:41Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -107,12 +113,6 @@
   {
    "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-   "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
-  },
-  {
-   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published": "2026-12-21T11:00:00Z",
    "feed": "ECB press"
   }
