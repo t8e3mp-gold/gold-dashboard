@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T21:59:24Z",
+ "generated_at": "2026-12-24T22:54:59Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3620.65,
-  "candle_time": "2026-12-24T21:58:00Z",
-  "ref_60m": 3620.59,
-  "m1_pct": -0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.002,
-  "m60_pct": 0.002
+  "last": 3621.74,
+  "candle_time": "2026-12-24T22:53:00Z",
+  "ref_60m": 3620.65,
+  "m1_pct": 0.006,
+  "m5_pct": 0.025,
+  "m15_pct": 0.004,
+  "m60_pct": 0.03
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T21:58:00Z",
+ "last_eval_ts": "2026-12-24T22:53:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3620.65,
+   "last": 3621.74,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "What’s behind the record $1 trillion US holiday shopping spree?",
+   "url": "https://www.aljazeera.com/economy/2026/12/24/whats-behind-the-record-1-trillion-us-holiday-shopping-spree?traffic_source=rss",
+   "published": "2026-12-24T22:08:21Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
    "published": "2026-12-24T21:29:16Z",
@@ -78,12 +84,6 @@
    "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
    "url": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
    "published": "2026-12-24T20:19:29Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Al Jazeera reporter shares Christmas Eve in her hometown Bethlehem",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_inside-bethlehem-on-christmas-eve-with-nida-ibrahim-241226?traffic_source=rss",
-   "published": "2026-12-24T19:52:23Z",
    "feed": "Al Jazeera English"
   },
   {
