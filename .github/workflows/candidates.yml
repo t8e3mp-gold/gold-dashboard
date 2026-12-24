@@ -19,7 +19,9 @@ on:
 permissions:
   contents: write
   actions: write
-concurrency: candidates
+concurrency:
+  group: candidates
+  cancel-in-progress: false   # a new run queues; it must never kill the block that is working
 jobs:
   feed:
     runs-on: ubuntu-latest
