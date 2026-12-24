@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T11:48:15Z",
+ "generated_at": "2026-12-24T12:43:44Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3628.0,
-  "candle_time": "2026-12-24T11:47:00Z",
-  "ref_60m": 3632.78,
-  "m1_pct": 0.0,
-  "m5_pct": -0.023,
-  "m15_pct": -0.035,
-  "m60_pct": -0.132
+  "last": 3623.08,
+  "candle_time": "2026-12-24T12:42:00Z",
+  "ref_60m": 3628.85,
+  "m1_pct": 0.001,
+  "m5_pct": 0.012,
+  "m15_pct": 0.018,
+  "m60_pct": -0.159
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T11:47:00Z",
+ "last_eval_ts": "2026-12-24T12:42:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3628.0,
+   "last": 3623.08,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Pakistan Super League: Multan Sultans retain Australian batter Steve Smith",
-   "url": "https://www.aljazeera.com/sports/2026/12/24/pakistan-super-league-multan-sultans-retain-australian-batter-steve-smith?traffic_source=rss",
-   "published": "2026-12-24T11:11:38Z",
+   "title": "Burkina Faso, Mali, Niger warn against plots to ‘destabilise’ AES alliance",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/burkina-faso-mali-niger-warn-against-plots-to-destabilise-aes-alliance?traffic_source=rss",
+   "published": "2026-12-24T12:00:14Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
-   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss",
-   "published": "2026-12-24T10:46:42Z",
+   "title": "Celtics rally past Blazers for 10th NBA win in row; Spurs, Hawks also win",
+   "url": "https://www.aljazeera.com/sports/2026/12/24/celtics-rally-past-blazers-for-10th-nba-win-in-row-spurs-hawks-also-win?traffic_source=rss",
+   "published": "2026-12-24T11:49:04Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "International Stabilisation Force to deploy in Gaza by February",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/international-stabilisation-force-to-deploy-in-gaza-by-february?traffic_source=rss",
-   "published": "2026-12-24T10:44:22Z",
+   "title": "Turkiye begins transfer of Russian S-400 missile systems",
+   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
+   "published": "2026-12-24T11:43:44Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Russia-Ukraine ceasefire begins. History suggests these deals rarely hold",
-   "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold?traffic_source=rss",
-   "published": "2026-12-24T10:34:32Z",
+   "title": "India vs Sri Lanka LIVE: Second T20 cricket international",
+   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/24/india-vs-sri-lanka-live-second-t20-international?traffic_source=rss",
+   "published": "2026-12-24T11:32:38Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Holiday travellers face delays as storms sweep across US",
-   "url": "https://www.aljazeera.com/news/2026/12/24/holiday-travellers-face-delays-as-storms-sweep-across-us?traffic_source=rss",
-   "published": "2026-12-24T09:59:33Z",
+   "title": "LeBron James sells stake in youth league, retains Nike ‘lifetime’ status",
+   "url": "https://www.aljazeera.com/sports/2026/12/24/lebron-james-sells-stake-in-youth-league-retains-nike-lifetime-status?traffic_source=rss",
+   "published": "2026-12-24T11:27:19Z",
    "feed": "Al Jazeera English"
   },
   {
