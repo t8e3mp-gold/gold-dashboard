@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T17:21:41Z",
+ "generated_at": "2026-12-24T18:17:18Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3620.68,
-  "candle_time": "2026-12-24T17:20:00Z",
-  "ref_60m": 3620.69,
-  "m1_pct": 0.016,
-  "m5_pct": 0.022,
-  "m15_pct": 0.051,
-  "m60_pct": -0.0
+  "last": 3618.53,
+  "candle_time": "2026-12-24T18:16:00Z",
+  "ref_60m": 3619.79,
+  "m1_pct": 0.02,
+  "m5_pct": 0.019,
+  "m15_pct": 0.011,
+  "m60_pct": -0.035
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T17:20:00Z",
+ "last_eval_ts": "2026-12-24T18:16:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3620.68,
+   "last": 3618.53,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "26 miners rescued from flooded gold mine in northern Bolivia",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_26-bolivian-miners-rescued-from-flooded-gold-mine-241226?traffic_source=rss",
-   "published": "2026-12-24T16:36:17Z",
+   "title": "Yemen’s children take on the burden of feeding families as war rages",
+   "url": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
+   "published": "2026-12-24T17:38:04Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Two Indian crew missing after tankers struck off Oman coast",
-   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-   "published": "2026-12-24T16:04:11Z",
+   "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
+   "url": "https://www.aljazeera.com/sports/2026/12/24/pochettino-says-man-utd-need-warriors-in-transfer-window?traffic_source=rss",
+   "published": "2026-12-24T17:21:51Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Jerusalem Cardinal delivers peace message on Christmas Eve",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-cardinal-delivers-peace-message-on-christmas-eve?traffic_source=rss",
-   "published": "2026-12-24T15:55:10Z",
+   "title": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
+   "url": "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears?traffic_source=rss",
+   "published": "2026-12-24T17:00:29Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Three killed, seven injured in car explosion in Syria’s Damascus",
-   "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss",
-   "published": "2026-12-24T15:00:34Z",
+   "title": "Can India challenge China’s manufacturing dominance?",
+   "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/24/can-india-challenge-chinas-manufacturing-dominance?traffic_source=rss",
+   "published": "2026-12-24T17:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Man City, Arsenal footballers top list of most matches and minutes in 2026",
-   "url": "https://www.aljazeera.com/sports/2026/12/24/man-city-arsenal-footballers-top-list-of-most-matches-and-minutes-in-2026?traffic_source=rss",
-   "published": "2026-12-24T14:47:19Z",
+   "title": "Why is Ethiopia demanding Egypt pay $22.5bn for Nile water projects?",
+   "url": "https://www.aljazeera.com/news/2026/12/24/why-is-ethiopia-demanding-egypt-pay-22-5bn-for-nile-water-projects?traffic_source=rss",
+   "published": "2026-12-24T16:57:21Z",
    "feed": "Al Jazeera English"
   },
   {
