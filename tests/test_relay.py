@@ -221,3 +221,54 @@ class PreviousReport(unittest.TestCase):
     def test_no_report_at_all_gives_no_previous_report(self):
         self.assertIsNone(R.previous_numbers({}, dt(2026, 12, 23, 14)))
         self.assertIsNone(R.previous_numbers({"report": None}, dt(2026, 12, 23, 14)))
+
+
+class TestCrossingLine(unittest.TestCase):
+    """The crossing line is built from committed price_move items, and it names its anchor."""
+
+    def _move(self, ts, crossed, ref, cid=None):
+        return {"kind": "price_move", "id": cid or "price_move.%s" % ts, "ts": ts,
+                "numbers": {"reference": ref, "crossed_price": crossed, "crossed_at": ts}}
+
+    def test_the_anchor_is_the_price_the_previous_move_crossed_at(self):
+        items = [self._move("2026-12-23T13:46:00Z", 3568.61, 3600.0),
+                 self._move("2026-12-23T17:45:00Z", 3597.66, 3568.61)]
+        line = R.crossing_line(items)
+        self.assertEqual(line["anchor"]["price"], 3568.61)
+        self.assertEqual(line["anchor"]["from"], "price_move")
+        self.assertEqual(line["anchor"]["ts"], "2026-12-23T13:46:00Z")
+        self.assertIn("3568.61", line["text"])
+        self.assertIn("حركة واحدة", line["text"])
+
+    def test_the_first_move_says_the_anchor_is_the_sixty_minute_close(self):
+        line = R.crossing_line([self._move("2026-12-23T13:46:00Z", 3568.61, 3600.0)])
+        self.assertEqual(line["anchor"]["from"], "ref_60m")
+        self.assertIsNone(line["anchor"]["ts"])
+        self.assertIn("إغلاق 60 دقيقة", line["text"])
+
+    def test_the_percentage_comes_from_the_committed_numbers(self):
+        line = R.crossing_line([self._move("2026-12-23T13:46:00Z", 3597.66, 3568.61)])
+        self.assertAlmostEqual(line["pct"], 0.81, places=2)
+        self.assertEqual(line["direction"], "up")
+
+    def test_no_price_move_means_no_line(self):
+        self.assertIsNone(R.crossing_line([]))
+        self.assertIsNone(R.crossing_line([{"kind": "official_news", "ts": "2026-12-23T13:32:27Z"}]))
+
+    def test_a_move_without_numbers_produces_no_line(self):
+        self.assertIsNone(R.crossing_line([{"kind": "price_move", "ts": "2026-12-23T13:46:00Z"}]))
+
+
+class TestAlertLog(unittest.TestCase):
+    """The alert log keeps what was already shown; the page reads the log, not a rolling window."""
+
+    def test_a_new_alert_is_appended_once(self):
+        log = R.merge_log([], [{"id": "alert.a", "ts": "2026-12-23T13:46:00Z", "text": "x"}])
+        self.assertEqual([a["id"] for a in log], ["alert.a"])
+        again = R.merge_log(log, [{"id": "alert.a", "ts": "2026-12-23T13:46:00Z", "text": "x"}])
+        self.assertEqual(len(again), 1)
+
+    def test_the_log_is_oldest_first_and_bounded(self):
+        rows = [{"id": "alert.%d" % i, "ts": "2026-12-23T13:%02d:00Z" % i, "text": "x"} for i in range(5)]
+        log = R.merge_log([], rows, keep=3)
+        self.assertEqual([a["id"] for a in log], ["alert.2", "alert.3", "alert.4"])

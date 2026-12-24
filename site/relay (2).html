@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقارير وتنبيهات XAUT</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+  .item.rep{border-color:var(--gold)}
+  .item.alt{border-inline-start:4px solid var(--bad)}
+  .item.skp{border-inline-start:4px solid var(--warn);opacity:.9}
+  .item.flg{border-inline-start:4px solid var(--gold);background:#171203}
+  .ihead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .kind{color:var(--gold);font-weight:700;font-size:.95rem}
+  .when{color:var(--mut);font-size:.8rem;margin-inline-start:auto;white-space:nowrap}
+  .body{white-space:pre-wrap;word-break:break-word;font-size:.95rem;margin:0}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+  .bar button{background:var(--card);color:var(--gold);border:1px solid var(--gold);border-radius:18px;padding:6px 14px;font:inherit}
+  .bar button:active{background:var(--gold);color:#000}
+  .err{border-color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>تقارير وتنبيهات XAUT</h1>
+  <p id="gen" class="muted">جارٍ التحميل...</p>
+  <div class="bar">
+    <button id="reload" type="button">تحديث الآن</button>
+    <a class="muted" href="./index.html">إلى اللوحة</a>
+  </div>
+</header>
+<div id="banner" class="banner" role="alert" hidden></div>
+<main id="feed"></main>
+<footer class="muted">
+  هذه الصفحة تعرض ما يكتبه المشروع في <bdi>data/relay.json</bdi> كما هو، الأحدث أولاً. لا شيء هنا يُكتب في الصفحة،
+  وكل نص جاهز للإرسال كما ورد. الأوقات بتوقيت القاهرة.
+</footer>
+<script>
+"use strict";
+const FEED = document.getElementById("feed");
+const GEN = document.getElementById("gen");
+const BANNER = document.getElementById("banner");
+// Two sources, freshest first. The repository copy is read straight from GitHub, so a new item shows up
+// as soon as the pass commits it, without waiting for a Pages deploy; the copy next to this page is
+// the fallback for when that read fails.
+const RAW = "https://raw.githubusercontent.com/t8e3mp-gold/gold-dashboard/main/data/relay.json";
+const LOCAL = "data/relay.json";
+
+const fmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+  timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hour12: false
+});
+function cairo(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return iso || "";
+  return fmt.format(d) + " القاهرة";
+}
+function ms(iso) { const d = new Date(iso); return isNaN(d) ? 0 : d.getTime(); }
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function itemCard(kind, kindLabel, whenIso, text, id) {
+  const card = el("article", "item " + kind);
+  if (id) card.id = id;
+  const head = el("div", "ihead");
+  head.appendChild(el("span", "kind", kindLabel));
+  head.appendChild(el("span", "when", cairo(whenIso)));
+  card.appendChild(head);
+  card.appendChild(el("p", "body", text));
+  return card;
+}
+
+// Pure: takes the parsed relay document, returns the ordered list of cards. Exposed for checking.
+function items(doc) {
+  const out = [];
+  const rep = doc && doc.report;
+  if (rep && rep.text) {
+    out.push({ sort: ms(rep.ts), kind: "rep", label: "تقرير أربع ساعات",
+               when: rep.ts, text: rep.text, id: rep.id });
+  }
+  const cr = doc && doc.crossing;
+  if (cr && cr.text) {
+    out.push({ sort: ms(cr.ts), kind: "crx", label: "خط العبور", when: cr.ts, text: cr.text, id: cr.id });
+  }
+  for (const a of (doc && doc.alerts) || []) {
+    if (!a || !a.text) continue;
+    out.push({ sort: ms(a.ts), kind: "alt", label: "تنبيه سعر", when: a.ts, text: a.text, id: a.id });
+  }
+  for (const f of (doc && doc.flags) || []) {
+    if (!f || !f.text) continue;
+    out.push({ sort: ms(f.ts), kind: "flg", label: "تحذير ارتداد", when: f.ts, text: f.text, id: f.id });
+  }
+  for (const s of (doc && doc.skips) || []) {
+    const end = (s.block && s.block.end) || doc.generated_at;
+    const period = s.period || "";
+    const text = "لم يُرسل تقرير لفترة " + period + ".\n" + (s.reason_ar || "");
+    out.push({ sort: ms(end), kind: "skp", label: "فترة بلا تقرير", when: end, text: text, id: "skip." + end });
+  }
+  out.sort((a, b) => b.sort - a.sort);
+  return out;
+}
+
+function render(doc) {
+  FEED.textContent = "";
+  const list = items(doc);
+  GEN.textContent = "آخر بناء للبيانات: " + cairo(doc && doc.generated_at) +
+    " — عدد العناصر: " + list.length;
+  if (!list.length) {
+    FEED.appendChild(el("p", "muted", "لا يوجد تقرير ولا تنبيه بعد. تظهر هنا أول مرة يكتبها المشروع."));
+    return;
+  }
+  for (const it of list) FEED.appendChild(itemCard(it.kind, it.label, it.when, it.text, it.id));
+}
+
+async function grab(url) {
+  const r = await fetch(url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now(),
+                        { cache: "no-store", credentials: "omit" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+async function load() {
+  BANNER.hidden = true;
+  let doc = null, why = "";
+  try {
+    doc = await grab(RAW);
+  } catch (e) {
+    why = e.message;
+    try { doc = await grab(LOCAL); why = ""; } catch (e2) { why += " / " + e2.message; }
+  }
+  if (doc) { render(doc); return; }
+  BANNER.textContent = "تعذر قراءة ملف التقارير (" + why + "). الصفحة تعرض آخر ما وصل، وقد يكون قديماً.";
+  BANNER.hidden = false;
+  if (!FEED.childElementCount) GEN.textContent = "لا توجد بيانات بعد.";
+}
+
+window.__render = render;   // lets a check feed a sample document in without touching the file
+document.getElementById("reload").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
