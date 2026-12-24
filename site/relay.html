@@ -84,6 +84,10 @@ function items(doc) {
     out.push({ sort: ms(rep.ts), kind: "rep", label: "تقرير أربع ساعات",
                when: rep.ts, text: rep.text, id: rep.id });
   }
+  const cr = doc && doc.crossing;
+  if (cr && cr.text) {
+    out.push({ sort: ms(cr.ts), kind: "crx", label: "خط العبور", when: cr.ts, text: cr.text, id: cr.id });
+  }
   for (const a of (doc && doc.alerts) || []) {
     if (!a || !a.text) continue;
     out.push({ sort: ms(a.ts), kind: "alt", label: "تنبيه سعر", when: a.ts, text: a.text, id: a.id });
