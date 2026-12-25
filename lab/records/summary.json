@@ -7,7 +7,7 @@
    "trades": 0
   },
   "end_equity": 28.901825,
-  "equity_digest": "8dde575c4f404d85",
+  "equity_digest": "9251ad31e43b3e62",
   "exposure_peak": 10.203193,
   "net": -1.098175,
   "net_pct": -3.6606,
@@ -15,13 +15,13 @@
   "start_equity": 30.0,
   "trades": 12
  },
- "as_of": "2026-12-24T00:00:00Z",
+ "as_of": "2026-12-25T00:00:00Z",
  "book_label": "REAL: positions on the paper account. These numbers are money (paper money), and they are what the risk gate governs.",
  "candles": {
-  "count": 1636,
+  "count": 1642,
   "first": "2026-03-26T12:00:00Z",
-  "last": "2026-12-24T00:00:00Z",
-  "split_index": 981
+  "last": "2026-12-25T00:00:00Z",
+  "split_index": 985
  },
  "controls": {
   "halt_removed": {
@@ -82,11 +82,11 @@
   }
  },
  "data": {
-  "count": 1636,
-  "fingerprint": "8b226ae4d92e291a",
+  "count": 1642,
+  "fingerprint": "37b27cc5f54e51ae",
   "first": "2026-03-26T12:00:00Z",
   "interval": "4h",
-  "last": "2026-12-24T00:00:00Z",
+  "last": "2026-12-25T00:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -130,7 +130,7 @@
    "trades_needed_95": null,
    "trades_needed_99": null,
    "trades_per_episode": 4.0,
-   "trades_per_year": 16.08,
+   "trades_per_year": 16.03,
    "win_rate_pct": 25.0,
    "years": 0.75,
    "years_needed_95": null,
@@ -262,15 +262,15 @@
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -5.474435,
-     "net_pct_of_book": -18.2481
+     "net": -5.459937,
+     "net_pct_of_book": -18.1998
     }
    },
    "beats_hold": true,
    "best_trade": 0.722915,
    "decisions_by_reason": {
     "close_below_the_fast_mean": 6,
-    "fast_mean_below_slow": 959,
+    "fast_mean_below_slow": 965,
     "fast_mean_not_rising": 37,
     "trend_still_up": 554,
     "warmup": 62
@@ -325,7 +325,7 @@
   "version": 3
  },
  "window": {
-  "days": 272.5,
+  "days": 273.5,
   "note": "one window, one regime: a result over these candles describes this market, not the strategy's future"
  }
 }

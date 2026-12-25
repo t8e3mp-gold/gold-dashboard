@@ -1,25 +1,25 @@
 {
- "as_of": "2026-12-24T00:00:00Z",
+ "as_of": "2026-12-25T00:00:00Z",
  "cost_bps_round_trip": 30.0,
  "note": "same three rules, same bar counts, no parameter tuned for the horizon; gross_bps is the average move per trade before costs, against a 30 bp round trip",
  "proxy_note": "PAXG is a different token for the same metal on the same venue: the long window needs it because XAUT candles start in late March 2026",
  "rows": [
   {
-   "candles": 13852,
-   "fingerprint": "83b6fc8d98b7e68f",
+   "candles": 13858,
+   "fingerprint": "44f674cc6529e749",
    "first": "2020-08-28T12:00:00Z",
    "interval": "4h",
-   "last": "2026-12-24T00:00:00Z",
-   "market_net_pct": 85.1807,
+   "last": "2026-12-25T00:00:00Z",
+   "market_net_pct": 85.0874,
    "proxy": true,
    "strategies": {
     "s1_dip_buy": {
      "all_signals": {
       "cost_bps": 30.0,
-      "edge_over_cost": -36.01,
-      "gross_bps": -6.01,
-      "net_bps": -26.01,
-      "trades": 282
+      "edge_over_cost": -35.99,
+      "gross_bps": -5.99,
+      "net_bps": -25.99,
+      "trades": 283
      },
      "real": {
       "cost_bps": 30.0,
@@ -35,20 +35,20 @@
      "sample": {
       "episodes": 5,
       "first": "2020-09-02T16:00:00Z",
-      "last": "2026-12-16T16:00:00Z",
+      "last": "2026-12-21T16:00:00Z",
       "months": 75,
       "note": "an episode is a cluster of entries with no gap longer than 30 days",
       "real": 60,
-      "shadow": 222,
-      "trades": 282
+      "shadow": 223,
+      "trades": 283
      },
      "shadow": {
       "cost_bps": 30.0,
-      "edge_over_cost": -32.46,
-      "gross_bps": -2.46,
-      "net": -3.80909,
-      "net_bps": -22.46,
-      "trades": 222
+      "edge_over_cost": -32.45,
+      "gross_bps": -2.45,
+      "net": -3.820762,
+      "net_bps": -22.45,
+      "trades": 223
      }
     },
     "s2_breakout": {
@@ -131,12 +131,12 @@
    "symbol": "PAXGUSDT"
   },
   {
-   "candles": 2309,
-   "fingerprint": "c341b622a56864e4",
+   "candles": 2310,
+   "fingerprint": "4c825c0472c2de4d",
    "first": "2020-08-28T00:00:00Z",
    "interval": "1d",
-   "last": "2026-12-23T00:00:00Z",
-   "market_net_pct": 84.2666,
+   "last": "2026-12-24T00:00:00Z",
+   "market_net_pct": 85.1166,
    "proxy": true,
    "strategies": {
     "s1_dip_buy": {
@@ -245,42 +245,42 @@
    "symbol": "PAXGUSDT"
   },
   {
-   "candles": 1636,
-   "fingerprint": "8b226ae4d92e291a",
+   "candles": 1642,
+   "fingerprint": "37b27cc5f54e51ae",
    "first": "2026-03-26T12:00:00Z",
    "interval": "4h",
-   "last": "2026-12-24T00:00:00Z",
-   "market_net_pct": -18.2481,
+   "last": "2026-12-25T00:00:00Z",
+   "market_net_pct": -18.1998,
    "proxy": false,
    "strategies": {
     "s1_dip_buy": {
      "all_signals": {
       "cost_bps": 30.0,
-      "edge_over_cost": -24.45,
-      "gross_bps": 5.55,
-      "net_bps": -14.46,
-      "trades": 62
+      "edge_over_cost": -24.56,
+      "gross_bps": 5.44,
+      "net_bps": -14.57,
+      "trades": 63
      },
      "real": {
       "cost_bps": 30.0,
-      "edge_over_cost": -24.45,
-      "gross_bps": 5.55,
+      "edge_over_cost": -24.56,
+      "gross_bps": 5.44,
       "halted": false,
-      "net": -0.86363,
-      "net_bps": -14.46,
-      "net_pct_of_book": -8.6363,
-      "trades": 62,
-      "win_rate_pct": 59.68
+      "net": -0.883644,
+      "net_bps": -14.57,
+      "net_pct_of_book": -8.8364,
+      "trades": 63,
+      "win_rate_pct": 58.73
      },
      "sample": {
       "episodes": 1,
       "first": "2026-04-06T00:00:00Z",
-      "last": "2026-12-16T16:00:00Z",
+      "last": "2026-12-21T16:00:00Z",
       "months": 9,
       "note": "an episode is a cluster of entries with no gap longer than 30 days",
-      "real": 62,
+      "real": 63,
       "shadow": 0,
-      "trades": 62
+      "trades": 63
      },
      "shadow": {
       "net": 0,
@@ -359,12 +359,12 @@
    "symbol": "XAUTUSDT"
   },
   {
-   "candles": 273,
-   "fingerprint": "f1ef16a4bfe08be8",
+   "candles": 274,
+   "fingerprint": "22d29edff2432817",
    "first": "2026-03-26T00:00:00Z",
    "interval": "1d",
-   "last": "2026-12-23T00:00:00Z",
-   "market_net_pct": -18.6519,
+   "last": "2026-12-24T00:00:00Z",
+   "market_net_pct": -18.202,
    "proxy": false,
    "strategies": {
     "s1_dip_buy": {
