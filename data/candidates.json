@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T21:07:50Z",
+ "generated_at": "2026-12-25T22:03:23Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.67,
-  "candle_time": "2026-12-25T21:06:00Z",
-  "ref_60m": 3625.74,
+  "last": 3625.7,
+  "candle_time": "2026-12-25T22:02:00Z",
+  "ref_60m": 3625.67,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.002,
-  "m60_pct": -0.002
+  "m15_pct": 0.0,
+  "m60_pct": 0.001
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T21:06:00Z",
+ "last_eval_ts": "2026-12-25T22:02:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.67,
+   "last": 3625.7,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "UK homeless remain on streets despite PM’s festive pledge",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/aje-onl-nf_uk-homeless-remain-on-streets-despite-pms-pledge-251226?traffic_source=rss",
+   "published": "2026-12-25T20:56:10Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Christmas gifts bring cheer to children with Ebola in DR Congo",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-gifts-bring-cheer-to-children-with-ebola-in-dr-congo?traffic_source=rss",
+   "published": "2026-12-25T20:51:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
    "published": "2026-12-25T20:18:38Z",
@@ -72,18 +84,6 @@
    "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
    "published": "2026-12-25T19:45:43Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli strikes leave widespread destruction across Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/israeli-strikes-leave-widespread-destruction-across-gaza?traffic_source=rss",
-   "published": "2026-12-25T19:15:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
-   "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
-   "published": "2026-12-25T19:12:43Z",
    "feed": "Al Jazeera English"
   },
   {
