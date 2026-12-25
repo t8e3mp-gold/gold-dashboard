@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T22:03:23Z",
+ "generated_at": "2026-12-25T22:59:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.7,
-  "candle_time": "2026-12-25T22:02:00Z",
-  "ref_60m": 3625.67,
+  "last": 3624.78,
+  "candle_time": "2026-12-25T22:58:00Z",
+  "ref_60m": 3625.7,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
   "m15_pct": 0.0,
-  "m60_pct": 0.001
+  "m60_pct": -0.025
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T22:02:00Z",
+ "last_eval_ts": "2026-12-25T22:58:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.7,
+   "last": 3624.78,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+   "published": "2026-12-25T22:13:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Analyst criticises closure of Al Jazeera in Pakistan",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/analyst-criticises-closure-of-al-jazeera-in-pakistan?traffic_source=rss",
+   "published": "2026-12-25T21:58:09Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "UK homeless remain on streets despite PM’s festive pledge",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/aje-onl-nf_uk-homeless-remain-on-streets-despite-pms-pledge-251226?traffic_source=rss",
    "published": "2026-12-25T20:56:10Z",
@@ -72,18 +84,6 @@
    "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
    "published": "2026-12-25T20:18:38Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
-   "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
-   "published": "2026-12-25T20:12:52Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
-   "published": "2026-12-25T19:45:43Z",
    "feed": "Al Jazeera English"
   },
   {
