@@ -657,7 +657,13 @@
     "not_measured_ar": [
      "اكتمال صفوف كل خبر: يقرأ من قاعدة D1 ولا ينشره الطرف العام.",
      "عمر الكتلة المخزنة: الطرف لا يحمل وقتا لها، فيُعرض وقت آخر التقاط فقط."
-    ]
+    ],
+    "last_attempt": {
+     "at": "2026-12-25T23:35:37Z",
+     "worker_status": 503,
+     "not_measured": true,
+     "note_ar": "عامل gd-news رجّع 503 في هذه الدورة (مصدر الأخبار رفض الطلب)، فالقياس لم يتكرر هذه المرة. الأرقام المعروضة هي آخر قياس ناجح بتاريخها."
+    }
    },
    "source": {
     "name": "gd-news worker (gap 1+2), public endpoint",
@@ -666,7 +672,10 @@
    "fetched_at": "2026-12-25T21:25:39Z",
    "label": "measured",
    "max_age_hours": 8,
-   "checked_against": null
+   "checked_against": {
+    "worker_status": 503,
+    "not_measured_at": "2026-12-25T23:35:37Z"
+   }
   }
  ]
 }
