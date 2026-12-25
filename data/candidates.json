@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T17:25:37Z",
+ "generated_at": "2026-12-25T18:21:12Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.01,
-  "candle_time": "2026-12-25T17:24:00Z",
-  "ref_60m": 3624.89,
-  "m1_pct": 0.001,
-  "m5_pct": 0.006,
-  "m15_pct": 0.009,
-  "m60_pct": 0.031
+  "last": 3626.08,
+  "candle_time": "2026-12-25T18:20:00Z",
+  "ref_60m": 3625.9,
+  "m1_pct": -0.0,
+  "m5_pct": 0.004,
+  "m15_pct": 0.004,
+  "m60_pct": 0.005
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T17:24:00Z",
+ "last_eval_ts": "2026-12-25T18:20:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.01,
+   "last": 3626.08,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Stampede at Nigeria Christmas charity event kills 19",
+   "url": "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19?traffic_source=rss",
+   "published": "2026-12-25T17:57:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Air attack kills two at Yemen fuel port",
+   "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
+   "published": "2026-12-25T17:51:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
    "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
    "published": "2026-12-25T16:09:27Z",
@@ -72,18 +84,6 @@
    "title": "Finland says it likely shot down an armed Russian cruise missile",
    "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
    "published": "2026-12-25T15:10:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Supply chain ‘chaos’: China warns US against signing export bill",
-   "url": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
-   "published": "2026-12-25T15:02:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
-   "url": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
-   "published": "2026-12-25T14:29:32Z",
    "feed": "Al Jazeera English"
   },
   {
