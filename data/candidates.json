@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T11:52:20Z",
+ "generated_at": "2026-12-25T12:47:46Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.18,
-  "candle_time": "2026-12-25T11:51:00Z",
-  "ref_60m": 3621.47,
-  "m1_pct": -0.0,
-  "m5_pct": -0.0,
-  "m15_pct": 0.02,
-  "m60_pct": 0.02
+  "last": 3624.35,
+  "candle_time": "2026-12-25T12:46:00Z",
+  "ref_60m": 3622.19,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": -0.008,
+  "m60_pct": 0.06
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T11:51:00Z",
+ "last_eval_ts": "2026-12-25T12:46:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.18,
+   "last": 3624.35,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Christmas travel disrupted as storms, floods hit US: What’s the latest?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/christmas-travel-disrupted-as-storms-floods-hit-us-whats-the-latest?traffic_source=rss",
+   "published": "2026-12-25T12:38:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "‘Somali refugees can seek other relief options against deportation,’ says U",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/somali-refugees-can-seek-other-relief-options-against-deportation-says-u?traffic_source=rss",
+   "published": "2026-12-25T12:20:19Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza’s widows: Between motherhood, trauma and endless responsibilities",
+   "url": "https://www.aljazeera.com/features/2026/12/25/gazas-widows-between-motherhood-trauma-and-endless-responsibilities?traffic_source=rss",
+   "published": "2026-12-25T12:05:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Sudan accuses RSF of launching attacks from Ethiopia",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/sudan-accuses-rsf-of-launching-attacks-from-ethiopia?traffic_source=rss",
+   "published": "2026-12-25T12:05:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "‘We pray to stop war’: Gaza’s Christians mark Christmas amid uncertainty",
    "url": "https://www.aljazeera.com/news/2026/12/25/we-pray-to-stop-war-gazas-christians-mark-christmas-amid-uncertainty?traffic_source=rss",
    "published": "2026-12-25T11:32:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What’s behind Russian workers’ deaths at Bangladesh’s nuclear power plant?",
-   "url": "https://www.aljazeera.com/news/2026/12/25/whats-behind-russian-workers-deaths-at-bangladeshs-nuclear-power-plant?traffic_source=rss",
-   "published": "2026-12-25T11:17:31Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sandbags and diplomacy: Bangladesh on alert for possible Hasina return",
-   "url": "https://www.aljazeera.com/news/2026/12/25/sandbags-and-diplomacy-bangladesh-on-alert-for-possible-hasina-return?traffic_source=rss",
-   "published": "2026-12-25T10:48:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Anger after Israeli officers take selfie with unconscious Palestinian woman",
-   "url": "https://www.aljazeera.com/news/2026/12/25/whats-behind-a-viral-photo-israeli-officers-took-with-elderly-palestinian?traffic_source=rss",
-   "published": "2026-12-25T10:37:24Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sudan says army clashing with RSF fighters who crossed border from Ethiopia",
-   "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss",
-   "published": "2026-12-25T10:04:12Z",
    "feed": "Al Jazeera English"
   },
   {
