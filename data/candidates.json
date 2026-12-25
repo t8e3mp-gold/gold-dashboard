@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T04:27:49Z",
+ "generated_at": "2026-12-25T05:23:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3621.64,
-  "candle_time": "2026-12-25T04:26:00Z",
-  "ref_60m": 3622.42,
+  "last": 3622.36,
+  "candle_time": "2026-12-25T05:22:00Z",
+  "ref_60m": 3621.63,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.021,
-  "m60_pct": -0.022
+  "m15_pct": 0.016,
+  "m60_pct": 0.02
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T04:26:00Z",
+ "last_eval_ts": "2026-12-25T05:22:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3621.64,
+   "last": 3622.36,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "OpenAI reveals details about ‘wedding’ organised by its AI agents",
+   "url": "https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents?traffic_source=rss",
+   "published": "2026-12-25T04:58:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+   "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
+   "published": "2026-12-25T04:52:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Christmas Eve flooding hits California’s Bay Area",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-eve-flooding-hits-californias-bay-area?traffic_source=rss",
+   "published": "2026-12-25T04:23:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trinidad and Tobago downgrades ties with Cuba as US tensions mount",
+   "url": "https://www.aljazeera.com/news/2026/12/25/trinidad-and-tobago-downgrades-ties-with-cuba-as-us-tensions-mount?traffic_source=rss",
+   "published": "2026-12-25T04:16:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
    "published": "2026-12-25T03:58:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cars swept away by flash floods in DR Congo amid deadly torrential rains",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/cars-swept-away-by-flash-floods-in-dr-congo-amid-deadly-torrential-rains?traffic_source=rss",
-   "published": "2026-12-25T03:45:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Floods kill at least 115 in DR Congo’s capital, affecting 5,600 households",
-   "url": "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households?traffic_source=rss",
-   "published": "2026-12-25T03:31:33Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel",
-   "url": "https://www.aljazeera.com/news/2026/12/25/eisenkot-talks-with-top-us-democrats-seeks-broad-support-for-israel?traffic_source=rss",
-   "published": "2026-12-25T03:07:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
-   "published": "2026-12-25T02:37:00Z",
    "feed": "Al Jazeera English"
   },
   {
