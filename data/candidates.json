@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T23:50:28Z",
+ "generated_at": "2026-12-25T00:46:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.53,
-  "candle_time": "2026-12-24T23:49:00Z",
-  "ref_60m": 3620.36,
-  "m1_pct": 0.002,
-  "m5_pct": -0.005,
+  "last": 3620.35,
+  "candle_time": "2026-12-25T00:45:00Z",
+  "ref_60m": 3623.34,
+  "m1_pct": 0.0,
+  "m5_pct": -0.0,
   "m15_pct": -0.005,
-  "m60_pct": 0.06
+  "m60_pct": -0.083
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-24T23:49:00Z",
+ "last_eval_ts": "2026-12-25T00:45:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.53,
+   "last": 3620.35,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
+   "published": "2026-12-25T00:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "In call with Macron, Iranian president rejects cyberattack accusations",
    "url": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
    "published": "2026-12-24T23:37:00Z",
@@ -78,12 +84,6 @@
    "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
    "published": "2026-12-24T21:29:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jerusalem Daily: Palestinians mark a muted Christmas Eve",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-daily-palestinians-mark-a-muted-christmas-eve?traffic_source=rss",
-   "published": "2026-12-24T20:30:39Z",
    "feed": "Al Jazeera English"
   },
   {
