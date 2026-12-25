@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T02:36:58Z",
+ "generated_at": "2026-12-25T03:32:24Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.41,
-  "candle_time": "2026-12-25T02:35:00Z",
-  "ref_60m": 3620.91,
+  "last": 3622.42,
+  "candle_time": "2026-12-25T03:31:00Z",
+  "ref_60m": 3622.41,
   "m1_pct": 0.0,
-  "m5_pct": -0.0,
-  "m15_pct": 0.002,
-  "m60_pct": 0.041
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": 0.0
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T02:35:00Z",
+ "last_eval_ts": "2026-12-25T03:31:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.41,
+   "last": 3622.42,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
+   "published": "2026-12-25T02:37:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "‘You’ve arrested Santa,’ man dressed up as Santa Claus says after arrest",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-santaclausarrested?traffic_source=rss",
    "published": "2026-12-25T02:30:55Z",
@@ -78,12 +84,6 @@
    "title": "Libya reopens Tripoli International Airport after 12 years of closure",
    "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
    "published": "2026-12-25T01:15:21Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "A Christmas message from the International Space Station",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-christmasinspace?traffic_source=rss",
-   "published": "2026-12-25T00:36:09Z",
    "feed": "Al Jazeera English"
   },
   {
