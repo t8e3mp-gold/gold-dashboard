@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T18:21:12Z",
+ "generated_at": "2026-12-25T19:16:43Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.08,
-  "candle_time": "2026-12-25T18:20:00Z",
-  "ref_60m": 3625.9,
-  "m1_pct": -0.0,
-  "m5_pct": 0.004,
-  "m15_pct": 0.004,
-  "m60_pct": 0.005
+  "last": 3625.62,
+  "candle_time": "2026-12-25T19:15:00Z",
+  "ref_60m": 3625.93,
+  "m1_pct": 0.0,
+  "m5_pct": -0.001,
+  "m15_pct": -0.006,
+  "m60_pct": -0.009
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T18:20:00Z",
+ "last_eval_ts": "2026-12-25T19:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.08,
+   "last": 3625.62,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Jerusalem Daily: 74-year-old Palestinian woman assaulted at Israeli base",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/jerusalem-daily-74-year-old-palestinian-woman-assaulted-at-israeli-base?traffic_source=rss",
+   "published": "2026-12-25T18:45:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
+   "url": "https://www.aljazeera.com/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau?traffic_source=rss",
+   "published": "2026-12-25T18:23:08Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "How is Iran exporting oil despite the US naval blockade?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
+   "published": "2026-12-25T18:18:20Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Stampede at Nigeria Christmas charity event kills 19",
    "url": "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19?traffic_source=rss",
    "published": "2026-12-25T17:57:12Z",
@@ -66,24 +84,6 @@
    "title": "Air attack kills two at Yemen fuel port",
    "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
    "published": "2026-12-25T17:51:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
-   "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
-   "published": "2026-12-25T16:09:27Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Europe’s far right says it is saving Christmas; but from whom?",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
-   "published": "2026-12-25T15:11:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Finland says it likely shot down an armed Russian cruise missile",
-   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
-   "published": "2026-12-25T15:10:00Z",
    "feed": "Al Jazeera English"
   },
   {
