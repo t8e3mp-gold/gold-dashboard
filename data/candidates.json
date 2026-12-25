@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T03:32:24Z",
+ "generated_at": "2026-12-25T04:27:49Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.42,
-  "candle_time": "2026-12-25T03:31:00Z",
-  "ref_60m": 3622.41,
+  "last": 3621.64,
+  "candle_time": "2026-12-25T04:26:00Z",
+  "ref_60m": 3622.42,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.0
+  "m15_pct": -0.021,
+  "m60_pct": -0.022
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T03:31:00Z",
+ "last_eval_ts": "2026-12-25T04:26:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.42,
+   "last": 3621.64,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
+   "published": "2026-12-25T03:58:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cars swept away by flash floods in DR Congo amid deadly torrential rains",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/cars-swept-away-by-flash-floods-in-dr-congo-amid-deadly-torrential-rains?traffic_source=rss",
+   "published": "2026-12-25T03:45:37Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Floods kill at least 115 in DR Congo’s capital, affecting 5,600 households",
+   "url": "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households?traffic_source=rss",
+   "published": "2026-12-25T03:31:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel",
+   "url": "https://www.aljazeera.com/news/2026/12/25/eisenkot-talks-with-top-us-democrats-seeks-broad-support-for-israel?traffic_source=rss",
+   "published": "2026-12-25T03:07:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
    "published": "2026-12-25T02:37:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘You’ve arrested Santa,’ man dressed up as Santa Claus says after arrest",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-santaclausarrested?traffic_source=rss",
-   "published": "2026-12-25T02:30:55Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can Libya overcome its divisions and build a unified army?",
-   "url": "https://www.aljazeera.com/news/2026/12/25/can-libya-overcome-its-divisions-and-build-a-unified-army?traffic_source=rss",
-   "published": "2026-12-25T02:30:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Gaza’s Christians mark fourth Christmas amid genocide",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss",
-   "published": "2026-12-25T01:19:07Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Libya reopens Tripoli International Airport after 12 years of closure",
-   "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
-   "published": "2026-12-25T01:15:21Z",
    "feed": "Al Jazeera English"
   },
   {
