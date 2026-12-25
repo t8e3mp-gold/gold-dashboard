@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T13:43:14Z",
+ "generated_at": "2026-12-25T14:38:50Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.12,
-  "candle_time": "2026-12-25T13:42:00Z",
-  "ref_60m": 3624.35,
+  "last": 3621.82,
+  "candle_time": "2026-12-25T14:37:00Z",
+  "ref_60m": 3622.11,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.062
+  "m15_pct": 0.003,
+  "m60_pct": -0.008
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T13:42:00Z",
+ "last_eval_ts": "2026-12-25T14:37:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.12,
+   "last": 3621.82,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Where is Santa: How a wrong phone call started a Christmas tradition",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/where-is-santa-how-a-wrong-phone-call-started-a-christmas-tradition?traffic_source=rss",
+   "published": "2026-12-25T14:15:09Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russia says ceasefire holding as both sides report thousands of violations",
+   "url": "https://www.aljazeera.com/news/2026/12/25/russia-says-ceasefire-holding-as-both-sides-report-thousands-of-violations?traffic_source=rss",
+   "published": "2026-12-25T13:23:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Christmas travel disrupted as storms, floods hit US: What’s the latest?",
    "url": "https://www.aljazeera.com/news/2026/12/25/christmas-travel-disrupted-as-storms-floods-hit-us-whats-the-latest?traffic_source=rss",
    "published": "2026-12-25T12:38:55Z",
@@ -72,18 +84,6 @@
    "title": "Gaza’s widows: Between motherhood, trauma and endless responsibilities",
    "url": "https://www.aljazeera.com/features/2026/12/25/gazas-widows-between-motherhood-trauma-and-endless-responsibilities?traffic_source=rss",
    "published": "2026-12-25T12:05:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sudan accuses RSF of launching attacks from Ethiopia",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/sudan-accuses-rsf-of-launching-attacks-from-ethiopia?traffic_source=rss",
-   "published": "2026-12-25T12:05:27Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘We pray to stop war’: Gaza’s Christians mark Christmas amid uncertainty",
-   "url": "https://www.aljazeera.com/news/2026/12/25/we-pray-to-stop-war-gazas-christians-mark-christmas-amid-uncertainty?traffic_source=rss",
-   "published": "2026-12-25T11:32:57Z",
    "feed": "Al Jazeera English"
   },
   {
