@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T12:47:46Z",
+ "generated_at": "2026-12-25T13:43:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.35,
-  "candle_time": "2026-12-25T12:46:00Z",
-  "ref_60m": 3622.19,
+  "last": 3622.12,
+  "candle_time": "2026-12-25T13:42:00Z",
+  "ref_60m": 3624.35,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.008,
-  "m60_pct": 0.06
+  "m15_pct": 0.0,
+  "m60_pct": -0.062
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T12:46:00Z",
+ "last_eval_ts": "2026-12-25T13:42:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.35,
+   "last": 3622.12,
    "candles": 90
   },
   "fed": {
