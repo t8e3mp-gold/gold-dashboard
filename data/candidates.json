@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T16:29:50Z",
+ "generated_at": "2026-12-25T17:25:37Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.89,
-  "candle_time": "2026-12-25T16:28:00Z",
-  "ref_60m": 3623.32,
-  "m1_pct": 0.0,
-  "m5_pct": -0.0,
-  "m15_pct": 0.026,
-  "m60_pct": 0.043
+  "last": 3626.01,
+  "candle_time": "2026-12-25T17:24:00Z",
+  "ref_60m": 3624.89,
+  "m1_pct": 0.001,
+  "m5_pct": 0.006,
+  "m15_pct": 0.009,
+  "m60_pct": 0.031
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T16:28:00Z",
+ "last_eval_ts": "2026-12-25T17:24:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.89,
+   "last": 3626.01,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+   "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
+   "published": "2026-12-25T16:09:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Europe’s far right says it is saving Christmas; but from whom?",
    "url": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
    "published": "2026-12-25T15:11:51Z",
@@ -78,12 +84,6 @@
    "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
    "url": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
    "published": "2026-12-25T14:29:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "China launches remote-sensing satellites",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/china-launches-remote-sensing-satellites?traffic_source=rss",
-   "published": "2026-12-25T14:28:11Z",
    "feed": "Al Jazeera English"
   },
   {
