@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T10:00:59Z",
+ "generated_at": "2026-12-25T10:56:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3620.94,
-  "candle_time": "2026-12-25T09:59:00Z",
-  "ref_60m": 3621.75,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.022
+  "last": 3621.46,
+  "candle_time": "2026-12-25T10:55:00Z",
+  "ref_60m": 3620.94,
+  "m1_pct": -0.0,
+  "m5_pct": -0.0,
+  "m15_pct": -0.0,
+  "m60_pct": 0.014
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T09:59:00Z",
+ "last_eval_ts": "2026-12-25T10:55:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3620.94,
+   "last": 3621.46,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "What’s behind a viral photo Israeli officers took with elderly Palestinian?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/whats-behind-a-viral-photo-israeli-officers-took-with-elderly-palestinian?traffic_source=rss",
+   "published": "2026-12-25T10:37:24Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Sudan says army clashing with RSF fighters who crossed border from Ethiopia",
+   "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss",
+   "published": "2026-12-25T10:04:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israel finds its military most likely killed captive soldier in Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza?traffic_source=rss",
+   "published": "2026-12-25T09:54:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "The language of Jesus, on the lips of Syria’s children",
    "url": "https://www.aljazeera.com/features/longform/2026/12/25/the-language-of-jesus-on-the-lips-of-syrias-children?traffic_source=rss",
    "published": "2026-12-25T09:28:42Z",
@@ -66,24 +84,6 @@
    "title": "Syrians celebrate Christmas amid instability",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/syrians-celebrate-christmas-amid-instability?traffic_source=rss",
    "published": "2026-12-25T09:00:52Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump set to sign bill seeking AI chip curbs on China: What we know",
-   "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know?traffic_source=rss",
-   "published": "2026-12-25T08:54:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Pope Leo XIV calls for peace around the world at Christmas mass",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pope-leo-xiv-calls-for-peace-around-the-world-at-christmas-mass?traffic_source=rss",
-   "published": "2026-12-25T08:49:21Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "A Christmas of grief for Venezuela families six months after earthquake",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/a-christmas-of-grief-for-venezuela-families-six-months-after-earthquake?traffic_source=rss",
-   "published": "2026-12-25T08:46:24Z",
    "feed": "Al Jazeera English"
   },
   {
