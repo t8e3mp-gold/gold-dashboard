@@ -13,6 +13,9 @@ const ageH = ts => (nowMs() - Date.parse(ts)) / 36e5;
 // Cairo time first, UTC second (display only). Source names in Arabic for the Arabic UI.
 const cairoFmt = new Intl.DateTimeFormat("en-GB", {timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"});
 function cairoStr(ms) { const o = {}; cairoFmt.formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute + ":" + o.second; }
+const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function arDate(ms) { const o = {}; cairoFmt.formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); const m = parseInt(o.month, 10); return parseInt(o.day, 10) + " " + (AR_MONTHS[m - 1] || o.month) + " " + o.year; }
+function frozenLabel(mod) { const d = mod.frozen && mod.frozen.decision_date; return "مجمّد — قرار " + (d ? arDate(Date.parse(d)) : "8 ديسمبر 2026"); }
 function timeEl(ms) { const f = document.createDocumentFragment(), x = $("bdi", null, cairoStr(ms)), u = $("bdi", null, "UTC " + new Date(ms).toISOString().slice(11, 19)); x.dir = "ltr"; u.dir = "ltr"; f.append(x, " بتوقيت القاهرة (", u, ")"); return f; }
 const arSrc = t => String(t).replace(/Demo trader journal saved in this repo by hand, not fetched live/g, "دفتر صفقات الحساب التجريبي يُكتب يدويا في المستودع ولا يُجلب حيا").replace(/Demo summary computed by the pipeline from the demo trade journal \(the journal itself is written by hand\), not fetched live/g, "ملخص أرقام الحساب التجريبي يحسبه المشغّل من دفتر الصفقات، والدفتر نفسه يُكتب يدويا").replace(/Demo account summary numbers saved in this repo by hand, not fetched live/g, "ملخص أرقام الحساب التجريبي يُكتب يدويا في المستودع ولا يُجلب حيا").replace(/klines module \(Binance public data\), daily candles closed at 00:00 UTC/g, "وحدة الشموع (بيانات باينانس العامة)، شموع يومية تُقفل 00:00 UTC").replace(/1h candles, last hour of the same day/g, "شموع الساعة، آخر ساعة في نفس اليوم").replace(/recommendation and klines modules \(Binance public data\), scored on real later candles/g, "وحدتا التوصية والشموع (بيانات باينانس العامة)، وتُقيَّم بشموع حقيقية لاحقة").replace(/recommendation decision log, scored by the pipeline on the decision.s own venue/g, "سجل قرارات التوصية، ويقيّمه المشغّل على نفس منصة القرار").replace(/Al Jazeera RSS, Federal Reserve press RSS, ECB press RSS, Fed FOMC calendar, BEA release schedule/g, "خلاصات الجزيرة، بيانات الاحتياطي الفيدرالي والبنك المركزي الأوروبي، تقويم الفيدرالي، جدول مكتب التحليل الاقتصادي").replace(/levels, news and backtest modules \(computed rules, no AI\)/g, "وحدات المستويات والأخبار والاختبار الرجعي (قواعد محسوبة بدون ذكاء اصطناعي)").replace(/Binance public klines history \(downloaded earlier\); backtest results saved in this repo, not fetched live/g, "تاريخ شموع باينانس العامة (اتحمّل قبل كده)، ونتائج الاختبار الرجعي محفوظة في المستودع وما بتتجابش لحظيا").replace(/klines and volume-profile modules \(Binance public data\)/g, "وحدتا الشموع وبروفايل الحجم (بيانات باينانس العامة)").replace(/gd-news worker \(gap 1\+2\), public JSON endpoint/g, "عامل جمع الأخبار على كلاودفلير (نقطة بيانات عامة، مشروع الفجوتين 1 و2)").replace(/gd-news worker \(gap 1\+2\), public endpoint/g, "عامل جمع الأخبار على كلاودفلير (نقطة بيانات عامة، مشروع الفجوتين 1 و2)").replace(/Cross-check results of the other modules/g, "نتائج الفحص المتبادل للوحدات الأخرى").replace(/Runner system clock \(UTC\)/g, "ساعة جهاز التشغيل (UTC)").replace(/klines module 1h volume over the same whole hours/g, "حجم الساعة من وحدة الشموع على نفس الساعات الكاملة").replace(/klines and flow modules \(Binance\)/g, "وحدتا الشموع والتدفق (باينانس)").replace(/OKX spot candles/g, "شموع أو كي إكس الفورية").replace(/OKX spot tickers/g, "أسعار أو كي إكس الفورية").replace(/, 1m candles/g, "، شموع الدقيقة").replace(/\(taker buy volume\)/g, "(حجم الشراء المبادر)").replace(/Binance aggTrades summed for the last closed hour/g, "مجموع الصفقات المجمعة من باينانس لآخر ساعة مغلقة").replace(/klines module volume \(same exchange\)/g, "حجم وحدة الشموع (نفس المنصة)").replace(/taker buy volume/g, "حجم الشراء المبادر").replace(/aggTrades/g, "الصفقات المجمعة").replace(/Binance public data mirror/g, "مرآة بيانات باينانس العامة").replace(/Binance/g, "باينانس").replace(/OKX/g, "أو كي إكس").replace(/Gate\.io/g, "جيت").replace(/\bbinance\b/g, "باينانس").replace(/\bokx\b/g, "أو كي إكس").replace(/\bgate\b/g, "جيت").replace(/klines/g, "الشموع").replace(/flow/g, "التدفق");
 
@@ -31,7 +34,7 @@ function badge(mod, rec) {
   const wrap = $("span");
   wrap.append($("span", "pill p-lbl", LABELS[rec.label] || rec.label));
   const a = ageH(rec.fetched_at);
-  if (mod.status === "frozen") { wrap.append($("span", "pill p-lbl", "مجمّدة")); return {wrap, a}; }
+  if (mod.status === "frozen") { wrap.append($("span", "pill p-lbl", frozenLabel(mod))); return {wrap, a}; }
   const stale = a > rec.max_age_hours || mod.status !== "ok";
   wrap.append($("span", "pill " + (stale ? "p-bad" : "p-ok"), stale ? "قديمة" : "محدّثة"));
   return {wrap, a};
@@ -503,7 +506,7 @@ function engineCard(eng, dem) {
   const s = $("div", "src"), b = badge(eng.m, eng.r);
   s.append("المصدر: "); const a = $("a", null, arSrc(eng.r.source.name)); a.href = eng.r.source.url; a.rel = "noopener"; s.append(a);
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(eng.r.fetched_at)));
-  s.append(" | العمر: " + b.a.toFixed(1) + " ساعة "); s.append(b.wrap);
+  if (eng.m.status === "frozen") s.append(" | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(eng.r.fetched_at)) + " "); else s.append(" | العمر: " + b.a.toFixed(1) + " ساعة "); s.append(b.wrap);
   if (eng.m.status !== "ok" && eng.m.status !== "frozen") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (eng.m.status === "failed" ? "فشل" : "قديم")));
   c.append(s);
   c.append($("div", "src", "عرض فقط: البطاقة تقرأ سجلات المحرك ولا تغذي أي قرار. المحرك يقرأ منصته مباشرة."));
@@ -622,10 +625,11 @@ function recCard(mod, rec, sym) {
   s.append("المصدر: ");
   if (/^https?:\/\//.test(rec.source.url)) { const l = $("a", null, arSrc(rec.source.name)); l.href = rec.source.url; l.rel = "noopener"; s.append(l); } else s.append(arSrc(rec.source.name));
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(rec.fetched_at)));
-  s.append(" | العمر: " + b.a.toFixed(1) + " ساعة ");
+  if (mod.status === "frozen") s.append(" | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(rec.fetched_at)) + " ");
+  else s.append(" | العمر: " + b.a.toFixed(1) + " ساعة ");
   s.append(b.wrap);
-  if (mod.newestRec != null && (nowMs() - mod.newestRec) / 36e5 > STALE_H) s.append($("span", "pill " + (mod.status === "frozen" ? "p-lbl" : "p-bad"), "أقدم من ساعة"));
-  if (mod.status === "frozen") s.append($("div", "src", "لا تتحدث: " + ((mod.frozen && mod.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + " | تاريخ السجل: " + cairoStr(Date.parse(rec.fetched_at))));
+  if (mod.status !== "frozen" && mod.newestRec != null && (nowMs() - mod.newestRec) / 36e5 > STALE_H) s.append($("span", "pill p-bad", "أقدم من ساعة"));
+  if (mod.status === "frozen") s.append($("div", "src", "لا تتحدث: " + ((mod.frozen && mod.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + " | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(rec.fetched_at))));
   else if (mod.status !== "ok") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (mod.status === "failed" ? "فشل" : "قديم") + (mod.detail ? " (" + mod.detail + ")" : "")));
   const ck = rec.checked_against;
   if (ck) {
