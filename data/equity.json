@@ -1,0 +1,25 @@
+{
+ "settlement": {
+  "as_of": "2026-12-01T23:40:00Z",
+  "base_usdt": 30,
+  "closed_trades": 3,
+  "wins": 2,
+  "losses": 1,
+  "open_trades": 0,
+  "net_usdt": 0.0715,
+  "gate_book": {
+   "closed": 2,
+   "wins": 1,
+   "net_usdt": -0.0225,
+   "net_pct_of_base": -0.075
+  },
+  "state": "flat",
+  "last_recorded_trade": "2026-12-01T23:40:00Z",
+  "note_ar": "آخر تسوية موثقة للحساب التجريبي. الحساب مسطح من آخر صفقة مسجلة: مفيش صفقة مفتوحة ولا مركز جديد بعد كده، والمحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2). كل رقم هنا منقول كما هو من data/trade-journal.json، ومفيش رقم ولا تاريخ مخترع؛ تاريخ التسوية هو تاريخ آخر سجل حقيقي (1 ديسمبر 2026) وليس تاريخ إعداد الملف."
+ },
+ "source": {
+  "name": "trade-journal module record (data/trade-journal.json)",
+  "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/data/trade-journal.json"
+ },
+ "prepared_at": "2026-12-25T08:18:00Z"
+}
