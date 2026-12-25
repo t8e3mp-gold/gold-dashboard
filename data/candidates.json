@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T01:41:32Z",
+ "generated_at": "2026-12-25T02:36:58Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3621.17,
-  "candle_time": "2026-12-25T01:40:00Z",
-  "ref_60m": 3620.36,
+  "last": 3622.41,
+  "candle_time": "2026-12-25T02:35:00Z",
+  "ref_60m": 3620.91,
   "m1_pct": 0.0,
-  "m5_pct": 0.007,
-  "m15_pct": -0.002,
-  "m60_pct": 0.022
+  "m5_pct": -0.0,
+  "m15_pct": 0.002,
+  "m60_pct": 0.041
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T01:40:00Z",
+ "last_eval_ts": "2026-12-25T02:35:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3621.17,
+   "last": 3622.41,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "‘You’ve arrested Santa,’ man dressed up as Santa Claus says after arrest",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-santaclausarrested?traffic_source=rss",
+   "published": "2026-12-25T02:30:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Can Libya overcome its divisions and build a unified army?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/can-libya-overcome-its-divisions-and-build-a-unified-army?traffic_source=rss",
+   "published": "2026-12-25T02:30:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza’s Christians mark fourth Christmas amid genocide",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss",
+   "published": "2026-12-25T01:19:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Libya reopens Tripoli International Airport after 12 years of closure",
+   "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+   "published": "2026-12-25T01:15:21Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "A Christmas message from the International Space Station",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-christmasinspace?traffic_source=rss",
    "published": "2026-12-25T00:36:09Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
-   "url": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
-   "published": "2026-12-25T00:21:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
-   "published": "2026-12-25T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-   "url": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
-   "published": "2026-12-24T23:37:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Libya’s eastern commander hands military command to son in succession move",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/25-12-clip-libya-khalifa-haftar-saddam-haftar?traffic_source=rss",
-   "published": "2026-12-24T23:28:18Z",
    "feed": "Al Jazeera English"
   },
   {
