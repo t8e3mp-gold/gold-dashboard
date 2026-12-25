@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T14:38:50Z",
+ "generated_at": "2026-12-25T15:34:20Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3621.82,
-  "candle_time": "2026-12-25T14:37:00Z",
-  "ref_60m": 3622.11,
+  "last": 3623.31,
+  "candle_time": "2026-12-25T15:33:00Z",
+  "ref_60m": 3621.81,
   "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.003,
-  "m60_pct": -0.008
+  "m5_pct": -0.0,
+  "m15_pct": 0.005,
+  "m60_pct": 0.041
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T14:37:00Z",
+ "last_eval_ts": "2026-12-25T15:33:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3621.82,
+   "last": 3623.31,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Where is Santa: How a wrong phone call started a Christmas tradition",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/where-is-santa-how-a-wrong-phone-call-started-a-christmas-tradition?traffic_source=rss",
-   "published": "2026-12-25T14:15:09Z",
+   "title": "Europe’s far right says it is saving Christmas; but from whom?",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
+   "published": "2026-12-25T15:11:51Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Russia says ceasefire holding as both sides report thousands of violations",
-   "url": "https://www.aljazeera.com/news/2026/12/25/russia-says-ceasefire-holding-as-both-sides-report-thousands-of-violations?traffic_source=rss",
-   "published": "2026-12-25T13:23:27Z",
+   "title": "Finland says it likely shot down an armed Russian cruise missile",
+   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
+   "published": "2026-12-25T15:10:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Christmas travel disrupted as storms, floods hit US: What’s the latest?",
-   "url": "https://www.aljazeera.com/news/2026/12/25/christmas-travel-disrupted-as-storms-floods-hit-us-whats-the-latest?traffic_source=rss",
-   "published": "2026-12-25T12:38:55Z",
+   "title": "Supply chain ‘chaos’: China warns US against signing export bill",
+   "url": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
+   "published": "2026-12-25T15:02:20Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "‘Somali refugees can seek other relief options against deportation,’ says U",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/somali-refugees-can-seek-other-relief-options-against-deportation-says-u?traffic_source=rss",
-   "published": "2026-12-25T12:20:19Z",
+   "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
+   "url": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
+   "published": "2026-12-25T14:29:32Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Gaza’s widows: Between motherhood, trauma and endless responsibilities",
-   "url": "https://www.aljazeera.com/features/2026/12/25/gazas-widows-between-motherhood-trauma-and-endless-responsibilities?traffic_source=rss",
-   "published": "2026-12-25T12:05:58Z",
+   "title": "China launches remote-sensing satellites",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/china-launches-remote-sensing-satellites?traffic_source=rss",
+   "published": "2026-12-25T14:28:11Z",
    "feed": "Al Jazeera English"
   },
   {
