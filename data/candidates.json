@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T05:23:14Z",
+ "generated_at": "2026-12-25T06:18:59Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3622.36,
-  "candle_time": "2026-12-25T05:22:00Z",
-  "ref_60m": 3621.63,
+  "last": 3621.43,
+  "candle_time": "2026-12-25T06:17:00Z",
+  "ref_60m": 3622.36,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.016,
-  "m60_pct": 0.02
+  "m15_pct": -0.035,
+  "m60_pct": -0.026
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T05:22:00Z",
+ "last_eval_ts": "2026-12-25T06:17:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3622.36,
+   "last": 3621.43,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Khartoum’s Christians look to church for hope after years of Sudan war",
+   "url": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
+   "published": "2026-12-25T05:28:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "OpenAI reveals details about ‘wedding’ organised by its AI agents",
    "url": "https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents?traffic_source=rss",
    "published": "2026-12-25T04:58:44Z",
@@ -78,12 +84,6 @@
    "title": "Trinidad and Tobago downgrades ties with Cuba as US tensions mount",
    "url": "https://www.aljazeera.com/news/2026/12/25/trinidad-and-tobago-downgrades-ties-with-cuba-as-us-tensions-mount?traffic_source=rss",
    "published": "2026-12-25T04:16:29Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
-   "published": "2026-12-25T03:58:01Z",
    "feed": "Al Jazeera English"
   },
   {
