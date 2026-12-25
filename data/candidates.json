@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T00:46:07Z",
+ "generated_at": "2026-12-25T01:41:32Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3620.35,
-  "candle_time": "2026-12-25T00:45:00Z",
-  "ref_60m": 3623.34,
+  "last": 3621.17,
+  "candle_time": "2026-12-25T01:40:00Z",
+  "ref_60m": 3620.36,
   "m1_pct": 0.0,
-  "m5_pct": -0.0,
-  "m15_pct": -0.005,
-  "m60_pct": -0.083
+  "m5_pct": 0.007,
+  "m15_pct": -0.002,
+  "m60_pct": 0.022
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-25T00:45:00Z",
+ "last_eval_ts": "2026-12-25T01:40:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3620.35,
+   "last": 3621.17,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "A Christmas message from the International Space Station",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-christmasinspace?traffic_source=rss",
+   "published": "2026-12-25T00:36:09Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+   "url": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
+   "published": "2026-12-25T00:21:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
    "published": "2026-12-25T00:00:00Z",
@@ -72,18 +84,6 @@
    "title": "Libya’s eastern commander hands military command to son in succession move",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/25-12-clip-libya-khalifa-haftar-saddam-haftar?traffic_source=rss",
    "published": "2026-12-24T23:28:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What’s behind the $1 trillion US holiday shopping spree?",
-   "url": "https://www.aljazeera.com/economy/2026/12/24/whats-behind-the-record-1-trillion-us-holiday-shopping-spree?traffic_source=rss",
-   "published": "2026-12-24T22:08:21Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
-   "published": "2026-12-24T21:29:16Z",
    "feed": "Al Jazeera English"
   },
   {
