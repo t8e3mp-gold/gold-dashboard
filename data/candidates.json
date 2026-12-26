@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T21:27:14Z",
+ "generated_at": "2026-12-26T22:22:50Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.02,
-  "candle_time": "2026-12-26T21:26:00Z",
-  "ref_60m": 3626.42,
+  "last": 3626.38,
+  "candle_time": "2026-12-26T22:21:00Z",
+  "ref_60m": 3626.02,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.0,
-  "m60_pct": -0.011
+  "m15_pct": 0.0,
+  "m60_pct": 0.01
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T21:26:00Z",
+ "last_eval_ts": "2026-12-26T22:21:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.02,
+   "last": 3626.38,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Halal butchery in France faces online Islamophobic attacks",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/halal-butchery-in-france-faces-online-islamophobic-attacks?traffic_source=rss",
+   "published": "2026-12-26T21:44:53Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israel says it targeted Hezbollah’s chief of staff ‌in Lebanon",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/israel-says-it-targeted-hezbollahs-chief-of-staff-in-lebanon?traffic_source=rss",
+   "published": "2026-12-26T21:37:24Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Poland and Finland report new Russian military airspace violations",
+   "url": "https://www.aljazeera.com/news/2026/12/26/poland-and-finland-report-new-russian-military-airspace-violations?traffic_source=rss",
+   "published": "2026-12-26T21:25:48Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hand signal saves pregnant domestic abuse victim in the UK",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_hand-signal-saves-domestic-abuse-victim-in-the-uk-261226?traffic_source=rss",
+   "published": "2026-12-26T21:21:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
    "url": "https://www.aljazeera.com/news/2026/12/26/mexico-announces-seizure-of-1-2-tonnes-of-cocaine-off-pacific-coast?traffic_source=rss",
    "published": "2026-12-26T20:47:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraq on high alert after Kataib Hezbollah threatens US embassy",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iraq-on-high-alert-after-kataib-hezbollah-threatens-us-embassy?traffic_source=rss",
-   "published": "2026-12-26T20:22:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Paraguay announces evacuation of town before anticipated El Nino flooding",
-   "url": "https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding?traffic_source=rss",
-   "published": "2026-12-26T19:31:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can the US block China’s access to AI chips?",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
-   "published": "2026-12-26T19:04:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
-   "url": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
-   "published": "2026-12-26T18:44:12Z",
    "feed": "Al Jazeera English"
   },
   {
