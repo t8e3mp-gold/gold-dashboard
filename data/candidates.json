@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T05:27:42Z",
+ "generated_at": "2026-12-26T06:23:20Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -11,12 +11,12 @@
  "price": {
   "symbol": "XAUTUSDT",
   "last": 3624.99,
-  "candle_time": "2026-12-26T05:26:00Z",
-  "ref_60m": 3624.16,
+  "candle_time": "2026-12-26T06:22:00Z",
+  "ref_60m": 3624.99,
   "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.023
+  "m5_pct": -0.0,
+  "m15_pct": -0.003,
+  "m60_pct": 0.0
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,7 +24,7 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T05:26:00Z",
+ "last_eval_ts": "2026-12-26T06:22:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Clarence Munyai, South Africa’s men’s 200m record holder, dies at 28",
+   "url": "https://www.aljazeera.com/sports/2026/12/26/clarence-munyai-south-africa-athletics-men-200m-record-holder-dead?traffic_source=rss",
+   "published": "2026-12-26T05:47:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "North Korea’s leader attends opening of ski resort with daughter in tow",
+   "url": "https://www.aljazeera.com/news/2026/12/26/north-koreas-leader-attends-opening-of-ski-resort-with-daughter-in-tow?traffic_source=rss",
+   "published": "2026-12-26T05:32:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US warship spotted near Cuba as military tensions escalate",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions?traffic_source=rss",
+   "published": "2026-12-26T05:16:38Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Al Jazeera Exclusive: Palestinian woman speaks out over Israeli army abuse",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-exclusive-palestinian-woman-speaks-out-over-israeli-army-abuse?traffic_source=rss",
+   "published": "2026-12-26T05:01:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Eisenkot to restore regular briefings for opposition head Netanyahu",
    "url": "https://www.aljazeera.com/news/2026/12/26/eisenkot-to-restore-regular-briefings-for-opposition-head-netanyahu?traffic_source=rss",
    "published": "2026-12-26T04:53:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "New Zealand wildfire destroys 16 homes, forces hundreds to evacuate",
-   "url": "https://www.aljazeera.com/news/2026/12/26/new-zealand-wildfire-destroys-16-homes-forces-hundreds-to-evacuate?traffic_source=rss",
-   "published": "2026-12-26T04:19:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "MahamaCares: After US aid cuts, Ghana looks within",
-   "url": "https://www.aljazeera.com/news/2026/12/26/mahamacares-after-us-aid-cuts-ghana-looks-within?traffic_source=rss",
-   "published": "2026-12-26T03:54:11Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "How Ron DeSantis is using Florida law to target Muslim civil rights groups",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-reported-shamahi-desantis?traffic_source=rss",
-   "published": "2026-12-26T03:39:42Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "17 dead in Ecuador after El Nino-linked floods and landslides",
-   "url": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides?traffic_source=rss",
-   "published": "2026-12-26T03:31:11Z",
    "feed": "Al Jazeera English"
   },
   {
