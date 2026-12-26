@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T10:20:48Z",
+ "generated_at": "2026-12-26T11:16:17Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.05,
-  "candle_time": "2026-12-26T10:19:00Z",
-  "ref_60m": 3624.95,
-  "m1_pct": 0.016,
-  "m5_pct": -0.005,
-  "m15_pct": 0.016,
-  "m60_pct": 0.03
+  "last": 3625.21,
+  "candle_time": "2026-12-26T11:15:00Z",
+  "ref_60m": 3626.24,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": -0.028
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T10:19:00Z",
+ "last_eval_ts": "2026-12-26T11:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.05,
+   "last": 3625.21,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "‘The fish almost disappeared’: At the Aral Sea’s edge, a fight for survival",
+   "url": "https://www.aljazeera.com/features/2026/12/26/the-fish-almost-disappeared-at-the-aral-seas-edge-a-fight-for-survival?traffic_source=rss",
+   "published": "2026-12-26T10:31:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Thousands protest in Bangladesh as ousted PM Hasina plans Monday return",
+   "url": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return?traffic_source=rss",
+   "published": "2026-12-26T10:25:09Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "China says US must ‘stop threatening Cuba’",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
+   "published": "2026-12-26T10:24:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "What’s happening along the Sudan-Ethiopia border?",
    "url": "https://www.aljazeera.com/news/2026/12/26/declaration-of-war-whats-happening-along-the-sudan-ethiopia-border?traffic_source=rss",
    "published": "2026-12-26T09:48:32Z",
@@ -66,24 +84,6 @@
    "title": "US warship seen near Cuba after Trump’s latest threat: What we know so far",
    "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-seen-near-cuba-after-trumps-latest-threat-what-we-know-so-far?traffic_source=rss",
    "published": "2026-12-26T09:35:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Chad says 56 soldiers killed in Boko Haram attack",
-   "url": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack?traffic_source=rss",
-   "published": "2026-12-26T09:08:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Dutch court bans sales of Meta smart glasses amid growing privacy concerns",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns?traffic_source=rss",
-   "published": "2026-12-26T08:46:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
-   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
-   "published": "2026-12-26T07:55:15Z",
    "feed": "Al Jazeera English"
   },
   {
