@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T03:36:33Z",
+ "generated_at": "2026-12-26T04:32:13Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.52,
-  "candle_time": "2026-12-26T03:35:00Z",
-  "ref_60m": 3624.96,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.012
+  "last": 3624.25,
+  "candle_time": "2026-12-26T04:31:00Z",
+  "ref_60m": 3624.51,
+  "m1_pct": 0.002,
+  "m5_pct": 0.002,
+  "m15_pct": -0.004,
+  "m60_pct": -0.007
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T03:35:00Z",
+ "last_eval_ts": "2026-12-26T04:31:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.52,
+   "last": 3624.25,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "MahamaCares: After US aid cuts, Ghana looks within",
+   "url": "https://www.aljazeera.com/news/2026/12/26/mahamacares-after-us-aid-cuts-ghana-looks-within?traffic_source=rss",
+   "published": "2026-12-26T03:54:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "How Ron DeSantis is using Florida law to target Muslim civil rights groups",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-reported-shamahi-desantis?traffic_source=rss",
+   "published": "2026-12-26T03:39:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "17 dead in Ecuador after El Nino-linked floods and landslides",
+   "url": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides?traffic_source=rss",
+   "published": "2026-12-26T03:31:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Fire engulfs commercial stores in the Philippines as fireworks explode",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-philippines-sogod-market-fire?traffic_source=rss",
    "published": "2026-12-26T03:30:33Z",
@@ -66,24 +84,6 @@
    "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends?traffic_source=rss",
    "published": "2026-12-26T03:26:31Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Families in DR Congo grieve over Christmas after deadly floods",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods?traffic_source=rss",
-   "published": "2026-12-26T02:48:15Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US warship spotted off Cuban coast as fears of strike grow",
-   "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-spotted-off-cuban-coast-as-fears-of-strike-grow?traffic_source=rss",
-   "published": "2026-12-26T02:38:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
-   "url": "https://www.aljazeera.com/news/2026/12/26/russian-missile-attack-hits-kyiv-after-christmas-truce-ends-says-mayor?traffic_source=rss",
-   "published": "2026-12-26T01:27:27Z",
    "feed": "Al Jazeera English"
   },
   {
