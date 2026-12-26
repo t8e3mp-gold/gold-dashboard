@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T16:49:31Z",
+ "generated_at": "2026-12-26T17:45:00Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.21,
-  "candle_time": "2026-12-26T16:48:00Z",
-  "ref_60m": 3625.97,
+  "last": 3626.08,
+  "candle_time": "2026-12-26T17:43:00Z",
+  "ref_60m": 3626.21,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.007,
-  "m60_pct": 0.007
+  "m15_pct": 0.0,
+  "m60_pct": -0.004
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T16:48:00Z",
+ "last_eval_ts": "2026-12-26T17:43:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.21,
+   "last": 3626.08,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Peruvians fight on Christmas Day to settle disputes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_peruvians-fight-on-christmas-day-to-settle-disputes-261226?traffic_source=rss",
+   "published": "2026-12-26T17:24:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss",
+   "published": "2026-12-26T17:05:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+   "published": "2026-12-26T16:55:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "US lawmakers increasingly warn Trump against taking military action in Cuba",
    "url": "https://www.aljazeera.com/news/2026/12/26/us-lawmakers-increasingly-warn-trump-against-taking-military-action-in-cuba?traffic_source=rss",
    "published": "2026-12-26T16:39:26Z",
@@ -66,24 +84,6 @@
    "title": "Al Jazeera responds to Pakistan’s closure of its Islamabad bureau",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss",
    "published": "2026-12-26T15:46:05Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "At least 20 dead as Nigeria suffers second Christmas crush in two days",
-   "url": "https://www.aljazeera.com/news/2026/12/26/at-least-20-dead-as-nigeria-suffers-second-christmas-crush-in-two-days?traffic_source=rss",
-   "published": "2026-12-26T15:43:43Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Hezbollah supporters block Beirut airport road as protests resume",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-block-beirut-airport-road-as-protests-resume?traffic_source=rss",
-   "published": "2026-12-26T15:42:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ukrainian war widow joins border guards after husband’s death",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/26/ukrainian-war-widow-joins-border-guards-after-husbands-death?traffic_source=rss",
-   "published": "2026-12-26T15:27:40Z",
    "feed": "Al Jazeera English"
   },
   {
