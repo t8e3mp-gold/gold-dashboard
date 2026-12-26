@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T07:34:01Z",
+ "generated_at": "2026-12-26T08:29:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.0,
-  "candle_time": "2026-12-26T07:33:00Z",
-  "ref_60m": 3624.99,
+  "last": 3624.78,
+  "candle_time": "2026-12-26T08:28:00Z",
+  "ref_60m": 3625.0,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.0
+  "m15_pct": 0.006,
+  "m60_pct": -0.006
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T07:33:00Z",
+ "last_eval_ts": "2026-12-26T08:28:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.0,
+   "last": 3624.78,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
+   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
+   "published": "2026-12-26T07:55:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "At least 14 people killed in retirement home fire in southern Brazil",
+   "url": "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil?traffic_source=rss",
+   "published": "2026-12-26T07:30:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-clash-with-security-forces-in-beirut-after-christmas?traffic_source=rss",
+   "published": "2026-12-26T07:22:36Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "What the Middle East needs in 2027",
    "url": "https://www.aljazeera.com/opinions/2026/12/26/what-the-middle-east-needs-in-2027?traffic_source=rss",
    "published": "2026-12-26T07:06:49Z",
@@ -66,24 +84,6 @@
    "title": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
    "url": "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss",
    "published": "2026-12-26T07:04:22Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Humiliation is a pillar of Zionism",
-   "url": "https://www.aljazeera.com/opinions/2026/12/26/humiliation-is-a-pillar-of-zionism?traffic_source=rss",
-   "published": "2026-12-26T07:00:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Manchester United vs Nottingham Forest: Premier League – teams, prediction",
-   "url": "https://www.aljazeera.com/sports/2026/12/26/manchester-united-vs-nottingham-forest-premier-league-teams-prediction?traffic_source=rss",
-   "published": "2026-12-26T06:44:55Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "War and inflation define uncertain future prospects for Iranians",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss",
-   "published": "2026-12-26T06:26:45Z",
    "feed": "Al Jazeera English"
   },
   {
