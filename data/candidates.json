@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T14:58:14Z",
+ "generated_at": "2026-12-26T15:53:59Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.93,
-  "candle_time": "2026-12-26T14:57:00Z",
-  "ref_60m": 3624.89,
-  "m1_pct": 0.001,
-  "m5_pct": 0.001,
-  "m15_pct": 0.008,
-  "m60_pct": 0.029
+  "last": 3625.98,
+  "candle_time": "2026-12-26T15:52:00Z",
+  "ref_60m": 3625.89,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": 0.002
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T14:57:00Z",
+ "last_eval_ts": "2026-12-26T15:52:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.93,
+   "last": 3625.98,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Ukrainian war widow joins border guards after husband’s death",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/26/ukrainian-war-widow-joins-border-guards-after-husbands-death?traffic_source=rss",
+   "published": "2026-12-26T15:27:40Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cars torched in Bangladesh as ousted PM Hasina expected to return",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/cars-torched-in-bangladesh-as-ousted-pm-hasina-expected-to-return?traffic_source=rss",
+   "published": "2026-12-26T15:13:38Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jerusalem Daily: Israeli officer tells class to shoot Palestinian children",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/jerusalem-daily-israeli-officer-tells-class-to-shoot-palestinian-children?traffic_source=rss",
+   "published": "2026-12-26T15:05:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "South Sudanese refugee honoured as ‘Poet of the Year’ in Kenya",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-sudanese-refugee-honoured-as-poet-of-the-year-in-kenya?traffic_source=rss",
+   "published": "2026-12-26T15:04:20Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Kim Jong Un opens new ski resort aimed at boosting North Korea tourism",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kim-jong-un-opens-new-ski-resort-aimed-at-boosting-north-korea-tourism?traffic_source=rss",
    "published": "2026-12-26T14:30:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "South African fitness influencer Sbahle Mpisane found stabbed to death",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-african-fitness-influencer-sbahle-mpisane-found-stabbed-to-death?traffic_source=rss",
-   "published": "2026-12-26T13:42:22Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
-   "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
-   "published": "2026-12-26T13:13:59Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What to expect as Serbia heads to key presidential election?",
-   "url": "https://www.aljazeera.com/news/2026/12/26/what-to-expect-as-serbia-heads-to-key-presidential-election?traffic_source=rss",
-   "published": "2026-12-26T13:00:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraq tightens security across Baghdad as Iran-backed fighters issue threats",
-   "url": "https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy?traffic_source=rss",
-   "published": "2026-12-26T12:38:46Z",
    "feed": "Al Jazeera English"
   },
   {
