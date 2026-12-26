@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-25T00:00:00Z",
+ "as_of": "2026-12-26T04:00:00Z",
  "data": {
-  "count": 13858,
-  "fingerprint": "44f674cc6529e749",
+  "count": 13865,
+  "fingerprint": "48cb70965cb13db0",
   "first": "2020-08-28T12:00:00Z",
   "interval": "4h",
-  "last": "2026-12-25T00:00:00Z",
+  "last": "2026-12-26T04:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "PAXGUSDT"

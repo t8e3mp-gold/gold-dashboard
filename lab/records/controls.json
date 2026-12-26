@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T05:10:00Z",
+ "as_of": "2026-12-26T11:00:00Z",
  "baseline_for_comparison": {
   "s1_dip_buy": {
    "real": {
@@ -9,10 +9,10 @@
     "win_rate_pct": 9.76
    },
    "shadow": {
-    "net": -9.72191,
-    "net_pct_of_book": -97.2191,
-    "trades": 1210,
-    "win_rate_pct": 5.04
+    "net": -9.726759,
+    "net_pct_of_book": -97.2676,
+    "trades": 1216,
+    "win_rate_pct": 5.02
    }
   },
   "s2_breakout": {
@@ -23,10 +23,10 @@
     "win_rate_pct": 10.14
    },
    "shadow": {
-    "net": -9.365373,
-    "net_pct_of_book": -93.6537,
-    "trades": 907,
-    "win_rate_pct": 9.92
+    "net": -9.374779,
+    "net_pct_of_book": -93.7478,
+    "trades": 912,
+    "win_rate_pct": 9.87
    }
   },
   "s3_trend": {
@@ -37,19 +37,19 @@
     "win_rate_pct": 17.11
    },
    "shadow": {
-    "net": -8.939001,
-    "net_pct_of_book": -89.39,
-    "trades": 701,
-    "win_rate_pct": 11.27
+    "net": -8.951449,
+    "net_pct_of_book": -89.5145,
+    "trades": 705,
+    "win_rate_pct": 11.21
    }
   }
  },
  "data": {
-  "count": 78807,
-  "fingerprint": "d52fe7c36a09e6de",
+  "count": 79165,
+  "fingerprint": "6c12c601aefc14ee",
   "first": "2026-03-26T14:00:00Z",
   "interval": "5m",
-  "last": "2026-12-25T05:10:00Z",
+  "last": "2026-12-26T11:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -67,10 +67,10 @@
     "win_rate_pct": 22.3
    },
    "shadow": {
-    "net": -7.918757,
-    "net_pct_of_book": -79.1876,
-    "trades": 1054,
-    "win_rate_pct": 22.11
+    "net": -7.936231,
+    "net_pct_of_book": -79.3623,
+    "trades": 1060,
+    "win_rate_pct": 21.98
    }
   },
   "s2_breakout": {
@@ -81,10 +81,10 @@
     "win_rate_pct": 18.0
    },
    "shadow": {
-    "net": -7.008361,
-    "net_pct_of_book": -70.0836,
-    "trades": 759,
-    "win_rate_pct": 18.05
+    "net": -7.030888,
+    "net_pct_of_book": -70.3089,
+    "trades": 764,
+    "win_rate_pct": 17.93
    }
   },
   "s3_trend": {
@@ -95,10 +95,10 @@
     "win_rate_pct": 20.9
    },
    "shadow": {
-    "net": -6.551945,
-    "net_pct_of_book": -65.5195,
-    "trades": 629,
-    "win_rate_pct": 17.01
+    "net": -6.571891,
+    "net_pct_of_book": -65.7189,
+    "trades": 633,
+    "win_rate_pct": 16.9
    }
   }
  },
@@ -109,34 +109,34 @@
  },
  "mirror": {
   "s1_dip_buy": {
-   "fees": 8.070224,
-   "gross_before_fees": -3.65822,
-   "long_net": -11.728444,
-   "net": -4.412004,
-   "net_pct_of_book": -44.12,
+   "fees": 8.073533,
+   "gross_before_fees": -3.65976,
+   "long_net": -11.733293,
+   "net": -4.413773,
+   "net_pct_of_book": -44.1377,
    "tradeable": false,
-   "trades": 1292,
-   "win_rate_pct": 18.11
+   "trades": 1298,
+   "win_rate_pct": 18.03
   },
   "s2_breakout": {
-   "fees": 7.224929,
-   "gross_before_fees": -4.127784,
-   "long_net": -11.352713,
-   "net": -3.097145,
-   "net_pct_of_book": -30.9715,
+   "fees": 7.231227,
+   "gross_before_fees": -4.130892,
+   "long_net": -11.362119,
+   "net": -3.100335,
+   "net_pct_of_book": -31.0033,
    "tradeable": false,
-   "trades": 976,
-   "win_rate_pct": 36.27
+   "trades": 981,
+   "win_rate_pct": 36.09
   },
   "s3_trend": {
-   "fees": 6.869605,
-   "gross_before_fees": -3.949997,
-   "long_net": -10.819602,
-   "net": -2.919608,
-   "net_pct_of_book": -29.1961,
+   "fees": 6.878043,
+   "gross_before_fees": -3.954007,
+   "long_net": -10.83205,
+   "net": -2.924036,
+   "net_pct_of_book": -29.2404,
    "tradeable": false,
-   "trades": 777,
-   "win_rate_pct": 41.57
+   "trades": 781,
+   "win_rate_pct": 41.36
   }
  }
 }

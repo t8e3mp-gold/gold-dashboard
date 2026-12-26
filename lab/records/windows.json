@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-25T05:10:00Z",
+ "as_of": "2026-12-26T11:00:00Z",
  "data": {
   "count": 27359,
-  "fingerprint": "019fa92ea14b0217",
-  "first": "2026-09-21T05:20:00Z",
+  "fingerprint": "0ce3ac2821b1df92",
+  "first": "2026-09-22T11:10:00Z",
   "interval": "5m",
-  "last": "2026-12-25T05:10:00Z",
+  "last": "2026-12-26T11:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -13,154 +13,154 @@
  "note": "one row per window, same rules throughout; market_net_pct is the same book simply held over that window",
  "windows": [
   {
-   "account_net_pct": -6.8447,
+   "account_net_pct": -6.4725,
    "candles": 2017,
    "days": 7,
-   "market_net_pct": -1.3508,
+   "market_net_pct": -0.79,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 7.59,
-     "net_pct": -7.4424,
-     "trades": 30
+     "max_drawdown_pct": 7.36,
+     "net_pct": -7.3629,
+     "trades": 29
     },
     "s2_breakout": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 6.48,
-     "net_pct": -6.4824,
-     "trades": 23
+     "max_drawdown_pct": 6.08,
+     "net_pct": -5.94,
+     "trades": 22
     },
     "s3_trend": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 6.64,
-     "net_pct": -6.3332,
-     "trades": 18
+     "max_drawdown_pct": 5.97,
+     "net_pct": -5.824,
+     "trades": 17
     }
    },
-   "trades": 71
+   "trades": 68
   },
   {
-   "account_net_pct": -14.7372,
+   "account_net_pct": -14.8155,
    "candles": 4033,
    "days": 14,
-   "market_net_pct": -0.8475,
+   "market_net_pct": -2.4946,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 14.99,
-     "net_pct": -14.8539,
-     "trades": 57
+     "max_drawdown_pct": 15.66,
+     "net_pct": -15.6573,
+     "trades": 61
     },
     "s2_breakout": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 15.0,
-     "net_pct": -14.8129,
-     "trades": 50
+     "max_drawdown_pct": 14.29,
+     "net_pct": -14.1595,
+     "trades": 49
     },
     "s3_trend": {
      "beats_hold": false,
      "halted": false,
-     "max_drawdown_pct": 14.54,
-     "net_pct": -14.2915,
+     "max_drawdown_pct": 14.5,
+     "net_pct": -14.3649,
      "trades": 38
     }
    },
-   "trades": 145
+   "trades": 148
   },
   {
-   "account_net_pct": -19.027,
+   "account_net_pct": -18.859,
    "candles": 8641,
    "days": 30,
-   "market_net_pct": 2.0298,
+   "market_net_pct": 1.7007,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
      "halted": true,
-     "max_drawdown_pct": 20.61,
-     "net_pct": -20.554,
+     "max_drawdown_pct": 20.13,
+     "net_pct": -20.1261,
      "trades": 74
     },
     "s2_breakout": {
      "beats_hold": false,
      "halted": true,
-     "max_drawdown_pct": 20.12,
-     "net_pct": -17.5643,
-     "trades": 79
+     "max_drawdown_pct": 20.13,
+     "net_pct": -18.0222,
+     "trades": 75
+    },
+    "s3_trend": {
+     "beats_hold": false,
+     "halted": true,
+     "max_drawdown_pct": 20.08,
+     "net_pct": -18.4286,
+     "trades": 61
+    }
+   },
+   "trades": 210
+  },
+  {
+   "account_net_pct": -20.5853,
+   "candles": 17281,
+   "days": 60,
+   "market_net_pct": -9.8666,
+   "strategies": {
+    "s1_dip_buy": {
+     "beats_hold": false,
+     "halted": true,
+     "max_drawdown_pct": 21.49,
+     "net_pct": -21.4873,
+     "trades": 78
+    },
+    "s2_breakout": {
+     "beats_hold": false,
+     "halted": true,
+     "max_drawdown_pct": 20.25,
+     "net_pct": -20.1557,
+     "trades": 81
     },
     "s3_trend": {
      "beats_hold": false,
      "halted": true,
      "max_drawdown_pct": 20.11,
-     "net_pct": -18.9627,
-     "trades": 65
+     "net_pct": -20.1129,
+     "trades": 90
     }
    },
-   "trades": 218
+   "trades": 249
   },
   {
-   "account_net_pct": -20.336,
-   "candles": 17281,
-   "days": 60,
-   "market_net_pct": -10.0868,
-   "strategies": {
-    "s1_dip_buy": {
-     "beats_hold": false,
-     "halted": true,
-     "max_drawdown_pct": 20.62,
-     "net_pct": -20.493,
-     "trades": 82
-    },
-    "s2_breakout": {
-     "beats_hold": false,
-     "halted": true,
-     "max_drawdown_pct": 20.28,
-     "net_pct": -20.2846,
-     "trades": 84
-    },
-    "s3_trend": {
-     "beats_hold": false,
-     "halted": true,
-     "max_drawdown_pct": 20.23,
-     "net_pct": -20.2305,
-     "trades": 85
-    }
-   },
-   "trades": 251
-  },
-  {
-   "account_net_pct": -20.2807,
+   "account_net_pct": -19.9754,
    "candles": 27359,
    "days": 95,
-   "market_net_pct": -17.0756,
+   "market_net_pct": -16.2119,
    "strategies": {
     "s1_dip_buy": {
      "beats_hold": false,
      "halted": true,
-     "max_drawdown_pct": 20.38,
-     "net_pct": -20.1169,
-     "trades": 70
+     "max_drawdown_pct": 20.27,
+     "net_pct": -20.1476,
+     "trades": 67
     },
     "s2_breakout": {
      "beats_hold": false,
      "halted": true,
-     "max_drawdown_pct": 20.43,
-     "net_pct": -20.4303,
-     "trades": 64
+     "max_drawdown_pct": 20.2,
+     "net_pct": -19.9784,
+     "trades": 66
     },
     "s3_trend": {
      "beats_hold": false,
      "halted": true,
-     "max_drawdown_pct": 20.29,
-     "net_pct": -20.2949,
+     "max_drawdown_pct": 20.24,
+     "net_pct": -19.8,
      "trades": 65
     }
    },
-   "trades": 199
+   "trades": 198
   }
  ]
 }
