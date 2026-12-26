@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T02:41:05Z",
+ "generated_at": "2026-12-26T03:36:33Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.96,
-  "candle_time": "2026-12-26T02:40:00Z",
-  "ref_60m": 3624.7,
+  "last": 3624.52,
+  "candle_time": "2026-12-26T03:35:00Z",
+  "ref_60m": 3624.96,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.0,
-  "m60_pct": 0.007
+  "m15_pct": 0.0,
+  "m60_pct": -0.012
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T02:40:00Z",
+ "last_eval_ts": "2026-12-26T03:35:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.96,
+   "last": 3624.52,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Fire engulfs commercial stores in the Philippines as fireworks explode",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-philippines-sogod-market-fire?traffic_source=rss",
+   "published": "2026-12-26T03:30:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends?traffic_source=rss",
+   "published": "2026-12-26T03:26:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Families in DR Congo grieve over Christmas after deadly floods",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods?traffic_source=rss",
+   "published": "2026-12-26T02:48:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US warship spotted off Cuban coast as fears of strike grow",
+   "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-spotted-off-cuban-coast-as-fears-of-strike-grow?traffic_source=rss",
+   "published": "2026-12-26T02:38:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
    "url": "https://www.aljazeera.com/news/2026/12/26/russian-missile-attack-hits-kyiv-after-christmas-truce-ends-says-mayor?traffic_source=rss",
    "published": "2026-12-26T01:27:27Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli military officer tells class to shoot four-year-old children",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/israeli-military-officer-tells-class-to-shoot-four-year-old-children?traffic_source=rss",
-   "published": "2026-12-26T01:08:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iranians mark Christmas amid war and economic hardship",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-msv-iranian-christmas?traffic_source=rss",
-   "published": "2026-12-26T01:01:03Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraqi Christians mark Christmas in Qaraqosh a decade after ISIL",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_iraqi-christians-mark-christmas-decade-after-isil-251226?traffic_source=rss",
-   "published": "2026-12-26T00:28:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "King Charles warns of technology’s potential for harm in Christmas message",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/king-charles-warns-of-technologys-potential-for-harm-in-christmas-message?traffic_source=rss",
-   "published": "2026-12-26T00:19:26Z",
    "feed": "Al Jazeera English"
   },
   {
