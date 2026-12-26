@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T13:07:15Z",
+ "generated_at": "2026-12-26T14:02:41Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.9,
-  "candle_time": "2026-12-26T13:06:00Z",
+  "last": 3624.97,
+  "candle_time": "2026-12-26T14:01:00Z",
   "ref_60m": 3624.9,
   "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.0
+  "m5_pct": 0.002,
+  "m15_pct": 0.002,
+  "m60_pct": 0.002
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T13:06:00Z",
+ "last_eval_ts": "2026-12-26T14:01:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.9,
+   "last": 3624.97,
    "candles": 90
   },
   "fed": {
@@ -57,7 +57,25 @@
  },
  "headlines": [
   {
-   "title": "Iraq tightens security as Kataib Hezbollah warns people to avoid US embassy",
+   "title": "South African fitness influencer Sbahle Mpisane found stabbed to death",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-african-fitness-influencer-sbahle-mpisane-found-stabbed-to-death?traffic_source=rss",
+   "published": "2026-12-26T13:42:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
+   "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
+   "published": "2026-12-26T13:13:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "What to expect as Serbia heads to key presidential election?",
+   "url": "https://www.aljazeera.com/news/2026/12/26/what-to-expect-as-serbia-heads-to-key-presidential-election?traffic_source=rss",
+   "published": "2026-12-26T13:00:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iraq tightens security across Baghdad as Iran-backed fighters issue threats",
    "url": "https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy?traffic_source=rss",
    "published": "2026-12-26T12:38:46Z",
    "feed": "Al Jazeera English"
@@ -66,24 +84,6 @@
    "title": "As the US threatens Cuba, what are the possible scenarios?",
    "url": "https://www.aljazeera.com/news/2026/12/26/as-the-us-threatens-cuba-what-are-the-possible-scenarios?traffic_source=rss",
    "published": "2026-12-26T12:17:42Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "PSL’s overseas spending spree driven by market reality, says Sultans owner",
-   "url": "https://www.aljazeera.com/sports/2026/12/26/pakistan-super-league-psl-mitchell-marsh-travis-head-steve-smith-multan-sultans?traffic_source=rss",
-   "published": "2026-12-26T11:50:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ebola death toll surpasses 7,000 in DR Congo",
-   "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss",
-   "published": "2026-12-26T11:35:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "India’s women Gen Z protesters fighting for change",
-   "url": "https://www.aljazeera.com/video/101-east/2026/12/26/indias-women-gen-z-protesters-fighting-for-change?traffic_source=rss",
-   "published": "2026-12-26T11:30:00Z",
    "feed": "Al Jazeera English"
   },
   {
