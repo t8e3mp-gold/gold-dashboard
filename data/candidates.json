@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T19:36:02Z",
+ "generated_at": "2026-12-26T20:31:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.4,
-  "candle_time": "2026-12-26T19:35:00Z",
-  "ref_60m": 3626.67,
+  "last": 3626.42,
+  "candle_time": "2026-12-26T20:30:00Z",
+  "ref_60m": 3626.4,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.004,
-  "m60_pct": -0.007
+  "m15_pct": 0.008,
+  "m60_pct": 0.001
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T19:35:00Z",
+ "last_eval_ts": "2026-12-26T20:30:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.4,
+   "last": 3626.42,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Iraq on high alert after Kataib Hezbollah threatens US embassy",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iraq-on-high-alert-after-kataib-hezbollah-threatens-us-embassy?traffic_source=rss",
+   "published": "2026-12-26T20:22:46Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Paraguay announces evacuation of town before anticipated El Nino flooding",
+   "url": "https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding?traffic_source=rss",
+   "published": "2026-12-26T19:31:34Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Can the US block China’s access to AI chips?",
    "url": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
    "published": "2026-12-26T19:04:00Z",
@@ -72,18 +84,6 @@
    "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
    "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
    "published": "2026-12-26T17:54:47Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Peruvians fight on Christmas Day to settle disputes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_peruvians-fight-on-christmas-day-to-settle-disputes-261226?traffic_source=rss",
-   "published": "2026-12-26T17:24:30Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Moment landslide crashes down an Indonesian hillside on Christmas Day",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss",
-   "published": "2026-12-26T17:05:04Z",
    "feed": "Al Jazeera English"
   },
   {
