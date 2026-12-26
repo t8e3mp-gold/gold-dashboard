@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T08:29:30Z",
+ "generated_at": "2026-12-26T09:24:59Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3624.78,
-  "candle_time": "2026-12-26T08:28:00Z",
-  "ref_60m": 3625.0,
+  "last": 3624.99,
+  "candle_time": "2026-12-26T09:23:00Z",
+  "ref_60m": 3624.78,
   "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.006,
-  "m60_pct": -0.006
+  "m5_pct": 0.001,
+  "m15_pct": 0.002,
+  "m60_pct": 0.006
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T08:28:00Z",
+ "last_eval_ts": "2026-12-26T09:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3624.78,
+   "last": 3624.99,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Chad says 56 soldiers killed in Boko Haram attack",
+   "url": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack?traffic_source=rss",
+   "published": "2026-12-26T09:08:28Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Dutch court bans sales of Meta smart glasses amid growing privacy concerns",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns?traffic_source=rss",
+   "published": "2026-12-26T08:46:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
    "published": "2026-12-26T07:55:15Z",
@@ -72,18 +84,6 @@
    "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-clash-with-security-forces-in-beirut-after-christmas?traffic_source=rss",
    "published": "2026-12-26T07:22:36Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What the Middle East needs in 2027",
-   "url": "https://www.aljazeera.com/opinions/2026/12/26/what-the-middle-east-needs-in-2027?traffic_source=rss",
-   "published": "2026-12-26T07:06:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
-   "url": "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss",
-   "published": "2026-12-26T07:04:22Z",
    "feed": "Al Jazeera English"
   },
   {
