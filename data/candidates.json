@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T20:31:30Z",
+ "generated_at": "2026-12-26T21:27:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.42,
-  "candle_time": "2026-12-26T20:30:00Z",
-  "ref_60m": 3626.4,
+  "last": 3626.02,
+  "candle_time": "2026-12-26T21:26:00Z",
+  "ref_60m": 3626.42,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.008,
-  "m60_pct": 0.001
+  "m15_pct": -0.0,
+  "m60_pct": -0.011
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T20:30:00Z",
+ "last_eval_ts": "2026-12-26T21:26:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.42,
+   "last": 3626.02,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
+   "url": "https://www.aljazeera.com/news/2026/12/26/mexico-announces-seizure-of-1-2-tonnes-of-cocaine-off-pacific-coast?traffic_source=rss",
+   "published": "2026-12-26T20:47:28Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Iraq on high alert after Kataib Hezbollah threatens US embassy",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iraq-on-high-alert-after-kataib-hezbollah-threatens-us-embassy?traffic_source=rss",
    "published": "2026-12-26T20:22:46Z",
@@ -78,12 +84,6 @@
    "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
    "url": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
    "published": "2026-12-26T18:44:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
-   "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
-   "published": "2026-12-26T17:54:47Z",
    "feed": "Al Jazeera English"
   },
   {
