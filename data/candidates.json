@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T06:23:20Z",
+ "generated_at": "2026-12-26T06:38:31Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -11,12 +11,12 @@
  "price": {
   "symbol": "XAUTUSDT",
   "last": 3624.99,
-  "candle_time": "2026-12-26T06:22:00Z",
-  "ref_60m": 3624.99,
+  "candle_time": "2026-12-26T06:37:00Z",
+  "ref_60m": 3625.0,
   "m1_pct": 0.0,
-  "m5_pct": -0.0,
-  "m15_pct": -0.003,
-  "m60_pct": 0.0
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": -0.0
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,7 +24,7 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T06:22:00Z",
+ "last_eval_ts": "2026-12-26T06:37:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "War and inflation define uncertain future prospects for Iranians",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss",
+   "published": "2026-12-26T06:26:45Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "17 people killed in landslides and floods in Ecuador",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/17-people-killed-in-landslides-and-floods-in-ecuador?traffic_source=rss",
+   "published": "2026-12-26T06:13:54Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Government versus Hezbollah: Can Lebanon’s political system change?",
+   "url": "https://www.aljazeera.com/news/2026/12/26/government-versus-hezbollah-can-lebanons-political-system-change?traffic_source=rss",
+   "published": "2026-12-26T06:09:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Clarence Munyai, South Africa’s men’s 200m record holder, dies at 28",
    "url": "https://www.aljazeera.com/sports/2026/12/26/clarence-munyai-south-africa-athletics-men-200m-record-holder-dead?traffic_source=rss",
    "published": "2026-12-26T05:47:52Z",
@@ -66,24 +84,6 @@
    "title": "North Korea’s leader attends opening of ski resort with daughter in tow",
    "url": "https://www.aljazeera.com/news/2026/12/26/north-koreas-leader-attends-opening-of-ski-resort-with-daughter-in-tow?traffic_source=rss",
    "published": "2026-12-26T05:32:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US warship spotted near Cuba as military tensions escalate",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions?traffic_source=rss",
-   "published": "2026-12-26T05:16:38Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Al Jazeera Exclusive: Palestinian woman speaks out over Israeli army abuse",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-exclusive-palestinian-woman-speaks-out-over-israeli-army-abuse?traffic_source=rss",
-   "published": "2026-12-26T05:01:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Eisenkot to restore regular briefings for opposition head Netanyahu",
-   "url": "https://www.aljazeera.com/news/2026/12/26/eisenkot-to-restore-regular-briefings-for-opposition-head-netanyahu?traffic_source=rss",
-   "published": "2026-12-26T04:53:51Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -326,6 +326,21 @@
    },
    "id": "price_move.2026-12-24T06:09:54Z",
    "ts": "2026-12-24T06:09:54Z"
+  },
+  {
+   "kind": "official_news",
+   "fingerprint": "news:6791ca1b6daf0beb",
+   "title": "War and inflation define uncertain future prospects for Iranians",
+   "detail": "Al Jazeera English, published 2026-12-26T06:26:45Z. Matched: inflation, war.",
+   "source": {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss"
+   },
+   "numbers": {
+    "published": "2026-12-26T06:26:45Z"
+   },
+   "id": "official_news.2026-12-26T06:38:31Z",
+   "ts": "2026-12-26T06:38:31Z"
   }
  ]
 }
