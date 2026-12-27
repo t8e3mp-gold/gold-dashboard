@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T09:29:19Z",
+ "generated_at": "2026-12-27T10:24:53Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.09,
-  "candle_time": "2026-12-27T09:28:00Z",
-  "ref_60m": 3627.35,
+  "last": 3627.5,
+  "candle_time": "2026-12-27T10:23:00Z",
+  "ref_60m": 3627.09,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.001,
-  "m60_pct": -0.007
+  "m15_pct": 0.006,
+  "m60_pct": 0.011
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T09:28:00Z",
+ "last_eval_ts": "2026-12-27T10:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.09,
+   "last": 3627.5,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
+   "published": "2026-12-27T09:41:08Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israel kills Hezbollah commander, Lebanon protests suspended: What we know",
+   "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know?traffic_source=rss",
+   "published": "2026-12-27T09:15:20Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Photos: Chaos lingers at Beirut airport despite road reopening efforts",
    "url": "https://www.aljazeera.com/gallery/2026/12/27/photos-chaos-lingers-at-beirut-airport-despite-road-reopening-efforts?traffic_source=rss",
    "published": "2026-12-27T09:00:30Z",
@@ -72,18 +84,6 @@
    "title": "Las Vegas continues sporting transformation with NBA expansion franchise",
    "url": "https://www.aljazeera.com/sports/2026/12/27/las-vegas-nba-expansion-franchise-basketball?traffic_source=rss",
    "published": "2026-12-27T08:54:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Crowd crushes at Christmas charity events kill dozens in Nigeria",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/crowd-crushes-at-christmas-charity-events-kill-dozens-in-nigeria?traffic_source=rss",
-   "published": "2026-12-27T08:36:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
-   "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border?traffic_source=rss",
-   "published": "2026-12-27T08:23:42Z",
    "feed": "Al Jazeera English"
   },
   {
