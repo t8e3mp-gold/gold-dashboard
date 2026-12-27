@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T23:18:22Z",
+ "generated_at": "2026-12-27T00:13:54Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.93,
-  "candle_time": "2026-12-26T23:17:00Z",
-  "ref_60m": 3626.38,
+  "last": 3626.31,
+  "candle_time": "2026-12-27T00:12:00Z",
+  "ref_60m": 3625.93,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.003,
-  "m60_pct": -0.012
+  "m15_pct": 0.0,
+  "m60_pct": 0.01
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-26T23:17:00Z",
+ "last_eval_ts": "2026-12-27T00:12:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.93,
+   "last": 3626.31,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Netanyahu rallies thousands against Israel’s new government in Tel Aviv",
+   "url": "https://www.aljazeera.com/news/2026/12/26/netanyahu-rallies-thousands-against-israels-new-government-in-tel-aviv?traffic_source=rss",
+   "published": "2026-12-26T23:26:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Man City beat Newcastle despite Donnarumma howler, while Brighton win again",
+   "url": "https://www.aljazeera.com/sports/2026/12/26/man-city-beat-newcastle-despite-donnarumma-howler-while-brighton-win-again?traffic_source=rss",
+   "published": "2026-12-26T23:25:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "How Europe’s security organisation narrowly avoided a breakdown",
    "url": "https://www.aljazeera.com/news/2026/12/26/how-europes-security-organisation-narrowly-avoided-a-breakdown?traffic_source=rss",
    "published": "2026-12-26T23:05:52Z",
@@ -72,18 +84,6 @@
    "title": "Halal butchery in France faces online Islamophobic attacks",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/halal-butchery-in-france-faces-online-islamophobic-attacks?traffic_source=rss",
    "published": "2026-12-26T21:44:53Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israel says it targeted Hezbollah’s chief of staff ‌in Lebanon",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/israel-says-it-targeted-hezbollahs-chief-of-staff-in-lebanon?traffic_source=rss",
-   "published": "2026-12-26T21:37:24Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Poland and Finland report new Russian military airspace violations",
-   "url": "https://www.aljazeera.com/news/2026/12/26/poland-and-finland-report-new-russian-military-airspace-violations?traffic_source=rss",
-   "published": "2026-12-26T21:25:48Z",
    "feed": "Al Jazeera English"
   },
   {
