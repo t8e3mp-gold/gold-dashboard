@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T06:42:41Z",
+ "generated_at": "2026-12-27T07:38:09Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.38,
-  "candle_time": "2026-12-27T06:41:00Z",
-  "ref_60m": 3627.3,
+  "last": 3627.72,
+  "candle_time": "2026-12-27T07:37:00Z",
+  "ref_60m": 3627.38,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
   "m15_pct": 0.0,
-  "m60_pct": 0.002
+  "m60_pct": 0.009
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T06:41:00Z",
+ "last_eval_ts": "2026-12-27T07:37:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.38,
+   "last": 3627.72,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence",
+   "url": "https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss",
+   "published": "2026-12-27T07:17:03Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump has not lost his power to shape US politics",
+   "url": "https://www.aljazeera.com/opinions/2026/12/27/trump-has-not-lost-his-power-to-shape-us-politics?traffic_source=rss",
+   "published": "2026-12-27T07:04:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "One killed as two trains collide in northern Egypt",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/one-killed-as-two-trains-collide-in-northern-egypt?traffic_source=rss",
+   "published": "2026-12-27T06:59:13Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Dr Hussam Abu Safia is the living, tortured symbol of Israeli medicide",
+   "url": "https://www.aljazeera.com/opinions/2026/12/27/dr-hussam-abu-safia-is-the-living-tortured-symbol-of-israeli-medicide?traffic_source=rss",
+   "published": "2026-12-27T06:58:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Panic inside New Jersey shopping mall amid reports of active shooter",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/panic-inside-new-jersey-shopping-mall-amid-reports-of-active-shooter?traffic_source=rss",
    "published": "2026-12-27T06:03:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US ambassador says Cuba is the ‘most isolated’ it has ever been",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-ambassador-says-cuba-is-the-most-isolated-it-has-ever-been?traffic_source=rss",
-   "published": "2026-12-27T05:06:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israel releases footage of deadly airstrike in southern Syria",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-releases-footage-of-deadly-airstrike-in-southern-syria?traffic_source=rss",
-   "published": "2026-12-27T04:11:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
-   "url": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss",
-   "published": "2026-12-27T03:55:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Protesters tear down posters of Shah Rukh Khan’s latest film",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/protesters-tear-down-posters-of-shah-rukh-khans-latest-film?traffic_source=rss",
-   "published": "2026-12-27T03:44:05Z",
    "feed": "Al Jazeera English"
   },
   {
