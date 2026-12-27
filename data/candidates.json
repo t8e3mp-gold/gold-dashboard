@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T01:09:21Z",
+ "generated_at": "2026-12-27T02:04:50Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.23,
-  "candle_time": "2026-12-27T01:08:00Z",
-  "ref_60m": 3626.3,
+  "last": 3626.05,
+  "candle_time": "2026-12-27T02:03:00Z",
+  "ref_60m": 3626.24,
   "m1_pct": 0.0,
-  "m5_pct": -0.0,
-  "m15_pct": -0.002,
-  "m60_pct": -0.002
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": -0.005
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T01:08:00Z",
+ "last_eval_ts": "2026-12-27T02:03:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.23,
+   "last": 3626.05,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Beirut airport to suspend flights as Hezbollah stages longest sit-in yet",
+   "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss",
+   "published": "2026-12-27T01:53:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Clashes erupt at anti-government protests in Israel",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss",
+   "published": "2026-12-27T01:37:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Arab bus driver attacked by group of yeshiva Jews",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/arab-bus-driver-attacked-by-group-of-yeshiva-jews?traffic_source=rss",
    "published": "2026-12-27T00:12:17Z",
@@ -72,18 +84,6 @@
    "title": "Iran war live: Israel claims killing Hezbollah official; Iraq on high alert",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/27/iran-war-live-israel-claims-killing-hezbollah-official-iraq-on-high-alert?traffic_source=rss",
    "published": "2026-12-27T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraq deploys forces, Kataib Hezbollah issues US embassy alert: What we know",
-   "url": "https://www.aljazeera.com/news/2026/12/26/iraq-deploys-forces-kataib-hezbollah-issues-us-embassy-alert-what-we-know?traffic_source=rss",
-   "published": "2026-12-26T23:53:03Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Netanyahu rallies thousands against Israel’s new government in Tel Aviv",
-   "url": "https://www.aljazeera.com/news/2026/12/26/netanyahu-rallies-thousands-against-israels-new-government-in-tel-aviv?traffic_source=rss",
-   "published": "2026-12-26T23:26:07Z",
    "feed": "Al Jazeera English"
   },
   {
