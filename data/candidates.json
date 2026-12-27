@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T07:38:09Z",
+ "generated_at": "2026-12-27T08:33:51Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.72,
-  "candle_time": "2026-12-27T07:37:00Z",
-  "ref_60m": 3627.38,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.009
+  "last": 3627.3,
+  "candle_time": "2026-12-27T08:32:00Z",
+  "ref_60m": 3627.72,
+  "m1_pct": -0.0,
+  "m5_pct": -0.001,
+  "m15_pct": -0.001,
+  "m60_pct": -0.012
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T07:37:00Z",
+ "last_eval_ts": "2026-12-27T08:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.72,
+   "last": 3627.3,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
+   "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border?traffic_source=rss",
+   "published": "2026-12-27T08:23:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence",
    "url": "https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss",
    "published": "2026-12-27T07:17:03Z",
@@ -78,12 +84,6 @@
    "title": "Dr Hussam Abu Safia is the living, tortured symbol of Israeli medicide",
    "url": "https://www.aljazeera.com/opinions/2026/12/27/dr-hussam-abu-safia-is-the-living-tortured-symbol-of-israeli-medicide?traffic_source=rss",
    "published": "2026-12-27T06:58:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Panic inside New Jersey shopping mall amid reports of active shooter",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/panic-inside-new-jersey-shopping-mall-amid-reports-of-active-shooter?traffic_source=rss",
-   "published": "2026-12-27T06:03:04Z",
    "feed": "Al Jazeera English"
   },
   {
