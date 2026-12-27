@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-26T04:00:00Z",
+ "as_of": "2026-12-27T04:00:00Z",
  "cost_bps_round_trip": 30.0,
  "note": "same three rules, same bar counts, no parameter tuned for the horizon; gross_bps is the average move per trade before costs, against a 30 bp round trip",
  "proxy_note": "PAXG is a different token for the same metal on the same venue: the long window needs it because XAUT candles start in late March 2026",
  "rows": [
   {
-   "candles": 13865,
-   "fingerprint": "48cb70965cb13db0",
+   "candles": 13871,
+   "fingerprint": "1d28f5d1377e0d48",
    "first": "2020-08-28T12:00:00Z",
    "interval": "4h",
-   "last": "2026-12-26T04:00:00Z",
-   "market_net_pct": 85.0931,
+   "last": "2026-12-27T04:00:00Z",
+   "market_net_pct": 85.3369,
    "proxy": true,
    "strategies": {
     "s1_dip_buy": {
@@ -131,12 +131,12 @@
    "symbol": "PAXGUSDT"
   },
   {
-   "candles": 2311,
-   "fingerprint": "4942b25dbf80631d",
+   "candles": 2312,
+   "fingerprint": "cff464c27fc6a465",
    "first": "2020-08-28T00:00:00Z",
    "interval": "1d",
-   "last": "2026-12-25T00:00:00Z",
-   "market_net_pct": 85.1812,
+   "last": "2026-12-26T00:00:00Z",
+   "market_net_pct": 85.299,
    "proxy": true,
    "strategies": {
     "s1_dip_buy": {
@@ -245,12 +245,12 @@
    "symbol": "PAXGUSDT"
   },
   {
-   "candles": 1649,
-   "fingerprint": "156e59df243bdab6",
+   "candles": 1655,
+   "fingerprint": "bddd5c0fbf3a97e2",
    "first": "2026-03-26T12:00:00Z",
    "interval": "4h",
-   "last": "2026-12-26T04:00:00Z",
-   "market_net_pct": -18.1404,
+   "last": "2026-12-27T04:00:00Z",
+   "market_net_pct": -18.083,
    "proxy": false,
    "strategies": {
     "s1_dip_buy": {
@@ -359,12 +359,12 @@
    "symbol": "XAUTUSDT"
   },
   {
-   "candles": 275,
-   "fingerprint": "acb58ee9b29e436c",
+   "candles": 276,
+   "fingerprint": "536029f507a65bb8",
    "first": "2026-03-26T00:00:00Z",
    "interval": "1d",
-   "last": "2026-12-25T00:00:00Z",
-   "market_net_pct": -18.1675,
+   "last": "2026-12-26T00:00:00Z",
+   "market_net_pct": -18.1101,
    "proxy": false,
    "strategies": {
     "s1_dip_buy": {
