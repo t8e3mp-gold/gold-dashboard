@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T13:11:15Z",
+ "generated_at": "2026-12-27T14:06:58Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.27,
-  "candle_time": "2026-12-27T13:10:00Z",
-  "ref_60m": 3627.52,
+  "last": 3626.48,
+  "candle_time": "2026-12-27T14:05:00Z",
+  "ref_60m": 3627.27,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": -0.0,
-  "m60_pct": -0.007
+  "m15_pct": 0.016,
+  "m60_pct": -0.022
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T13:10:00Z",
+ "last_eval_ts": "2026-12-27T14:05:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.27,
+   "last": 3626.48,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Israeli forces bombard several areas of southern Syria",
+   "url": "https://www.aljazeera.com/news/2026/12/27/israeli-forces-bombard-several-areas-of-southern-syria?traffic_source=rss",
+   "published": "2026-12-27T13:09:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iraq’s PM walks a ‘tightrope’ in escalating Kataib Hezbollah standoff",
+   "url": "https://www.aljazeera.com/news/2026/12/27/iraqs-pm-walks-a-tightrope-in-escalating-kataib-hezbollah-standoff?traffic_source=rss",
+   "published": "2026-12-27T13:07:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah commander’s killing thrusts Lebanon into new round of uncertainty",
+   "url": "https://www.aljazeera.com/features/2026/12/27/hezbollah-commanders-killing-thrusts-lebanon-into-new-round-of-uncertainty?traffic_source=rss",
+   "published": "2026-12-27T13:03:18Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Manchester United vs Nottingham Forest LIVE: Premier League",
+   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/27/manchester-united-vs-nottingham-forest-live-premier-league?traffic_source=rss",
+   "published": "2026-12-27T13:00:54Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Afghan foreign minister says Pakistan’s demands ‘unacceptable’",
    "url": "https://www.aljazeera.com/news/2026/12/27/afghan-foreign-minister-says-pakistans-demands-unacceptable?traffic_source=rss",
    "published": "2026-12-27T12:35:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why have US lawmakers warned Trump over attacking Cuba?",
-   "url": "https://www.aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba?traffic_source=rss",
-   "published": "2026-12-27T12:13:07Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
-   "url": "https://www.aljazeera.com/sports/2026/12/27/mohamed-salah-trabzonspor-turkiye-star-power-lasting-gains?traffic_source=rss",
-   "published": "2026-12-27T11:35:26Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Nurse survives DR Congo clinic attack as Ebola cases soar",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss",
-   "published": "2026-12-27T11:34:26Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Indian cricket star Kohli slams ‘frightening’ fans and calls for privacy",
-   "url": "https://www.aljazeera.com/sports/2026/12/27/indian-cricket-star-kohli-slams-frightening-fans-and-calls-for-privacy?traffic_source=rss",
-   "published": "2026-12-27T11:29:28Z",
    "feed": "Al Jazeera English"
   },
   {
