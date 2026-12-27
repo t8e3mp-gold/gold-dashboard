@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T15:02:29Z",
+ "generated_at": "2026-12-27T15:12:34Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.95,
-  "candle_time": "2026-12-27T15:01:00Z",
-  "ref_60m": 3626.48,
+  "last": 3627.96,
+  "candle_time": "2026-12-27T15:11:00Z",
+  "ref_60m": 3627.82,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
   "m15_pct": 0.0,
-  "m60_pct": 0.041
+  "m60_pct": 0.004
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T15:01:00Z",
+ "last_eval_ts": "2026-12-27T15:11:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.95,
+   "last": 3627.96,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
+   "published": "2026-12-27T15:06:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss",
+   "published": "2026-12-27T15:00:43Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "‘The first wish is to feel safe’: Gaza’s youth write their hopes for 2027",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/27/the-first-wish-is-to-feel-safe-gazas-youth-write-their-hopes-for-2027?traffic_source=rss",
+   "published": "2026-12-27T14:54:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Stampede kills concertgoers at french rapper Tiakola’s Cameroon show",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/stampede-kills-concertgoers-at-french-rapper-tiakolas-cameroon-show?traffic_source=rss",
+   "published": "2026-12-27T14:50:32Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Tracking the US warship spotted off Cuba",
    "url": "https://www.aljazeera.com/news/2026/12/27/tracking-the-us-warship-spotted-off-cuba?traffic_source=rss",
    "published": "2026-12-27T14:02:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli forces bombard several areas of southern Syria",
-   "url": "https://www.aljazeera.com/news/2026/12/27/israeli-forces-bombard-several-areas-of-southern-syria?traffic_source=rss",
-   "published": "2026-12-27T13:09:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraq’s PM walks a ‘tightrope’ in escalating Kataib Hezbollah standoff",
-   "url": "https://www.aljazeera.com/news/2026/12/27/iraqs-pm-walks-a-tightrope-in-escalating-kataib-hezbollah-standoff?traffic_source=rss",
-   "published": "2026-12-27T13:07:15Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Hezbollah commander’s killing thrusts Lebanon into new round of uncertainty",
-   "url": "https://www.aljazeera.com/features/2026/12/27/hezbollah-commanders-killing-thrusts-lebanon-into-new-round-of-uncertainty?traffic_source=rss",
-   "published": "2026-12-27T13:03:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Manchester United vs Nottingham Forest LIVE: Premier League",
-   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/27/manchester-united-vs-nottingham-forest-live-premier-league?traffic_source=rss",
-   "published": "2026-12-27T13:00:54Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -341,6 +341,21 @@
    },
    "id": "official_news.2026-12-26T06:38:31Z",
    "ts": "2026-12-26T06:38:31Z"
+  },
+  {
+   "kind": "official_news",
+   "fingerprint": "news:e5798831dd55214d",
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "detail": "Al Jazeera English, published 2026-12-27T15:06:02Z. Matched: oil, war.",
+   "source": {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss"
+   },
+   "numbers": {
+    "published": "2026-12-27T15:06:02Z"
+   },
+   "id": "official_news.2026-12-27T15:12:34Z",
+   "ts": "2026-12-27T15:12:34Z"
   }
  ]
 }
