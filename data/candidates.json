@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T14:06:58Z",
+ "generated_at": "2026-12-27T15:02:29Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.48,
-  "candle_time": "2026-12-27T14:05:00Z",
-  "ref_60m": 3627.27,
+  "last": 3627.95,
+  "candle_time": "2026-12-27T15:01:00Z",
+  "ref_60m": 3626.48,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.016,
-  "m60_pct": -0.022
+  "m15_pct": 0.0,
+  "m60_pct": 0.041
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T14:05:00Z",
+ "last_eval_ts": "2026-12-27T15:01:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.48,
+   "last": 3627.95,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Tracking the US warship spotted off Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/27/tracking-the-us-warship-spotted-off-cuba?traffic_source=rss",
+   "published": "2026-12-27T14:02:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israeli forces bombard several areas of southern Syria",
    "url": "https://www.aljazeera.com/news/2026/12/27/israeli-forces-bombard-several-areas-of-southern-syria?traffic_source=rss",
    "published": "2026-12-27T13:09:16Z",
@@ -78,12 +84,6 @@
    "title": "Manchester United vs Nottingham Forest LIVE: Premier League",
    "url": "https://www.aljazeera.com/sports/liveblog/2026/12/27/manchester-united-vs-nottingham-forest-live-premier-league?traffic_source=rss",
    "published": "2026-12-27T13:00:54Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Afghan foreign minister says Pakistan’s demands ‘unacceptable’",
-   "url": "https://www.aljazeera.com/news/2026/12/27/afghan-foreign-minister-says-pakistans-demands-unacceptable?traffic_source=rss",
-   "published": "2026-12-27T12:35:57Z",
    "feed": "Al Jazeera English"
   },
   {
