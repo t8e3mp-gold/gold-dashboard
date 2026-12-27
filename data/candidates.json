@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T18:54:34Z",
+ "generated_at": "2026-12-27T19:50:37Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3630.67,
-  "candle_time": "2026-12-27T18:53:00Z",
-  "ref_60m": 3629.1,
-  "m1_pct": 0.022,
-  "m5_pct": 0.022,
-  "m15_pct": 0.023,
-  "m60_pct": 0.043
+  "last": 3637.32,
+  "candle_time": "2026-12-27T19:49:00Z",
+  "ref_60m": 3629.87,
+  "m1_pct": -0.009,
+  "m5_pct": 0.021,
+  "m15_pct": -0.02,
+  "m60_pct": 0.205
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T18:53:00Z",
+ "last_eval_ts": "2026-12-27T19:49:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3630.67,
+   "last": 3637.32,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Manchester United beat Nottingham Forest 2-0 to move out of relegation zone",
+   "url": "https://www.aljazeera.com/sports/2026/12/27/manchester-united-beat-nottingham-forest-2-0-to-move-out-of-relegation-zone?traffic_source=rss",
+   "published": "2026-12-27T19:04:23Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Rival protests erupt in Bangladesh over Hasina’s return plans",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/rival-protests-erupt-in-bangladesh-over-hasinas-return-plans?traffic_source=rss",
+   "published": "2026-12-27T18:46:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss",
    "published": "2026-12-27T18:04:36Z",
@@ -72,18 +84,6 @@
    "title": "Helicopter crash in Nepal kills all four on board",
    "url": "https://www.aljazeera.com/news/2026/12/27/helicopter-crash-in-nepal-kills-all-four-on-board?traffic_source=rss",
    "published": "2026-12-27T17:59:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Wartime budget leaves Iranian workers facing runaway inflation",
-   "url": "https://www.aljazeera.com/economy/2026/12/27/wartime-budget-leaves-iranian-workers-facing-runaway-inflation?traffic_source=rss",
-   "published": "2026-12-27T17:54:48Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Estonian FM Tsahkna: ‘Putin is boiling Europe like a frog’",
-   "url": "https://www.aljazeera.com/video/the-bottom-line/2026/12/27/estonian-fm-tsahkna-putin-is-boiling-europe-like-a?traffic_source=rss",
-   "published": "2026-12-27T17:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
