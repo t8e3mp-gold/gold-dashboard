@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T04:51:38Z",
+ "generated_at": "2026-12-27T05:47:08Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3626.22,
-  "candle_time": "2026-12-27T04:50:00Z",
-  "ref_60m": 3625.4,
-  "m1_pct": -0.0,
+  "last": 3627.31,
+  "candle_time": "2026-12-27T05:46:00Z",
+  "ref_60m": 3626.22,
+  "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.006,
-  "m60_pct": 0.023
+  "m15_pct": 0.0,
+  "m60_pct": 0.03
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T04:50:00Z",
+ "last_eval_ts": "2026-12-27T05:46:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3626.22,
+   "last": 3627.31,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "US ambassador says Cuba is the ‘most isolated’ it has ever been",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-ambassador-says-cuba-is-the-most-isolated-it-has-ever-been?traffic_source=rss",
+   "published": "2026-12-27T05:06:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israel releases footage of deadly airstrike in southern Syria",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-releases-footage-of-deadly-airstrike-in-southern-syria?traffic_source=rss",
    "published": "2026-12-27T04:11:01Z",
@@ -78,12 +84,6 @@
    "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss",
    "published": "2026-12-27T03:21:40Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israel says Hezbollah’s chief of staff targeted in strike near Beirut",
-   "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut?traffic_source=rss",
-   "published": "2026-12-27T03:11:59Z",
    "feed": "Al Jazeera English"
   },
   {
