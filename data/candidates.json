@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T17:03:30Z",
+ "generated_at": "2026-12-27T17:59:01Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3628.61,
-  "candle_time": "2026-12-27T17:02:00Z",
-  "ref_60m": 3629.85,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.034
+  "last": 3629.1,
+  "candle_time": "2026-12-27T17:57:00Z",
+  "ref_60m": 3628.61,
+  "m1_pct": -0.0,
+  "m5_pct": -0.006,
+  "m15_pct": 0.014,
+  "m60_pct": 0.014
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T17:02:00Z",
+ "last_eval_ts": "2026-12-27T17:57:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3628.61,
+   "last": 3629.1,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Estonian FM Tsahkna: ‘Putin is boiling Europe like a frog’",
+   "url": "https://www.aljazeera.com/video/the-bottom-line/2026/12/27/estonian-fm-tsahkna-putin-is-boiling-europe-like-a?traffic_source=rss",
+   "published": "2026-12-27T17:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Anti-drone netting installed on Kharkiv’s outdoor ice rink",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/anti-drone-netting-installed-on-kharkivs-outdoor-ice-rink?traffic_source=rss",
    "published": "2026-12-27T16:36:01Z",
@@ -78,12 +84,6 @@
    "title": "Hezbollah holds funeral for commander killed in Israeli strike",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss",
    "published": "2026-12-27T16:17:30Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "El Nino floods cause destruction across Paraguay, Brazil and Ecuador",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/el-nino-floods-cause-destruction-across-paraguay-brazil-and-ecuador?traffic_source=rss",
-   "published": "2026-12-27T15:23:21Z",
    "feed": "Al Jazeera English"
   },
   {
