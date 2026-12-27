@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T10:24:53Z",
+ "generated_at": "2026-12-27T11:20:20Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.5,
-  "candle_time": "2026-12-27T10:23:00Z",
-  "ref_60m": 3627.09,
+  "last": 3627.52,
+  "candle_time": "2026-12-27T11:19:00Z",
+  "ref_60m": 3627.5,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.006,
-  "m60_pct": 0.011
+  "m15_pct": 0.0,
+  "m60_pct": 0.001
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T10:23:00Z",
+ "last_eval_ts": "2026-12-27T11:19:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.5,
+   "last": 3627.52,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "‘You think things can’t get worse’: Iran’s civilians endure tumultuous year",
+   "url": "https://www.aljazeera.com/news/2026/12/27/you-think-things-cant-get-worse-irans-civilians-endure-tumultuous-year?traffic_source=rss",
+   "published": "2026-12-27T11:11:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza doctor Abu Safia completes two years in Israeli detention: All to know",
+   "url": "https://www.aljazeera.com/news/2026/12/27/gaza-doctor-abu-safia-completes-two-years-in-israeli-detention-all-to-know?traffic_source=rss",
+   "published": "2026-12-27T11:09:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Fire engulfs retirement home in Brazil, killing more than a dozen residents",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/fire-engulfs-retirement-home-in-brazil-killing-more-than-a-dozen-residents?traffic_source=rss",
+   "published": "2026-12-27T10:33:45Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cuba approves homegrown Alzheimer’s drug",
+   "url": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
+   "published": "2026-12-27T10:14:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
    "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
    "published": "2026-12-27T09:41:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israel kills Hezbollah commander, Lebanon protests suspended: What we know",
-   "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know?traffic_source=rss",
-   "published": "2026-12-27T09:15:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Photos: Chaos lingers at Beirut airport despite road reopening efforts",
-   "url": "https://www.aljazeera.com/gallery/2026/12/27/photos-chaos-lingers-at-beirut-airport-despite-road-reopening-efforts?traffic_source=rss",
-   "published": "2026-12-27T09:00:30Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "City boss Maresca concedes error-prone keeper Donnarumma may need ‘rest’",
-   "url": "https://www.aljazeera.com/sports/2026/12/27/city-boss-maresca-concedes-error-prone-keeper-donnarumma-may-need-rest?traffic_source=rss",
-   "published": "2026-12-27T08:56:23Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Las Vegas continues sporting transformation with NBA expansion franchise",
-   "url": "https://www.aljazeera.com/sports/2026/12/27/las-vegas-nba-expansion-franchise-basketball?traffic_source=rss",
-   "published": "2026-12-27T08:54:58Z",
    "feed": "Al Jazeera English"
   },
   {
