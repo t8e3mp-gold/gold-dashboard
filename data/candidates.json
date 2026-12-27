@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T03:00:36Z",
+ "generated_at": "2026-12-27T03:56:06Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.48,
-  "candle_time": "2026-12-27T02:59:00Z",
-  "ref_60m": 3626.05,
+  "last": 3625.4,
+  "candle_time": "2026-12-27T03:55:00Z",
+  "ref_60m": 3625.48,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.013,
-  "m60_pct": -0.016
+  "m15_pct": 0.0,
+  "m60_pct": -0.002
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T02:59:00Z",
+ "last_eval_ts": "2026-12-27T03:55:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.48,
+   "last": 3625.4,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Israel says Hezbollah’s chief of staff targeted in strike near Beirut",
+   "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut?traffic_source=rss",
+   "published": "2026-12-27T03:11:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Could Sudan’s eastern front trigger a wider regional conflict?",
    "url": "https://www.aljazeera.com/news/2026/12/27/could-sudans-eastern-front-trigger-a-wider-regional-conflict?traffic_source=rss",
    "published": "2026-12-27T02:30:37Z",
@@ -78,12 +84,6 @@
    "title": "Arab bus driver attacked by group of yeshiva Jews",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/arab-bus-driver-attacked-by-group-of-yeshiva-jews?traffic_source=rss",
    "published": "2026-12-27T00:12:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Dominican Republic seizes Cuba-bound fuel shipment",
-   "url": "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment?traffic_source=rss",
-   "published": "2026-12-27T00:00:02Z",
    "feed": "Al Jazeera English"
   },
   {
