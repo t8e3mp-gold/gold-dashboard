@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T22:37:14Z",
+ "generated_at": "2026-12-27T23:32:46Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3627.65,
-  "candle_time": "2026-12-27T22:36:00Z",
-  "ref_60m": 3629.16,
-  "m1_pct": 0.0,
-  "m5_pct": -0.027,
-  "m15_pct": -0.055,
-  "m60_pct": -0.042
+  "last": 3615.43,
+  "candle_time": "2026-12-27T23:31:00Z",
+  "ref_60m": 3628.63,
+  "m1_pct": 0.008,
+  "m5_pct": -0.01,
+  "m15_pct": -0.006,
+  "m60_pct": -0.364
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T22:36:00Z",
+ "last_eval_ts": "2026-12-27T23:31:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3627.65,
+   "last": 3615.43,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Boat accident in Ecuador kills at least six during El Nino-fuelled storms",
+   "url": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms?traffic_source=rss",
+   "published": "2026-12-27T23:11:19Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Arsenal draw at relegation-threated Crystal Palace as Disasi levels late",
+   "url": "https://www.aljazeera.com/sports/2026/12/27/arsenal-draw-at-relegation-threated-crystal-palace-as-disasi-levels-late?traffic_source=rss",
+   "published": "2026-12-27T23:03:37Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza doctor Hussam Abu Safia enters third year in Israeli detention",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/gaza-doctor-hussam-abu-safia-enters-third-year-in-israeli-detention?traffic_source=rss",
+   "published": "2026-12-27T22:41:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Serbia’s student-backed Saicic projected to win presidential election",
    "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
    "published": "2026-12-27T20:50:19Z",
@@ -66,24 +84,6 @@
    "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
    "url": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
    "published": "2026-12-27T20:45:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
-   "url": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss",
-   "published": "2026-12-27T20:37:26Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can Iraq’s PM bring armed factions under government control?",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/27/can-iraqs-pm-bring-armed-factions-under-government-control?traffic_source=rss",
-   "published": "2026-12-27T19:53:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sudan declares Ethiopia an aggressor state over alleged attacks",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks?traffic_source=rss",
-   "published": "2026-12-27T19:27:35Z",
    "feed": "Al Jazeera English"
   },
   {
