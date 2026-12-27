@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T16:08:02Z",
+ "generated_at": "2026-12-27T17:03:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3629.86,
-  "candle_time": "2026-12-27T16:07:00Z",
-  "ref_60m": 3627.96,
+  "last": 3628.61,
+  "candle_time": "2026-12-27T17:02:00Z",
+  "ref_60m": 3629.85,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.012,
-  "m60_pct": 0.052
+  "m15_pct": 0.0,
+  "m60_pct": -0.034
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T16:07:00Z",
+ "last_eval_ts": "2026-12-27T17:02:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3629.86,
+   "last": 3628.61,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Anti-drone netting installed on Kharkiv’s outdoor ice rink",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/anti-drone-netting-installed-on-kharkivs-outdoor-ice-rink?traffic_source=rss",
+   "published": "2026-12-27T16:36:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza’s displaced children share their wishes for 2027",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/gazas-displaced-children-share-their-wishes-for-2027?traffic_source=rss",
+   "published": "2026-12-27T16:31:03Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russian attacks kill at least 12 across Ukraine",
+   "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine?traffic_source=rss",
+   "published": "2026-12-27T16:30:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah holds funeral for commander killed in Israeli strike",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss",
+   "published": "2026-12-27T16:17:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "El Nino floods cause destruction across Paraguay, Brazil and Ecuador",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/el-nino-floods-cause-destruction-across-paraguay-brazil-and-ecuador?traffic_source=rss",
    "published": "2026-12-27T15:23:21Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘US pressure on Cuba is causing enormous mental health crisis’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-pressure-on-cuba-is-causing-enormous-mental-health?traffic_source=rss",
-   "published": "2026-12-27T15:23:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Crowd crush kills at least 21 before rapper Tiakola’s concert in Cameroon",
-   "url": "https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon?traffic_source=rss",
-   "published": "2026-12-27T15:21:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
-   "published": "2026-12-27T15:06:02Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss",
-   "published": "2026-12-27T15:00:43Z",
    "feed": "Al Jazeera English"
   },
   {
