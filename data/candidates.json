@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T03:56:06Z",
+ "generated_at": "2026-12-27T04:51:38Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3625.4,
-  "candle_time": "2026-12-27T03:55:00Z",
-  "ref_60m": 3625.48,
-  "m1_pct": 0.0,
+  "last": 3626.22,
+  "candle_time": "2026-12-27T04:50:00Z",
+  "ref_60m": 3625.4,
+  "m1_pct": -0.0,
   "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.002
+  "m15_pct": 0.006,
+  "m60_pct": 0.023
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T03:55:00Z",
+ "last_eval_ts": "2026-12-27T04:50:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3625.4,
+   "last": 3626.22,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Israel releases footage of deadly airstrike in southern Syria",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-releases-footage-of-deadly-airstrike-in-southern-syria?traffic_source=rss",
+   "published": "2026-12-27T04:11:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
+   "url": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss",
+   "published": "2026-12-27T03:55:34Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Protesters tear down posters of Shah Rukh Khan’s latest film",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/protesters-tear-down-posters-of-shah-rukh-khans-latest-film?traffic_source=rss",
+   "published": "2026-12-27T03:44:05Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss",
+   "published": "2026-12-27T03:21:40Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israel says Hezbollah’s chief of staff targeted in strike near Beirut",
    "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut?traffic_source=rss",
    "published": "2026-12-27T03:11:59Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Could Sudan’s eastern front trigger a wider regional conflict?",
-   "url": "https://www.aljazeera.com/news/2026/12/27/could-sudans-eastern-front-trigger-a-wider-regional-conflict?traffic_source=rss",
-   "published": "2026-12-27T02:30:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Beirut airport to suspend flights as Hezbollah stages longest sit-in yet",
-   "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss",
-   "published": "2026-12-27T01:53:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Clashes erupt at anti-government protests in Israel",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss",
-   "published": "2026-12-27T01:37:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Arab bus driver attacked by group of yeshiva Jews",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/arab-bus-driver-attacked-by-group-of-yeshiva-jews?traffic_source=rss",
-   "published": "2026-12-27T00:12:17Z",
    "feed": "Al Jazeera English"
   },
   {
