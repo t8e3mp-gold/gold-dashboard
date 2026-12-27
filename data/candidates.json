@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T11:20:20Z",
+ "generated_at": "2026-12-27T12:15:46Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -11,12 +11,12 @@
  "price": {
   "symbol": "XAUTUSDT",
   "last": 3627.52,
-  "candle_time": "2026-12-27T11:19:00Z",
-  "ref_60m": 3627.5,
+  "candle_time": "2026-12-27T12:14:00Z",
+  "ref_60m": 3627.52,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
   "m15_pct": 0.0,
-  "m60_pct": 0.001
+  "m60_pct": 0.0
  },
  "price_ref": {
   "price": 3636.82,
@@ -24,7 +24,7 @@
   "direction": "up",
   "set_at": "2026-12-24T06:14:58Z"
  },
- "last_eval_ts": "2026-12-27T11:19:00Z",
+ "last_eval_ts": "2026-12-27T12:14:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "‘You think things can’t get worse’: Iran’s civilians endure tumultuous year",
-   "url": "https://www.aljazeera.com/news/2026/12/27/you-think-things-cant-get-worse-irans-civilians-endure-tumultuous-year?traffic_source=rss",
-   "published": "2026-12-27T11:11:06Z",
+   "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
+   "url": "https://www.aljazeera.com/sports/2026/12/27/mohamed-salah-trabzonspor-turkiye-star-power-lasting-gains?traffic_source=rss",
+   "published": "2026-12-27T11:35:26Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Gaza doctor Abu Safia completes two years in Israeli detention: All to know",
-   "url": "https://www.aljazeera.com/news/2026/12/27/gaza-doctor-abu-safia-completes-two-years-in-israeli-detention-all-to-know?traffic_source=rss",
-   "published": "2026-12-27T11:09:07Z",
+   "title": "Nurse survives DR Congo clinic attack as Ebola cases soar",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss",
+   "published": "2026-12-27T11:34:26Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Fire engulfs retirement home in Brazil, killing more than a dozen residents",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/fire-engulfs-retirement-home-in-brazil-killing-more-than-a-dozen-residents?traffic_source=rss",
-   "published": "2026-12-27T10:33:45Z",
+   "title": "Indian cricket star Kohli slams ‘frightening’ fans and calls for privacy",
+   "url": "https://www.aljazeera.com/sports/2026/12/27/indian-cricket-star-kohli-slams-frightening-fans-and-calls-for-privacy?traffic_source=rss",
+   "published": "2026-12-27T11:29:28Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Cuba approves homegrown Alzheimer’s drug",
-   "url": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
-   "published": "2026-12-27T10:14:17Z",
+   "title": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+   "url": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander?traffic_source=rss",
+   "published": "2026-12-27T11:24:35Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
-   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
-   "published": "2026-12-27T09:41:08Z",
+   "title": "Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss",
+   "published": "2026-12-27T11:16:44Z",
    "feed": "Al Jazeera English"
   },
   {
