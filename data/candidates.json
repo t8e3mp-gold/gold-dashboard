@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T00:03:05Z",
+ "generated_at": "2026-12-28T00:58:52Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3603.95,
-  "candle_time": "2026-12-28T00:02:00Z",
-  "ref_60m": 3624.32,
-  "m1_pct": 0.045,
-  "m5_pct": -0.181,
-  "m15_pct": -0.166,
-  "m60_pct": -0.562
+  "last": 3617.06,
+  "candle_time": "2026-12-28T00:57:00Z",
+  "ref_60m": 3610.48,
+  "m1_pct": 0.078,
+  "m5_pct": 0.329,
+  "m15_pct": 0.377,
+  "m60_pct": 0.182
  },
  "price_ref": {
   "price": 3603.95,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T00:03:05Z"
  },
- "last_eval_ts": "2026-12-28T00:02:00Z",
+ "last_eval_ts": "2026-12-28T00:57:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3603.95,
+   "last": 3617.06,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Deadly riots rock Bangladesh ahead of Sheikh Hasina’s anticipated return",
-   "url": "https://www.aljazeera.com/news/2026/12/27/deadly-riots-rock-bangladesh-ahead-of-sheikh-hasinas-anticipated-return?traffic_source=rss",
-   "published": "2026-12-27T23:30:10Z",
+   "title": "Serbia’s Saicic set to win presidential vote",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/serbias-saicic-set-to-win-presidential-vote?traffic_source=rss",
+   "published": "2026-12-28T00:37:14Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Boat accident in Ecuador kills at least six during El Nino-fuelled storms",
-   "url": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms?traffic_source=rss",
-   "published": "2026-12-27T23:11:19Z",
+   "title": "After France, who will shape the Sahel?",
+   "url": "https://www.aljazeera.com/news/2026/12/28/after-france-who-will-shape-the-sahel?traffic_source=rss",
+   "published": "2026-12-28T00:33:07Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Arsenal draw at relegation-threated Crystal Palace as Disasi levels late",
-   "url": "https://www.aljazeera.com/sports/2026/12/27/arsenal-draw-at-relegation-threated-crystal-palace-as-disasi-levels-late?traffic_source=rss",
-   "published": "2026-12-27T23:03:37Z",
+   "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
+   "published": "2026-12-28T00:17:14Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Gaza doctor Hussam Abu Safia enters third year in Israeli detention",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/gaza-doctor-hussam-abu-safia-enters-third-year-in-israeli-detention?traffic_source=rss",
-   "published": "2026-12-27T22:41:07Z",
+   "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
+   "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+   "published": "2026-12-28T00:09:28Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Serbia’s student-backed Saicic projected to win presidential election",
-   "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
-   "published": "2026-12-27T20:50:19Z",
+   "title": "Iran war live: Tehran to boost defence spending, claims to down US drone",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
+   "published": "2026-12-28T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
