@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T15:53:36Z",
+ "generated_at": "2026-12-28T16:49:12Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3579.17,
-  "candle_time": "2026-12-28T15:52:00Z",
-  "ref_60m": 3571.68,
-  "m1_pct": 0.033,
-  "m5_pct": -0.023,
-  "m15_pct": -0.129,
-  "m60_pct": 0.21
+  "last": 3578.71,
+  "candle_time": "2026-12-28T16:48:00Z",
+  "ref_60m": 3578.67,
+  "m1_pct": 0.054,
+  "m5_pct": 0.13,
+  "m15_pct": 0.062,
+  "m60_pct": 0.001
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T15:52:00Z",
+ "last_eval_ts": "2026-12-28T16:48:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3579.17,
+   "last": 3578.71,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+   "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+   "published": "2026-12-28T16:35:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+   "url": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+   "published": "2026-12-28T16:06:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+   "url": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+   "published": "2026-12-28T15:34:24Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US launches strike on Cuba: What we know",
+   "url": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss",
+   "published": "2026-12-28T15:22:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Indian students detained during protest against US strike on Cuba",
    "url": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
    "published": "2026-12-28T15:04:43Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
-   "published": "2026-12-28T14:55:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cubans in Miami celebrate US strikes on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T14:45:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Yemeni government forces advance in Taiz, Lahij: What’s the latest?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest?traffic_source=rss",
-   "published": "2026-12-28T14:40:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Can Sudan’s war finally end in 2027?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
-   "published": "2026-12-28T14:37:38Z",
    "feed": "Al Jazeera English"
   },
   {
