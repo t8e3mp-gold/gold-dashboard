@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T14:58:00Z",
+ "generated_at": "2026-12-28T15:53:36Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3573.94,
-  "candle_time": "2026-12-28T14:56:00Z",
-  "ref_60m": 3575.9,
-  "m1_pct": 0.037,
-  "m5_pct": 0.031,
-  "m15_pct": 0.012,
-  "m60_pct": -0.055
+  "last": 3579.17,
+  "candle_time": "2026-12-28T15:52:00Z",
+  "ref_60m": 3571.68,
+  "m1_pct": 0.033,
+  "m5_pct": -0.023,
+  "m15_pct": -0.129,
+  "m60_pct": 0.21
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T14:56:00Z",
+ "last_eval_ts": "2026-12-28T15:52:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3573.94,
+   "last": 3579.17,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Indian students detained during protest against US strike on Cuba",
+   "url": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
+   "published": "2026-12-28T15:04:43Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
+   "published": "2026-12-28T14:55:28Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Cubans in Miami celebrate US strikes on Cuba",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
    "published": "2026-12-28T14:45:39Z",
@@ -72,18 +84,6 @@
    "title": "Can Sudan’s war finally end in 2027?",
    "url": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
    "published": "2026-12-28T14:37:38Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/28/how-months-of-oil-blockades-rhetoric-preceded-the-us-strikes-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T14:33:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘No joy’: Russia steps up attacks on Ukrainians, economy",
-   "url": "https://www.aljazeera.com/news/2026/12/28/no-joy-russia-steps-up-attacks-on-ukrainians-economy?traffic_source=rss",
-   "published": "2026-12-28T14:25:55Z",
    "feed": "Al Jazeera English"
   },
   {
