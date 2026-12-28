@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T13:06:48Z",
+ "generated_at": "2026-12-28T14:02:20Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3579.84,
-  "candle_time": "2026-12-28T13:05:00Z",
-  "ref_60m": 3587.0,
-  "m1_pct": 0.016,
-  "m5_pct": -0.033,
-  "m15_pct": -0.003,
-  "m60_pct": -0.2
+  "last": 3579.78,
+  "candle_time": "2026-12-28T14:01:00Z",
+  "ref_60m": 3581.24,
+  "m1_pct": -0.065,
+  "m5_pct": 0.109,
+  "m15_pct": 0.147,
+  "m60_pct": -0.041
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T13:05:00Z",
+ "last_eval_ts": "2026-12-28T14:01:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3579.84,
+   "last": 3579.78,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "US strikes Cuba: What we know so far",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/us-strikes-cuba-what-we-know-so-far?traffic_source=rss",
-   "published": "2026-12-28T12:30:11Z",
+   "title": "CAF President Motsepe to lead AFCON inspection amid readiness concerns",
+   "url": "https://www.aljazeera.com/sports/2026/12/28/caf-president-motsepe-to-lead-afcon-inspection-amid-readiness-concerns?traffic_source=rss",
+   "published": "2026-12-28T13:33:10Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
-   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
-   "published": "2026-12-28T11:53:44Z",
+   "title": "Tribeca Loyal wins line honours in the Sydney-Hobart yacht race in Australia",
+   "url": "https://www.aljazeera.com/sports/2026/12/28/tribeca-loyal-wins-line-honours-in-the-sydney-hobart-yacht-race-in-australia?traffic_source=rss",
+   "published": "2026-12-28T13:12:47Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "World reacts to US military attack on Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T11:43:04Z",
+   "title": "China warns of countermeasures over proposed US AI chip restrictions",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/china-warns-of-countermeasures-over-proposed-us-ai-chip-restrictions?traffic_source=rss",
+   "published": "2026-12-28T13:11:35Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Who is Radomir Saicic, Serbia’s new president?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/who-is-radomir-saicic-serbias-new-president?traffic_source=rss",
-   "published": "2026-12-28T11:40:55Z",
+   "title": "Cuba warns it will respond forcefully to any further US attacks",
+   "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks?traffic_source=rss",
+   "published": "2026-12-28T13:03:58Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Bernie Sanders calls for urgent guardrails on AI",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/bernie-sanders-calls-for-urgent-guardrails-on-ai?traffic_source=rss",
-   "published": "2026-12-28T11:24:12Z",
+   "title": "The slow death of media freedom in Pakistan",
+   "url": "https://www.aljazeera.com/opinions/2026/12/28/the-slow-death-of-media-freedom-in-pakistan?traffic_source=rss",
+   "published": "2026-12-28T13:01:22Z",
    "feed": "Al Jazeera English"
   },
   {
