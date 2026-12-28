@@ -1,159 +1,69 @@
 {
  "checked": "2026-12-28",
- "note": "BLS release dates come from the release calendar the gold Cloudflare Worker serves (Internet Archive snapshots of the BLS schedule pages), merged additively by tools/calendar_sync.py on 2026-12-28; the direct BLS iCal path is still tried first. Times as BLS states them, US Eastern.",
+ "note": "BLS events refreshed automatically from the BLS iCal feed by tools/calendar_sync.py on 2026-12-28; other events as committed. 08:30 America/New_York.",
  "events": [
   {
    "title": "US jobs report (NFP)",
-   "date": "2026-12-04",
+   "date": "2027-01-08",
    "time_et": "08:30",
    "verified": true,
    "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
   },
   {
    "title": "US CPI inflation",
-   "date": "2026-12-10",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
-  },
-  {
-   "title": "US PCE (Personal Income and Outlays, November)",
-   "date": "2026-12-23",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bea.gov/news/schedule/full"
-  },
-  {
-   "title": "US jobs report (NFP)",
-   "date": "2027-01-08",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261221164158id_/https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_snapshot_time": "2026-12-21T16:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 7
-  },
-  {
-   "title": "US CPI inflation",
    "date": "2027-01-13",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261213094158id_/https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_snapshot_time": "2026-12-13T09:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 15
-  },
-  {
-   "title": "US PPI inflation",
-   "date": "2027-01-14",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261210202813id_/https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_snapshot_time": "2026-12-10T20:28:13Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 18
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
   },
   {
    "title": "US jobs report (NFP)",
    "date": "2027-02-05",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261221164158id_/https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_snapshot_time": "2026-12-21T16:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 7
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
   },
   {
    "title": "US CPI inflation",
    "date": "2027-02-11",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261213094158id_/https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_snapshot_time": "2026-12-13T09:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 15
-  },
-  {
-   "title": "US PPI inflation",
-   "date": "2027-02-12",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261210202813id_/https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_snapshot_time": "2026-12-10T20:28:13Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 18
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
   },
   {
    "title": "US jobs report (NFP)",
    "date": "2027-03-05",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261221164158id_/https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_snapshot_time": "2026-12-21T16:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 7
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
   },
   {
    "title": "US CPI inflation",
    "date": "2027-03-10",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261213094158id_/https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_snapshot_time": "2026-12-13T09:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 15
-  },
-  {
-   "title": "US PPI inflation",
-   "date": "2027-03-12",
-   "time_et": "08:30",
-   "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261210202813id_/https://www.bls.gov/schedule/news_release/ppi.htm",
-   "source_snapshot_time": "2026-12-10T20:28:13Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 18
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
   },
   {
    "title": "US jobs report (NFP)",
    "date": "2027-04-02",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261221164158id_/https://www.bls.gov/schedule/news_release/empsit.htm",
-   "source_snapshot_time": "2026-12-21T16:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 7
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "title": "US jobs report (NFP)",
+   "date": "2027-04-06",
+   "time_et": "08:30",
+   "verified": true,
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
   },
   {
    "title": "US CPI inflation",
    "date": "2027-04-13",
    "time_et": "08:30",
    "verified": true,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_path": "internet archive snapshot of bls.gov",
-   "source_snapshot_url": "https://web.archive.org/web/20261213094158id_/https://www.bls.gov/schedule/news_release/cpi.htm",
-   "source_snapshot_time": "2026-12-13T09:41:58Z",
-   "feed_generated_at": "2026-12-28T12:00:39Z",
-   "source_snapshot_age_days": 15
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
   },
   {
    "title": "US PPI inflation",
