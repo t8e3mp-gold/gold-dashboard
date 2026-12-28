@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T19:37:49Z",
+ "generated_at": "2026-12-28T20:33:20Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3576.7,
-  "candle_time": "2026-12-28T19:36:00Z",
-  "ref_60m": 3576.16,
-  "m1_pct": 0.0,
-  "m5_pct": 0.023,
-  "m15_pct": -0.096,
-  "m60_pct": 0.015
+  "last": 3579.7,
+  "candle_time": "2026-12-28T20:32:00Z",
+  "ref_60m": 3576.31,
+  "m1_pct": 0.004,
+  "m5_pct": -0.023,
+  "m15_pct": -0.011,
+  "m60_pct": 0.095
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T19:36:00Z",
+ "last_eval_ts": "2026-12-28T20:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3576.7,
+   "last": 3579.7,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Experts say US strike on Cuba violates domestic and international law",
+   "url": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
+   "published": "2026-12-28T20:02:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why is Sudan accusing Ethiopia of supporting the RSF?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/why-is-sudan-accusing-ethiopia-of-supporting-the-rsf?traffic_source=rss",
+   "published": "2026-12-28T19:57:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Thailand’s Supreme Court suspends 25 senators in alleged vote-rigging case",
    "url": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss",
    "published": "2026-12-28T18:41:07Z",
@@ -72,18 +84,6 @@
    "title": "Damage and destruction at Cuban site after US strikes",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss",
    "published": "2026-12-28T18:20:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-   "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
-   "published": "2026-12-28T18:15:48Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump: Cuba was ‘a direct threat to our homeland’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
-   "published": "2026-12-28T17:52:55Z",
    "feed": "Al Jazeera English"
   },
   {
