@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T20:33:20Z",
+ "generated_at": "2026-12-28T21:28:53Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3579.7,
-  "candle_time": "2026-12-28T20:32:00Z",
-  "ref_60m": 3576.31,
-  "m1_pct": 0.004,
-  "m5_pct": -0.023,
-  "m15_pct": -0.011,
-  "m60_pct": 0.095
+  "last": 3582.34,
+  "candle_time": "2026-12-28T21:27:00Z",
+  "ref_60m": 3580.54,
+  "m1_pct": 0.0,
+  "m5_pct": -0.015,
+  "m15_pct": -0.0,
+  "m60_pct": 0.05
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T20:32:00Z",
+ "last_eval_ts": "2026-12-28T21:27:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3579.7,
+   "last": 3582.34,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Who are January’s top 10 transfer window targets? Vinicius, Nusa, Rashford?",
+   "url": "https://www.aljazeera.com/sports/2026/12/28/who-are-the-top-ten-transfer-targets-in-the-january-transfer-window?traffic_source=rss",
+   "published": "2026-12-28T20:42:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "What difficulties does Sheikh Hasina pose for Bangladesh and India?",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/28/what-difficulties-does-sheikh-hasina-pose-for-bangladesh-and-india?traffic_source=rss",
+   "published": "2026-12-28T20:28:14Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Six injured in ‘targeted’ attack at a Sikh temple in California",
+   "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
+   "published": "2026-12-28T20:28:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
+   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
+   "published": "2026-12-28T20:23:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Experts say US strike on Cuba violates domestic and international law",
    "url": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
    "published": "2026-12-28T20:02:11Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why is Sudan accusing Ethiopia of supporting the RSF?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/why-is-sudan-accusing-ethiopia-of-supporting-the-rsf?traffic_source=rss",
-   "published": "2026-12-28T19:57:42Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Thailand’s Supreme Court suspends 25 senators in alleged vote-rigging case",
-   "url": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss",
-   "published": "2026-12-28T18:41:07Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss",
-   "published": "2026-12-28T18:40:56Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Damage and destruction at Cuban site after US strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss",
-   "published": "2026-12-28T18:20:01Z",
    "feed": "Al Jazeera English"
   },
   {
