@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T18:41:41Z",
+ "generated_at": "2026-12-28T19:37:49Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3575.5,
-  "candle_time": "2026-12-28T18:40:00Z",
-  "ref_60m": 3575.51,
-  "m1_pct": 0.012,
-  "m5_pct": 0.013,
-  "m15_pct": -0.098,
-  "m60_pct": -0.0
+  "last": 3576.7,
+  "candle_time": "2026-12-28T19:36:00Z",
+  "ref_60m": 3576.16,
+  "m1_pct": 0.0,
+  "m5_pct": 0.023,
+  "m15_pct": -0.096,
+  "m60_pct": 0.015
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T18:40:00Z",
+ "last_eval_ts": "2026-12-28T19:36:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3575.5,
+   "last": 3576.7,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Thailand’s Supreme Court suspends 25 senators in alleged vote-rigging case",
+   "url": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss",
+   "published": "2026-12-28T18:41:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss",
+   "published": "2026-12-28T18:40:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Damage and destruction at Cuban site after US strikes",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss",
    "published": "2026-12-28T18:20:01Z",
@@ -72,18 +84,6 @@
    "title": "Trump: Cuba was ‘a direct threat to our homeland’",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
    "published": "2026-12-28T17:52:55Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Building in Istanbul collapses onto highway during demolition",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/building-in-istanbul-collapses-onto-highway-during-demolition?traffic_source=rss",
-   "published": "2026-12-28T17:37:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Major airlines halt flights to Cuba after US air strikes",
-   "url": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
-   "published": "2026-12-28T17:12:17Z",
    "feed": "Al Jazeera English"
   },
   {
