@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T23:37:50Z",
+ "generated_at": "2026-12-28T00:03:05Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3609.65,
-  "candle_time": "2026-12-27T23:36:00Z",
-  "ref_60m": 3627.65,
-  "m1_pct": 0.024,
-  "m5_pct": -0.16,
-  "m15_pct": -0.171,
-  "m60_pct": -0.496
+  "last": 3603.95,
+  "candle_time": "2026-12-28T00:02:00Z",
+  "ref_60m": 3624.32,
+  "m1_pct": 0.045,
+  "m5_pct": -0.181,
+  "m15_pct": -0.166,
+  "m60_pct": -0.562
  },
  "price_ref": {
-  "price": 3636.82,
-  "ts": "2026-12-24T06:13:00Z",
-  "direction": "up",
-  "set_at": "2026-12-24T06:14:58Z"
+  "price": 3603.95,
+  "ts": "2026-12-28T00:02:00Z",
+  "direction": "down",
+  "set_at": "2026-12-28T00:03:05Z"
  },
- "last_eval_ts": "2026-12-27T23:36:00Z",
+ "last_eval_ts": "2026-12-28T00:02:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3609.65,
+   "last": 3603.95,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Deadly riots rock Bangladesh ahead of Sheikh Hasina’s anticipated return",
+   "url": "https://www.aljazeera.com/news/2026/12/27/deadly-riots-rock-bangladesh-ahead-of-sheikh-hasinas-anticipated-return?traffic_source=rss",
+   "published": "2026-12-27T23:30:10Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Boat accident in Ecuador kills at least six during El Nino-fuelled storms",
    "url": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms?traffic_source=rss",
    "published": "2026-12-27T23:11:19Z",
@@ -78,12 +84,6 @@
    "title": "Serbia’s student-backed Saicic projected to win presidential election",
    "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
    "published": "2026-12-27T20:50:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
-   "url": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
-   "published": "2026-12-27T20:45:19Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -382,6 +382,32 @@
    },
    "id": "price_move.2026-12-27T23:37:50Z",
    "ts": "2026-12-27T23:37:50Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3603.95:2026-12-28T00:02:00Z",
+   "title": "XAUT down 0.90%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.90% down at 2026-12-28T00:02:00Z (3603.95 USDT) against the reference 3636.82. Now 3603.95 USDT: 1m 0.045%, 5m -0.181%, 15m -0.166%, 60m -0.562%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3603.95,
+    "candle_time": "2026-12-28T00:02:00Z",
+    "ref_60m": 3624.32,
+    "m1_pct": 0.045,
+    "m5_pct": -0.181,
+    "m15_pct": -0.166,
+    "m60_pct": -0.562,
+    "boundary": true,
+    "crossed_at": "2026-12-28T00:02:00Z",
+    "crossed_price": 3603.95,
+    "reference": 3636.82
+   },
+   "id": "price_move.2026-12-28T00:03:05Z",
+   "ts": "2026-12-28T00:03:05Z"
   }
  ]
 }
