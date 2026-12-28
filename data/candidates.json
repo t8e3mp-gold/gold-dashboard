@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T11:15:22Z",
+ "generated_at": "2026-12-28T12:11:13Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3585.93,
-  "candle_time": "2026-12-28T11:14:00Z",
-  "ref_60m": 3587.8,
-  "m1_pct": -0.005,
-  "m5_pct": -0.023,
-  "m15_pct": -0.049,
-  "m60_pct": -0.052
+  "last": 3583.33,
+  "candle_time": "2026-12-28T12:10:00Z",
+  "ref_60m": 3586.23,
+  "m1_pct": -0.027,
+  "m5_pct": -0.102,
+  "m15_pct": -0.019,
+  "m60_pct": -0.081
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,19 +24,19 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T11:14:00Z",
+ "last_eval_ts": "2026-12-28T12:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3585.93,
+   "last": 3583.33,
    "candles": 90
   },
   "fed": {
-   "ok": false,
-   "error": "HTTPError"
+   "ok": true,
+   "items": 20
   },
   "ecb": {
    "ok": true,
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
+   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
+   "published": "2026-12-28T11:53:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "World reacts to US military attack on Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+   "published": "2026-12-28T11:43:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Who is Radomir Saicic, Serbia’s new president?",
+   "url": "https://www.aljazeera.com/news/2026/12/28/who-is-radomir-saicic-serbias-new-president?traffic_source=rss",
+   "published": "2026-12-28T11:40:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Bernie Sanders calls for urgent guardrails on AI",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/bernie-sanders-calls-for-urgent-guardrails-on-ai?traffic_source=rss",
+   "published": "2026-12-28T11:24:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
    "published": "2026-12-28T11:00:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
-   "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
-   "published": "2026-12-28T10:44:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Patrick Mahomes inspires Kansas City Chiefs’ win over San Francisco 49ers",
-   "url": "https://www.aljazeera.com/sports/2026/12/28/patrick-mahomes-inspires-kansas-city-chiefs-win-over-san-francisco-49ers?traffic_source=rss",
-   "published": "2026-12-28T10:29:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T10:29:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
-   "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
-   "published": "2026-12-28T10:15:52Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -105,14 +105,14 @@
    "feed": "BEA news releases"
   },
   {
-   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-   "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
+   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "published": "2026-12-21T21:00:00Z",
+   "feed": "Federal Reserve press releases"
   },
   {
-   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
    "published": "2026-12-21T11:00:00Z",
    "feed": "ECB press"
   }
