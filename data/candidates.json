@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T10:19:49Z",
+ "generated_at": "2026-12-28T11:15:22Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3588.03,
-  "candle_time": "2026-12-28T10:18:00Z",
-  "ref_60m": 3589.07,
-  "m1_pct": 0.0,
-  "m5_pct": 0.012,
-  "m15_pct": -0.092,
-  "m60_pct": -0.029
+  "last": 3585.93,
+  "candle_time": "2026-12-28T11:14:00Z",
+  "ref_60m": 3587.8,
+  "m1_pct": -0.005,
+  "m5_pct": -0.023,
+  "m15_pct": -0.049,
+  "m60_pct": -0.052
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,19 +24,19 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T10:18:00Z",
+ "last_eval_ts": "2026-12-28T11:14:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3588.03,
+   "last": 3585.93,
    "candles": 90
   },
   "fed": {
-   "ok": true,
-   "items": 20
+   "ok": false,
+   "error": "HTTPError"
   },
   "ecb": {
    "ok": true,
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
-   "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
-   "published": "2026-12-28T09:50:18Z",
+   "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+   "published": "2026-12-28T11:00:17Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Basketball court set on fire by flares during Turkish women’s cup final",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/basketball-court-set-on-fire-by-flares-during-turkish-womens-cup-final?traffic_source=rss",
-   "published": "2026-12-28T09:41:47Z",
+   "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+   "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+   "published": "2026-12-28T10:44:34Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China",
-   "url": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china?traffic_source=rss",
-   "published": "2026-12-28T09:06:26Z",
+   "title": "Patrick Mahomes inspires Kansas City Chiefs’ win over San Francisco 49ers",
+   "url": "https://www.aljazeera.com/sports/2026/12/28/patrick-mahomes-inspires-kansas-city-chiefs-win-over-san-francisco-49ers?traffic_source=rss",
+   "published": "2026-12-28T10:29:51Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Sudan recalls ambassador to Ethiopia as border tensions escalate",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate?traffic_source=rss",
-   "published": "2026-12-28T08:55:21Z",
+   "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
+   "published": "2026-12-28T10:29:32Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Smoke rises and explosions heard above Cuba after US strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
-   "published": "2026-12-28T08:35:44Z",
+   "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+   "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+   "published": "2026-12-28T10:15:52Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -105,14 +105,14 @@
    "feed": "BEA news releases"
   },
   {
-   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "published": "2026-12-21T21:00:00Z",
-   "feed": "Federal Reserve press releases"
-  },
-  {
    "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
    "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+   "published": "2026-12-21T11:00:00Z",
+   "feed": "ECB press"
+  },
+  {
+   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published": "2026-12-21T11:00:00Z",
    "feed": "ECB press"
   }
