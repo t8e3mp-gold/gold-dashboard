@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T00:58:52Z",
+ "generated_at": "2026-12-28T01:54:24Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3617.06,
-  "candle_time": "2026-12-28T00:57:00Z",
-  "ref_60m": 3610.48,
-  "m1_pct": 0.078,
-  "m5_pct": 0.329,
-  "m15_pct": 0.377,
-  "m60_pct": 0.182
+  "last": 3594.81,
+  "candle_time": "2026-12-28T01:53:00Z",
+  "ref_60m": 3606.89,
+  "m1_pct": -0.054,
+  "m5_pct": -0.104,
+  "m15_pct": -0.359,
+  "m60_pct": -0.335
  },
  "price_ref": {
   "price": 3603.95,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T00:03:05Z"
  },
- "last_eval_ts": "2026-12-28T00:57:00Z",
+ "last_eval_ts": "2026-12-28T01:53:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3617.06,
+   "last": 3594.81,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Three blasts destroy buildings in Lebanon’s Beirut suburbs",
+   "url": "https://www.aljazeera.com/news/2026/12/28/three-blasts-destroy-buildings-in-lebanons-beirut-suburbs?traffic_source=rss",
+   "published": "2026-12-28T01:52:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Third Christmas stampede in Nigeria kills 12",
+   "url": "https://www.aljazeera.com/news/2026/12/28/third-christmas-stampede-in-nigeria-kills-12?traffic_source=rss",
+   "published": "2026-12-28T01:29:16Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Key Malaysian political coalition heeds king, agrees to stay in government",
+   "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+   "published": "2026-12-28T00:52:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Serbia’s Saicic set to win presidential vote",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/serbias-saicic-set-to-win-presidential-vote?traffic_source=rss",
    "published": "2026-12-28T00:37:14Z",
@@ -66,24 +84,6 @@
    "title": "After France, who will shape the Sahel?",
    "url": "https://www.aljazeera.com/news/2026/12/28/after-france-who-will-shape-the-sahel?traffic_source=rss",
    "published": "2026-12-28T00:33:07Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
-   "published": "2026-12-28T00:17:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-   "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-   "published": "2026-12-28T00:09:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: Tehran to boost defence spending, claims to down US drone",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
-   "published": "2026-12-28T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
