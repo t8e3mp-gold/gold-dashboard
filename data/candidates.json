@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T17:45:30Z",
+ "generated_at": "2026-12-28T18:41:41Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3576.73,
-  "candle_time": "2026-12-28T17:44:00Z",
-  "ref_60m": 3574.8,
-  "m1_pct": 0.028,
-  "m5_pct": 0.019,
-  "m15_pct": -0.072,
-  "m60_pct": 0.054
+  "last": 3575.5,
+  "candle_time": "2026-12-28T18:40:00Z",
+  "ref_60m": 3575.51,
+  "m1_pct": 0.012,
+  "m5_pct": 0.013,
+  "m15_pct": -0.098,
+  "m60_pct": -0.0
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T17:44:00Z",
+ "last_eval_ts": "2026-12-28T18:40:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3576.73,
+   "last": 3575.5,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Damage and destruction at Cuban site after US strikes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss",
+   "published": "2026-12-28T18:20:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+   "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
+   "published": "2026-12-28T18:15:48Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
+   "published": "2026-12-28T17:52:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Building in Istanbul collapses onto highway during demolition",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/building-in-istanbul-collapses-onto-highway-during-demolition?traffic_source=rss",
+   "published": "2026-12-28T17:37:18Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Major airlines halt flights to Cuba after US air strikes",
    "url": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
    "published": "2026-12-28T17:12:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Greek Migration Minister makes no apologies for ‘protecting its borders’",
-   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/28/greek-migration-minister-makes-no-apologies-for-protecting-its?traffic_source=rss",
-   "published": "2026-12-28T17:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Displaced Darfur mothers sell children’s food paste to cover family needs",
-   "url": "https://www.aljazeera.com/features/2026/12/28/displaced-darfur-mothers-sell-childrens-food-paste-to-cover-family-needs?traffic_source=rss",
-   "published": "2026-12-28T16:58:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
-   "published": "2026-12-28T16:53:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cuba is forced to fight on two fronts",
-   "url": "https://www.aljazeera.com/opinions/2026/12/28/cuba-is-forced-to-fight-on-two-fronts?traffic_source=rss",
-   "published": "2026-12-28T16:47:59Z",
    "feed": "Al Jazeera English"
   },
   {
