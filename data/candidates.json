@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T12:11:13Z",
+ "generated_at": "2026-12-28T13:06:48Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3583.33,
-  "candle_time": "2026-12-28T12:10:00Z",
-  "ref_60m": 3586.23,
-  "m1_pct": -0.027,
-  "m5_pct": -0.102,
-  "m15_pct": -0.019,
-  "m60_pct": -0.081
+  "last": 3579.84,
+  "candle_time": "2026-12-28T13:05:00Z",
+  "ref_60m": 3587.0,
+  "m1_pct": 0.016,
+  "m5_pct": -0.033,
+  "m15_pct": -0.003,
+  "m60_pct": -0.2
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T12:10:00Z",
+ "last_eval_ts": "2026-12-28T13:05:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3583.33,
+   "last": 3579.84,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "US strikes Cuba: What we know so far",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/us-strikes-cuba-what-we-know-so-far?traffic_source=rss",
+   "published": "2026-12-28T12:30:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
    "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
    "published": "2026-12-28T11:53:44Z",
@@ -78,12 +84,6 @@
    "title": "Bernie Sanders calls for urgent guardrails on AI",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/bernie-sanders-calls-for-urgent-guardrails-on-ai?traffic_source=rss",
    "published": "2026-12-28T11:24:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
-   "published": "2026-12-28T11:00:17Z",
    "feed": "Al Jazeera English"
   },
   {
