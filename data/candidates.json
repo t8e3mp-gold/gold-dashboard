@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T07:33:04Z",
+ "generated_at": "2026-12-28T08:28:38Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3585.68,
-  "candle_time": "2026-12-28T07:32:00Z",
-  "ref_60m": 3590.9,
-  "m1_pct": 0.009,
-  "m5_pct": -0.034,
-  "m15_pct": -0.004,
-  "m60_pct": -0.145
+  "last": 3584.25,
+  "candle_time": "2026-12-28T08:27:00Z",
+  "ref_60m": 3586.9,
+  "m1_pct": -0.001,
+  "m5_pct": -0.099,
+  "m15_pct": -0.094,
+  "m60_pct": -0.074
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T07:32:00Z",
+ "last_eval_ts": "2026-12-28T08:27:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3585.68,
+   "last": 3584.25,
    "candles": 90
   },
   "fed": {
@@ -57,7 +57,25 @@
  },
  "headlines": [
   {
-   "title": "LIVE: Trump says US launched strike against Cuba",
+   "title": "Political earthquake: Serbia elects student-backed professor as president",
+   "url": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
+   "published": "2026-12-28T07:51:47Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why Netanyahu needs chaos",
+   "url": "https://www.aljazeera.com/opinions/2026/12/28/why-netanyahu-needs-chaos?traffic_source=rss",
+   "published": "2026-12-28T07:21:08Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss",
+   "published": "2026-12-28T07:20:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US strikes Cuba live: Trump announces Havana port attacks",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
    "published": "2026-12-28T07:15:58Z",
    "feed": "Al Jazeera English"
@@ -66,24 +84,6 @@
    "title": "Trump says US launched strike against Cuba",
    "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
    "published": "2026-12-28T07:14:26Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli air strike interrupts live report in eastern Lebanon",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
-   "published": "2026-12-28T07:12:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Former Bangladeshi Prime Minister Sheikh Hasina arrives at India border",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/former-bangladeshi-prime-minister-sheikh-hasina-arrives-at-india-border?traffic_source=rss",
-   "published": "2026-12-28T07:11:29Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Glimmer of hope for Manchester United amid fan protests",
-   "url": "https://www.aljazeera.com/sports/2026/12/28/glimmer-of-hope-for-manchester-united-amid-fan-protests?traffic_source=rss",
-   "published": "2026-12-28T07:10:07Z",
    "feed": "Al Jazeera English"
   },
   {
