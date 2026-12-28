@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T21:28:53Z",
+ "generated_at": "2026-12-28T22:24:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3582.34,
-  "candle_time": "2026-12-28T21:27:00Z",
-  "ref_60m": 3580.54,
+  "last": 3581.79,
+  "candle_time": "2026-12-28T22:23:00Z",
+  "ref_60m": 3583.53,
   "m1_pct": 0.0,
-  "m5_pct": -0.015,
-  "m15_pct": -0.0,
-  "m60_pct": 0.05
+  "m5_pct": 0.0,
+  "m15_pct": -0.02,
+  "m60_pct": -0.049
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T21:27:00Z",
+ "last_eval_ts": "2026-12-28T22:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3582.34,
+   "last": 3581.79,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+   "published": "2026-12-28T21:59:32Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
+   "published": "2026-12-28T21:57:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "World reacts to US strikes on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss",
+   "published": "2026-12-28T21:54:37Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Who are January’s top 10 transfer window targets? Vinicius, Nusa, Rashford?",
    "url": "https://www.aljazeera.com/sports/2026/12/28/who-are-the-top-ten-transfer-targets-in-the-january-transfer-window?traffic_source=rss",
    "published": "2026-12-28T20:42:01Z",
@@ -66,24 +84,6 @@
    "title": "What difficulties does Sheikh Hasina pose for Bangladesh and India?",
    "url": "https://www.aljazeera.com/video/inside-story/2026/12/28/what-difficulties-does-sheikh-hasina-pose-for-bangladesh-and-india?traffic_source=rss",
    "published": "2026-12-28T20:28:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Six injured in ‘targeted’ attack at a Sikh temple in California",
-   "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
-   "published": "2026-12-28T20:28:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
-   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
-   "published": "2026-12-28T20:23:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Experts say US strike on Cuba violates domestic and international law",
-   "url": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
-   "published": "2026-12-28T20:02:11Z",
    "feed": "Al Jazeera English"
   },
   {
