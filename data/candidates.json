@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T09:24:10Z",
+ "generated_at": "2026-12-28T10:19:49Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3590.04,
-  "candle_time": "2026-12-28T09:23:00Z",
-  "ref_60m": 3585.21,
-  "m1_pct": 0.014,
-  "m5_pct": 0.027,
-  "m15_pct": 0.052,
-  "m60_pct": 0.135
+  "last": 3588.03,
+  "candle_time": "2026-12-28T10:18:00Z",
+  "ref_60m": 3589.07,
+  "m1_pct": 0.0,
+  "m5_pct": 0.012,
+  "m15_pct": -0.092,
+  "m60_pct": -0.029
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T09:23:00Z",
+ "last_eval_ts": "2026-12-28T10:18:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3590.04,
+   "last": 3588.03,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+   "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+   "published": "2026-12-28T09:50:18Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Basketball court set on fire by flares during Turkish women’s cup final",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/basketball-court-set-on-fire-by-flares-during-turkish-womens-cup-final?traffic_source=rss",
+   "published": "2026-12-28T09:41:47Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China",
+   "url": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china?traffic_source=rss",
+   "published": "2026-12-28T09:06:26Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Sudan recalls ambassador to Ethiopia as border tensions escalate",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate?traffic_source=rss",
+   "published": "2026-12-28T08:55:21Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Smoke rises and explosions heard above Cuba after US strikes",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
    "published": "2026-12-28T08:35:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Political earthquake: Serbia elects student-backed professor as president",
-   "url": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
-   "published": "2026-12-28T07:51:47Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why Netanyahu needs chaos",
-   "url": "https://www.aljazeera.com/opinions/2026/12/28/why-netanyahu-needs-chaos?traffic_source=rss",
-   "published": "2026-12-28T07:21:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss",
-   "published": "2026-12-28T07:20:59Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US strikes Cuba live: Trump announces Havana port attacks",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-   "published": "2026-12-28T07:15:58Z",
    "feed": "Al Jazeera English"
   },
   {
