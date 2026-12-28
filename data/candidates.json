@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T16:49:12Z",
+ "generated_at": "2026-12-28T17:45:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3578.71,
-  "candle_time": "2026-12-28T16:48:00Z",
-  "ref_60m": 3578.67,
-  "m1_pct": 0.054,
-  "m5_pct": 0.13,
-  "m15_pct": 0.062,
-  "m60_pct": 0.001
+  "last": 3576.73,
+  "candle_time": "2026-12-28T17:44:00Z",
+  "ref_60m": 3574.8,
+  "m1_pct": 0.028,
+  "m5_pct": 0.019,
+  "m15_pct": -0.072,
+  "m60_pct": 0.054
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T16:48:00Z",
+ "last_eval_ts": "2026-12-28T17:44:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3578.71,
+   "last": 3576.73,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "US markets dip amid geopolitical tensions and Cuba military strike",
-   "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
-   "published": "2026-12-28T16:35:06Z",
+   "title": "Major airlines halt flights to Cuba after US air strikes",
+   "url": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
+   "published": "2026-12-28T17:12:17Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
-   "published": "2026-12-28T16:06:56Z",
+   "title": "Greek Migration Minister makes no apologies for ‘protecting its borders’",
+   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/28/greek-migration-minister-makes-no-apologies-for-protecting-its?traffic_source=rss",
+   "published": "2026-12-28T17:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
-   "published": "2026-12-28T15:34:24Z",
+   "title": "Displaced Darfur mothers sell children’s food paste to cover family needs",
+   "url": "https://www.aljazeera.com/features/2026/12/28/displaced-darfur-mothers-sell-childrens-food-paste-to-cover-family-needs?traffic_source=rss",
+   "published": "2026-12-28T16:58:49Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "US launches strike on Cuba: What we know",
-   "url": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss",
-   "published": "2026-12-28T15:22:57Z",
+   "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+   "published": "2026-12-28T16:53:12Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Indian students detained during protest against US strike on Cuba",
-   "url": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T15:04:43Z",
+   "title": "Cuba is forced to fight on two fronts",
+   "url": "https://www.aljazeera.com/opinions/2026/12/28/cuba-is-forced-to-fight-on-two-fronts?traffic_source=rss",
+   "published": "2026-12-28T16:47:59Z",
    "feed": "Al Jazeera English"
   },
   {
