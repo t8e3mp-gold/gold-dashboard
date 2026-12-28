@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-27T04:00:00Z",
- "count": 12,
+ "as_of": "2026-12-28T08:00:00Z",
+ "count": 13,
  "trades": [
   {
    "bars_held": 96,
@@ -227,6 +227,25 @@
    "net_pct": 1.3687,
    "notional": 9.0,
    "qty": 0.00246664,
+   "strategy": "s3_trend",
+   "symbol": "XAUTUSDT"
+  },
+  {
+   "bars_held": 3,
+   "entry_fee": 0.009,
+   "entry_index": 1658,
+   "entry_price": 3640.65942,
+   "entry_reason": "trend_up_with_price_above_the_fast_mean",
+   "entry_ts": "2026-12-27T20:00:00Z",
+   "exit_fee": 0.00885,
+   "exit_kind": "signal",
+   "exit_price": 3580.019095,
+   "exit_reason": "fast_mean_crossed_below_slow",
+   "exit_ts": "2026-12-28T08:00:00Z",
+   "net": -0.167758,
+   "net_pct": -1.864,
+   "notional": 9.0,
+   "qty": 0.00247208,
    "strategy": "s3_trend",
    "symbol": "XAUTUSDT"
   }

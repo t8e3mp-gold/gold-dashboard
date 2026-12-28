@@ -6,30 +6,48 @@
    "start_equity": 30.0,
    "trades": 0
   },
-  "end_equity": 28.901825,
-  "equity_digest": "3220eb42e67387fe",
+  "end_equity": 28.734068,
+  "equity_digest": "f4dd7877581b56c9",
   "exposure_peak": 10.203193,
-  "net": -1.098175,
-  "net_pct": -3.6606,
+  "net": -1.265932,
+  "net_pct": -4.2198,
   "open_at_end": 0,
   "start_equity": 30.0,
-  "trades": 12
+  "trades": 13
  },
- "as_of": "2026-12-27T04:00:00Z",
+ "as_of": "2026-12-28T08:00:00Z",
  "book_label": "REAL: positions on the paper account. These numbers are money (paper money), and they are what the risk gate governs.",
  "candles": {
-  "count": 1655,
+  "count": 1662,
   "first": "2026-03-26T12:00:00Z",
-  "last": "2026-12-27T04:00:00Z",
-  "split_index": 993
+  "last": "2026-12-28T08:00:00Z",
+  "split_index": 997
  },
  "controls": {
   "halt_removed": {
    "s3_trend": {
     "beats_hold": true,
     "max_drawdown_pct": 5.76,
-    "net": -1.098174,
-    "net_pct_of_book": -3.6606,
+    "net": -1.265932,
+    "net_pct_of_book": -4.2198,
+    "refusals": 0,
+    "shadow": {
+     "avg_net_per_trade": 0.0,
+     "max_drawdown_pct": 0.0,
+     "net": 0.0,
+     "net_pct_of_book": 0.0,
+     "trades": 0,
+     "win_rate_pct": 0.0
+    },
+    "trades": 13
+   }
+  },
+  "no_slippage": {
+   "s3_trend": {
+    "beats_hold": true,
+    "max_drawdown_pct": 4.74,
+    "net": -0.93793,
+    "net_pct_of_book": -3.1264,
     "refusals": 0,
     "shadow": {
      "avg_net_per_trade": 0.0,
@@ -40,24 +58,6 @@
      "win_rate_pct": 0.0
     },
     "trades": 12
-   }
-  },
-  "no_slippage": {
-   "s3_trend": {
-    "beats_hold": true,
-    "max_drawdown_pct": 4.74,
-    "net": -0.779018,
-    "net_pct_of_book": -2.5967,
-    "refusals": 0,
-    "shadow": {
-     "avg_net_per_trade": 0.0,
-     "max_drawdown_pct": 0.0,
-     "net": 0.0,
-     "net_pct_of_book": 0.0,
-     "trades": 0,
-     "win_rate_pct": 0.0
-    },
-    "trades": 11
    }
   },
   "note": "controls, not results: they show what the rules and the gate cost or prevented",
@@ -66,8 +66,8 @@
    "s3_trend": {
     "beats_hold": true,
     "max_drawdown_pct": 5.76,
-    "net": -1.098174,
-    "net_pct_of_book": -3.6606,
+    "net": -1.265932,
+    "net_pct_of_book": -4.2198,
     "refusals": 0,
     "shadow": {
      "avg_net_per_trade": 0.0,
@@ -77,16 +77,16 @@
      "trades": 0,
      "win_rate_pct": 0.0
     },
-    "trades": 12
+    "trades": 13
    }
   }
  },
  "data": {
-  "count": 1655,
-  "fingerprint": "bddd5c0fbf3a97e2",
+  "count": 1662,
+  "fingerprint": "d72187c177ae9809",
   "first": "2026-03-26T12:00:00Z",
   "interval": "4h",
-  "last": "2026-12-27T04:00:00Z",
+  "last": "2026-12-28T08:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -116,23 +116,23 @@
    ],
    "standing": "a positive mean net return per trade at 95 percent confidence over the sample its own edge-to-noise ratio requires, and it must beat holding the metal over the same window"
   },
-  "line": "confidence the mean is positive: 14.16 percent on 12 trades (3 episodes), standing criterion 95 percent, keep-going line 80.0 percent plus beating holding",
+  "line": "confidence the mean is positive: 10.78 percent on 13 trades (3 episodes), standing criterion 95 percent, keep-going line 80.0 percent plus beating holding",
   "stats": {
    "confidence_at_1000_pct": 0.0,
    "confidence_at_200_pct": 0.0,
-   "confidence_now_pct": 14.16,
-   "edge_to_noise": -0.30982,
+   "confidence_now_pct": 10.78,
+   "edge_to_noise": -0.34338,
    "episodes": 3,
    "episodes_needed_95": null,
-   "mean_net_pct_per_trade": -1.01682,
-   "stdev_net_pct_per_trade": 3.28195,
-   "trades": 12,
+   "mean_net_pct_per_trade": -1.08199,
+   "stdev_net_pct_per_trade": 3.151,
+   "trades": 13,
    "trades_needed_95": null,
    "trades_needed_99": null,
-   "trades_per_episode": 4.0,
-   "trades_per_year": 15.9,
-   "win_rate_pct": 25.0,
-   "years": 0.75,
+   "trades_per_episode": 4.33,
+   "trades_per_year": 17.15,
+   "win_rate_pct": 23.08,
+   "years": 0.76,
    "years_needed_95": null,
    "years_needed_99": null
   },
@@ -255,33 +255,33 @@
  "shadow_label": "SHADOW: signals scored after a strategy hit its halt. No position, no capital, no effect on equity, exposure or drawdown. These numbers are not money and must never be read as money.",
  "strategies": {
   "s3_trend": {
-   "avg_net_per_trade": -0.091514,
+   "avg_net_per_trade": -0.097379,
    "baseline": {
     "cash": {
      "net": 0.0,
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -5.424912,
-     "net_pct_of_book": -18.083
+     "net": -5.719474,
+     "net_pct_of_book": -19.0649
     }
    },
    "beats_hold": true,
    "best_trade": 0.722915,
    "decisions_by_reason": {
     "close_below_the_fast_mean": 6,
-    "fast_mean_below_slow": 978,
+    "fast_mean_below_slow": 981,
     "fast_mean_not_rising": 37,
-    "trend_still_up": 554,
+    "trend_still_up": 556,
     "warmup": 62
    },
-   "end_equity": 28.901825,
+   "end_equity": 28.734068,
    "exit_mix": {
-    "signal": 5,
+    "signal": 6,
     "stop": 7,
     "time": 0
    },
-   "fees_paid": 0.215121,
+   "fees_paid": 0.232971,
    "halted": false,
    "halted_at": null,
    "in_sample": {
@@ -292,31 +292,31 @@
     "win_rate_pct": 28.57,
     "wins": 2
    },
-   "losses": 9,
+   "losses": 10,
    "max_drawdown_pct": 5.76,
-   "net": -1.098174,
-   "net_pct_of_book": -3.6606,
+   "net": -1.265932,
+   "net_pct_of_book": -4.2198,
    "note": "20-candle mean above the 60-candle mean and rising, close above the fast mean; exit on the cross back; 2.5 percent stop, 288 candle time stop; family already negative in R1b; all ARBITRARY, not fitted",
    "out_of_sample": {
-    "losses": 4,
-    "net": -0.826599,
-    "net_pct_of_book": -2.7553,
-    "trades": 5,
-    "win_rate_pct": 20.0,
+    "losses": 5,
+    "net": -0.994357,
+    "net_pct_of_book": -3.3145,
+    "trades": 6,
+    "win_rate_pct": 16.67,
     "wins": 1
    },
    "refusals": 0,
    "refusals_by_code": {},
-   "trades": 12,
-   "win_rate_pct": 25.0,
+   "trades": 13,
+   "win_rate_pct": 23.08,
    "wins": 3,
    "worst_trade": -0.247158
   }
  },
  "thousand_trade_gate": {
-  "counted": 12,
+  "counted": 13,
   "note": "the 1,000-trade gate counts shadow trades too, and they were never positions: they carry no capital and no risk",
-  "real": 12,
+  "real": 13,
   "shadow": 0
  },
  "tool": {
@@ -325,7 +325,7 @@
   "version": 3
  },
  "window": {
-  "days": 275.7,
+  "days": 276.8,
   "note": "one window, one regime: a result over these candles describes this market, not the strategy's future"
  }
 }
