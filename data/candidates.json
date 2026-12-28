@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T02:49:55Z",
+ "generated_at": "2026-12-28T02:55:00Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3589.08,
-  "candle_time": "2026-12-28T02:48:00Z",
-  "ref_60m": 3598.57,
-  "m1_pct": -0.007,
-  "m5_pct": -0.172,
-  "m15_pct": -0.014,
-  "m60_pct": -0.264
+  "last": 3585.8,
+  "candle_time": "2026-12-28T02:53:00Z",
+  "ref_60m": 3594.81,
+  "m1_pct": 0.015,
+  "m5_pct": -0.091,
+  "m15_pct": -0.192,
+  "m60_pct": -0.251
  },
  "price_ref": {
-  "price": 3603.95,
-  "ts": "2026-12-28T00:02:00Z",
+  "price": 3585.8,
+  "ts": "2026-12-28T02:53:00Z",
   "direction": "down",
-  "set_at": "2026-12-28T00:03:05Z"
+  "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T02:48:00Z",
+ "last_eval_ts": "2026-12-28T02:53:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3589.08,
+   "last": 3585.8,
    "candles": 90
   },
   "fed": {
@@ -408,6 +408,32 @@
    },
    "id": "price_move.2026-12-28T00:03:05Z",
    "ts": "2026-12-28T00:03:05Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3585.80:2026-12-28T02:53:00Z",
+   "title": "XAUT down 0.50%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.50% down at 2026-12-28T02:53:00Z (3585.8 USDT) against the reference 3603.95. Now 3585.8 USDT: 1m 0.015%, 5m -0.091%, 15m -0.192%, 60m -0.251%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3585.8,
+    "candle_time": "2026-12-28T02:53:00Z",
+    "ref_60m": 3594.81,
+    "m1_pct": 0.015,
+    "m5_pct": -0.091,
+    "m15_pct": -0.192,
+    "m60_pct": -0.251,
+    "boundary": true,
+    "crossed_at": "2026-12-28T02:53:00Z",
+    "crossed_price": 3585.8,
+    "reference": 3603.95
+   },
+   "id": "price_move.2026-12-28T02:55:00Z",
+   "ts": "2026-12-28T02:55:00Z"
   }
  ]
 }
