@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T04:46:05Z",
+ "generated_at": "2026-12-28T05:41:38Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3597.0,
-  "candle_time": "2026-12-28T04:45:00Z",
-  "ref_60m": 3580.0,
-  "m1_pct": -0.07,
-  "m5_pct": 0.011,
-  "m15_pct": 0.373,
-  "m60_pct": 0.475
+  "last": 3589.72,
+  "candle_time": "2026-12-28T05:40:00Z",
+  "ref_60m": 3596.59,
+  "m1_pct": 0.009,
+  "m5_pct": 0.158,
+  "m15_pct": -0.066,
+  "m60_pct": -0.191
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T04:45:00Z",
+ "last_eval_ts": "2026-12-28T05:40:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3597.0,
+   "last": 3589.72,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Red rebellion: Fans protest as United climb off bottom of table",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/red-rebellion-fans-protest-as-united-climb-off-bottom-of-table?traffic_source=rss",
+   "published": "2026-12-28T05:19:36Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
    "url": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
    "published": "2026-12-28T03:55:21Z",
@@ -78,12 +84,6 @@
    "title": "Three explosions in Beirut’s southern suburbs",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/three-explosions-in-beiruts-southern-suburbs?traffic_source=rss",
    "published": "2026-12-28T02:16:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "China’s economy is entering 2027 burdened by consumers who won’t spend",
-   "url": "https://www.aljazeera.com/economy/2026/12/28/chinas-economy-is-entering-2027-burdened-by-consumers-who-wont-spend?traffic_source=rss",
-   "published": "2026-12-28T02:04:35Z",
    "feed": "Al Jazeera English"
   },
   {
