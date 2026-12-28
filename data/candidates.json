@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T06:37:30Z",
+ "generated_at": "2026-12-28T07:33:04Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3592.15,
-  "candle_time": "2026-12-28T06:36:00Z",
-  "ref_60m": 3585.86,
-  "m1_pct": 0.0,
-  "m5_pct": 0.066,
-  "m15_pct": -0.022,
-  "m60_pct": 0.175
+  "last": 3585.68,
+  "candle_time": "2026-12-28T07:32:00Z",
+  "ref_60m": 3590.9,
+  "m1_pct": 0.009,
+  "m5_pct": -0.034,
+  "m15_pct": -0.004,
+  "m60_pct": -0.145
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T06:36:00Z",
+ "last_eval_ts": "2026-12-28T07:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3592.15,
+   "last": 3585.68,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Red rebellion: Fans protest as United climb off bottom of table",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/red-rebellion-fans-protest-as-united-climb-off-bottom-of-table?traffic_source=rss",
-   "published": "2026-12-28T05:19:36Z",
+   "title": "LIVE: Trump says US launched strike against Cuba",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+   "published": "2026-12-28T07:15:58Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
-   "url": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
-   "published": "2026-12-28T03:55:21Z",
+   "title": "Trump says US launched strike against Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+   "published": "2026-12-28T07:14:26Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Japan executes two death-row inmates, local media report",
-   "url": "https://www.aljazeera.com/news/2026/12/28/japan-executes-two-death-row-inmates-local-media-report?traffic_source=rss",
-   "published": "2026-12-28T03:41:31Z",
+   "title": "Israeli air strike interrupts live report in eastern Lebanon",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
+   "published": "2026-12-28T07:12:14Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Singapore charges Megaspeed with illegally transferring Nvidia chips",
-   "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips?traffic_source=rss",
-   "published": "2026-12-28T03:36:30Z",
+   "title": "Former Bangladeshi Prime Minister Sheikh Hasina arrives at India border",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/former-bangladeshi-prime-minister-sheikh-hasina-arrives-at-india-border?traffic_source=rss",
+   "published": "2026-12-28T07:11:29Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Three explosions in Beirut’s southern suburbs",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/three-explosions-in-beiruts-southern-suburbs?traffic_source=rss",
-   "published": "2026-12-28T02:16:37Z",
+   "title": "Glimmer of hope for Manchester United amid fan protests",
+   "url": "https://www.aljazeera.com/sports/2026/12/28/glimmer-of-hope-for-manchester-united-amid-fan-protests?traffic_source=rss",
+   "published": "2026-12-28T07:10:07Z",
    "feed": "Al Jazeera English"
   },
   {
