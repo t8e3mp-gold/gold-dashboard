@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T08:28:38Z",
+ "generated_at": "2026-12-28T09:24:10Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3584.25,
-  "candle_time": "2026-12-28T08:27:00Z",
-  "ref_60m": 3586.9,
-  "m1_pct": -0.001,
-  "m5_pct": -0.099,
-  "m15_pct": -0.094,
-  "m60_pct": -0.074
+  "last": 3590.04,
+  "candle_time": "2026-12-28T09:23:00Z",
+  "ref_60m": 3585.21,
+  "m1_pct": 0.014,
+  "m5_pct": 0.027,
+  "m15_pct": 0.052,
+  "m60_pct": 0.135
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T08:27:00Z",
+ "last_eval_ts": "2026-12-28T09:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3584.25,
+   "last": 3590.04,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Smoke rises and explosions heard above Cuba after US strikes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
+   "published": "2026-12-28T08:35:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Political earthquake: Serbia elects student-backed professor as president",
    "url": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
    "published": "2026-12-28T07:51:47Z",
@@ -78,12 +84,6 @@
    "title": "US strikes Cuba live: Trump announces Havana port attacks",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
    "published": "2026-12-28T07:15:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump says US launched strike against Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-   "published": "2026-12-28T07:14:26Z",
    "feed": "Al Jazeera English"
   },
   {
