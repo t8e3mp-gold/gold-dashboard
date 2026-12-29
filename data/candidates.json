@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T02:07:00Z",
+ "generated_at": "2026-12-29T03:02:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3588.76,
-  "candle_time": "2026-12-29T02:05:00Z",
-  "ref_60m": 3599.44,
-  "m1_pct": 0.0,
-  "m5_pct": -0.086,
-  "m15_pct": -0.1,
-  "m60_pct": -0.297
+  "last": 3598.49,
+  "candle_time": "2026-12-29T03:01:00Z",
+  "ref_60m": 3592.33,
+  "m1_pct": -0.008,
+  "m5_pct": 0.011,
+  "m15_pct": -0.003,
+  "m60_pct": 0.171
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T02:05:00Z",
+ "last_eval_ts": "2026-12-29T03:01:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3588.76,
+   "last": 3598.49,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
+   "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
+   "published": "2026-12-29T02:30:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
+   "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
+   "published": "2026-12-29T02:11:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+   "published": "2026-12-29T01:57:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "What does the US stand to gain from attacking Cuba?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
+   "published": "2026-12-29T01:54:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Southern Australia warned of ‘catastrophic’ bushfire risk",
    "url": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
    "published": "2026-12-29T00:56:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump blames Cuba for funding Black Lives Matter protests",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
-   "published": "2026-12-29T00:18:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Morocco’s Israel ties face public opposition over Gaza war",
-   "url": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
-   "published": "2026-12-29T00:11:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why did the US attack Cuba?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-did-the-us-attack-cuba?traffic_source=rss",
-   "published": "2026-12-29T00:09:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US strikes Cuba live: Havana slams imperial aggression, vows no concessions",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
-   "published": "2026-12-29T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
