@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T21:23:49Z",
+ "generated_at": "2026-12-29T22:19:25Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3534.01,
-  "candle_time": "2026-12-29T21:22:00Z",
-  "ref_60m": 3537.06,
+  "last": 3538.78,
+  "candle_time": "2026-12-29T22:18:00Z",
+  "ref_60m": 3534.03,
   "m1_pct": 0.0,
-  "m5_pct": -0.001,
-  "m15_pct": -0.034,
-  "m60_pct": -0.086
+  "m5_pct": -0.018,
+  "m15_pct": 0.071,
+  "m60_pct": 0.134
  },
  "price_ref": {
   "price": 3548.66,
@@ -24,19 +24,19 @@
   "direction": "down",
   "set_at": "2026-12-29T16:45:55Z"
  },
- "last_eval_ts": "2026-12-29T21:22:00Z",
+ "last_eval_ts": "2026-12-29T22:18:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3534.01,
+   "last": 3538.78,
    "candles": 90
   },
   "fed": {
-   "ok": false,
-   "error": "HTTPError"
+   "ok": true,
+   "items": 20
   },
   "ecb": {
    "ok": true,
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
+   "published": "2026-12-29T21:44:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
+   "published": "2026-12-29T21:39:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Driver rescued alive after four days buried under snow in Kashmir",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
+   "published": "2026-12-29T21:17:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Over 5,700 people died trying to reach Spain this year, aid group says",
    "url": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
    "published": "2026-12-29T21:06:31Z",
@@ -69,22 +87,10 @@
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why has Trump attacked Cuba now?",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
-   "published": "2026-12-29T20:42:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Argentina raises price of ‘golden passport’ offering investors citizenship",
-   "url": "https://www.aljazeera.com/news/2026/12/29/argentina-raises-price-of-golden-passport-offering-investors-citizenship?traffic_source=rss",
-   "published": "2026-12-29T20:10:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘Hands off Cuba’: Protests continue over US air strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
-   "published": "2026-12-29T20:01:36Z",
-   "feed": "Al Jazeera English"
+   "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "published": "2026-12-29T19:00:00Z",
+   "feed": "Federal Reserve press releases"
   },
   {
    "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
@@ -105,16 +111,10 @@
    "feed": "BEA news releases"
   },
   {
-   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-   "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
-  },
-  {
-   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
-   "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
+   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "published": "2026-12-21T21:00:00Z",
+   "feed": "Federal Reserve press releases"
   }
  ],
  "items": [
