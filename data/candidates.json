@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T07:40:27Z",
+ "generated_at": "2026-12-29T08:35:58Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3602.49,
-  "candle_time": "2026-12-29T07:39:00Z",
-  "ref_60m": 3604.22,
-  "m1_pct": -0.006,
-  "m5_pct": -0.089,
-  "m15_pct": -0.122,
-  "m60_pct": -0.048
+  "last": 3606.4,
+  "candle_time": "2026-12-29T08:34:00Z",
+  "ref_60m": 3605.69,
+  "m1_pct": -0.005,
+  "m5_pct": 0.019,
+  "m15_pct": -0.025,
+  "m60_pct": 0.02
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T07:39:00Z",
+ "last_eval_ts": "2026-12-29T08:34:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3602.49,
+   "last": 3606.4,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
+   "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role?traffic_source=rss",
+   "published": "2026-12-29T07:52:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Children in Yemen’s Sanaa live in fear of going to school",
+   "url": "https://www.aljazeera.com/features/2026/12/29/children-in-yemens-sanaa-live-in-fear-of-going-to-school?traffic_source=rss",
+   "published": "2026-12-29T07:42:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Palestine Weekly: Illegal Israeli outposts razed, rebuilt under new gov’t",
+   "url": "https://www.aljazeera.com/news/2026/12/29/palestine-weekly-illegal-israeli-outposts-razed-rebuilt-under-new-govt?traffic_source=rss",
+   "published": "2026-12-29T07:39:20Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Photos: Protests erupt worldwide in solidarity with Cuba against US strikes",
    "url": "https://www.aljazeera.com/gallery/2026/12/29/photos-global-protests-erupt-against-us-strikes-in-solidarity-with-cuba?traffic_source=rss",
    "published": "2026-12-29T07:05:12Z",
@@ -66,24 +84,6 @@
    "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
    "published": "2026-12-29T06:37:58Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
-   "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss",
-   "published": "2026-12-29T06:31:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Climate change linked to 19 of 24 extreme weather events in 2026: Report",
-   "url": "https://www.aljazeera.com/news/2026/12/29/climate-change-linked-to-19-of-24-extreme-weather-events-in-2026-report?traffic_source=rss",
-   "published": "2026-12-29T06:25:22Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss",
-   "published": "2026-12-29T05:45:00Z",
    "feed": "Al Jazeera English"
   },
   {
