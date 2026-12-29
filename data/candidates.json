@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T03:02:35Z",
+ "generated_at": "2026-12-29T03:58:08Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3598.49,
-  "candle_time": "2026-12-29T03:01:00Z",
-  "ref_60m": 3592.33,
-  "m1_pct": -0.008,
-  "m5_pct": 0.011,
-  "m15_pct": -0.003,
-  "m60_pct": 0.171
+  "last": 3598.56,
+  "candle_time": "2026-12-29T03:57:00Z",
+  "ref_60m": 3598.06,
+  "m1_pct": -0.053,
+  "m5_pct": -0.112,
+  "m15_pct": 0.095,
+  "m60_pct": 0.014
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T03:01:00Z",
+ "last_eval_ts": "2026-12-29T03:57:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3598.49,
+   "last": 3598.56,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "At least two dead, several missing in western Germany building collapse",
+   "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
+   "published": "2026-12-29T03:20:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
    "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
    "published": "2026-12-29T02:30:44Z",
@@ -78,12 +84,6 @@
    "title": "What does the US stand to gain from attacking Cuba?",
    "url": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
    "published": "2026-12-29T01:54:56Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Southern Australia warned of ‘catastrophic’ bushfire risk",
-   "url": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
-   "published": "2026-12-29T00:56:13Z",
    "feed": "Al Jazeera English"
   },
   {
