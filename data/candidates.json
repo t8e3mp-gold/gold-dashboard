@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T17:41:26Z",
+ "generated_at": "2026-12-29T18:37:02Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3542.13,
-  "candle_time": "2026-12-29T17:40:00Z",
-  "ref_60m": 3551.97,
-  "m1_pct": -0.117,
-  "m5_pct": -0.124,
-  "m15_pct": -0.242,
-  "m60_pct": -0.277
+  "last": 3541.38,
+  "candle_time": "2026-12-29T18:36:00Z",
+  "ref_60m": 3547.41,
+  "m1_pct": 0.007,
+  "m5_pct": -0.003,
+  "m15_pct": -0.053,
+  "m60_pct": -0.17
  },
  "price_ref": {
   "price": 3548.66,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-29T16:45:55Z"
  },
- "last_eval_ts": "2026-12-29T17:40:00Z",
+ "last_eval_ts": "2026-12-29T18:36:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3542.13,
+   "last": 3541.38,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss",
+   "published": "2026-12-29T18:01:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
+   "published": "2026-12-29T17:43:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why has Trump accused Cuba of funding Black Lives Matter?",
    "url": "https://www.aljazeera.com/news/2026/12/29/why-has-trump-accused-cuba-of-funding-black-lives-matter?traffic_source=rss",
    "published": "2026-12-29T17:04:51Z",
@@ -72,18 +84,6 @@
    "title": "Russian attack on Ukraine kills three people",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
    "published": "2026-12-29T16:44:59Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
-   "published": "2026-12-29T16:39:01Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
-   "published": "2026-12-29T16:15:34Z",
    "feed": "Al Jazeera English"
   },
   {
