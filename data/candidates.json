@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T09:31:29Z",
+ "generated_at": "2026-12-29T10:27:17Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3601.3,
-  "candle_time": "2026-12-29T09:30:00Z",
-  "ref_60m": 3605.8,
-  "m1_pct": -0.021,
-  "m5_pct": -0.022,
-  "m15_pct": -0.037,
-  "m60_pct": -0.125
+  "last": 3591.36,
+  "candle_time": "2026-12-29T10:26:00Z",
+  "ref_60m": 3602.4,
+  "m1_pct": -0.045,
+  "m5_pct": -0.096,
+  "m15_pct": -0.175,
+  "m60_pct": -0.306
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T09:30:00Z",
+ "last_eval_ts": "2026-12-29T10:26:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3601.3,
+   "last": 3591.36,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
-   "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role?traffic_source=rss",
-   "published": "2026-12-29T07:52:57Z",
+   "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
+   "url": "https://www.aljazeera.com/opinions/2026/12/29/africas-cocoa-farmers-should-not-foot-europes-green-bill?traffic_source=rss",
+   "published": "2026-12-29T10:03:12Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Children in Yemen’s Sanaa live in fear of going to school",
-   "url": "https://www.aljazeera.com/features/2026/12/29/children-in-yemens-sanaa-live-in-fear-of-going-to-school?traffic_source=rss",
-   "published": "2026-12-29T07:42:50Z",
+   "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
+   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
+   "published": "2026-12-29T09:43:25Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Palestine Weekly: Illegal Israeli outposts razed, rebuilt under new gov’t",
-   "url": "https://www.aljazeera.com/news/2026/12/29/palestine-weekly-illegal-israeli-outposts-razed-rebuilt-under-new-govt?traffic_source=rss",
-   "published": "2026-12-29T07:39:20Z",
+   "title": "Black Sun, Crusader cross: How far-right symbols spread across borders",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/29/black-sun-crusader-cross-how-far-right-symbols-spread-across-borders?traffic_source=rss",
+   "published": "2026-12-29T09:38:12Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Photos: Protests erupt worldwide in solidarity with Cuba against US strikes",
-   "url": "https://www.aljazeera.com/gallery/2026/12/29/photos-global-protests-erupt-against-us-strikes-in-solidarity-with-cuba?traffic_source=rss",
-   "published": "2026-12-29T07:05:12Z",
+   "title": "Seven killed as ethnic violence flares in India’s Manipur",
+   "url": "https://www.aljazeera.com/news/2026/12/29/seven-killed-as-ethnic-violence-flares-in-indias-manipur?traffic_source=rss",
+   "published": "2026-12-29T09:17:09Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
-   "published": "2026-12-29T06:37:58Z",
+   "title": "Cristiano Ronaldo makes plea for world peace: ‘Stop the wars’",
+   "url": "https://www.aljazeera.com/sports/2026/12/29/cristiano-ronaldo-plea-world-peace-stop-the-wars-united-states-cuba-trump?traffic_source=rss",
+   "published": "2026-12-29T09:08:44Z",
    "feed": "Al Jazeera English"
   },
   {
