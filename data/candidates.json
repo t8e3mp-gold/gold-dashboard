@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T10:27:17Z",
+ "generated_at": "2026-12-29T11:22:43Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3591.36,
-  "candle_time": "2026-12-29T10:26:00Z",
-  "ref_60m": 3602.4,
-  "m1_pct": -0.045,
-  "m5_pct": -0.096,
-  "m15_pct": -0.175,
-  "m60_pct": -0.306
+  "last": 3577.96,
+  "candle_time": "2026-12-29T11:21:00Z",
+  "ref_60m": 3594.82,
+  "m1_pct": -0.029,
+  "m5_pct": -0.089,
+  "m15_pct": -0.107,
+  "m60_pct": -0.469
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T10:26:00Z",
+ "last_eval_ts": "2026-12-29T11:21:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3591.36,
+   "last": 3577.96,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Gaza tents flooded as officials warn storm poses ‘extreme danger’",
+   "url": "https://www.aljazeera.com/news/2026/12/29/gaza-tents-flooded-as-officials-warn-storm-poses-extreme-danger?traffic_source=rss",
+   "published": "2026-12-29T10:59:24Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "The Cuba attack: A desperate attempt to distract",
+   "url": "https://www.aljazeera.com/opinions/2026/12/29/the-cuba-attack-a-desperate-attempt-to-distract?traffic_source=rss",
+   "published": "2026-12-29T10:53:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Fight, submit or rise up? What are Cuba’s options after US attack?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack?traffic_source=rss",
+   "published": "2026-12-29T10:41:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cubans describe shrapnel falling on homes during US attack",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cubans-describe-shrapnel-falling-on-homes-during-us-attack?traffic_source=rss",
+   "published": "2026-12-29T10:18:34Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
    "url": "https://www.aljazeera.com/opinions/2026/12/29/africas-cocoa-farmers-should-not-foot-europes-green-bill?traffic_source=rss",
    "published": "2026-12-29T10:03:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
-   "published": "2026-12-29T09:43:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Black Sun, Crusader cross: How far-right symbols spread across borders",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/29/black-sun-crusader-cross-how-far-right-symbols-spread-across-borders?traffic_source=rss",
-   "published": "2026-12-29T09:38:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Seven killed as ethnic violence flares in India’s Manipur",
-   "url": "https://www.aljazeera.com/news/2026/12/29/seven-killed-as-ethnic-violence-flares-in-indias-manipur?traffic_source=rss",
-   "published": "2026-12-29T09:17:09Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cristiano Ronaldo makes plea for world peace: ‘Stop the wars’",
-   "url": "https://www.aljazeera.com/sports/2026/12/29/cristiano-ronaldo-plea-world-peace-stop-the-wars-united-states-cuba-trump?traffic_source=rss",
-   "published": "2026-12-29T09:08:44Z",
    "feed": "Al Jazeera English"
   },
   {
