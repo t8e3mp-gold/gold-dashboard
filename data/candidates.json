@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T18:37:02Z",
+ "generated_at": "2026-12-29T19:32:34Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3541.38,
-  "candle_time": "2026-12-29T18:36:00Z",
-  "ref_60m": 3547.41,
-  "m1_pct": 0.007,
-  "m5_pct": -0.003,
-  "m15_pct": -0.053,
-  "m60_pct": -0.17
+  "last": 3535.43,
+  "candle_time": "2026-12-29T19:31:00Z",
+  "ref_60m": 3541.48,
+  "m1_pct": 0.0,
+  "m5_pct": 0.012,
+  "m15_pct": -0.059,
+  "m60_pct": -0.171
  },
  "price_ref": {
   "price": 3548.66,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-29T16:45:55Z"
  },
- "last_eval_ts": "2026-12-29T18:36:00Z",
+ "last_eval_ts": "2026-12-29T19:31:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3541.38,
+   "last": 3535.43,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,39 @@
  },
  "headlines": [
   {
-   "title": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss",
-   "published": "2026-12-29T18:01:22Z",
+   "title": "UN Security Council members spar over US strike on Cuba, international law",
+   "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
+   "published": "2026-12-29T19:15:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
-   "published": "2026-12-29T17:43:02Z",
+   "title": "Israel joining UNICEF board despite killing over 20,000 children",
+   "url": "https://www.aljazeera.com/news/2026/12/29/israel-joining-unicef-board-despite-killing-over-20000-children?traffic_source=rss",
+   "published": "2026-12-29T19:13:28Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why has Trump accused Cuba of funding Black Lives Matter?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/why-has-trump-accused-cuba-of-funding-black-lives-matter?traffic_source=rss",
-   "published": "2026-12-29T17:04:51Z",
+   "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "published": "2026-12-29T19:00:00Z",
+   "feed": "Federal Reserve press releases"
+  },
+  {
+   "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/us-envoy-likens-cuba-to-houthis-at-emergency-un-meeting?traffic_source=rss",
+   "published": "2026-12-29T18:52:52Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why is Trump doubling down on the Monroe Doctrine now?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/why-is-trump-doubling-down-on-the-monroe-doctrine-now?traffic_source=rss",
-   "published": "2026-12-29T16:47:17Z",
+   "title": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
+   "url": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
+   "published": "2026-12-29T18:51:11Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Russian attack on Ukraine kills three people",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
-   "published": "2026-12-29T16:44:59Z",
+   "title": "US expands Tesla door handle probe to almost all vehicles in the country",
+   "url": "https://www.aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country?traffic_source=rss",
+   "published": "2026-12-29T18:48:27Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -109,12 +115,6 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
    "published": "2026-12-21T21:00:00Z",
    "feed": "Federal Reserve press releases"
-  },
-  {
-   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
-   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-   "published": "2026-12-21T11:00:00Z",
-   "feed": "ECB press"
   }
  ],
  "items": [
