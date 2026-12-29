@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T01:11:26Z",
+ "generated_at": "2026-12-29T02:07:00Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3595.01,
-  "candle_time": "2026-12-29T01:10:00Z",
-  "ref_60m": 3590.09,
-  "m1_pct": 0.075,
-  "m5_pct": -0.123,
-  "m15_pct": 0.132,
-  "m60_pct": 0.137
+  "last": 3588.76,
+  "candle_time": "2026-12-29T02:05:00Z",
+  "ref_60m": 3599.44,
+  "m1_pct": 0.0,
+  "m5_pct": -0.086,
+  "m15_pct": -0.1,
+  "m60_pct": -0.297
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T01:10:00Z",
+ "last_eval_ts": "2026-12-29T02:05:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3595.01,
+   "last": 3588.76,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Southern Australia warned of ‘catastrophic’ bushfire risk",
+   "url": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
+   "published": "2026-12-29T00:56:13Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Trump blames Cuba for funding Black Lives Matter protests",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
    "published": "2026-12-29T00:18:06Z",
@@ -75,15 +81,9 @@
    "feed": "Al Jazeera English"
   },
   {
-   "title": "US strikes Cuba live: Havana slams ‘imperial aggression’, vows to prevail",
+   "title": "US strikes Cuba live: Havana slams imperial aggression, vows no concessions",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
    "published": "2026-12-29T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "British couple imprisoned in Iran plead for international help",
-   "url": "https://www.aljazeera.com/news/2026/12/28/british-couple-imprisoned-in-iran-plead-for-international-help?traffic_source=rss",
-   "published": "2026-12-28T23:34:13Z",
    "feed": "Al Jazeera English"
   },
   {
