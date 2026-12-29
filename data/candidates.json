@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T13:13:35Z",
+ "generated_at": "2026-12-29T14:09:06Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3579.83,
-  "candle_time": "2026-12-29T13:12:00Z",
-  "ref_60m": 3581.13,
-  "m1_pct": -0.028,
-  "m5_pct": 0.003,
-  "m15_pct": 0.058,
-  "m60_pct": -0.036
+  "last": 3577.59,
+  "candle_time": "2026-12-29T14:08:00Z",
+  "ref_60m": 3580.6,
+  "m1_pct": -0.014,
+  "m5_pct": -0.068,
+  "m15_pct": -0.101,
+  "m60_pct": -0.084
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T13:12:00Z",
+ "last_eval_ts": "2026-12-29T14:08:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3579.83,
+   "last": 3577.59,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "What ties does Cuba have to Russia and China, and could they act?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/what-ties-does-cuba-have-to-russia-and-china-and-could-they-act?traffic_source=rss",
-   "published": "2026-12-29T12:46:45Z",
+   "title": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it?traffic_source=rss",
+   "published": "2026-12-29T13:49:17Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "What did Sheikh Hasina achieve by a failed attempt to return to Bangladesh?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/what-did-sheikh-hasina-achieve-by-a-failed-attempt-to-return-to-bangladesh?traffic_source=rss",
-   "published": "2026-12-29T12:07:57Z",
+   "title": "Aston Villa vs Liverpool: Premier League – Predictions, teams and form",
+   "url": "https://www.aljazeera.com/sports/2026/12/29/aston-villa-liverpool-premier-league-predictions-teams-form?traffic_source=rss",
+   "published": "2026-12-29T13:49:13Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why has Sudan’s army accused Ethiopia of supporting rebel RSF?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf?traffic_source=rss",
-   "published": "2026-12-29T11:55:12Z",
+   "title": "Russian attacks kill three in Ukraine’s Zaporizhzhia before prisoner swap",
+   "url": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap?traffic_source=rss",
+   "published": "2026-12-29T13:11:16Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "In Miami, US strikes on Cuba draw mixed emotions",
-   "url": "https://www.aljazeera.com/news/2026/12/29/in-miami-us-strikes-on-cuba-draw-mixed-emotions?traffic_source=rss",
-   "published": "2026-12-29T11:36:38Z",
+   "title": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
+   "url": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state?traffic_source=rss",
+   "published": "2026-12-29T13:03:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Cristiano Ronaldo urges world leaders to ‘stop the wars’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cristiano-ronaldo-urges-world-leaders-to-stop-the-wars?traffic_source=rss",
-   "published": "2026-12-29T11:34:46Z",
+   "title": "Avalanche kills four soldiers in Indian-administered Kashmir",
+   "url": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir?traffic_source=rss",
+   "published": "2026-12-29T13:01:13Z",
    "feed": "Al Jazeera English"
   },
   {
