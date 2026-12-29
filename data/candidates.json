@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T05:49:26Z",
+ "generated_at": "2026-12-29T06:44:58Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3600.02,
-  "candle_time": "2026-12-29T05:48:00Z",
-  "ref_60m": 3593.48,
-  "m1_pct": 0.083,
-  "m5_pct": 0.232,
-  "m15_pct": 0.103,
-  "m60_pct": 0.182
+  "last": 3606.28,
+  "candle_time": "2026-12-29T06:43:00Z",
+  "ref_60m": 3591.68,
+  "m1_pct": -0.004,
+  "m5_pct": 0.055,
+  "m15_pct": 0.142,
+  "m60_pct": 0.406
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T05:48:00Z",
+ "last_eval_ts": "2026-12-29T06:43:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3600.02,
+   "last": 3606.28,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss",
+   "published": "2026-12-29T05:45:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Thousands march in Havana to condemn US military strikes",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/thousands-march-in-havana-to-condemn-us-military-strikes?traffic_source=rss",
    "published": "2026-12-29T05:22:18Z",
@@ -78,12 +84,6 @@
    "title": "At least two dead, several missing in western Germany building collapse",
    "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
    "published": "2026-12-29T03:20:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
-   "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
-   "published": "2026-12-29T02:30:44Z",
    "feed": "Al Jazeera English"
   },
   {
