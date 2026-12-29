@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T16:45:55Z",
+ "generated_at": "2026-12-29T17:41:26Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3548.66,
-  "candle_time": "2026-12-29T16:44:00Z",
-  "ref_60m": 3555.03,
-  "m1_pct": -0.071,
-  "m5_pct": -0.06,
-  "m15_pct": -0.043,
-  "m60_pct": -0.179
+  "last": 3542.13,
+  "candle_time": "2026-12-29T17:40:00Z",
+  "ref_60m": 3551.97,
+  "m1_pct": -0.117,
+  "m5_pct": -0.124,
+  "m15_pct": -0.242,
+  "m60_pct": -0.277
  },
  "price_ref": {
   "price": 3548.66,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-29T16:45:55Z"
  },
- "last_eval_ts": "2026-12-29T16:44:00Z",
+ "last_eval_ts": "2026-12-29T17:40:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3548.66,
+   "last": 3542.13,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Why has Trump accused Cuba of funding Black Lives Matter?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/why-has-trump-accused-cuba-of-funding-black-lives-matter?traffic_source=rss",
+   "published": "2026-12-29T17:04:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why is Trump doubling down on the Monroe Doctrine now?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/why-is-trump-doubling-down-on-the-monroe-doctrine-now?traffic_source=rss",
+   "published": "2026-12-29T16:47:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russian attack on Ukraine kills three people",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
+   "published": "2026-12-29T16:44:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
+   "published": "2026-12-29T16:39:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
    "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
    "published": "2026-12-29T16:15:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Finland boosts air defences after shooting down Russian missile",
-   "url": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
-   "published": "2026-12-29T15:53:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Chile orders Anglo American to clear spill residue at Los Bronces mine",
-   "url": "https://www.aljazeera.com/economy/2026/12/29/chile-orders-anglo-american-to-clear-spill-residue-at-los-bronces-mine?traffic_source=rss",
-   "published": "2026-12-29T15:52:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Gaza photographer: Wedding photos become reminders of life cut short",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/gaza-photographer-wedding-photos-become-reminders-of-life-cut-short?traffic_source=rss",
-   "published": "2026-12-29T15:50:54Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran sees ‘misunderstandings’ with Baghdad on militia control",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-sees-misunderstandings-with-baghdad-on-militia-control?traffic_source=rss",
-   "published": "2026-12-29T15:32:13Z",
    "feed": "Al Jazeera English"
   },
   {
