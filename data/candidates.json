@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T00:15:54Z",
+ "generated_at": "2026-12-29T01:11:26Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3589.91,
-  "candle_time": "2026-12-29T00:14:00Z",
-  "ref_60m": 3583.41,
-  "m1_pct": 0.007,
-  "m5_pct": -0.013,
-  "m15_pct": -0.042,
-  "m60_pct": 0.181
+  "last": 3595.01,
+  "candle_time": "2026-12-29T01:10:00Z",
+  "ref_60m": 3590.09,
+  "m1_pct": 0.075,
+  "m5_pct": -0.123,
+  "m15_pct": 0.132,
+  "m60_pct": 0.137
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T00:14:00Z",
+ "last_eval_ts": "2026-12-29T01:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3589.91,
+   "last": 3595.01,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Trump blames Cuba for funding Black Lives Matter protests",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
+   "published": "2026-12-29T00:18:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Morocco’s Israel ties face public opposition over Gaza war",
+   "url": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
+   "published": "2026-12-29T00:11:14Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why did the US attack Cuba?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-did-the-us-attack-cuba?traffic_source=rss",
+   "published": "2026-12-29T00:09:28Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US strikes Cuba live: Havana slams ‘imperial aggression’, vows to prevail",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
+   "published": "2026-12-29T00:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "British couple imprisoned in Iran plead for international help",
    "url": "https://www.aljazeera.com/news/2026/12/28/british-couple-imprisoned-in-iran-plead-for-international-help?traffic_source=rss",
    "published": "2026-12-28T23:34:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Gunmen kill at least 21 in Nigeria’s northwest ahead of election rally",
-   "url": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally?traffic_source=rss",
-   "published": "2026-12-28T23:01:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why did Trump strike Cuba now?",
-   "url": "https://www.aljazeera.com/news/2026/12/28/why-did-trump-strike-cuba-now?traffic_source=rss",
-   "published": "2026-12-28T22:34:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
-   "published": "2026-12-28T21:59:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
-   "published": "2026-12-28T21:57:04Z",
    "feed": "Al Jazeera English"
   },
   {
