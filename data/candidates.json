@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T03:58:08Z",
+ "generated_at": "2026-12-29T04:53:56Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3598.56,
-  "candle_time": "2026-12-29T03:57:00Z",
-  "ref_60m": 3598.06,
-  "m1_pct": -0.053,
-  "m5_pct": -0.112,
-  "m15_pct": 0.095,
-  "m60_pct": 0.014
+  "last": 3591.94,
+  "candle_time": "2026-12-29T04:52:00Z",
+  "ref_60m": 3602.58,
+  "m1_pct": -0.021,
+  "m5_pct": -0.038,
+  "m15_pct": -0.068,
+  "m60_pct": -0.295
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T03:57:00Z",
+ "last_eval_ts": "2026-12-29T04:52:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3598.56,
+   "last": 3591.94,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Storm kills at least three on US East Coast, strands drivers in heavy snow",
+   "url": "https://www.aljazeera.com/news/2026/12/29/storm-kills-at-least-three-on-us-east-coast-strands-drivers-in-heavy-snow?traffic_source=rss",
+   "published": "2026-12-29T04:38:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "UK watchdog warns consumers against sharing bank logins with AI agents",
+   "url": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents?traffic_source=rss",
+   "published": "2026-12-29T03:57:13Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "At least two dead, several missing in western Germany building collapse",
    "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
    "published": "2026-12-29T03:20:50Z",
@@ -72,18 +84,6 @@
    "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
    "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
    "published": "2026-12-29T02:11:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
-   "published": "2026-12-29T01:57:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What does the US stand to gain from attacking Cuba?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
-   "published": "2026-12-29T01:54:56Z",
    "feed": "Al Jazeera English"
   },
   {
