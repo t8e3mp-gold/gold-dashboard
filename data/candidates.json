@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T23:20:20Z",
+ "generated_at": "2026-12-29T00:15:54Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3585.18,
-  "candle_time": "2026-12-28T23:19:00Z",
-  "ref_60m": 3581.79,
-  "m1_pct": 0.025,
-  "m5_pct": 0.049,
-  "m15_pct": 0.119,
-  "m60_pct": 0.095
+  "last": 3589.91,
+  "candle_time": "2026-12-29T00:14:00Z",
+  "ref_60m": 3583.41,
+  "m1_pct": 0.007,
+  "m5_pct": -0.013,
+  "m15_pct": -0.042,
+  "m60_pct": 0.181
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-28T23:19:00Z",
+ "last_eval_ts": "2026-12-29T00:14:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3585.18,
+   "last": 3589.91,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "British couple imprisoned in Iran plead for international help",
+   "url": "https://www.aljazeera.com/news/2026/12/28/british-couple-imprisoned-in-iran-plead-for-international-help?traffic_source=rss",
+   "published": "2026-12-28T23:34:13Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Gunmen kill at least 21 in Nigeria’s northwest ahead of election rally",
    "url": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally?traffic_source=rss",
    "published": "2026-12-28T23:01:08Z",
@@ -78,12 +84,6 @@
    "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
    "url": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
    "published": "2026-12-28T21:57:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "World reacts to US strikes on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss",
-   "published": "2026-12-28T21:54:37Z",
    "feed": "Al Jazeera English"
   },
   {
