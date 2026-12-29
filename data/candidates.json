@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T14:09:06Z",
+ "generated_at": "2026-12-29T14:44:27Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3577.59,
-  "candle_time": "2026-12-29T14:08:00Z",
-  "ref_60m": 3580.6,
-  "m1_pct": -0.014,
-  "m5_pct": -0.068,
-  "m15_pct": -0.101,
-  "m60_pct": -0.084
+  "last": 3567.99,
+  "candle_time": "2026-12-29T14:43:00Z",
+  "ref_60m": 3580.01,
+  "m1_pct": -0.012,
+  "m5_pct": -0.073,
+  "m15_pct": -0.277,
+  "m60_pct": -0.336
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T14:08:00Z",
+ "last_eval_ts": "2026-12-29T14:43:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3577.59,
+   "last": 3567.99,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "What’s driving Marco Rubio, mastermind behind US strike on Cuba?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/whats-driving-marco-rubio-mastermind-behind-us-strike-on-cuba?traffic_source=rss",
+   "published": "2026-12-29T14:41:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "South Africa beat England by 191 runs in second Test to level the series",
+   "url": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
+   "published": "2026-12-29T14:39:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Sudan’s army should choose dialogue over confrontation with Ethiopia",
+   "url": "https://www.aljazeera.com/opinions/2026/12/29/sudans-army-should-choose-dialogue-over-confrontation-with-ethiopia?traffic_source=rss",
+   "published": "2026-12-29T14:24:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it?",
    "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it?traffic_source=rss",
    "published": "2026-12-29T13:49:17Z",
@@ -66,24 +84,6 @@
    "title": "Aston Villa vs Liverpool: Premier League – Predictions, teams and form",
    "url": "https://www.aljazeera.com/sports/2026/12/29/aston-villa-liverpool-premier-league-predictions-teams-form?traffic_source=rss",
    "published": "2026-12-29T13:49:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russian attacks kill three in Ukraine’s Zaporizhzhia before prisoner swap",
-   "url": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap?traffic_source=rss",
-   "published": "2026-12-29T13:11:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
-   "url": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state?traffic_source=rss",
-   "published": "2026-12-29T13:03:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Avalanche kills four soldiers in Indian-administered Kashmir",
-   "url": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir?traffic_source=rss",
-   "published": "2026-12-29T13:01:13Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -434,6 +434,32 @@
    },
    "id": "price_move.2026-12-28T02:55:00Z",
    "ts": "2026-12-28T02:55:00Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3566.55:2026-12-29T14:40:00Z",
+   "title": "XAUT down 0.54%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.54% down at 2026-12-29T14:40:00Z (3566.55 USDT) against the reference 3585.8. Now 3567.99 USDT: 1m -0.012%, 5m -0.073%, 15m -0.277%, 60m -0.336%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3567.99,
+    "candle_time": "2026-12-29T14:43:00Z",
+    "ref_60m": 3580.01,
+    "m1_pct": -0.012,
+    "m5_pct": -0.073,
+    "m15_pct": -0.277,
+    "m60_pct": -0.336,
+    "boundary": false,
+    "crossed_at": "2026-12-29T14:40:00Z",
+    "crossed_price": 3566.55,
+    "reference": 3585.8
+   },
+   "id": "price_move.2026-12-29T14:44:27Z",
+   "ts": "2026-12-29T14:44:27Z"
   }
  ]
 }
