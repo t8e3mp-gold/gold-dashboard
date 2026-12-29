@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T06:44:58Z",
+ "generated_at": "2026-12-29T07:40:27Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3606.28,
-  "candle_time": "2026-12-29T06:43:00Z",
-  "ref_60m": 3591.68,
-  "m1_pct": -0.004,
-  "m5_pct": 0.055,
-  "m15_pct": 0.142,
-  "m60_pct": 0.406
+  "last": 3602.49,
+  "candle_time": "2026-12-29T07:39:00Z",
+  "ref_60m": 3604.22,
+  "m1_pct": -0.006,
+  "m5_pct": -0.089,
+  "m15_pct": -0.122,
+  "m60_pct": -0.048
  },
  "price_ref": {
   "price": 3585.8,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-28T02:55:00Z"
  },
- "last_eval_ts": "2026-12-29T06:43:00Z",
+ "last_eval_ts": "2026-12-29T07:39:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3606.28,
+   "last": 3602.49,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Photos: Protests erupt worldwide in solidarity with Cuba against US strikes",
+   "url": "https://www.aljazeera.com/gallery/2026/12/29/photos-global-protests-erupt-against-us-strikes-in-solidarity-with-cuba?traffic_source=rss",
+   "published": "2026-12-29T07:05:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
+   "published": "2026-12-29T06:37:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
+   "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss",
+   "published": "2026-12-29T06:31:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Climate change linked to 19 of 24 extreme weather events in 2026: Report",
+   "url": "https://www.aljazeera.com/news/2026/12/29/climate-change-linked-to-19-of-24-extreme-weather-events-in-2026-report?traffic_source=rss",
+   "published": "2026-12-29T06:25:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss",
    "published": "2026-12-29T05:45:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Thousands march in Havana to condemn US military strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/thousands-march-in-havana-to-condemn-us-military-strikes?traffic_source=rss",
-   "published": "2026-12-29T05:22:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Storm kills at least three on US East Coast, strands drivers in heavy snow",
-   "url": "https://www.aljazeera.com/news/2026/12/29/storm-kills-at-least-three-on-us-east-coast-strands-drivers-in-heavy-snow?traffic_source=rss",
-   "published": "2026-12-29T04:38:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UK watchdog warns consumers against sharing bank logins with AI agents",
-   "url": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents?traffic_source=rss",
-   "published": "2026-12-29T03:57:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "At least two dead, several missing in western Germany building collapse",
-   "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
-   "published": "2026-12-29T03:20:50Z",
    "feed": "Al Jazeera English"
   },
   {
