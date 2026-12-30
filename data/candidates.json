@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T05:33:44Z",
+ "generated_at": "2026-12-30T06:29:17Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3560.31,
-  "candle_time": "2026-12-30T05:32:00Z",
-  "ref_60m": 3540.93,
-  "m1_pct": 0.08,
-  "m5_pct": 0.187,
-  "m15_pct": 0.095,
-  "m60_pct": 0.547
+  "last": 3563.24,
+  "candle_time": "2026-12-30T06:28:00Z",
+  "ref_60m": 3553.86,
+  "m1_pct": 0.015,
+  "m5_pct": -0.033,
+  "m15_pct": 0.008,
+  "m60_pct": 0.264
  },
  "price_ref": {
   "price": 3560.31,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-30T05:33:44Z"
  },
- "last_eval_ts": "2026-12-30T05:32:00Z",
+ "last_eval_ts": "2026-12-30T06:28:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3560.31,
+   "last": 3563.24,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
-   "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
-   "published": "2026-12-30T04:59:25Z",
+   "title": "Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves",
+   "url": "https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss",
+   "published": "2026-12-30T06:05:55Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "At least 41 killed in truck crash in central Nigeria",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
-   "published": "2026-12-30T04:05:12Z",
+   "title": "Google says hackers stole code from Gemini AI models",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
+   "published": "2026-12-30T06:03:52Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Two F-16 fighter jets collide on tarmac at US airport in Arizona",
-   "url": "https://www.aljazeera.com/news/2026/12/30/two-f-16-fighter-jets-collide-on-tarmac-at-us-airport-in-arizona?traffic_source=rss",
-   "published": "2026-12-30T04:01:48Z",
+   "title": "Sudan’s year of war in numbers: Drones, displacement and hunger",
+   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
+   "published": "2026-12-30T05:46:39Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Trump says Rubio holding daily talks with Cuba after US strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
-   "published": "2026-12-30T02:59:33Z",
+   "title": "Anthony Davis heading to Warriors in blockbuster Wizards trade – reports",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/anthony-davis-golden-state-warriors-trade-washington-wizards-nba?traffic_source=rss",
+   "published": "2026-12-30T05:31:31Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
-   "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
-   "published": "2026-12-30T02:30:36Z",
+   "title": "US strikes Cuba live: Trump says Rubio holding talks with Cuban leaders",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+   "published": "2026-12-30T05:30:00Z",
    "feed": "Al Jazeera English"
   },
   {
