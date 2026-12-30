@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T01:11:03Z",
+ "generated_at": "2026-12-30T02:06:38Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3530.65,
-  "candle_time": "2026-12-30T01:10:00Z",
-  "ref_60m": 3535.58,
-  "m1_pct": -0.047,
-  "m5_pct": 0.001,
-  "m15_pct": -0.402,
-  "m60_pct": -0.139
+  "last": 3545.19,
+  "candle_time": "2026-12-30T02:05:00Z",
+  "ref_60m": 3530.61,
+  "m1_pct": 0.027,
+  "m5_pct": 0.093,
+  "m15_pct": -0.037,
+  "m60_pct": 0.413
  },
  "price_ref": {
   "price": 3530.65,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T01:11:03Z"
  },
- "last_eval_ts": "2026-12-30T01:10:00Z",
+ "last_eval_ts": "2026-12-30T02:05:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3530.65,
+   "last": 3545.19,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
+   "url": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
+   "published": "2026-12-30T01:13:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Muslims in German town to lose prayer space after AfD resolution",
+   "url": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+   "published": "2026-12-30T00:56:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "‘Keeps hope alive’: A year of seeking accountability for US foreign policy",
    "url": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
    "published": "2026-12-30T00:45:12Z",
@@ -72,18 +84,6 @@
    "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
    "published": "2026-12-30T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Astronauts complete spacewalk to repair ISS cooling system",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
-   "published": "2026-12-29T23:58:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Manchester City draw at Everton to stumble in Premier League title race",
-   "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
-   "published": "2026-12-29T23:52:07Z",
    "feed": "Al Jazeera English"
   },
   {
