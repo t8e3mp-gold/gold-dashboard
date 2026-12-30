@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T18:46:41Z",
+ "generated_at": "2026-12-30T19:42:26Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3522.81,
-  "candle_time": "2026-12-30T18:45:00Z",
-  "ref_60m": 3513.05,
-  "m1_pct": -0.037,
-  "m5_pct": 0.096,
-  "m15_pct": 0.15,
-  "m60_pct": 0.278
+  "last": 3519.54,
+  "candle_time": "2026-12-30T19:41:00Z",
+  "ref_60m": 3520.06,
+  "m1_pct": -0.023,
+  "m5_pct": 0.036,
+  "m15_pct": -0.148,
+  "m60_pct": -0.015
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-30T18:45:00Z",
+ "last_eval_ts": "2026-12-30T19:41:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3522.81,
+   "last": 3519.54,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,39 @@
  },
  "headlines": [
   {
-   "title": "Spain’s king nominates right-wing leader to face parliamentary PM vote",
-   "url": "https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote?traffic_source=rss",
-   "published": "2026-12-30T17:42:11Z",
+   "title": "Jerusalem Daily: Israel joins UNICEF after killing children in Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_music-dnrbltn-261230-takieddiner-jerusalem_daily-301226?traffic_source=rss",
+   "published": "2026-12-30T19:32:35Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Aston Villa vs Liverpool LIVE: Premier League",
-   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/30/aston-villa-vs-liverpool-live-premier-league?traffic_source=rss",
-   "published": "2026-12-30T17:15:00Z",
+   "title": "Trump’s proposed Somalia remittance ban threatens a vital lifeline",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia?traffic_source=rss",
+   "published": "2026-12-30T19:21:54Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Record crises, eroding rules: Is the world becoming more unstable?",
-   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/30/record-crises-eroding-rules-is-the-world-becoming-more-unstable?traffic_source=rss",
-   "published": "2026-12-30T17:00:00Z",
+   "title": "Snap agrees to pay up to $500m over teen safety and usage limits",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/snap-agrees-to-pay-up-to-500m-over-teen-safety-and-usage-limits?traffic_source=rss",
+   "published": "2026-12-30T19:21:53Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
-   "url": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss",
-   "published": "2026-12-30T16:57:55Z",
+   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss",
+   "published": "2026-12-30T19:08:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Switzerland offers to negotiate US-Cuba crisis as European criticism grows",
-   "url": "https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows?traffic_source=rss",
-   "published": "2026-12-30T16:51:37Z",
+   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "published": "2026-12-30T19:00:00Z",
+   "feed": "Federal Reserve press releases"
+  },
+  {
+   "title": "Trump says the US made billions in Venezuela. Is Cuba next?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/trump-says-the-us-made-billions-in-venezuela-is-cuba-next?traffic_source=rss",
+   "published": "2026-12-30T18:56:01Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -109,12 +115,6 @@
    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
    "published": "2026-12-23T13:30:00Z",
    "feed": "BEA news releases"
-  },
-  {
-   "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "published": "2026-12-21T21:00:00Z",
-   "feed": "Federal Reserve press releases"
   }
  ],
  "items": [
