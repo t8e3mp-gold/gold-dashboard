@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T04:53:17Z",
+ "generated_at": "2026-12-30T05:18:33Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3547.75,
-  "candle_time": "2026-12-30T04:52:00Z",
-  "ref_60m": 3543.55,
-  "m1_pct": -0.011,
-  "m5_pct": 0.113,
-  "m15_pct": 0.193,
-  "m60_pct": 0.119
+  "last": 3556.94,
+  "candle_time": "2026-12-30T05:17:00Z",
+  "ref_60m": 3541.05,
+  "m1_pct": -0.015,
+  "m5_pct": 0.034,
+  "m15_pct": 0.137,
+  "m60_pct": 0.449
  },
  "price_ref": {
   "price": 3530.65,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T01:11:03Z"
  },
- "last_eval_ts": "2026-12-30T04:52:00Z",
+ "last_eval_ts": "2026-12-30T05:17:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3547.75,
+   "last": 3556.94,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+   "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+   "published": "2026-12-30T04:59:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "At least 41 killed in truck crash in central Nigeria",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
    "published": "2026-12-30T04:05:12Z",
@@ -78,12 +84,6 @@
    "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
    "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
    "published": "2026-12-30T02:30:36Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Nigerian presidential candidate pledges to restore fuel subsidies",
-   "url": "https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies?traffic_source=rss",
-   "published": "2026-12-30T02:19:40Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -538,6 +538,32 @@
    },
    "id": "price_move.2026-12-30T01:11:03Z",
    "ts": "2026-12-30T01:11:03Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3557.76:2026-12-30T05:14:00Z",
+   "title": "XAUT up 0.77%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.77% up at 2026-12-30T05:14:00Z (3557.76 USDT) against the reference 3530.65. Now 3556.94 USDT: 1m -0.015%, 5m 0.034%, 15m 0.137%, 60m 0.449%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3556.94,
+    "candle_time": "2026-12-30T05:17:00Z",
+    "ref_60m": 3541.05,
+    "m1_pct": -0.015,
+    "m5_pct": 0.034,
+    "m15_pct": 0.137,
+    "m60_pct": 0.449,
+    "boundary": false,
+    "crossed_at": "2026-12-30T05:14:00Z",
+    "crossed_price": 3557.76,
+    "reference": 3530.65
+   },
+   "id": "price_move.2026-12-30T05:18:33Z",
+   "ts": "2026-12-30T05:18:33Z"
   }
  ]
 }
