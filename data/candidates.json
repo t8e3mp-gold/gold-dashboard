@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T07:24:48Z",
+ "generated_at": "2026-12-30T08:20:22Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3556.69,
-  "candle_time": "2026-12-30T07:23:00Z",
-  "ref_60m": 3564.42,
-  "m1_pct": 0.003,
-  "m5_pct": -0.054,
-  "m15_pct": -0.03,
-  "m60_pct": -0.217
+  "last": 3552.07,
+  "candle_time": "2026-12-30T08:19:00Z",
+  "ref_60m": 3558.1,
+  "m1_pct": 0.018,
+  "m5_pct": -0.035,
+  "m15_pct": -0.185,
+  "m60_pct": -0.169
  },
  "price_ref": {
   "price": 3560.31,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-30T05:33:44Z"
  },
- "last_eval_ts": "2026-12-30T07:23:00Z",
+ "last_eval_ts": "2026-12-30T08:19:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3556.69,
+   "last": 3552.07,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "New Zealand denied historic Test series win over Australia by rain",
-   "url": "https://www.aljazeera.com/sports/2026/12/30/new-zealand-australia-third-test-drawn-rain-melbourne-cricket?traffic_source=rss",
-   "published": "2026-12-30T06:56:51Z",
+   "title": "US mother arrested for leaving baby alone in car while shopping",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/us-mother-arrested-for-leaving-baby-alone-in-car-while-shopping?traffic_source=rss",
+   "published": "2026-12-30T07:40:23Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Bryson DeChambeau forfeits bankruptcy claims against troubled LIV Golf",
-   "url": "https://www.aljazeera.com/sports/2026/12/30/bryson-dechambeau-forfeiting-bankruptcy-claims-liv-golf-saudi-arabia?traffic_source=rss",
-   "published": "2026-12-30T06:28:42Z",
+   "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/30/as-a-crypto-millionaire-eyes-its-coast-nevis-debates-its-future?traffic_source=rss",
+   "published": "2026-12-30T07:29:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves",
-   "url": "https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss",
-   "published": "2026-12-30T06:05:55Z",
+   "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
+   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
+   "published": "2026-12-30T07:24:08Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Google says hackers stole code from Gemini AI models",
-   "url": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
-   "published": "2026-12-30T06:03:52Z",
+   "title": "Peru deploys helicopters to rescue people amid record El Nino rains",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/peru-deploys-helicopters-to-rescue-people-amid-record-el-nino-rains?traffic_source=rss",
+   "published": "2026-12-30T07:20:31Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Sudan’s year of war in numbers: Drones, displacement and hunger",
-   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
-   "published": "2026-12-30T05:46:39Z",
+   "title": "Vikings lead traditional torchlight procession in Scotland",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/vikings-lead-traditional-torchlight-procession-in-scotland?traffic_source=rss",
+   "published": "2026-12-30T07:19:56Z",
    "feed": "Al Jazeera English"
   },
   {
