@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T17:46:01Z",
+ "generated_at": "2026-12-30T17:51:05Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3513.05,
-  "candle_time": "2026-12-30T17:45:00Z",
-  "ref_60m": 3522.16,
-  "m1_pct": -0.002,
-  "m5_pct": -0.027,
-  "m15_pct": -0.076,
-  "m60_pct": -0.259
+  "last": 3512.56,
+  "candle_time": "2026-12-30T17:50:00Z",
+  "ref_60m": 3519.97,
+  "m1_pct": -0.037,
+  "m5_pct": -0.014,
+  "m15_pct": -0.052,
+  "m60_pct": -0.211
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-30T17:45:00Z",
+ "last_eval_ts": "2026-12-30T17:50:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3513.05,
+   "last": 3512.56,
    "candles": 90
   },
   "fed": {
@@ -118,32 +118,6 @@
   }
  ],
  "items": [
-  {
-   "kind": "price_move",
-   "fingerprint": "price_move:up:3597.66:2026-12-23T17:45:00Z",
-   "title": "XAUT up 0.81%",
-   "detail": "XAUT/USDT XAUTUSDT crossed 0.81% up at 2026-12-23T17:45:00Z (3597.66 USDT) against the reference 3568.61. Now 3597.66 USDT: 1m 0.047%, 5m 0.144%, 15m 0.239%, 60m 0.603%.",
-   "source": {
-    "name": "Binance public data mirror",
-    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
-   },
-   "numbers": {
-    "symbol": "XAUTUSDT",
-    "last": 3597.66,
-    "candle_time": "2026-12-23T17:45:00Z",
-    "ref_60m": 3576.11,
-    "m1_pct": 0.047,
-    "m5_pct": 0.144,
-    "m15_pct": 0.239,
-    "m60_pct": 0.603,
-    "boundary": true,
-    "crossed_at": "2026-12-23T17:45:00Z",
-    "crossed_price": 3597.66,
-    "reference": 3568.61
-   },
-   "id": "price_move.2026-12-23T17:46:46Z",
-   "ts": "2026-12-23T17:46:46Z"
-  },
   {
    "kind": "price_move",
    "fingerprint": "price_move:up:3616.14:2026-12-24T02:47:00Z",
