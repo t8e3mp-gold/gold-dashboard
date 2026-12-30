@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T08:20:22Z",
+ "generated_at": "2026-12-30T09:16:05Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3552.07,
-  "candle_time": "2026-12-30T08:19:00Z",
-  "ref_60m": 3558.1,
-  "m1_pct": 0.018,
-  "m5_pct": -0.035,
-  "m15_pct": -0.185,
-  "m60_pct": -0.169
+  "last": 3546.52,
+  "candle_time": "2026-12-30T09:15:00Z",
+  "ref_60m": 3553.65,
+  "m1_pct": -0.017,
+  "m5_pct": -0.026,
+  "m15_pct": -0.001,
+  "m60_pct": -0.201
  },
  "price_ref": {
   "price": 3560.31,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-30T05:33:44Z"
  },
- "last_eval_ts": "2026-12-30T08:19:00Z",
+ "last_eval_ts": "2026-12-30T09:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3552.07,
+   "last": 3546.52,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "US mother arrested for leaving baby alone in car while shopping",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/us-mother-arrested-for-leaving-baby-alone-in-car-while-shopping?traffic_source=rss",
-   "published": "2026-12-30T07:40:23Z",
+   "title": "Photos: Freezing rains, sewage worsen Gaza’s displacement camp crisis",
+   "url": "https://www.aljazeera.com/gallery/2026/12/30/photos-freezing-rains-and-sewage-worsen-gazas-displacement-camp-crisis?traffic_source=rss",
+   "published": "2026-12-30T08:56:02Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/30/as-a-crypto-millionaire-eyes-its-coast-nevis-debates-its-future?traffic_source=rss",
-   "published": "2026-12-30T07:29:05Z",
+   "title": "Two fighter jets collide on airport runway",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/two-fighter-jets-collide-on-airport-runway?traffic_source=rss",
+   "published": "2026-12-30T08:43:10Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
-   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
-   "published": "2026-12-30T07:24:08Z",
+   "title": "Andreeva wins in South Korea as tennis stars balance burnout and big money",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/andreeva-wins-in-south-korea-as-tennis-stars-balance-burnout-and-big-money?traffic_source=rss",
+   "published": "2026-12-30T08:23:15Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Peru deploys helicopters to rescue people amid record El Nino rains",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/peru-deploys-helicopters-to-rescue-people-amid-record-el-nino-rains?traffic_source=rss",
-   "published": "2026-12-30T07:20:31Z",
+   "title": "In 2026, everyone could block and no one could build",
+   "url": "https://www.aljazeera.com/opinions/2026/12/30/in-2026-everyone-could-block-and-no-one-could-build?traffic_source=rss",
+   "published": "2026-12-30T08:09:45Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Vikings lead traditional torchlight procession in Scotland",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/vikings-lead-traditional-torchlight-procession-in-scotland?traffic_source=rss",
-   "published": "2026-12-30T07:19:56Z",
+   "title": "Dune to show in China after premiere cancelled over Dalai Lama row",
+   "url": "https://www.aljazeera.com/news/2026/12/30/dune-to-show-in-china-after-premiere-cancelled-over-dalai-lama-row?traffic_source=rss",
+   "published": "2026-12-30T08:07:37Z",
    "feed": "Al Jazeera English"
   },
   {
