@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T17:05:39Z",
+ "generated_at": "2026-12-30T17:46:01Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3515.67,
-  "candle_time": "2026-12-30T17:04:00Z",
-  "ref_60m": 3527.25,
-  "m1_pct": 0.05,
-  "m5_pct": -0.03,
-  "m15_pct": -0.158,
-  "m60_pct": -0.328
+  "last": 3513.05,
+  "candle_time": "2026-12-30T17:45:00Z",
+  "ref_60m": 3522.16,
+  "m1_pct": -0.002,
+  "m5_pct": -0.027,
+  "m15_pct": -0.076,
+  "m60_pct": -0.259
  },
  "price_ref": {
-  "price": 3531.6,
-  "ts": "2026-12-30T11:51:00Z",
+  "price": 3513.05,
+  "ts": "2026-12-30T17:45:00Z",
   "direction": "down",
-  "set_at": "2026-12-30T11:52:28Z"
+  "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-30T17:04:00Z",
+ "last_eval_ts": "2026-12-30T17:45:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3515.67,
+   "last": 3513.05,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Aston Villa vs Liverpool LIVE: Premier League",
+   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/30/aston-villa-vs-liverpool-live-premier-league?traffic_source=rss",
+   "published": "2026-12-30T17:15:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Record crises, eroding rules: Is the world becoming more unstable?",
+   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/30/record-crises-eroding-rules-is-the-world-becoming-more-unstable?traffic_source=rss",
+   "published": "2026-12-30T17:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
+   "url": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss",
+   "published": "2026-12-30T16:57:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Switzerland offers to negotiate US-Cuba crisis as European criticism grows",
+   "url": "https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows?traffic_source=rss",
+   "published": "2026-12-30T16:51:37Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
    "url": "https://www.aljazeera.com/news/2026/12/30/south-korean-regulator-blocks-navers-11b-purchase-of-crypto-exchange?traffic_source=rss",
    "published": "2026-12-30T16:23:27Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
-   "url": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss",
-   "published": "2026-12-30T15:56:32Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
-   "published": "2026-12-30T15:31:35Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
-   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
-   "published": "2026-12-30T15:25:56Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Indian airline SpiceJet extends flight suspensions as financial woes deepen",
-   "url": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen?traffic_source=rss",
-   "published": "2026-12-30T15:08:04Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -511,6 +511,32 @@
    },
    "id": "price_move.2026-12-30T17:05:39Z",
    "ts": "2026-12-30T17:05:39Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3513.05:2026-12-30T17:45:00Z",
+   "title": "XAUT down 0.53%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.53% down at 2026-12-30T17:45:00Z (3513.05 USDT) against the reference 3531.6. Now 3513.05 USDT: 1m -0.002%, 5m -0.027%, 15m -0.076%, 60m -0.259%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3513.05,
+    "candle_time": "2026-12-30T17:45:00Z",
+    "ref_60m": 3522.16,
+    "m1_pct": -0.002,
+    "m5_pct": -0.027,
+    "m15_pct": -0.076,
+    "m60_pct": -0.259,
+    "boundary": true,
+    "crossed_at": "2026-12-30T17:45:00Z",
+    "crossed_price": 3513.05,
+    "reference": 3531.6
+   },
+   "id": "price_move.2026-12-30T17:46:01Z",
+   "ts": "2026-12-30T17:46:01Z"
   }
  ]
 }
