@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T22:28:54Z",
+ "generated_at": "2026-12-30T23:24:24Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3524.18,
-  "candle_time": "2026-12-30T22:27:00Z",
-  "ref_60m": 3519.24,
-  "m1_pct": 0.0,
-  "m5_pct": -0.021,
-  "m15_pct": -0.051,
-  "m60_pct": 0.14
+  "last": 3518.29,
+  "candle_time": "2026-12-30T23:23:00Z",
+  "ref_60m": 3524.91,
+  "m1_pct": -0.0,
+  "m5_pct": -0.005,
+  "m15_pct": -0.02,
+  "m60_pct": -0.188
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-30T22:27:00Z",
+ "last_eval_ts": "2026-12-30T23:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3524.18,
+   "last": 3518.29,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Liverpool come back to rout 10-man Aston Villa 5-2 in thriller",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/liverpool-come-back-to-rout-10-man-aston-villa-5-2-in-thriller?traffic_source=rss",
+   "published": "2026-12-30T22:46:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "How are Cubans reacting to the US attack on Havana?",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss",
+   "published": "2026-12-30T22:42:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
    "published": "2026-12-30T21:48:32Z",
@@ -72,18 +84,6 @@
    "title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
    "url": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
    "published": "2026-12-30T21:00:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Lawmakers call on Israel to release Palestinian US citizen Hatem Mohtaseb",
-   "url": "https://www.aljazeera.com/news/2026/12/30/lawmakers-call-on-israel-to-release-palestinian-us-citizen-hatem-mohtaseb?traffic_source=rss",
-   "published": "2026-12-30T20:55:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
-   "url": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
-   "published": "2026-12-30T20:41:40Z",
    "feed": "Al Jazeera English"
   },
   {
