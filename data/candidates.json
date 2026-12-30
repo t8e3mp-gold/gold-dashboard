@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T11:07:05Z",
+ "generated_at": "2026-12-30T11:52:28Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3538.16,
-  "candle_time": "2026-12-30T11:06:00Z",
-  "ref_60m": 3543.44,
-  "m1_pct": -0.007,
-  "m5_pct": -0.01,
-  "m15_pct": -0.052,
-  "m60_pct": -0.149
+  "last": 3531.6,
+  "candle_time": "2026-12-30T11:51:00Z",
+  "ref_60m": 3540.01,
+  "m1_pct": -0.021,
+  "m5_pct": -0.097,
+  "m15_pct": -0.09,
+  "m60_pct": -0.238
  },
  "price_ref": {
-  "price": 3560.31,
-  "ts": "2026-12-30T05:32:00Z",
-  "direction": "up",
-  "set_at": "2026-12-30T05:33:44Z"
+  "price": 3531.6,
+  "ts": "2026-12-30T11:51:00Z",
+  "direction": "down",
+  "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T11:06:00Z",
+ "last_eval_ts": "2026-12-30T11:51:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3538.16,
+   "last": 3531.6,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Fan violence halts football game in Mogadishu",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/fan-violence-halts-football-game-in-mogadishu?traffic_source=rss",
+   "published": "2026-12-30T11:33:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iraq says progress made in al-Zaidi’s talks with Iran-aligned armed group",
+   "url": "https://www.aljazeera.com/news/2026/12/30/iraq-says-progress-made-in-al-zaidis-talks-with-iran-aligned-armed-group?traffic_source=rss",
+   "published": "2026-12-30T11:28:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Bangladesh launches security crackdown after Sheikh Hasina’s failed return",
    "url": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return?traffic_source=rss",
    "published": "2026-12-30T10:53:25Z",
@@ -72,18 +84,6 @@
    "title": "Amsterdam protesters condemn US military strikes on Cuba",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
    "published": "2026-12-30T10:15:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
-   "url": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
-   "published": "2026-12-30T09:16:55Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
-   "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
-   "published": "2026-12-30T09:10:03Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -590,6 +590,32 @@
    },
    "id": "price_move.2026-12-30T05:28:39Z",
    "ts": "2026-12-30T05:28:39Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3531.60:2026-12-30T11:51:00Z",
+   "title": "XAUT down 0.81%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.81% down at 2026-12-30T11:51:00Z (3531.6 USDT) against the reference 3560.31. Now 3531.6 USDT: 1m -0.021%, 5m -0.097%, 15m -0.09%, 60m -0.238%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3531.6,
+    "candle_time": "2026-12-30T11:51:00Z",
+    "ref_60m": 3540.01,
+    "m1_pct": -0.021,
+    "m5_pct": -0.097,
+    "m15_pct": -0.09,
+    "m60_pct": -0.238,
+    "boundary": true,
+    "crossed_at": "2026-12-30T11:51:00Z",
+    "crossed_price": 3531.6,
+    "reference": 3560.31
+   },
+   "id": "price_move.2026-12-30T11:52:28Z",
+   "ts": "2026-12-30T11:52:28Z"
   }
  ]
 }
