@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T15:39:54Z",
+ "generated_at": "2026-12-30T16:35:23Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3535.69,
-  "candle_time": "2026-12-30T15:38:00Z",
-  "ref_60m": 3542.06,
-  "m1_pct": 0.022,
-  "m5_pct": -0.038,
-  "m15_pct": -0.256,
-  "m60_pct": -0.18
+  "last": 3524.22,
+  "candle_time": "2026-12-30T16:34:00Z",
+  "ref_60m": 3536.32,
+  "m1_pct": -0.013,
+  "m5_pct": 0.047,
+  "m15_pct": 0.072,
+  "m60_pct": -0.342
  },
  "price_ref": {
   "price": 3531.6,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T15:38:00Z",
+ "last_eval_ts": "2026-12-30T16:34:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3535.69,
+   "last": 3524.22,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
+   "url": "https://www.aljazeera.com/news/2026/12/30/south-korean-regulator-blocks-navers-11b-purchase-of-crypto-exchange?traffic_source=rss",
+   "published": "2026-12-30T16:23:27Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss",
+   "published": "2026-12-30T15:56:32Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+   "published": "2026-12-30T15:31:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
+   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
+   "published": "2026-12-30T15:25:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Indian airline SpiceJet extends flight suspensions as financial woes deepen",
    "url": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen?traffic_source=rss",
    "published": "2026-12-30T15:08:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Germany questions legality of US strikes on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
-   "published": "2026-12-30T15:02:12Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Expedition to Chernobyl: A Cultural Journey into the Exclusion Zone",
-   "url": "https://www.aljazeera.com/video/witness/2026/12/30/expedition-to-chernobyl-a-cultural-journey-into-the-exclusion-zone-2?traffic_source=rss",
-   "published": "2026-12-30T15:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump’s tariffs have been ‘abject failure’ in achieving any goals: Experts",
-   "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
-   "published": "2026-12-30T14:26:40Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Tourist bypasses security and parachutes from Tower of Pisa",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tourist-bypasses-security-and-parachutes-from-tower-of-pisa?traffic_source=rss",
-   "published": "2026-12-30T14:05:55Z",
    "feed": "Al Jazeera English"
   },
   {
