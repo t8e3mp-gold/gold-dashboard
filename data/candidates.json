@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T13:48:31Z",
+ "generated_at": "2026-12-30T14:44:23Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3529.35,
-  "candle_time": "2026-12-30T13:47:00Z",
-  "ref_60m": 3524.65,
-  "m1_pct": 0.052,
-  "m5_pct": 0.145,
-  "m15_pct": 0.14,
-  "m60_pct": 0.133
+  "last": 3541.22,
+  "candle_time": "2026-12-30T14:43:00Z",
+  "ref_60m": 3525.93,
+  "m1_pct": -0.04,
+  "m5_pct": -0.024,
+  "m15_pct": 0.044,
+  "m60_pct": 0.434
  },
  "price_ref": {
   "price": 3531.6,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T13:47:00Z",
+ "last_eval_ts": "2026-12-30T14:43:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3529.35,
+   "last": 3541.22,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Train crashes into SUV stuck on railway tracks in New York",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/train-crashes-into-suv-stuck-on-railway-tracks-in-new-york?traffic_source=rss",
-   "published": "2026-12-30T13:13:07Z",
+   "title": "Tourist bypasses security and parachutes from Tower of Pisa",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tourist-bypasses-security-and-parachutes-from-tower-of-pisa?traffic_source=rss",
+   "published": "2026-12-30T14:05:55Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Santos goalkeeper Diogenes dies aged 25 after speedboat accident in Brazil",
-   "url": "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio?traffic_source=rss",
-   "published": "2026-12-30T13:10:22Z",
+   "title": "Which countries support US aggression towards Cuba, and why?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/which-countries-support-us-aggression-towards-cuba-and-why?traffic_source=rss",
+   "published": "2026-12-30T14:02:56Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "How 2027 will be ‘year of the machines’ with fewer jobs for Brits: Report",
-   "url": "https://www.aljazeera.com/news/2026/12/30/how-2027-will-be-year-of-the-machines-with-fewer-jobs-for-brits-report?traffic_source=rss",
-   "published": "2026-12-30T12:53:38Z",
+   "title": "Ben-Gvir’s appointment as head of Knesset child rights body draws criticism",
+   "url": "https://www.aljazeera.com/news/2026/12/30/ben-gvir-appointment-head-of-knesset-child-rights-body-draws-criticism?traffic_source=rss",
+   "published": "2026-12-30T13:59:10Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "German police suspect Leverkusen explosion that killed eight was deliberate",
-   "url": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
-   "published": "2026-12-30T12:49:36Z",
+   "title": "Israel joining UNICEF board despite killing more than 20,000 children",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
+   "published": "2026-12-30T13:56:46Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why is Israel joining UNICEF’s board despite killing 21,000 children?",
-   "url": "https://www.aljazeera.com/news/2026/12/30/why-is-israel-joining-unicefs-board-despite-killing-21000-children?traffic_source=rss",
-   "published": "2026-12-30T12:23:20Z",
+   "title": "‘Houthis of the Caribbean’: Could Cuba threaten shipping as the US claims?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
+   "published": "2026-12-30T13:51:50Z",
    "feed": "Al Jazeera English"
   },
   {
