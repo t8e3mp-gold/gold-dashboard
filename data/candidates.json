@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T10:11:36Z",
+ "generated_at": "2026-12-30T11:07:05Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3543.83,
-  "candle_time": "2026-12-30T10:10:00Z",
-  "ref_60m": 3547.44,
-  "m1_pct": 0.0,
-  "m5_pct": 0.025,
-  "m15_pct": 0.024,
-  "m60_pct": -0.102
+  "last": 3538.16,
+  "candle_time": "2026-12-30T11:06:00Z",
+  "ref_60m": 3543.44,
+  "m1_pct": -0.007,
+  "m5_pct": -0.01,
+  "m15_pct": -0.052,
+  "m60_pct": -0.149
  },
  "price_ref": {
   "price": 3560.31,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-30T05:33:44Z"
  },
- "last_eval_ts": "2026-12-30T10:10:00Z",
+ "last_eval_ts": "2026-12-30T11:06:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3543.83,
+   "last": 3538.16,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Bangladesh launches security crackdown after Sheikh Hasina’s failed return",
+   "url": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return?traffic_source=rss",
+   "published": "2026-12-30T10:53:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why Iran has warned South Korea over naval operations near Hormuz",
+   "url": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
+   "published": "2026-12-30T10:49:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Amsterdam protesters condemn US military strikes on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
+   "published": "2026-12-30T10:15:46Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
    "url": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
    "published": "2026-12-30T09:16:55Z",
@@ -66,24 +84,6 @@
    "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
    "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
    "published": "2026-12-30T09:10:03Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Mongolia names 11-year-old boy as its highest Buddhist leader",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/mongolia-names-11-year-old-boy-as-its-highest-buddhist-leader?traffic_source=rss",
-   "published": "2026-12-30T09:00:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "From Saddam to Khamenei, the US has learned little about regime change",
-   "url": "https://www.aljazeera.com/opinions/2026/12/30/from-saddam-to-khamenei-the-us-has-learned-little-about-regime-change?traffic_source=rss",
-   "published": "2026-12-30T09:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Photos: Freezing rains, sewage worsen Gaza’s displacement camp crisis",
-   "url": "https://www.aljazeera.com/gallery/2026/12/30/photos-freezing-rains-and-sewage-worsen-gazas-displacement-camp-crisis?traffic_source=rss",
-   "published": "2026-12-30T08:56:02Z",
    "feed": "Al Jazeera English"
   },
   {
