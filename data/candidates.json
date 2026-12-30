@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T13:33:21Z",
+ "generated_at": "2026-12-30T13:48:31Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3524.42,
-  "candle_time": "2026-12-30T13:32:00Z",
-  "ref_60m": 3524.56,
-  "m1_pct": -0.05,
-  "m5_pct": 0.125,
-  "m15_pct": 0.051,
-  "m60_pct": -0.004
+  "last": 3529.35,
+  "candle_time": "2026-12-30T13:47:00Z",
+  "ref_60m": 3524.65,
+  "m1_pct": 0.052,
+  "m5_pct": 0.145,
+  "m15_pct": 0.14,
+  "m60_pct": 0.133
  },
  "price_ref": {
   "price": 3531.6,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T13:32:00Z",
+ "last_eval_ts": "2026-12-30T13:47:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3524.42,
+   "last": 3529.35,
    "candles": 90
   },
   "fed": {
@@ -118,32 +118,6 @@
   }
  ],
  "items": [
-  {
-   "kind": "price_move",
-   "fingerprint": "price_move:down:3568.61:2026-12-23T13:46:00Z",
-   "title": "XAUT down 0.53%",
-   "detail": "XAUT/USDT XAUTUSDT crossed 0.53% down at 2026-12-23T13:46:00Z (3568.61 USDT) against the reference close 60 minutes ago (first run). Now 3568.61 USDT: 1m -0.004%, 5m -0.219%, 15m -0.541%, 60m -0.526%.",
-   "source": {
-    "name": "Binance public data mirror",
-    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
-   },
-   "numbers": {
-    "symbol": "XAUTUSDT",
-    "last": 3568.61,
-    "candle_time": "2026-12-23T13:46:00Z",
-    "ref_60m": 3587.49,
-    "m1_pct": -0.004,
-    "m5_pct": -0.219,
-    "m15_pct": -0.541,
-    "m60_pct": -0.526,
-    "boundary": true,
-    "crossed_at": "2026-12-23T13:46:00Z",
-    "crossed_price": 3568.61,
-    "reference": 3587.49
-   },
-   "id": "price_move.2026-12-23T13:47:36Z",
-   "ts": "2026-12-23T13:47:36Z"
-  },
   {
    "kind": "price_move",
    "fingerprint": "price_move:up:3597.66:2026-12-23T17:45:00Z",
