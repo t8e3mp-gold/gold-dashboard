@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T23:14:55Z",
+ "generated_at": "2026-12-30T00:10:28Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3536.41,
-  "candle_time": "2026-12-29T23:13:00Z",
-  "ref_60m": 3539.42,
-  "m1_pct": -0.0,
-  "m5_pct": -0.063,
-  "m15_pct": -0.051,
-  "m60_pct": -0.085
+  "last": 3535.38,
+  "candle_time": "2026-12-30T00:09:00Z",
+  "ref_60m": 3537.89,
+  "m1_pct": -0.039,
+  "m5_pct": -0.034,
+  "m15_pct": -0.069,
+  "m60_pct": -0.071
  },
  "price_ref": {
   "price": 3548.66,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-29T16:45:55Z"
  },
- "last_eval_ts": "2026-12-29T23:13:00Z",
+ "last_eval_ts": "2026-12-30T00:09:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3536.41,
+   "last": 3535.38,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
-   "published": "2026-12-29T21:44:57Z",
+   "title": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
+   "url": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
+   "published": "2026-12-30T00:01:08Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
-   "published": "2026-12-29T21:39:58Z",
+   "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+   "published": "2026-12-30T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Driver rescued alive after four days buried under snow in Kashmir",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
-   "published": "2026-12-29T21:17:55Z",
+   "title": "Astronauts complete spacewalk to repair ISS cooling system",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
+   "published": "2026-12-29T23:58:34Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Over 5,700 people died trying to reach Spain this year, aid group says",
-   "url": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
-   "published": "2026-12-29T21:06:31Z",
+   "title": "Manchester City draw at Everton to stumble in Premier League title race",
+   "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
+   "published": "2026-12-29T23:52:07Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why a white man is fighting to keep a Caribbean island Black",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-a-white-man-is-fighting-to-keep-a-caribbean-island-black?traffic_source=rss",
-   "published": "2026-12-29T20:45:22Z",
+   "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+   "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+   "published": "2026-12-29T23:44:52Z",
    "feed": "Al Jazeera English"
   },
   {
