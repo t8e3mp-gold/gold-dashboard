@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T19:42:26Z",
+ "generated_at": "2026-12-30T20:37:52Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3519.54,
-  "candle_time": "2026-12-30T19:41:00Z",
-  "ref_60m": 3520.06,
-  "m1_pct": -0.023,
-  "m5_pct": 0.036,
-  "m15_pct": -0.148,
-  "m60_pct": -0.015
+  "last": 3523.32,
+  "candle_time": "2026-12-30T20:36:00Z",
+  "ref_60m": 3518.28,
+  "m1_pct": -0.005,
+  "m5_pct": 0.056,
+  "m15_pct": 0.025,
+  "m60_pct": 0.143
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-30T19:41:00Z",
+ "last_eval_ts": "2026-12-30T20:36:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3519.54,
+   "last": 3523.32,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "New Ukraine peace talks possible in January, Kremlin says",
+   "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says?traffic_source=rss",
+   "published": "2026-12-30T20:26:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "In Lebanon’s capital, one crisis bleeds into the next",
+   "url": "https://www.aljazeera.com/news/2026/12/30/in-lebanons-capital-one-crisis-bleeds-into-the-next?traffic_source=rss",
+   "published": "2026-12-30T19:59:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Jerusalem Daily: Israel joins UNICEF after killing children in Gaza",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_music-dnrbltn-261230-takieddiner-jerusalem_daily-301226?traffic_source=rss",
    "published": "2026-12-30T19:32:35Z",
@@ -75,22 +87,10 @@
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
-   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss",
-   "published": "2026-12-30T19:08:05Z",
-   "feed": "Al Jazeera English"
-  },
-  {
    "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
    "published": "2026-12-30T19:00:00Z",
    "feed": "Federal Reserve press releases"
-  },
-  {
-   "title": "Trump says the US made billions in Venezuela. Is Cuba next?",
-   "url": "https://www.aljazeera.com/news/2026/12/30/trump-says-the-us-made-billions-in-venezuela-is-cuba-next?traffic_source=rss",
-   "published": "2026-12-30T18:56:01Z",
-   "feed": "Al Jazeera English"
   },
   {
    "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
