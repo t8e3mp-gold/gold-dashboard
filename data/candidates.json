@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T06:29:17Z",
+ "generated_at": "2026-12-30T07:24:48Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3563.24,
-  "candle_time": "2026-12-30T06:28:00Z",
-  "ref_60m": 3553.86,
-  "m1_pct": 0.015,
-  "m5_pct": -0.033,
-  "m15_pct": 0.008,
-  "m60_pct": 0.264
+  "last": 3556.69,
+  "candle_time": "2026-12-30T07:23:00Z",
+  "ref_60m": 3564.42,
+  "m1_pct": 0.003,
+  "m5_pct": -0.054,
+  "m15_pct": -0.03,
+  "m60_pct": -0.217
  },
  "price_ref": {
   "price": 3560.31,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-30T05:33:44Z"
  },
- "last_eval_ts": "2026-12-30T06:28:00Z",
+ "last_eval_ts": "2026-12-30T07:23:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3563.24,
+   "last": 3556.69,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "New Zealand denied historic Test series win over Australia by rain",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/new-zealand-australia-third-test-drawn-rain-melbourne-cricket?traffic_source=rss",
+   "published": "2026-12-30T06:56:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Bryson DeChambeau forfeits bankruptcy claims against troubled LIV Golf",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/bryson-dechambeau-forfeiting-bankruptcy-claims-liv-golf-saudi-arabia?traffic_source=rss",
+   "published": "2026-12-30T06:28:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves",
    "url": "https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss",
    "published": "2026-12-30T06:05:55Z",
@@ -72,18 +84,6 @@
    "title": "Sudan’s year of war in numbers: Drones, displacement and hunger",
    "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
    "published": "2026-12-30T05:46:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Anthony Davis heading to Warriors in blockbuster Wizards trade – reports",
-   "url": "https://www.aljazeera.com/sports/2026/12/30/anthony-davis-golden-state-warriors-trade-washington-wizards-nba?traffic_source=rss",
-   "published": "2026-12-30T05:31:31Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US strikes Cuba live: Trump says Rubio holding talks with Cuban leaders",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
-   "published": "2026-12-30T05:30:00Z",
    "feed": "Al Jazeera English"
   },
   {
