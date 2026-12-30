@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T12:47:58Z",
+ "generated_at": "2026-12-30T13:33:21Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3524.06,
-  "candle_time": "2026-12-30T12:46:00Z",
-  "ref_60m": 3535.02,
-  "m1_pct": -0.023,
-  "m5_pct": -0.037,
-  "m15_pct": -0.009,
-  "m60_pct": -0.31
+  "last": 3524.42,
+  "candle_time": "2026-12-30T13:32:00Z",
+  "ref_60m": 3524.56,
+  "m1_pct": -0.05,
+  "m5_pct": 0.125,
+  "m15_pct": 0.051,
+  "m60_pct": -0.004
  },
  "price_ref": {
   "price": 3531.6,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T12:46:00Z",
+ "last_eval_ts": "2026-12-30T13:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3524.06,
+   "last": 3524.42,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Train crashes into SUV stuck on railway tracks in New York",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/train-crashes-into-suv-stuck-on-railway-tracks-in-new-york?traffic_source=rss",
+   "published": "2026-12-30T13:13:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Santos goalkeeper Diogenes dies aged 25 after speedboat accident in Brazil",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio?traffic_source=rss",
+   "published": "2026-12-30T13:10:22Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "How 2027 will be ‘year of the machines’ with fewer jobs for Brits: Report",
+   "url": "https://www.aljazeera.com/news/2026/12/30/how-2027-will-be-year-of-the-machines-with-fewer-jobs-for-brits-report?traffic_source=rss",
+   "published": "2026-12-30T12:53:38Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "German police suspect Leverkusen explosion that killed eight was deliberate",
+   "url": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
+   "published": "2026-12-30T12:49:36Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why is Israel joining UNICEF’s board despite killing 21,000 children?",
    "url": "https://www.aljazeera.com/news/2026/12/30/why-is-israel-joining-unicefs-board-despite-killing-21000-children?traffic_source=rss",
    "published": "2026-12-30T12:23:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Tensions flare in Beirut as Hezbollah supporters block major roads",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tensions-flare-in-beirut-as-hezbollah-supporters-block-major-roads?traffic_source=rss",
-   "published": "2026-12-30T12:18:53Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Giant hailstones pelt Argentina during severe storm",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/giant-hailstones-pelt-argentina-during-severe-storm?traffic_source=rss",
-   "published": "2026-12-30T11:59:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
-   "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
-   "published": "2026-12-30T11:51:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Fan violence halts football game in Mogadishu",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/fan-violence-halts-football-game-in-mogadishu?traffic_source=rss",
-   "published": "2026-12-30T11:33:35Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -118,66 +118,6 @@
   }
  ],
  "items": [
-  {
-   "kind": "event_passed",
-   "fingerprint": "event_passed:GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026:2026-12-23T13:30:00Z",
-   "title": "Released 2 min ago: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "detail": "Scheduled 2026-12-23T13:30:00Z (BEA). Measure the first reaction against the forecast.",
-   "source": {
-    "name": "BEA",
-    "url": ""
-   },
-   "numbers": {
-    "minutes_since_release": 2
-   },
-   "id": "event_passed.2026-12-23T13:32:27Z",
-   "ts": "2026-12-23T13:32:27Z"
-  },
-  {
-   "kind": "event_passed",
-   "fingerprint": "event_passed:Personal Income and Outlays, November 2026:2026-12-23T13:30:00Z",
-   "title": "Released 2 min ago: Personal Income and Outlays, November 2026",
-   "detail": "Scheduled 2026-12-23T13:30:00Z (BEA). Measure the first reaction against the forecast.",
-   "source": {
-    "name": "BEA",
-    "url": ""
-   },
-   "numbers": {
-    "minutes_since_release": 2
-   },
-   "id": "event_passed.2026-12-23T13:32:27Z",
-   "ts": "2026-12-23T13:32:27Z"
-  },
-  {
-   "kind": "event_passed",
-   "fingerprint": "event_passed:US PCE (Personal Income and Outlays, November):2026-12-23T13:30:00Z",
-   "title": "Released 2 min ago: US PCE (Personal Income and Outlays, November)",
-   "detail": "Scheduled 2026-12-23T13:30:00Z (official calendar (checked 2026-11-28)). Measure the first reaction against the forecast.",
-   "source": {
-    "name": "official calendar (checked 2026-11-28)",
-    "url": "https://www.bea.gov/news/schedule/full"
-   },
-   "numbers": {
-    "minutes_since_release": 2
-   },
-   "id": "event_passed.2026-12-23T13:32:27Z",
-   "ts": "2026-12-23T13:32:27Z"
-  },
-  {
-   "kind": "official_news",
-   "fingerprint": "news:642deecb2050f049",
-   "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "detail": "BEA news releases, published 2026-12-23T13:30:00Z. Matched: gdp.",
-   "source": {
-    "name": "BEA news releases",
-    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
-   },
-   "numbers": {
-    "published": "2026-12-23T13:30:00Z"
-   },
-   "id": "official_news.2026-12-23T13:32:27Z",
-   "ts": "2026-12-23T13:32:27Z"
-  },
   {
    "kind": "price_move",
    "fingerprint": "price_move:down:3568.61:2026-12-23T13:46:00Z",
