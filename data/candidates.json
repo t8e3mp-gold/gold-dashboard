@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T14:44:23Z",
+ "generated_at": "2026-12-30T15:39:54Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3541.22,
-  "candle_time": "2026-12-30T14:43:00Z",
-  "ref_60m": 3525.93,
-  "m1_pct": -0.04,
-  "m5_pct": -0.024,
-  "m15_pct": 0.044,
-  "m60_pct": 0.434
+  "last": 3535.69,
+  "candle_time": "2026-12-30T15:38:00Z",
+  "ref_60m": 3542.06,
+  "m1_pct": 0.022,
+  "m5_pct": -0.038,
+  "m15_pct": -0.256,
+  "m60_pct": -0.18
  },
  "price_ref": {
   "price": 3531.6,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T11:52:28Z"
  },
- "last_eval_ts": "2026-12-30T14:43:00Z",
+ "last_eval_ts": "2026-12-30T15:38:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3541.22,
+   "last": 3535.69,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Indian airline SpiceJet extends flight suspensions as financial woes deepen",
+   "url": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen?traffic_source=rss",
+   "published": "2026-12-30T15:08:04Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Germany questions legality of US strikes on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+   "published": "2026-12-30T15:02:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Expedition to Chernobyl: A Cultural Journey into the Exclusion Zone",
+   "url": "https://www.aljazeera.com/video/witness/2026/12/30/expedition-to-chernobyl-a-cultural-journey-into-the-exclusion-zone-2?traffic_source=rss",
+   "published": "2026-12-30T15:00:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump’s tariffs have been ‘abject failure’ in achieving any goals: Experts",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
+   "published": "2026-12-30T14:26:40Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Tourist bypasses security and parachutes from Tower of Pisa",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tourist-bypasses-security-and-parachutes-from-tower-of-pisa?traffic_source=rss",
    "published": "2026-12-30T14:05:55Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Which countries support US aggression towards Cuba, and why?",
-   "url": "https://www.aljazeera.com/news/2026/12/30/which-countries-support-us-aggression-towards-cuba-and-why?traffic_source=rss",
-   "published": "2026-12-30T14:02:56Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ben-Gvir’s appointment as head of Knesset child rights body draws criticism",
-   "url": "https://www.aljazeera.com/news/2026/12/30/ben-gvir-appointment-head-of-knesset-child-rights-body-draws-criticism?traffic_source=rss",
-   "published": "2026-12-30T13:59:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israel joining UNICEF board despite killing more than 20,000 children",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
-   "published": "2026-12-30T13:56:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘Houthis of the Caribbean’: Could Cuba threaten shipping as the US claims?",
-   "url": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
-   "published": "2026-12-30T13:51:50Z",
    "feed": "Al Jazeera English"
   },
   {
