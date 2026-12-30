@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T01:05:59Z",
+ "generated_at": "2026-12-30T01:11:03Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3533.13,
-  "candle_time": "2026-12-30T01:04:00Z",
-  "ref_60m": 3536.57,
-  "m1_pct": -0.06,
-  "m5_pct": -0.301,
-  "m15_pct": -0.207,
-  "m60_pct": -0.097
+  "last": 3530.65,
+  "candle_time": "2026-12-30T01:10:00Z",
+  "ref_60m": 3535.58,
+  "m1_pct": -0.047,
+  "m5_pct": 0.001,
+  "m15_pct": -0.402,
+  "m60_pct": -0.139
  },
  "price_ref": {
-  "price": 3548.66,
-  "ts": "2026-12-29T16:44:00Z",
+  "price": 3530.65,
+  "ts": "2026-12-30T01:10:00Z",
   "direction": "down",
-  "set_at": "2026-12-29T16:45:55Z"
+  "set_at": "2026-12-30T01:11:03Z"
  },
- "last_eval_ts": "2026-12-30T01:04:00Z",
+ "last_eval_ts": "2026-12-30T01:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3533.13,
+   "last": 3530.65,
    "candles": 90
   },
   "fed": {
@@ -57,12 +57,6 @@
  },
  "headlines": [
   {
-   "title": "Muslims in German town to lose prayer space after AfD resolution",
-   "url": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
-   "published": "2026-12-30T00:56:56Z",
-   "feed": "Al Jazeera English"
-  },
-  {
    "title": "‘Keeps hope alive’: A year of seeking accountability for US foreign policy",
    "url": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
    "published": "2026-12-30T00:45:12Z",
@@ -84,6 +78,12 @@
    "title": "Astronauts complete spacewalk to repair ISS cooling system",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
    "published": "2026-12-29T23:58:34Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Manchester City draw at Everton to stumble in Premier League title race",
+   "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
+   "published": "2026-12-29T23:52:07Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -512,6 +512,32 @@
    },
    "id": "price_move.2026-12-29T16:45:55Z",
    "ts": "2026-12-29T16:45:55Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:down:3530.65:2026-12-30T01:10:00Z",
+   "title": "XAUT down 0.51%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.51% down at 2026-12-30T01:10:00Z (3530.65 USDT) against the reference 3548.66. Now 3530.65 USDT: 1m -0.047%, 5m 0.001%, 15m -0.402%, 60m -0.139%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3530.65,
+    "candle_time": "2026-12-30T01:10:00Z",
+    "ref_60m": 3535.58,
+    "m1_pct": -0.047,
+    "m5_pct": 0.001,
+    "m15_pct": -0.402,
+    "m60_pct": -0.139,
+    "boundary": true,
+    "crossed_at": "2026-12-30T01:10:00Z",
+    "crossed_price": 3530.65,
+    "reference": 3548.66
+   },
+   "id": "price_move.2026-12-30T01:11:03Z",
+   "ts": "2026-12-30T01:11:03Z"
   }
  ]
 }
