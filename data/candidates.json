@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T14:34:15Z",
+ "generated_at": "2026-12-31T15:09:33Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3576.71,
-  "candle_time": "2026-12-31T14:33:00Z",
-  "ref_60m": 3546.31,
-  "m1_pct": 0.141,
-  "m5_pct": 0.055,
-  "m15_pct": 0.142,
-  "m60_pct": 0.857
+  "last": 3579.48,
+  "candle_time": "2026-12-31T15:08:00Z",
+  "ref_60m": 3564.1,
+  "m1_pct": -0.013,
+  "m5_pct": 0.01,
+  "m15_pct": 0.393,
+  "m60_pct": 0.432
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T14:33:00Z",
+ "last_eval_ts": "2026-12-31T15:08:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3576.71,
+   "last": 3579.48,
    "candles": 90
   },
   "fed": {
@@ -511,6 +511,32 @@
    },
    "id": "price_move.2026-12-31T03:11:52Z",
    "ts": "2026-12-31T03:11:52Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3581.80:2026-12-31T15:05:00Z",
+   "title": "XAUT up 0.51%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.51% up at 2026-12-31T15:05:00Z (3581.8 USDT) against the reference 3563.75. Now 3579.48 USDT: 1m -0.013%, 5m 0.01%, 15m 0.393%, 60m 0.432%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3579.48,
+    "candle_time": "2026-12-31T15:08:00Z",
+    "ref_60m": 3564.1,
+    "m1_pct": -0.013,
+    "m5_pct": 0.01,
+    "m15_pct": 0.393,
+    "m60_pct": 0.432,
+    "boundary": false,
+    "crossed_at": "2026-12-31T15:05:00Z",
+    "crossed_price": 3581.8,
+    "reference": 3563.75
+   },
+   "id": "price_move.2026-12-31T15:09:33Z",
+   "ts": "2026-12-31T15:09:33Z"
   }
  ]
 }
