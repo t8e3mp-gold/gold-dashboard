@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T17:51:35Z",
+ "generated_at": "2026-12-31T18:47:11Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3560.12,
-  "candle_time": "2026-12-31T17:50:00Z",
-  "ref_60m": 3564.81,
-  "m1_pct": 0.008,
-  "m5_pct": -0.037,
-  "m15_pct": -0.046,
-  "m60_pct": -0.132
+  "last": 3566.1,
+  "candle_time": "2026-12-31T18:46:00Z",
+  "ref_60m": 3561.26,
+  "m1_pct": 0.025,
+  "m5_pct": -0.082,
+  "m15_pct": -0.192,
+  "m60_pct": 0.136
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T17:50:00Z",
+ "last_eval_ts": "2026-12-31T18:46:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3560.12,
+   "last": 3566.1,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Trump signs law targeting Chinese vehicle technology over US security fears",
+   "url": "https://www.aljazeera.com/economy/2026/12/31/trump-signs-law-targeting-chinese-vehicle-technology-over-us-security-fears?traffic_source=rss",
+   "published": "2026-12-31T18:20:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cuba deploys military vehicle in Havana after US strike",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-cuba-military-deployment-havana-us-strike?traffic_source=rss",
+   "published": "2026-12-31T18:16:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Pressure piles on Lebanon’s army to confront Hezbollah, keep civil peace",
+   "url": "https://www.aljazeera.com/news/2026/12/31/pressure-piles-on-lebanons-army-to-confront-hezbollah-keep-civil-peace?traffic_source=rss",
+   "published": "2026-12-31T18:13:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "World welcomes 2027 with fireworks, music and traditional ceremonies",
+   "url": "https://www.aljazeera.com/news/2026/12/31/world-welcomes-2027-with-fireworks-music-and-traditional-ceremonies?traffic_source=rss",
+   "published": "2026-12-31T18:01:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "2026 in review: Wars, elections and the year’s biggest stories",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/2026-year-in-review-biggest-world-news-stories?traffic_source=rss",
    "published": "2026-12-31T17:06:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "What’s next for the global economy in 2027?",
-   "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/31/whats-next-for-the-global-economy-in-2027?traffic_source=rss",
-   "published": "2026-12-31T17:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ex-Panama president Martinelli sentenced to 10 years for money laundering",
-   "url": "https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering?traffic_source=rss",
-   "published": "2026-12-31T16:58:52Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Across the border in Costa Rica, exiled dissidents fear Nicaragua’s reach",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/31/across-the-border-in-costa-rica-exiled-dissidents-fear-nicaraguas-reach?traffic_source=rss",
-   "published": "2026-12-31T16:33:09Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
-   "published": "2026-12-31T16:12:15Z",
    "feed": "Al Jazeera English"
   },
   {
