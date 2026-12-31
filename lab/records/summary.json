@@ -7,7 +7,7 @@
    "trades": 0
   },
   "end_equity": 28.734068,
-  "equity_digest": "19d0bba9a6083300",
+  "equity_digest": "648c74e5c7f309ab",
   "exposure_peak": 10.203193,
   "net": -1.265932,
   "net_pct": -4.2198,
@@ -15,13 +15,13 @@
   "start_equity": 30.0,
   "trades": 13
  },
- "as_of": "2026-12-30T08:00:00Z",
+ "as_of": "2026-12-31T08:00:00Z",
  "book_label": "REAL: positions on the paper account. These numbers are money (paper money), and they are what the risk gate governs.",
  "candles": {
-  "count": 1674,
+  "count": 1680,
   "first": "2026-03-26T12:00:00Z",
-  "last": "2026-12-30T08:00:00Z",
-  "split_index": 1004
+  "last": "2026-12-31T08:00:00Z",
+  "split_index": 1008
  },
  "controls": {
   "halt_removed": {
@@ -82,11 +82,11 @@
   }
  },
  "data": {
-  "count": 1674,
-  "fingerprint": "c7532ce9b2015dc9",
+  "count": 1680,
+  "fingerprint": "2c480e1191b464b7",
   "first": "2026-03-26T12:00:00Z",
   "interval": "4h",
-  "last": "2026-12-30T08:00:00Z",
+  "last": "2026-12-31T08:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "XAUTUSDT"
@@ -130,9 +130,9 @@
    "trades_needed_95": null,
    "trades_needed_99": null,
    "trades_per_episode": 4.33,
-   "trades_per_year": 17.03,
+   "trades_per_year": 16.97,
    "win_rate_pct": 23.08,
-   "years": 0.76,
+   "years": 0.77,
    "years_needed_95": null,
    "years_needed_99": null
   },
@@ -262,15 +262,15 @@
      "net_pct_of_book": 0.0
     },
     "hold": {
-     "net": -6.095536,
-     "net_pct_of_book": -20.3185
+     "net": -5.957807,
+     "net_pct_of_book": -19.8594
     }
    },
    "beats_hold": true,
    "best_trade": 0.722915,
    "decisions_by_reason": {
     "close_below_the_fast_mean": 6,
-    "fast_mean_below_slow": 993,
+    "fast_mean_below_slow": 999,
     "fast_mean_not_rising": 37,
     "trend_still_up": 556,
     "warmup": 62
@@ -325,7 +325,7 @@
   "version": 3
  },
  "window": {
-  "days": 278.8,
+  "days": 279.8,
   "note": "one window, one regime: a result over these candles describes this market, not the strategy's future"
  }
 }
