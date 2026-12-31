@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T00:19:55Z",
+ "generated_at": "2026-12-31T01:15:37Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3516.24,
-  "candle_time": "2026-12-31T00:18:00Z",
-  "ref_60m": 3518.46,
-  "m1_pct": 0.0,
-  "m5_pct": -0.009,
-  "m15_pct": 0.036,
-  "m60_pct": -0.063
+  "last": 3513.53,
+  "candle_time": "2026-12-31T01:14:00Z",
+  "ref_60m": 3516.09,
+  "m1_pct": 0.014,
+  "m5_pct": -0.008,
+  "m15_pct": -0.107,
+  "m60_pct": -0.073
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-31T00:18:00Z",
+ "last_eval_ts": "2026-12-31T01:14:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3516.24,
+   "last": 3513.53,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+   "published": "2026-12-31T00:45:45Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
+   "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
+   "published": "2026-12-31T00:40:46Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "California hit with record breaking storm, impacting millions",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
+   "published": "2026-12-31T00:30:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why does Gadarif matter in Sudan’s war?",
    "url": "https://www.aljazeera.com/news/2026/12/31/why-does-gadarif-matter-in-sudans-war?traffic_source=rss",
    "published": "2026-12-31T00:06:23Z",
@@ -66,24 +84,6 @@
    "title": "Hong Kong lights up skies with its largest-ever drone show",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/hong-kong-lights-up-skies-with-its-largest-ever-drone-show?traffic_source=rss",
    "published": "2026-12-31T00:00:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: More tankers catch fire after hitting Strait of Hormuz mines",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss",
-   "published": "2026-12-31T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli president condemns racism after attacks on Palestinian citizens",
-   "url": "https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens?traffic_source=rss",
-   "published": "2026-12-30T23:29:19Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Liverpool come back to rout 10-man Aston Villa 5-2 in thriller",
-   "url": "https://www.aljazeera.com/sports/2026/12/30/liverpool-come-back-to-rout-10-man-aston-villa-5-2-in-thriller?traffic_source=rss",
-   "published": "2026-12-30T22:46:57Z",
    "feed": "Al Jazeera English"
   },
   {
