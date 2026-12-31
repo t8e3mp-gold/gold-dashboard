@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T06:13:56Z",
+ "generated_at": "2026-12-31T07:09:43Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3559.13,
-  "candle_time": "2026-12-31T06:12:00Z",
-  "ref_60m": 3562.97,
-  "m1_pct": -0.006,
-  "m5_pct": 0.085,
-  "m15_pct": -0.038,
-  "m60_pct": -0.108
+  "last": 3560.12,
+  "candle_time": "2026-12-31T07:08:00Z",
+  "ref_60m": 3557.28,
+  "m1_pct": -0.028,
+  "m5_pct": -0.099,
+  "m15_pct": -0.074,
+  "m60_pct": 0.08
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T06:12:00Z",
+ "last_eval_ts": "2026-12-31T07:08:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3559.13,
+   "last": 3560.12,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Israel killed one Palestinian every six hours in 2026, B’Tselem says",
+   "url": "https://www.aljazeera.com/news/2026/12/31/israel-killed-one-palestinian-every-six-hours-in-2026-btselem-says?traffic_source=rss",
+   "published": "2026-12-31T06:48:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Why is Palestine uniting football’s fiercest rivals?",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/why-is-palestine-uniting-footballs-fiercest-rivals?traffic_source=rss",
-   "published": "2026-12-31T05:45:53Z",
+   "published": "2026-12-31T06:44:51Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Brazilian footballer Diogenes dies in speedboat accident",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_brazilian-footballer-diogenes-dies-in-speedboat-311226?traffic_source=rss",
-   "published": "2026-12-31T05:17:32Z",
+   "title": "I study war for a living. Here’s why I’m hopeful about 2027",
+   "url": "https://www.aljazeera.com/opinions/2026/12/31/i-study-war-for-a-living-heres-why-im-hopeful-about-2027?traffic_source=rss",
+   "published": "2026-12-31T06:35:08Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Inside the US exit from UNESCO and the $757m left unpaid",
-   "url": "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid?traffic_source=rss",
-   "published": "2026-12-31T05:07:34Z",
+   "title": "Cuba is no Venezuela",
+   "url": "https://www.aljazeera.com/opinions/2026/12/31/cuba-is-no-venezuela?traffic_source=rss",
+   "published": "2026-12-31T06:28:33Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Antonio Guterres bids farewell as the UN Secretary-General",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/antonio-guterres-bids-farewell-as-the-un-secretary-general?traffic_source=rss",
-   "published": "2026-12-31T04:54:22Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Starting from nothing: How displaced Yemenis are rebuilding their lives",
-   "url": "https://www.aljazeera.com/news/2026/12/31/starting-from-nothing-how-displaced-yemenis-are-rebuilding-their-lives?traffic_source=rss",
-   "published": "2026-12-31T04:28:35Z",
+   "title": "Brazil’s president dismisses US claims about Cuba’s drone programme",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/brazils-president-dismisses-us-claims-about-cubas-drone-programme?traffic_source=rss",
+   "published": "2026-12-31T06:24:18Z",
    "feed": "Al Jazeera English"
   },
   {
