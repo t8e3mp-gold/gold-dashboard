@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T03:11:52Z",
+ "generated_at": "2026-12-31T04:07:27Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3563.75,
-  "candle_time": "2026-12-31T03:10:00Z",
-  "ref_60m": 3530.08,
-  "m1_pct": 0.029,
-  "m5_pct": 0.06,
-  "m15_pct": 0.151,
-  "m60_pct": 0.954
+  "last": 3567.32,
+  "candle_time": "2026-12-31T04:06:00Z",
+  "ref_60m": 3558.78,
+  "m1_pct": -0.011,
+  "m5_pct": 0.036,
+  "m15_pct": 0.167,
+  "m60_pct": 0.24
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T03:10:00Z",
+ "last_eval_ts": "2026-12-31T04:06:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3563.75,
+   "last": 3567.32,
    "candles": 90
   },
   "fed": {
@@ -57,7 +57,19 @@
  },
  "headlines": [
   {
-   "title": "Indonesia’s Papua ‘trapped in a spiral of violence’, decades after Dutch rule",
+   "title": "Israeli president condemns racist attacks against Arab minority",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/israeli-president-condemns-racist-attacks-against-arab-minority?traffic_source=rss",
+   "published": "2026-12-31T03:05:58Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Guterres praises UNIFIL mission in Lebanon as peacekeepers’ mandate ends",
+   "url": "https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends?traffic_source=rss",
+   "published": "2026-12-31T03:03:33Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Indonesia’s Papua ‘trapped in spiral of violence’ decades after Dutch rule",
    "url": "https://www.aljazeera.com/news/2026/12/31/indonesias-papua-trapped-in-a-spiral-of-violence-decades-after-dutch-rule?traffic_source=rss",
    "published": "2026-12-31T02:33:12Z",
    "feed": "Al Jazeera English"
@@ -72,18 +84,6 @@
    "title": "New report sheds light on Epstein abuses at Zorro Ranch in New Mexico",
    "url": "https://www.aljazeera.com/news/2026/12/31/new-report-sheds-new-light-on-epstein-abuses-at-zorro-ranch-in-new-mexico?traffic_source=rss",
    "published": "2026-12-31T02:26:07Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap?traffic_source=rss",
-   "published": "2026-12-31T02:25:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UN calls for ‘urgent action’ over Cuba opposition leader’s detention",
-   "url": "https://www.aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention?traffic_source=rss",
-   "published": "2026-12-31T01:25:51Z",
    "feed": "Al Jazeera English"
   },
   {
