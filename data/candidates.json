@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T07:09:43Z",
+ "generated_at": "2026-12-31T08:05:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3560.12,
-  "candle_time": "2026-12-31T07:08:00Z",
-  "ref_60m": 3557.28,
-  "m1_pct": -0.028,
-  "m5_pct": -0.099,
-  "m15_pct": -0.074,
-  "m60_pct": 0.08
+  "last": 3552.78,
+  "candle_time": "2026-12-31T08:04:00Z",
+  "ref_60m": 3561.85,
+  "m1_pct": 0.004,
+  "m5_pct": -0.077,
+  "m15_pct": 0.002,
+  "m60_pct": -0.255
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T07:08:00Z",
+ "last_eval_ts": "2026-12-31T08:04:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3560.12,
+   "last": 3552.78,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Israel killed one Palestinian every six hours in 2026, B’Tselem says",
-   "url": "https://www.aljazeera.com/news/2026/12/31/israel-killed-one-palestinian-every-six-hours-in-2026-btselem-says?traffic_source=rss",
-   "published": "2026-12-31T06:48:30Z",
+   "title": "Heaviest snowfall in decades kills at least 25 people in Kashmir",
+   "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir?traffic_source=rss",
+   "published": "2026-12-31T07:46:48Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Why is Palestine uniting football’s fiercest rivals?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/why-is-palestine-uniting-footballs-fiercest-rivals?traffic_source=rss",
-   "published": "2026-12-31T06:44:51Z",
+   "title": "Who can hold the US accountable for the Havana strike?",
+   "url": "https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss",
+   "published": "2026-12-31T07:24:23Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "I study war for a living. Here’s why I’m hopeful about 2027",
-   "url": "https://www.aljazeera.com/opinions/2026/12/31/i-study-war-for-a-living-heres-why-im-hopeful-about-2027?traffic_source=rss",
-   "published": "2026-12-31T06:35:08Z",
+   "title": "Bus crash in eastern Turkiye kills at least 23 people, injures 25",
+   "url": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25?traffic_source=rss",
+   "published": "2026-12-31T07:17:31Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Cuba is no Venezuela",
-   "url": "https://www.aljazeera.com/opinions/2026/12/31/cuba-is-no-venezuela?traffic_source=rss",
-   "published": "2026-12-31T06:28:33Z",
+   "title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+   "url": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss",
+   "published": "2026-12-31T07:14:10Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Brazil’s president dismisses US claims about Cuba’s drone programme",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/brazils-president-dismisses-us-claims-about-cubas-drone-programme?traffic_source=rss",
-   "published": "2026-12-31T06:24:18Z",
+   "title": "Man United end year on a high as confidence returns with back-to-back wins",
+   "url": "https://www.aljazeera.com/sports/2026/12/31/manchester-united-sunderland-rashford-fernandes-pochettino-new-year-confidence?traffic_source=rss",
+   "published": "2026-12-31T07:10:20Z",
    "feed": "Al Jazeera English"
   },
   {
