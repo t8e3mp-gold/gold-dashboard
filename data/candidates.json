@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T21:33:46Z",
+ "generated_at": "2026-12-31T22:29:24Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3564.17,
-  "candle_time": "2026-12-31T21:32:00Z",
-  "ref_60m": 3564.84,
-  "m1_pct": 0.0,
-  "m5_pct": -0.006,
-  "m15_pct": 0.006,
-  "m60_pct": -0.019
+  "last": 3568.46,
+  "candle_time": "2026-12-31T22:28:00Z",
+  "ref_60m": 3564.41,
+  "m1_pct": 0.008,
+  "m5_pct": 0.013,
+  "m15_pct": 0.039,
+  "m60_pct": 0.114
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T21:32:00Z",
+ "last_eval_ts": "2026-12-31T22:28:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3564.17,
+   "last": 3568.46,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
+   "published": "2026-12-31T21:17:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Lula excludes former environment minister from new cabinet",
    "url": "https://www.aljazeera.com/news/2026/12/31/lula-excludes-former-environment-minister-from-new-cabinet?traffic_source=rss",
    "published": "2026-12-31T20:56:00Z",
@@ -78,12 +84,6 @@
    "title": "Gurez avalanche in Kashmir region reported days after it struck",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-quotable-zafar-kashmir-gurez-avalanche-rescue-challenges?traffic_source=rss",
    "published": "2026-12-31T20:28:53Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Cities across the world are welcoming 2027",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/cities-across-the-world-are-welcoming-2027?traffic_source=rss",
-   "published": "2026-12-31T20:14:31Z",
    "feed": "Al Jazeera English"
   },
   {
