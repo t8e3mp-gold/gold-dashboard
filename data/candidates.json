@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T12:43:10Z",
+ "generated_at": "2026-12-31T13:38:39Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3547.6,
-  "candle_time": "2026-12-31T12:42:00Z",
-  "ref_60m": 3550.35,
-  "m1_pct": 0.005,
-  "m5_pct": 0.026,
-  "m15_pct": 0.045,
-  "m60_pct": -0.077
+  "last": 3552.38,
+  "candle_time": "2026-12-31T13:37:00Z",
+  "ref_60m": 3546.69,
+  "m1_pct": 0.063,
+  "m5_pct": 0.17,
+  "m15_pct": 0.219,
+  "m60_pct": 0.16
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T12:42:00Z",
+ "last_eval_ts": "2026-12-31T13:37:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3547.6,
+   "last": 3552.38,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
+   "published": "2026-12-31T13:19:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
+   "url": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss",
+   "published": "2026-12-31T12:59:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Turkish football fans set to unite at New Year’s march for Gaza in Istanbul",
    "url": "https://www.aljazeera.com/sports/2026/12/31/turkish-football-fans-set-to-unite-at-new-years-march-for-gaza-in-istanbul?traffic_source=rss",
    "published": "2026-12-31T12:29:02Z",
@@ -72,18 +84,6 @@
    "title": "Mohamed Salah Avenue: Mayor defends call to rename street after footballer",
    "url": "https://www.aljazeera.com/sports/2026/12/31/mohamed-salah-street-trabzon-turkiye-football-super-lig?traffic_source=rss",
    "published": "2026-12-31T11:31:33Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Turkiye expects return to F-35 programme after removal of S-400s",
-   "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
-   "published": "2026-12-31T11:29:04Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Man kills 9-year-old Roma girl in Hungary after alleged racist threats",
-   "url": "https://www.aljazeera.com/news/2026/12/31/man-kills-9-year-old-roma-girl-in-hungary-after-alleged-racist-threats?traffic_source=rss",
-   "published": "2026-12-31T11:28:13Z",
    "feed": "Al Jazeera English"
   },
   {
