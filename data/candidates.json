@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T15:09:33Z",
+ "generated_at": "2026-12-31T16:00:01Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3579.48,
-  "candle_time": "2026-12-31T15:08:00Z",
-  "ref_60m": 3564.1,
-  "m1_pct": -0.013,
-  "m5_pct": 0.01,
-  "m15_pct": 0.393,
-  "m60_pct": 0.432
+  "last": 3559.28,
+  "candle_time": "2026-12-31T15:59:00Z",
+  "ref_60m": 3571.09,
+  "m1_pct": -0.024,
+  "m5_pct": -0.194,
+  "m15_pct": -0.235,
+  "m60_pct": -0.331
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T15:08:00Z",
+ "last_eval_ts": "2026-12-31T15:59:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3579.48,
+   "last": 3559.28,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "MSF France president calls Israel’s UNICEF board seat ‘unacceptable’",
+   "url": "https://www.aljazeera.com/news/2026/12/31/msf-france-president-calls-israels-unicef-board-seat-unacceptable?traffic_source=rss",
+   "published": "2026-12-31T15:49:08Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Palestinian-American detained by Israel on hunger strike, says family",
+   "url": "https://www.aljazeera.com/news/2026/12/31/palestinian-american-detained-by-israel-on-hunger-strike-says-family?traffic_source=rss",
+   "published": "2026-12-31T15:44:30Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US unemployment claims rise slightly as states recover from system breaches",
+   "url": "https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches?traffic_source=rss",
+   "published": "2026-12-31T15:36:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "New report on Epstein abuses at his Zorro Ranch: Key takeaways",
    "url": "https://www.aljazeera.com/features/2026/12/31/new-report-on-epstein-abuses-at-his-zorro-ranch-key-takeaways?traffic_source=rss",
    "published": "2026-12-31T13:55:28Z",
@@ -66,24 +84,6 @@
    "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
    "published": "2026-12-31T13:48:53Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
-   "url": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
-   "published": "2026-12-31T13:42:20Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Dozens killed after avalanche buries village in Kashmir",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-avalanche-buries-village-in-kashmir?traffic_source=rss",
-   "published": "2026-12-31T13:28:38Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Protests rock Indian city over ‘AI-generated exam paper’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
-   "published": "2026-12-31T13:28:29Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -537,6 +537,21 @@
    },
    "id": "price_move.2026-12-31T15:09:33Z",
    "ts": "2026-12-31T15:09:33Z"
+  },
+  {
+   "kind": "official_news",
+   "fingerprint": "news:f662daa5b363740a",
+   "title": "US unemployment claims rise slightly as states recover from system breaches",
+   "detail": "Al Jazeera English, published 2026-12-31T15:36:57Z. Matched: employment, unemployment.",
+   "source": {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches?traffic_source=rss"
+   },
+   "numbers": {
+    "published": "2026-12-31T15:36:57Z"
+   },
+   "id": "official_news.2026-12-31T16:00:01Z",
+   "ts": "2026-12-31T16:00:01Z"
   }
  ]
 }
