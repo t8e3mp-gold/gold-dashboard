@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T04:07:27Z",
+ "generated_at": "2026-12-31T05:03:05Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3567.32,
-  "candle_time": "2026-12-31T04:06:00Z",
-  "ref_60m": 3558.78,
-  "m1_pct": -0.011,
-  "m5_pct": 0.036,
-  "m15_pct": 0.167,
-  "m60_pct": 0.24
+  "last": 3567.81,
+  "candle_time": "2026-12-31T05:02:00Z",
+  "ref_60m": 3568.97,
+  "m1_pct": -0.064,
+  "m5_pct": -0.034,
+  "m15_pct": -0.014,
+  "m60_pct": -0.033
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T04:06:00Z",
+ "last_eval_ts": "2026-12-31T05:02:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3567.32,
+   "last": 3567.81,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "Starting from nothing: How displaced Yemenis are rebuilding their lives",
+   "url": "https://www.aljazeera.com/news/2026/12/31/starting-from-nothing-how-displaced-yemenis-are-rebuilding-their-lives?traffic_source=rss",
+   "published": "2026-12-31T04:28:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israeli president condemns racist attacks against Arab minority",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/israeli-president-condemns-racist-attacks-against-arab-minority?traffic_source=rss",
    "published": "2026-12-31T03:05:58Z",
@@ -78,12 +84,6 @@
    "title": "Brazil Supreme Court justice rejects Bolsonaro’s sentence reduction request",
    "url": "https://www.aljazeera.com/news/2026/12/31/brazil-supreme-court-justice-rejects-bolsonaros-sentence-reduction-request?traffic_source=rss",
    "published": "2026-12-31T02:27:02Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "New report sheds light on Epstein abuses at Zorro Ranch in New Mexico",
-   "url": "https://www.aljazeera.com/news/2026/12/31/new-report-sheds-new-light-on-epstein-abuses-at-zorro-ranch-in-new-mexico?traffic_source=rss",
-   "published": "2026-12-31T02:26:07Z",
    "feed": "Al Jazeera English"
   },
   {
