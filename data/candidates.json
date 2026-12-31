@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T08:05:14Z",
+ "generated_at": "2026-12-31T09:00:48Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3552.78,
-  "candle_time": "2026-12-31T08:04:00Z",
-  "ref_60m": 3561.85,
-  "m1_pct": 0.004,
-  "m5_pct": -0.077,
-  "m15_pct": 0.002,
-  "m60_pct": -0.255
+  "last": 3550.01,
+  "candle_time": "2026-12-31T08:59:00Z",
+  "ref_60m": 3555.51,
+  "m1_pct": 0.005,
+  "m5_pct": 0.0,
+  "m15_pct": -0.055,
+  "m60_pct": -0.155
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T08:04:00Z",
+ "last_eval_ts": "2026-12-31T08:59:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3552.78,
+   "last": 3550.01,
    "candles": 90
   },
   "fed": {
@@ -57,7 +57,19 @@
  },
  "headlines": [
   {
-   "title": "Heaviest snowfall in decades kills at least 25 people in Kashmir",
+   "title": "Al Jazeera mourns cameraman Eltayib Hassan killed in Sudan strike",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/al-jazeera-mourns-cameraman-eltayib-hassan-killed-in-sudan-strike?traffic_source=rss",
+   "published": "2026-12-31T08:06:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Upheaval in literary world as online sleuths hunt for AI-generated works",
+   "url": "https://www.aljazeera.com/economy/2026/12/31/upheaval-in-literary-world-as-online-sleuths-hunt-for-ai-generated-works?traffic_source=rss",
+   "published": "2026-12-31T07:55:36Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Dozens feared dead as avalanche hits India-administered Kashmir’s village",
    "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir?traffic_source=rss",
    "published": "2026-12-31T07:46:48Z",
    "feed": "Al Jazeera English"
@@ -72,18 +84,6 @@
    "title": "Bus crash in eastern Turkiye kills at least 23 people, injures 25",
    "url": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25?traffic_source=rss",
    "published": "2026-12-31T07:17:31Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
-   "url": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss",
-   "published": "2026-12-31T07:14:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Man United end year on a high as confidence returns with back-to-back wins",
-   "url": "https://www.aljazeera.com/sports/2026/12/31/manchester-united-sunderland-rashford-fernandes-pochettino-new-year-confidence?traffic_source=rss",
-   "published": "2026-12-31T07:10:20Z",
    "feed": "Al Jazeera English"
   },
   {
