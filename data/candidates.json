@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T13:38:39Z",
+ "generated_at": "2026-12-31T14:34:15Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3552.38,
-  "candle_time": "2026-12-31T13:37:00Z",
-  "ref_60m": 3546.69,
-  "m1_pct": 0.063,
-  "m5_pct": 0.17,
-  "m15_pct": 0.219,
-  "m60_pct": 0.16
+  "last": 3576.71,
+  "candle_time": "2026-12-31T14:33:00Z",
+  "ref_60m": 3546.31,
+  "m1_pct": 0.141,
+  "m5_pct": 0.055,
+  "m15_pct": 0.142,
+  "m60_pct": 0.857
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T13:37:00Z",
+ "last_eval_ts": "2026-12-31T14:33:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3552.38,
+   "last": 3576.71,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
-   "published": "2026-12-31T13:19:06Z",
+   "title": "New report on Epstein abuses at his Zorro Ranch: Key takeaways",
+   "url": "https://www.aljazeera.com/features/2026/12/31/new-report-on-epstein-abuses-at-his-zorro-ranch-key-takeaways?traffic_source=rss",
+   "published": "2026-12-31T13:55:28Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
-   "url": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss",
-   "published": "2026-12-31T12:59:41Z",
+   "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
+   "published": "2026-12-31T13:48:53Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Turkish football fans set to unite at New Year’s march for Gaza in Istanbul",
-   "url": "https://www.aljazeera.com/sports/2026/12/31/turkish-football-fans-set-to-unite-at-new-years-march-for-gaza-in-istanbul?traffic_source=rss",
-   "published": "2026-12-31T12:29:02Z",
+   "title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
+   "url": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
+   "published": "2026-12-31T13:42:20Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Tehran says scientists assassinated: Israel’s history of killings in Iran",
-   "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
-   "published": "2026-12-31T12:12:55Z",
+   "title": "Dozens killed after avalanche buries village in Kashmir",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-avalanche-buries-village-in-kashmir?traffic_source=rss",
+   "published": "2026-12-31T13:28:38Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Mohamed Salah Avenue: Mayor defends call to rename street after footballer",
-   "url": "https://www.aljazeera.com/sports/2026/12/31/mohamed-salah-street-trabzon-turkiye-football-super-lig?traffic_source=rss",
-   "published": "2026-12-31T11:31:33Z",
+   "title": "Protests rock Indian city over ‘AI-generated exam paper’",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
+   "published": "2026-12-31T13:28:29Z",
    "feed": "Al Jazeera English"
   },
   {
