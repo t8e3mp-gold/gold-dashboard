@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T11:47:26Z",
+ "generated_at": "2026-12-31T12:43:10Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3553.31,
-  "candle_time": "2026-12-31T11:46:00Z",
-  "ref_60m": 3546.68,
-  "m1_pct": 0.026,
-  "m5_pct": 0.078,
-  "m15_pct": 0.116,
-  "m60_pct": 0.187
+  "last": 3547.6,
+  "candle_time": "2026-12-31T12:42:00Z",
+  "ref_60m": 3550.35,
+  "m1_pct": 0.005,
+  "m5_pct": 0.026,
+  "m15_pct": 0.045,
+  "m60_pct": -0.077
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T11:46:00Z",
+ "last_eval_ts": "2026-12-31T12:42:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3553.31,
+   "last": 3547.6,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "What happened to the year of peacemaking?",
-   "url": "https://www.aljazeera.com/video/by-the-numbers-3/2026/12/31/what-happened-to-the-year-of-peacemaking?traffic_source=rss",
-   "published": "2026-12-31T11:01:45Z",
+   "title": "Turkish football fans set to unite at New Year’s march for Gaza in Istanbul",
+   "url": "https://www.aljazeera.com/sports/2026/12/31/turkish-football-fans-set-to-unite-at-new-years-march-for-gaza-in-istanbul?traffic_source=rss",
+   "published": "2026-12-31T12:29:02Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Photos: New Year 2027 celebrations around the world",
-   "url": "https://www.aljazeera.com/gallery/2026/12/31/photos-new-year-2027-celebrations-around-the-world?traffic_source=rss",
-   "published": "2026-12-31T10:38:07Z",
+   "title": "Tehran says scientists assassinated: Israel’s history of killings in Iran",
+   "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
+   "published": "2026-12-31T12:12:55Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues",
-   "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-journalist-killed-in-sudan-remembering-25-fallen-colleagues?traffic_source=rss",
-   "published": "2026-12-31T10:37:01Z",
+   "title": "Mohamed Salah Avenue: Mayor defends call to rename street after footballer",
+   "url": "https://www.aljazeera.com/sports/2026/12/31/mohamed-salah-street-trabzon-turkiye-football-super-lig?traffic_source=rss",
+   "published": "2026-12-31T11:31:33Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Handala rises over Istanbul ahead of New Year’s Day Palestine march",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/handala-rises-over-istanbul-ahead-of-new-years-day-palestine-march?traffic_source=rss",
-   "published": "2026-12-31T09:56:24Z",
+   "title": "Turkiye expects return to F-35 programme after removal of S-400s",
+   "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
+   "published": "2026-12-31T11:29:04Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "What’s next for the global economy in 2027?",
-   "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/31/whats-next-for-the-global-economy-in-2027?traffic_source=rss",
-   "published": "2026-12-31T09:56:11Z",
+   "title": "Man kills 9-year-old Roma girl in Hungary after alleged racist threats",
+   "url": "https://www.aljazeera.com/news/2026/12/31/man-kills-9-year-old-roma-girl-in-hungary-after-alleged-racist-threats?traffic_source=rss",
+   "published": "2026-12-31T11:28:13Z",
    "feed": "Al Jazeera English"
   },
   {
