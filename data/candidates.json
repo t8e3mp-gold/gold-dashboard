@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T02:11:13Z",
+ "generated_at": "2026-12-31T02:46:37Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3530.08,
-  "candle_time": "2026-12-31T02:10:00Z",
-  "ref_60m": 3516.44,
-  "m1_pct": 0.005,
-  "m5_pct": -0.025,
-  "m15_pct": 0.006,
-  "m60_pct": 0.388
+  "last": 3545.41,
+  "candle_time": "2026-12-31T02:45:00Z",
+  "ref_60m": 3528.0,
+  "m1_pct": 0.097,
+  "m5_pct": 0.254,
+  "m15_pct": 0.331,
+  "m60_pct": 0.493
  },
  "price_ref": {
-  "price": 3513.05,
-  "ts": "2026-12-30T17:45:00Z",
-  "direction": "down",
-  "set_at": "2026-12-30T17:46:01Z"
+  "price": 3545.41,
+  "ts": "2026-12-31T02:45:00Z",
+  "direction": "up",
+  "set_at": "2026-12-31T02:46:37Z"
  },
- "last_eval_ts": "2026-12-31T02:10:00Z",
+ "last_eval_ts": "2026-12-31T02:45:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3530.08,
+   "last": 3545.41,
    "candles": 90
   },
   "fed": {
@@ -69,21 +69,21 @@
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
+   "title": "Al Jazeera cameraman Eltayib Hassan killed in drone attack in Sudan",
    "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
    "published": "2026-12-31T00:40:46Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "California hit with record breaking storm, impacting millions",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
+   "published": "2026-12-31T00:30:02Z",
    "feed": "Al Jazeera English"
   },
   {
    "title": "Why does Gadarif matter in Sudan’s war?",
    "url": "https://www.aljazeera.com/news/2026/12/31/why-does-gadarif-matter-in-sudans-war?traffic_source=rss",
    "published": "2026-12-31T00:06:23Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Hong Kong lights up skies with its largest-ever drone show",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/hong-kong-lights-up-skies-with-its-largest-ever-drone-show?traffic_source=rss",
-   "published": "2026-12-31T00:00:45Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -511,6 +511,32 @@
    },
    "id": "price_move.2026-12-30T17:46:01Z",
    "ts": "2026-12-30T17:46:01Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3545.41:2026-12-31T02:45:00Z",
+   "title": "XAUT up 0.92%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.92% up at 2026-12-31T02:45:00Z (3545.41 USDT) against the reference 3513.05. Now 3545.41 USDT: 1m 0.097%, 5m 0.254%, 15m 0.331%, 60m 0.493%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3545.41,
+    "candle_time": "2026-12-31T02:45:00Z",
+    "ref_60m": 3528.0,
+    "m1_pct": 0.097,
+    "m5_pct": 0.254,
+    "m15_pct": 0.331,
+    "m60_pct": 0.493,
+    "boundary": true,
+    "crossed_at": "2026-12-31T02:45:00Z",
+    "crossed_price": 3545.41,
+    "reference": 3513.05
+   },
+   "id": "price_move.2026-12-31T02:46:37Z",
+   "ts": "2026-12-31T02:46:37Z"
   }
  ]
 }
