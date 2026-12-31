@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T02:51:41Z",
+ "generated_at": "2026-12-31T03:11:52Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,28 +10,28 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3552.29,
-  "candle_time": "2026-12-31T02:50:00Z",
-  "ref_60m": 3533.42,
-  "m1_pct": 0.154,
-  "m5_pct": 0.194,
-  "m15_pct": 0.52,
-  "m60_pct": 0.534
+  "last": 3563.75,
+  "candle_time": "2026-12-31T03:10:00Z",
+  "ref_60m": 3530.08,
+  "m1_pct": 0.029,
+  "m5_pct": 0.06,
+  "m15_pct": 0.151,
+  "m60_pct": 0.954
  },
  "price_ref": {
-  "price": 3545.41,
-  "ts": "2026-12-31T02:45:00Z",
+  "price": 3563.75,
+  "ts": "2026-12-31T03:10:00Z",
   "direction": "up",
-  "set_at": "2026-12-31T02:46:37Z"
+  "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T02:50:00Z",
+ "last_eval_ts": "2026-12-31T03:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3552.29,
+   "last": 3563.75,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Indonesia’s Papua ‘trapped in a spiral of violence’, decades after Dutch rule",
+   "url": "https://www.aljazeera.com/news/2026/12/31/indonesias-papua-trapped-in-a-spiral-of-violence-decades-after-dutch-rule?traffic_source=rss",
+   "published": "2026-12-31T02:33:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Brazil Supreme Court justice rejects Bolsonaro’s sentence reduction request",
+   "url": "https://www.aljazeera.com/news/2026/12/31/brazil-supreme-court-justice-rejects-bolsonaros-sentence-reduction-request?traffic_source=rss",
+   "published": "2026-12-31T02:27:02Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "New report sheds light on Epstein abuses at Zorro Ranch in New Mexico",
+   "url": "https://www.aljazeera.com/news/2026/12/31/new-report-sheds-new-light-on-epstein-abuses-at-zorro-ranch-in-new-mexico?traffic_source=rss",
+   "published": "2026-12-31T02:26:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap?traffic_source=rss",
+   "published": "2026-12-31T02:25:41Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "UN calls for ‘urgent action’ over Cuba opposition leader’s detention",
    "url": "https://www.aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention?traffic_source=rss",
    "published": "2026-12-31T01:25:51Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
-   "published": "2026-12-31T00:45:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Al Jazeera cameraman Eltayib Hassan killed in drone attack in Sudan",
-   "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
-   "published": "2026-12-31T00:40:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "California hit with record breaking storm, impacting millions",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
-   "published": "2026-12-31T00:30:02Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Why does Gadarif matter in Sudan’s war?",
-   "url": "https://www.aljazeera.com/news/2026/12/31/why-does-gadarif-matter-in-sudans-war?traffic_source=rss",
-   "published": "2026-12-31T00:06:23Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -511,6 +511,32 @@
    },
    "id": "price_move.2026-12-31T02:46:37Z",
    "ts": "2026-12-31T02:46:37Z"
+  },
+  {
+   "kind": "price_move",
+   "fingerprint": "price_move:up:3563.75:2026-12-31T03:10:00Z",
+   "title": "XAUT up 0.52%",
+   "detail": "XAUT/USDT XAUTUSDT crossed 0.52% up at 2026-12-31T03:10:00Z (3563.75 USDT) against the reference 3545.41. Now 3563.75 USDT: 1m 0.029%, 5m 0.06%, 15m 0.151%, 60m 0.954%.",
+   "source": {
+    "name": "Binance public data mirror",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=XAUTUSDT&interval=1m&limit=90"
+   },
+   "numbers": {
+    "symbol": "XAUTUSDT",
+    "last": 3563.75,
+    "candle_time": "2026-12-31T03:10:00Z",
+    "ref_60m": 3530.08,
+    "m1_pct": 0.029,
+    "m5_pct": 0.06,
+    "m15_pct": 0.151,
+    "m60_pct": 0.954,
+    "boundary": true,
+    "crossed_at": "2026-12-31T03:10:00Z",
+    "crossed_price": 3563.75,
+    "reference": 3545.41
+   },
+   "id": "price_move.2026-12-31T03:11:52Z",
+   "ts": "2026-12-31T03:11:52Z"
   }
  ]
 }
