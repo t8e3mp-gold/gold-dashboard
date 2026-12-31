@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T01:15:37Z",
+ "generated_at": "2026-12-31T02:11:13Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3513.53,
-  "candle_time": "2026-12-31T01:14:00Z",
-  "ref_60m": 3516.09,
-  "m1_pct": 0.014,
-  "m5_pct": -0.008,
-  "m15_pct": -0.107,
-  "m60_pct": -0.073
+  "last": 3530.08,
+  "candle_time": "2026-12-31T02:10:00Z",
+  "ref_60m": 3516.44,
+  "m1_pct": 0.005,
+  "m5_pct": -0.025,
+  "m15_pct": 0.006,
+  "m60_pct": 0.388
  },
  "price_ref": {
   "price": 3513.05,
@@ -24,14 +24,14 @@
   "direction": "down",
   "set_at": "2026-12-30T17:46:01Z"
  },
- "last_eval_ts": "2026-12-31T01:14:00Z",
+ "last_eval_ts": "2026-12-31T02:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3513.53,
+   "last": 3530.08,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "UN calls for ‘urgent action’ over Cuba opposition leader’s detention",
+   "url": "https://www.aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention?traffic_source=rss",
+   "published": "2026-12-31T01:25:51Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
    "published": "2026-12-31T00:45:45Z",
@@ -66,12 +72,6 @@
    "title": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
    "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
    "published": "2026-12-31T00:40:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "California hit with record breaking storm, impacting millions",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
-   "published": "2026-12-31T00:30:02Z",
    "feed": "Al Jazeera English"
   },
   {
