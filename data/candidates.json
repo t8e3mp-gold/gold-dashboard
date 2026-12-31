@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T16:00:01Z",
+ "generated_at": "2026-12-31T16:55:34Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3559.28,
-  "candle_time": "2026-12-31T15:59:00Z",
-  "ref_60m": 3571.09,
-  "m1_pct": -0.024,
-  "m5_pct": -0.194,
-  "m15_pct": -0.235,
-  "m60_pct": -0.331
+  "last": 3563.61,
+  "candle_time": "2026-12-31T16:54:00Z",
+  "ref_60m": 3566.19,
+  "m1_pct": 0.006,
+  "m5_pct": -0.026,
+  "m15_pct": -0.011,
+  "m60_pct": -0.072
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2026-12-31T15:59:00Z",
+ "last_eval_ts": "2026-12-31T16:54:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3559.28,
+   "last": 3563.61,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Across the border in Costa Rica, exiled dissidents fear Nicaragua’s reach",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/31/across-the-border-in-costa-rica-exiled-dissidents-fear-nicaraguas-reach?traffic_source=rss",
+   "published": "2026-12-31T16:33:09Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+   "published": "2026-12-31T16:12:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
+   "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
+   "published": "2026-12-31T16:05:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "700 prisoners freed in final Russia-Ukraine exchange of 2026",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/700-prisoners-freed-in-final-russia-ukraine-exchange-of-2026?traffic_source=rss",
+   "published": "2026-12-31T16:03:24Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "MSF France president calls Israel’s UNICEF board seat ‘unacceptable’",
    "url": "https://www.aljazeera.com/news/2026/12/31/msf-france-president-calls-israels-unicef-board-seat-unacceptable?traffic_source=rss",
    "published": "2026-12-31T15:49:08Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Palestinian-American detained by Israel on hunger strike, says family",
-   "url": "https://www.aljazeera.com/news/2026/12/31/palestinian-american-detained-by-israel-on-hunger-strike-says-family?traffic_source=rss",
-   "published": "2026-12-31T15:44:30Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US unemployment claims rise slightly as states recover from system breaches",
-   "url": "https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches?traffic_source=rss",
-   "published": "2026-12-31T15:36:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "New report on Epstein abuses at his Zorro Ranch: Key takeaways",
-   "url": "https://www.aljazeera.com/features/2026/12/31/new-report-on-epstein-abuses-at-his-zorro-ranch-key-takeaways?traffic_source=rss",
-   "published": "2026-12-31T13:55:28Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
-   "published": "2026-12-31T13:48:53Z",
    "feed": "Al Jazeera English"
   },
   {
