@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-31",
- "note": "BLS events refreshed automatically from the BLS iCal feed by tools/calendar_sync.py on 2026-12-31; other events as committed. 08:30 America/New_York.",
+ "checked": "2027-01-01",
+ "note": "BLS events refreshed automatically from the BLS iCal feed by tools/calendar_sync.py on 2027-01-01; other events as committed. 08:30 America/New_York.",
  "events": [
   {
    "title": "US jobs report (NFP)",
