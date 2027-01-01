@@ -1,0 +1,43 @@
+{
+  "id": "rec-log",
+  "name_ar": "سجل التوصيات: قرار لكل صفقة بوقته وسببه وحجمه ونتيجته",
+  "name_en": "Recommendation decision log",
+  "version": "1.0.0",
+  "kind": "compute",
+  "inputs": [
+    "rec-log"
+  ],
+  "outputs": [
+    {
+      "id": "rec-log",
+      "schema": "schema/rec-log.schema.json"
+    },
+    {
+      "id": "rec-log-summary",
+      "schema": "schema/rec-log-summary.schema.json"
+    }
+  ],
+  "history": [
+    "rec-log"
+  ],
+  "label": "simulated",
+  "source": {
+    "name": "recommendation decision log written by the agent every cycle and copied into modules/rec-log/inbox/decisions.jsonl; scored here on the decision's own venue. The module's update time is the newest decision in the inbox",
+    "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/REC_LOG_CONTRACT.md"
+  },
+  "max_age_hours": 26,
+  "schedule": "daily",
+  "run": [
+    "python",
+    "run.py"
+  ],
+  "permissions": {
+    "network": true
+  },
+  "timeout_s": 120,
+  "view": {
+    "tab": "modules",
+    "title": "سجل التوصيات",
+    "type": "table"
+  }
+}
