@@ -16,7 +16,7 @@
   ],
   "label": "simulated",
   "source": {
-    "name": "Demo account summary numbers saved in this repo by hand, not fetched live",
+    "name": "Demo summary computed by the pipeline from the demo trade journal (the journal is written by hand from the demo account's order records), not fetched live",
     "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
   },
   "max_age_hours": 168,
@@ -33,9 +33,5 @@
     "tab": "modules",
     "title": "نتائج الديمو",
     "type": "table"
-  },
-  "frozen": {
-    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات ولا صفقات جديدة، فالسجل لا يتحدث",
-    "decision_date": "2026-12-08"
   }
 }
