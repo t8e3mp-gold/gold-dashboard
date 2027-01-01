@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T07:45:27Z",
+ "generated_at": "2027-01-01T08:41:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3567.04,
-  "candle_time": "2027-01-01T07:44:00Z",
-  "ref_60m": 3566.94,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.003
+  "last": 3567.1,
+  "candle_time": "2027-01-01T08:40:00Z",
+  "ref_60m": 3567.04,
+  "m1_pct": -0.016,
+  "m5_pct": -0.016,
+  "m15_pct": -0.016,
+  "m60_pct": 0.002
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T07:44:00Z",
+ "last_eval_ts": "2027-01-01T08:40:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3567.04,
+   "last": 3567.1,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "From Havana: Cuba on edge amid fears of another US attack",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-reported-galiano-in-havana?traffic_source=rss",
+   "published": "2027-01-01T08:12:45Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iran to host foreign ministers of five nations for regional security talks",
+   "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss",
+   "published": "2027-01-01T08:07:19Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
    "url": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss",
    "published": "2027-01-01T07:19:03Z",
@@ -72,18 +84,6 @@
    "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
    "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss",
    "published": "2027-01-01T07:10:27Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Nigerian capital welcomes 2027 with first New Year fireworks",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/nigerian-capital-welcomes-2027-with-first-new-year-fireworks?traffic_source=rss",
-   "published": "2027-01-01T07:08:24Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Latin America’s failure to stand together on Cuba emboldens Trump",
-   "url": "https://www.aljazeera.com/opinions/2027/1/1/latin-americas-failure-to-stand-together-on-cuba-emboldens-trump?traffic_source=rss",
-   "published": "2027-01-01T07:06:38Z",
    "feed": "Al Jazeera English"
   },
   {
