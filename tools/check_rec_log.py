@@ -78,8 +78,14 @@ def main():
         sp = os.path.join(ROOT, "data", "rec-log-summary.json")
         if os.path.exists(sp):
             sm = json.load(open(sp, encoding="utf-8"))["records"][0]["value"]
-            if sm["counters"]["decisions"] != len(recs):
-                errs.append("summary counts %d decisions, the log has %d" % (sm["counters"]["decisions"], len(recs)))
+            # The counters are the live track only: shadow and unknown tracks are excluded by design
+            # (the module's default-deny rule), so compare like with like instead of the whole file.
+            live = sm.get("live_track") or "demo_testnet"
+            n_live = sum(1 for r in recs if (r.get("track") or live) == live and not r.get("no_archive_origin"))
+            if sm["counters"]["decisions"] != n_live:
+                errs.append("summary counts %d live-track decisions, the log has %d live-track records out of %d "
+                            "(shadow and unknown tracks are excluded from the counters by design)"
+                            % (sm["counters"]["decisions"], n_live, len(recs)))
             print("summary: %d open, %d scored, open exposure %s%%" % (sm["counters"]["open"], sm["counters"]["scored"], sm["counters"]["open_exposure_pct"]))
 
     if errs:
