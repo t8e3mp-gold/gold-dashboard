@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T21:55:52Z",
+ "generated_at": "2027-01-01T22:51:35Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3561.33,
-  "candle_time": "2027-01-01T21:54:00Z",
-  "ref_60m": 3562.87,
-  "m1_pct": 0.003,
-  "m5_pct": 0.01,
-  "m15_pct": 0.006,
-  "m60_pct": -0.043
+  "last": 3560.38,
+  "candle_time": "2027-01-01T22:50:00Z",
+  "ref_60m": 3560.92,
+  "m1_pct": -0.001,
+  "m5_pct": -0.006,
+  "m15_pct": -0.044,
+  "m60_pct": -0.015
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T21:54:00Z",
+ "last_eval_ts": "2027-01-01T22:50:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3561.33,
+   "last": 3560.38,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Did Iran supply Cuba with drones? What we know about US claims",
+   "url": "https://www.aljazeera.com/news-analysis/2027/1/1/did-iran-supply-cuba-with-drones-what-we-know-about-us-claims?traffic_source=rss",
+   "published": "2027-01-01T22:32:50Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Several injured after truck explodes in New York",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/several-injured-after-truck-explodes-in-new-york?traffic_source=rss",
+   "published": "2027-01-01T21:49:52Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "New year storm hits California",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-storm-hits-california?traffic_source=rss",
+   "published": "2027-01-01T21:46:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "French police investigate new year explosion that injured dozens",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/french-police-investigate-new-year-explosion-that-injured-dozens?traffic_source=rss",
+   "published": "2027-01-01T21:27:54Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Goma residents cling to hope for 2027 amid persistent insecurity",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/goma-residents-cling-to-hope-for-2027-amid-persistent-insecurity?traffic_source=rss",
    "published": "2027-01-01T20:41:10Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UN peacekeepers begin withdrawal from Lebanon after mandate ends",
-   "url": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss",
-   "published": "2027-01-01T20:18:34Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Thousands take part in Dutch new year dive into sea",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/thousands-take-part-in-dutch-new-year-dive-into-sea?traffic_source=rss",
-   "published": "2027-01-01T20:00:43Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Ethiopia’s PM accuses unnamed ‘external parties’ of exploiting Sudan war",
-   "url": "https://www.aljazeera.com/news/2027/1/1/ethiopias-pm-accuses-unnamed-external-parties-of-exploiting-sudan-war?traffic_source=rss",
-   "published": "2027-01-01T19:59:05Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Jerusalem Daily: Israeli army vehicle tries to run over journalists",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/jerusalem-daily-israeli-army-vehicle-tries-to-run-over-journalists?traffic_source=rss",
-   "published": "2027-01-01T19:23:44Z",
    "feed": "Al Jazeera English"
   },
   {
