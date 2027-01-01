@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T02:11:44Z",
+ "generated_at": "2027-01-01T03:07:19Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3564.72,
-  "candle_time": "2027-01-01T02:10:00Z",
-  "ref_60m": 3566.89,
+  "last": 3564.38,
+  "candle_time": "2027-01-01T03:06:00Z",
+  "ref_60m": 3565.3,
   "m1_pct": 0.0,
-  "m5_pct": -0.016,
-  "m15_pct": -0.009,
-  "m60_pct": -0.061
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": -0.026
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T02:10:00Z",
+ "last_eval_ts": "2027-01-01T03:06:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3564.72,
+   "last": 3564.38,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+   "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
+   "published": "2027-01-01T02:47:11Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Gaza families live in dire conditions as world ushers in New Year",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/gaza-families-live-in-dire-conditions-as-world-ushers-in-new-year?traffic_source=rss",
+   "published": "2027-01-01T02:45:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
+   "url": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
+   "published": "2027-01-01T02:18:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Trump announces 15 percent tariff on copper imports to US",
    "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
    "published": "2027-01-01T01:41:26Z",
@@ -66,24 +84,6 @@
    "title": "Nigeria recalls UN ambassador over Cuba remarks",
    "url": "https://www.aljazeera.com/news/2027/1/1/nigeria-recalls-un-ambassador-over-cuba-remarks?traffic_source=rss",
    "published": "2027-01-01T01:34:18Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "European leaders address war, economic challenges in New Year messages",
-   "url": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss",
-   "published": "2027-01-01T01:05:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Betting on the Cuba strike: What we know",
-   "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
-   "published": "2027-01-01T00:58:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Kenya aid cuts deepen refugee hunger",
-   "url": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss",
-   "published": "2027-01-01T00:32:37Z",
    "feed": "Al Jazeera English"
   },
   {
