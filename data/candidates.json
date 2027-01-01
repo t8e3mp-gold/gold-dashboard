@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T14:15:03Z",
+ "generated_at": "2027-01-01T14:30:13Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3565.85,
-  "candle_time": "2027-01-01T14:14:00Z",
-  "ref_60m": 3565.84,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": -0.006,
-  "m60_pct": 0.0
+  "last": 3565.69,
+  "candle_time": "2027-01-01T14:29:00Z",
+  "ref_60m": 3565.83,
+  "m1_pct": -0.004,
+  "m5_pct": -0.004,
+  "m15_pct": -0.004,
+  "m60_pct": -0.004
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T14:14:00Z",
+ "last_eval_ts": "2027-01-01T14:29:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3565.85,
+   "last": 3565.69,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war",
+   "url": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss",
+   "published": "2027-01-01T14:16:47Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Hundreds of thousands march in Istanbul in solidarity with Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/hundreds-of-thousands-march-in-istanbul-in-solidarity-with-gaza-2?traffic_source=rss",
+   "published": "2027-01-01T13:54:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "UK labour law reforms go ahead, but hated ‘zero-hours’ contracts remain",
+   "url": "https://www.aljazeera.com/economy/2027/1/1/uk-labour-law-reforms-go-ahead-but-hated-zero-hours-contracts-remain?traffic_source=rss",
+   "published": "2027-01-01T13:46:44Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Pope Leo warns against ‘worship of power’ in New Year address",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/pope-leo-warns-against-worship-of-power-in-new-year-address?traffic_source=rss",
    "published": "2027-01-01T13:25:57Z",
@@ -66,24 +84,6 @@
    "title": "The new year brings new wages, healthcare cuts and tariffs to the US",
    "url": "https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us?traffic_source=rss",
    "published": "2027-01-01T13:22:14Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "2026: Al Jazeera’s year in numbers",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/2026-al-jazeeras-year-in-numbers?traffic_source=rss",
-   "published": "2027-01-01T13:20:49Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran to host meeting with five regional countries: Why it matters",
-   "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-meeting-with-five-regional-countries-why-it-matters?traffic_source=rss",
-   "published": "2027-01-01T13:20:02Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss",
-   "published": "2027-01-01T12:54:02Z",
    "feed": "Al Jazeera English"
   },
   {
@@ -552,6 +552,21 @@
    },
    "id": "official_news.2026-12-31T16:00:01Z",
    "ts": "2026-12-31T16:00:01Z"
+  },
+  {
+   "kind": "official_news",
+   "fingerprint": "news:a2f9c763bce55250",
+   "title": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war",
+   "detail": "Al Jazeera English, published 2027-01-01T14:16:47Z. Matched: tariff, war.",
+   "source": {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss"
+   },
+   "numbers": {
+    "published": "2027-01-01T14:16:47Z"
+   },
+   "id": "official_news.2027-01-01T14:30:13Z",
+   "ts": "2027-01-01T14:30:13Z"
   }
  ]
 }
