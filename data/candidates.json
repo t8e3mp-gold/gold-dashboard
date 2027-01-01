@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T06:49:49Z",
+ "generated_at": "2027-01-01T07:45:27Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3567.03,
-  "candle_time": "2027-01-01T06:48:00Z",
-  "ref_60m": 3566.87,
+  "last": 3567.04,
+  "candle_time": "2027-01-01T07:44:00Z",
+  "ref_60m": 3566.94,
   "m1_pct": 0.0,
-  "m5_pct": 0.004,
-  "m15_pct": 0.004,
-  "m60_pct": 0.004
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": 0.003
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T06:48:00Z",
+ "last_eval_ts": "2027-01-01T07:44:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3567.03,
+   "last": 3567.04,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "JJ Gabriel, 16-year-old sensation, joins Real Madrid after Man United exit",
-   "url": "https://www.aljazeera.com/sports/2027/1/1/jj-gabriel-manchester-united-real-madrid-transfer-sign-football?traffic_source=rss",
-   "published": "2027-01-01T06:02:08Z",
+   "title": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
+   "url": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss",
+   "published": "2027-01-01T07:19:03Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Putin hails war effort as Russians wish for peace",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/putin-hails-war-effort-as-russians-wish-for-peace?traffic_source=rss",
-   "published": "2027-01-01T06:01:15Z",
+   "title": "Eisenkot is carrying on Netanyahu’s settlement project",
+   "url": "https://www.aljazeera.com/opinions/2027/1/1/eisenkot-is-carrying-on-netanyahus-settlement-project?traffic_source=rss",
+   "published": "2027-01-01T07:10:41Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Photos: World welcomes 2027 with fireworks, music and tradition",
-   "url": "https://www.aljazeera.com/gallery/2027/1/1/photos-world-welcomes-2027-with-fireworks-music-and-tradition?traffic_source=rss",
-   "published": "2027-01-01T05:59:38Z",
+   "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
+   "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss",
+   "published": "2027-01-01T07:10:27Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Ukraine’s Zelenskyy urges country to stand strong against Russia",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/ukraines-zelenskyy-urges-country-to-stand-strong-against-russia?traffic_source=rss",
-   "published": "2027-01-01T05:54:42Z",
+   "title": "Nigerian capital welcomes 2027 with first New Year fireworks",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/nigerian-capital-welcomes-2027-with-first-new-year-fireworks?traffic_source=rss",
+   "published": "2027-01-01T07:08:24Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Tesla showcases humanoids amid growing fears over AI-related job losseds",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/tesla-showcases-humanoids-amid-growing-fears-over-ai-related-job-losseds?traffic_source=rss",
-   "published": "2027-01-01T05:17:12Z",
+   "title": "Latin America’s failure to stand together on Cuba emboldens Trump",
+   "url": "https://www.aljazeera.com/opinions/2027/1/1/latin-americas-failure-to-stand-together-on-cuba-emboldens-trump?traffic_source=rss",
+   "published": "2027-01-01T07:06:38Z",
    "feed": "Al Jazeera English"
   },
   {
