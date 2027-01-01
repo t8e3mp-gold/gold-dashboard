@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T00:20:34Z",
+ "generated_at": "2027-01-01T01:16:09Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3566.72,
-  "candle_time": "2027-01-01T00:19:00Z",
-  "ref_60m": 3566.65,
+  "last": 3566.83,
+  "candle_time": "2027-01-01T01:15:00Z",
+  "ref_60m": 3566.72,
   "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": -0.02,
-  "m60_pct": 0.002
+  "m5_pct": -0.002,
+  "m15_pct": 0.021,
+  "m60_pct": 0.003
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T00:19:00Z",
+ "last_eval_ts": "2027-01-01T01:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3566.72,
+   "last": 3566.83,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Kenya aid cuts deepen refugee hunger",
+   "url": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss",
+   "published": "2027-01-01T00:32:37Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US raises tariffs on Canadian autos from 25 to 35 percent",
+   "url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
+   "published": "2027-01-01T00:17:15Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iranian foreign minister says Tehran ‘ready for war’ as US mulls next steps",
+   "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss",
+   "published": "2027-01-01T00:16:17Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Danes brave icy North Sea for New Year’s Eve swim",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/danes-brave-icy-north-sea-for-new-years-eve-swim?traffic_source=rss",
+   "published": "2027-01-01T00:06:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Iran war live: Tehran warns of ‘immediate’ response as Trump mulls strikes",
    "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?traffic_source=rss",
    "published": "2027-01-01T00:00:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "China’s Xi urges Taiwanese to support ‘reunification’ in New Year address",
-   "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss",
-   "published": "2026-12-31T23:47:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting",
-   "url": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting?traffic_source=rss",
-   "published": "2026-12-31T23:45:46Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump taps EPA chief Lee Zeldin as acting US ambassador to United Nations",
-   "url": "https://www.aljazeera.com/news/2026/12/31/trump-taps-epa-chief-lee-zeldin-as-acting-us-ambassador-to-united-nations?traffic_source=rss",
-   "published": "2026-12-31T22:27:48Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
-   "published": "2026-12-31T21:17:56Z",
    "feed": "Al Jazeera English"
   },
   {
