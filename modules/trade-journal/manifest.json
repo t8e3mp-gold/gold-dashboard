@@ -13,7 +13,7 @@
   ],
   "label": "simulated",
   "source": {
-    "name": "Demo trader journal saved in this repo by hand, not fetched live",
+    "name": "Demo trader journal written by hand into modules/trade-journal/journal.json from the demo account's own order records, not fetched live; the module's update time is the last real fill",
     "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
   },
   "max_age_hours": 168,
@@ -30,9 +30,5 @@
     "tab": "modules",
     "title": "دفتر الصفقات",
     "type": "table"
-  },
-  "frozen": {
-    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات ولا صفقات جديدة، فالسجل لا يتحدث",
-    "decision_date": "2026-12-08"
   }
 }
