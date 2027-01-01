@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T08:41:07Z",
+ "generated_at": "2027-01-01T09:36:49Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3567.1,
-  "candle_time": "2027-01-01T08:40:00Z",
-  "ref_60m": 3567.04,
-  "m1_pct": -0.016,
-  "m5_pct": -0.016,
-  "m15_pct": -0.016,
-  "m60_pct": 0.002
+  "last": 3566.59,
+  "candle_time": "2027-01-01T09:35:00Z",
+  "ref_60m": 3567.67,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": 0.0,
+  "m60_pct": -0.03
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T08:40:00Z",
+ "last_eval_ts": "2027-01-01T09:35:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3567.1,
+   "last": 3566.59,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "‘Snow graves’: Families mourn relatives killed in deadly Kashmir avalanche",
+   "url": "https://www.aljazeera.com/features/2027/1/1/snow-graves-families-mourn-relatives-killed-in-deadly-kashmir-avalanche?traffic_source=rss",
+   "published": "2027-01-01T08:43:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Israeli attacks in Gaza kill 14, including two children",
+   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
+   "published": "2027-01-01T08:36:29Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "From Havana: Cuba on edge amid fears of another US attack",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-reported-galiano-in-havana?traffic_source=rss",
    "published": "2027-01-01T08:12:45Z",
@@ -72,18 +84,6 @@
    "title": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
    "url": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss",
    "published": "2027-01-01T07:19:03Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Eisenkot is carrying on Netanyahu’s settlement project",
-   "url": "https://www.aljazeera.com/opinions/2027/1/1/eisenkot-is-carrying-on-netanyahus-settlement-project?traffic_source=rss",
-   "published": "2027-01-01T07:10:41Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
-   "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss",
-   "published": "2027-01-01T07:10:27Z",
    "feed": "Al Jazeera English"
   },
   {
