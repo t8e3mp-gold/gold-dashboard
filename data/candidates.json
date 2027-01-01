@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T22:51:35Z",
+ "generated_at": "2027-01-01T23:47:14Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3560.38,
-  "candle_time": "2027-01-01T22:50:00Z",
-  "ref_60m": 3560.92,
-  "m1_pct": -0.001,
-  "m5_pct": -0.006,
-  "m15_pct": -0.044,
-  "m60_pct": -0.015
+  "last": 3562.29,
+  "candle_time": "2027-01-01T23:46:00Z",
+  "ref_60m": 3560.58,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": 0.023,
+  "m60_pct": 0.048
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T22:50:00Z",
+ "last_eval_ts": "2027-01-01T23:46:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3560.38,
+   "last": 3562.29,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Missile alerts issued across Ukraine after New Year ceasefire ends",
+   "url": "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends?traffic_source=rss",
+   "published": "2027-01-01T23:37:25Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Celebration and fear collide on Cuba’s revolutionary anniversary",
+   "url": "https://www.aljazeera.com/news/2027/1/1/celebration-and-fear-collide-on-cubas-revolutionary-anniversary?traffic_source=rss",
+   "published": "2027-01-01T23:32:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Blasts heard in Tehran, Mashhad and other Iranian cities",
+   "url": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities?traffic_source=rss",
+   "published": "2027-01-01T23:14:56Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "UK migrant crossings fall to lowest level in six years in 2026",
+   "url": "https://www.aljazeera.com/news/2027/1/1/uk-migrant-crossings-fall-to-lowest-level-in-six-years-in-2026?traffic_source=rss",
+   "published": "2027-01-01T22:52:42Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Did Iran supply Cuba with drones? What we know about US claims",
    "url": "https://www.aljazeera.com/news-analysis/2027/1/1/did-iran-supply-cuba-with-drones-what-we-know-about-us-claims?traffic_source=rss",
    "published": "2027-01-01T22:32:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Several injured after truck explodes in New York",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/several-injured-after-truck-explodes-in-new-york?traffic_source=rss",
-   "published": "2027-01-01T21:49:52Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "New year storm hits California",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-storm-hits-california?traffic_source=rss",
-   "published": "2027-01-01T21:46:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "French police investigate new year explosion that injured dozens",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/french-police-investigate-new-year-explosion-that-injured-dozens?traffic_source=rss",
-   "published": "2027-01-01T21:27:54Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Goma residents cling to hope for 2027 amid persistent insecurity",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/goma-residents-cling-to-hope-for-2027-amid-persistent-insecurity?traffic_source=rss",
-   "published": "2027-01-01T20:41:10Z",
    "feed": "Al Jazeera English"
   },
   {
