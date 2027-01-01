@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T01:16:09Z",
+ "generated_at": "2027-01-01T02:11:44Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3566.83,
-  "candle_time": "2027-01-01T01:15:00Z",
-  "ref_60m": 3566.72,
+  "last": 3564.72,
+  "candle_time": "2027-01-01T02:10:00Z",
+  "ref_60m": 3566.89,
   "m1_pct": 0.0,
-  "m5_pct": -0.002,
-  "m15_pct": 0.021,
-  "m60_pct": 0.003
+  "m5_pct": -0.016,
+  "m15_pct": -0.009,
+  "m60_pct": -0.061
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T01:15:00Z",
+ "last_eval_ts": "2027-01-01T02:10:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3566.83,
+   "last": 3564.72,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "Trump announces 15 percent tariff on copper imports to US",
+   "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+   "published": "2027-01-01T01:41:26Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Nigeria recalls UN ambassador over Cuba remarks",
+   "url": "https://www.aljazeera.com/news/2027/1/1/nigeria-recalls-un-ambassador-over-cuba-remarks?traffic_source=rss",
+   "published": "2027-01-01T01:34:18Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "European leaders address war, economic challenges in New Year messages",
+   "url": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss",
+   "published": "2027-01-01T01:05:39Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Betting on the Cuba strike: What we know",
+   "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
+   "published": "2027-01-01T00:58:06Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Kenya aid cuts deepen refugee hunger",
    "url": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss",
    "published": "2027-01-01T00:32:37Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US raises tariffs on Canadian autos from 25 to 35 percent",
-   "url": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
-   "published": "2027-01-01T00:17:15Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iranian foreign minister says Tehran ‘ready for war’ as US mulls next steps",
-   "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss",
-   "published": "2027-01-01T00:16:17Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Danes brave icy North Sea for New Year’s Eve swim",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/danes-brave-icy-north-sea-for-new-years-eve-swim?traffic_source=rss",
-   "published": "2027-01-01T00:06:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran war live: Tehran warns of ‘immediate’ response as Trump mulls strikes",
-   "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?traffic_source=rss",
-   "published": "2027-01-01T00:00:00Z",
    "feed": "Al Jazeera English"
   },
   {
