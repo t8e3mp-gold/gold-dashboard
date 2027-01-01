@@ -1,0 +1,37 @@
+{
+  "id": "demo-results",
+  "name_ar": "نتائج الحساب التجريبي (ديمو، فلوس افتراضية)",
+  "name_en": "Demo account results",
+  "version": "1.0.0",
+  "kind": "compute",
+  "inputs": [
+    "recommendation",
+    "trade-journal"
+  ],
+  "outputs": [
+    {
+      "id": "demo-results",
+      "schema": "schema/demo-results.schema.json"
+    }
+  ],
+  "label": "simulated",
+  "source": {
+    "name": "Demo summary computed by the pipeline from the demo trade journal (the journal is written by hand from the demo account's order records), not fetched live",
+    "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
+  },
+  "max_age_hours": 168,
+  "schedule": "daily",
+  "run": [
+    "python",
+    "run.py"
+  ],
+  "permissions": {
+    "network": false
+  },
+  "timeout_s": 30,
+  "view": {
+    "tab": "modules",
+    "title": "نتائج الديمو",
+    "type": "table"
+  }
+}
