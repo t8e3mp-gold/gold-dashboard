@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T10:32:43Z",
+ "generated_at": "2027-01-01T11:28:17Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3566.11,
-  "candle_time": "2027-01-01T10:31:00Z",
-  "ref_60m": 3566.59,
+  "last": 3566.03,
+  "candle_time": "2027-01-01T11:27:00Z",
+  "ref_60m": 3566.1,
   "m1_pct": 0.0,
   "m5_pct": 0.0,
   "m15_pct": 0.0,
-  "m60_pct": -0.013
+  "m60_pct": -0.002
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T10:31:00Z",
+ "last_eval_ts": "2027-01-01T11:27:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3566.11,
+   "last": 3566.03,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,24 @@
  },
  "headlines": [
   {
+   "title": "Ukraine reports six civilians killed during new year truce with Russia",
+   "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+   "published": "2027-01-01T10:43:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
+   "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
+   "published": "2027-01-01T10:37:01Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Why is Trump invoking a Cold War-era anti-communist law after Cuba attack?",
+   "url": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack?traffic_source=rss",
+   "published": "2027-01-01T10:31:00Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "New Year protests erupt in Berlin over house evictions",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
    "published": "2027-01-01T09:57:56Z",
@@ -66,24 +84,6 @@
    "title": "Groundbreaking law to create ‘smoke-free’ generation in the UK comes into force",
    "url": "https://www.aljazeera.com/news/2027/1/1/groundbreaking-law-to-create-smoke-free-generation-in-the-uk-comes-into-force?traffic_source=rss",
    "published": "2027-01-01T09:41:06Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "‘Snow graves’: Families mourn relatives killed in deadly Kashmir avalanche",
-   "url": "https://www.aljazeera.com/features/2027/1/1/snow-graves-families-mourn-relatives-killed-in-deadly-kashmir-avalanche?traffic_source=rss",
-   "published": "2027-01-01T08:43:39Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Israeli attacks in Gaza kill 14, including two children",
-   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
-   "published": "2027-01-01T08:36:29Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "From Havana: Cuba on edge amid fears of another US attack",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-reported-galiano-in-havana?traffic_source=rss",
-   "published": "2027-01-01T08:12:45Z",
    "feed": "Al Jazeera English"
   },
   {
