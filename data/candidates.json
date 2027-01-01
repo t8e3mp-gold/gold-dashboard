@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T15:25:51Z",
+ "generated_at": "2027-01-01T16:21:40Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3565.06,
-  "candle_time": "2027-01-01T15:24:00Z",
-  "ref_60m": 3565.84,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": -0.022
+  "last": 3564.99,
+  "candle_time": "2027-01-01T16:20:00Z",
+  "ref_60m": 3565.06,
+  "m1_pct": -0.007,
+  "m5_pct": -0.007,
+  "m15_pct": -0.007,
+  "m60_pct": -0.002
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T15:24:00Z",
+ "last_eval_ts": "2027-01-01T16:20:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3565.06,
+   "last": 3564.99,
    "candles": 90
   },
   "fed": {
@@ -51,11 +51,29 @@
    "items": 25
   },
   "events": {
-   "ok": false,
-   "items": 0
+   "ok": true,
+   "items": 1
   }
  },
  "headlines": [
+  {
+   "title": "Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
+   "url": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss",
+   "published": "2027-01-01T15:48:31Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Kashmiri man mourns 28 family members killed in avalanche",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/1-1-sv-gurez-avalanche-family-loss?traffic_source=rss",
+   "published": "2027-01-01T15:42:13Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Cuba’s Castro makes first address since US attack",
+   "url": "https://www.aljazeera.com/news/2027/1/1/cubas-castro-makes-first-address-since-us-attack?traffic_source=rss",
+   "published": "2027-01-01T15:30:23Z",
+   "feed": "Al Jazeera English"
+  },
   {
    "title": "Tens of thousands rally in Istanbul in support of Palestine",
    "url": "https://www.aljazeera.com/news/2027/1/1/tens-of-thousands-rally-in-istanbul-in-support-of-palestine?traffic_source=rss",
@@ -66,24 +84,6 @@
    "title": "Chaos erupts during Netherlands’ first NYE under fireworks ban",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/chaos-erupts-during-netherlands-first-nye-under-fireworks-ban?traffic_source=rss",
    "published": "2027-01-01T14:57:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Doctors Without Borders calls out Israel’s UNICEF board appointment",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/doctors-without-borders-calls-out-israels-unicef-board-appointment?traffic_source=rss",
-   "published": "2027-01-01T14:51:36Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Lebanon says 24 soldiers, security personnel, wounded by protesters",
-   "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters?traffic_source=rss",
-   "published": "2027-01-01T14:47:35Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Family rush to rescue coffin as floods sweep away funeral vehicle in Peru",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/family-rush-to-rescue-coffin-as-floods-sweep-away-funeral-vehicle-in-peru?traffic_source=rss",
-   "published": "2027-01-01T14:35:31Z",
    "feed": "Al Jazeera English"
   },
   {
