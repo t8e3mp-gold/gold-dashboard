@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T04:02:51Z",
+ "generated_at": "2027-01-01T04:58:32Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3565.05,
-  "candle_time": "2027-01-01T04:01:00Z",
-  "ref_60m": 3564.38,
-  "m1_pct": 0.0,
-  "m5_pct": 0.0,
-  "m15_pct": 0.0,
-  "m60_pct": 0.019
+  "last": 3566.43,
+  "candle_time": "2027-01-01T04:57:00Z",
+  "ref_60m": 3565.05,
+  "m1_pct": -0.013,
+  "m5_pct": 0.006,
+  "m15_pct": 0.001,
+  "m60_pct": 0.039
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T04:01:00Z",
+ "last_eval_ts": "2027-01-01T04:57:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3565.05,
+   "last": 3566.43,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "California Supreme Court blocks Newsom’s bid to commute all death sentences",
+   "url": "https://www.aljazeera.com/news/2027/1/1/california-supreme-court-blocks-newsoms-bid-to-commute-all-death-sentences?traffic_source=rss",
+   "published": "2027-01-01T04:47:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
    "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
    "published": "2027-01-01T02:47:11Z",
@@ -78,12 +84,6 @@
    "title": "Trump announces 15 percent tariff on copper imports to US",
    "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
    "published": "2027-01-01T01:41:26Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Nigeria recalls UN ambassador over Cuba remarks",
-   "url": "https://www.aljazeera.com/news/2027/1/1/nigeria-recalls-un-ambassador-over-cuba-remarks?traffic_source=rss",
-   "published": "2027-01-01T01:34:18Z",
    "feed": "Al Jazeera English"
   },
   {
