@@ -4,22 +4,40 @@
   "name_en": "Recommendation decision log",
   "version": "1.0.0",
   "kind": "compute",
-  "inputs": ["rec-log"],
-  "outputs": [
-    {"id": "rec-log", "schema": "schema/rec-log.schema.json"},
-    {"id": "rec-log-summary", "schema": "schema/rec-log-summary.schema.json"}
+  "inputs": [
+    "rec-log"
   ],
-  "history": ["rec-log"],
+  "outputs": [
+    {
+      "id": "rec-log",
+      "schema": "schema/rec-log.schema.json"
+    },
+    {
+      "id": "rec-log-summary",
+      "schema": "schema/rec-log-summary.schema.json"
+    }
+  ],
+  "history": [
+    "rec-log"
+  ],
   "label": "simulated",
-  "source": {"name": "recommendation decision log, scored by the pipeline on the decision's own venue", "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/REC_LOG_CONTRACT.md"},
-  "max_age_hours": 8,
-  "frozen": {
-    "reason_ar": "المحرك مجمّد بقرار المستخدم (8 ديسمبر 2026، النسخة 2.2): لا قرارات جديدة، فالسجل واقف عند آخر قرار له. مش عطل ومش متأخر",
-    "decision_date": "2026-12-08"
+  "source": {
+    "name": "recommendation decision log written by the agent every cycle and copied into modules/rec-log/inbox/decisions.jsonl; scored here on the decision's own venue. The module's update time is the newest decision in the inbox",
+    "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/REC_LOG_CONTRACT.md"
   },
+  "max_age_hours": 26,
   "schedule": "daily",
-  "run": ["python", "run.py"],
-  "permissions": {"network": true},
+  "run": [
+    "python",
+    "run.py"
+  ],
+  "permissions": {
+    "network": true
+  },
   "timeout_s": 120,
-  "view": {"tab": "modules", "title": "سجل التوصيات", "type": "table"}
+  "view": {
+    "tab": "modules",
+    "title": "سجل التوصيات",
+    "type": "table"
+  }
 }

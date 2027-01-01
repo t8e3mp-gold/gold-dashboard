@@ -200,12 +200,13 @@ def check_record(r):
     parse(p.get("ts"))
 
     inp = v["inputs"]
-    if not isinstance(inp, dict) or not {"levels_ts", "news_ts", "backtest_ts"} <= set(inp) or set(inp) - {"levels_ts", "news_ts", "backtest_ts", "candle_close_ts"}:
-        raise ValueError("%s: inputs must be levels_ts, news_ts, backtest_ts and optionally candle_close_ts" % rid)
-    if inp.get("candle_close_ts") is not None:
-        parse(inp["candle_close_ts"])
+    if not isinstance(inp, dict) or not {"levels_ts", "news_ts", "backtest_ts"} <= set(inp):
+        raise ValueError("%s: inputs must carry levels_ts, news_ts and backtest_ts" % rid)
+    # The live writer also stores informational flags next to the timestamps (signal_raw, ma4h_sma20,
+    # ma4h_above, rule_version and the shadow blocks). They are part of the logged record and are carried
+    # through untouched; only the *_ts values are timestamps and only those are parsed.
     for k, x in inp.items():
-        if x is not None:
+        if k.endswith("_ts") and x is not None:
             parse(x)
 
     inv, size = v["invalidation"], v["size"]
@@ -225,7 +226,11 @@ def check_record(r):
         num(size.get("usdt"), "size.usdt", 0.000001)
         num(size.get("units"), "size.units", 0)
         want = v["equity_usdt"] * exp / 100.0
-        if abs(size["usdt"] - want) > max(0.005 * want, 0.01):
+        # exposure_pct is stored with two decimals, so at a small exposure the rounding of that field alone
+        # moves equity x exposure by up to equity x 0.005 / 100; allow for it instead of failing a record
+        # whose size was the real order size.
+        tol = max(0.005 * want, 0.01, v["equity_usdt"] * 0.005 / 100.0)
+        if abs(size["usdt"] - want) > tol:
             raise ValueError("%s: size.usdt %.6f does not equal equity x exposure = %.6f" % (rid, size["usdt"], want))
         units_want = size["usdt"] / p["price"]
         if size["units"] and abs(size["units"] - units_want) > 0.02 * max(units_want, 1e-9):
@@ -485,6 +490,11 @@ def _counts(rs):
 
 
 def summarize(records, now, cache=None):
+    # A record kept for history but with no counterpart in the archive is not evidence: the owner's rule is that
+    # logged data is never deleted, so it stays in the file with its own flag, says so, and is counted nowhere.
+    unverified = [r for r in records if r.get("no_archive_origin")]
+    if unverified:
+        records = [r for r in records if not r.get("no_archive_origin")]
     # Default-deny on the live side: only the live track feeds the numbers the owner reads as "the rule's
     # performance". A shadow track builds a sample and never moves a live number; an unfamiliar track is
     # excluded and named in the panel instead of being counted by default.
@@ -556,6 +566,8 @@ def summarize(records, now, cache=None):
             "live_track": LIVE_TRACK,
             "shadow": [_block(t, rs) for t, rs in sorted(shadow_groups.items())],
             "unknown_tracks": [_block(t, rs) for t, rs in sorted(unknown_groups.items())],
+            "no_archive_origin": {"records": len(unverified), "ids": [r["id"] for r in unverified],
+                                  "note_ar": "سجلات محفوظة للتاريخ بلا أصل في الأرشيف: معروضة وموسومة، ومش داخلة في أي رقم فوق."},
             "note_shadow_ar": "مسار ظل: بلا رأس مال وبلا أوامر، بيبني عينة فقط. أرقامه مش داخلة في أي رقم من أرقام المسار الحقيقي فوق.",
             "note_unknown_ar": "مسار غير معروف: استُبعد من أرقام المسار الحقيقي افتراضيا (منع بالافتراض) ومذكور هنا بدل ما يتحسب."}
 
