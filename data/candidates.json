@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T04:58:32Z",
+ "generated_at": "2027-01-01T05:54:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3566.43,
-  "candle_time": "2027-01-01T04:57:00Z",
-  "ref_60m": 3565.05,
-  "m1_pct": -0.013,
-  "m5_pct": 0.006,
-  "m15_pct": 0.001,
-  "m60_pct": 0.039
+  "last": 3566.87,
+  "candle_time": "2027-01-01T05:53:00Z",
+  "ref_60m": 3566.21,
+  "m1_pct": 0.0,
+  "m5_pct": 0.0,
+  "m15_pct": 0.007,
+  "m60_pct": 0.019
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-01T04:57:00Z",
+ "last_eval_ts": "2027-01-01T05:53:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3566.43,
+   "last": 3566.87,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Tesla showcases humanoids amid growing fears over AI-related job losseds",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/tesla-showcases-humanoids-amid-growing-fears-over-ai-related-job-losseds?traffic_source=rss",
+   "published": "2027-01-01T05:17:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
+   "url": "https://www.aljazeera.com/sports/2027/1/1/biggest-sporting-events-of-2027-afcon-cricket-world-cup-and-more?traffic_source=rss",
+   "published": "2027-01-01T05:00:35Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "California Supreme Court blocks Newsom’s bid to commute all death sentences",
    "url": "https://www.aljazeera.com/news/2027/1/1/california-supreme-court-blocks-newsoms-bid-to-commute-all-death-sentences?traffic_source=rss",
    "published": "2027-01-01T04:47:57Z",
@@ -72,18 +84,6 @@
    "title": "Gaza families live in dire conditions as world ushers in New Year",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/gaza-families-live-in-dire-conditions-as-world-ushers-in-new-year?traffic_source=rss",
    "published": "2027-01-01T02:45:44Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
-   "url": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
-   "published": "2027-01-01T02:18:25Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Trump announces 15 percent tariff on copper imports to US",
-   "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
-   "published": "2027-01-01T01:41:26Z",
    "feed": "Al Jazeera English"
   },
   {
