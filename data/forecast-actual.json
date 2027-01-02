@@ -23,7 +23,7 @@
    "via": "release calendar feed"
   }
  ],
- "generated_at": "2027-01-02T09:49:24Z",
+ "generated_at": "2027-01-02T10:19:49Z",
  "records": {
   "2026-12-09T19:00:00Z|FOMC": {
    "attempts": {
@@ -374,7 +374,7 @@
   "2027-01-08T13:30:00Z|NFP": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -389,7 +389,7 @@
    "impact": 3,
    "key": "2027-01-08T13:30:00Z|NFP",
    "kind": "NFP",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-01-08T13:30:00Z",
@@ -399,7 +399,7 @@
   "2027-01-13T13:30:00Z|CPI": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -414,7 +414,7 @@
    "impact": 3,
    "key": "2027-01-13T13:30:00Z|CPI",
    "kind": "CPI",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-01-13T13:30:00Z",
@@ -424,7 +424,7 @@
   "2027-01-14T13:30:00Z|PPI": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -439,7 +439,7 @@
    "impact": 2,
    "key": "2027-01-14T13:30:00Z|PPI",
    "kind": "PPI",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-01-14T13:30:00Z",
@@ -499,7 +499,7 @@
   "2027-01-28T13:30:00Z|GDP": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -514,7 +514,7 @@
    "impact": 2,
    "key": "2027-01-28T13:30:00Z|GDP",
    "kind": "GDP",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-01-28T13:30:00Z",
@@ -524,7 +524,7 @@
   "2027-01-28T13:30:00Z|PCE": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -539,7 +539,7 @@
    "impact": 3,
    "key": "2027-01-28T13:30:00Z|PCE",
    "kind": "PCE",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-01-28T13:30:00Z",
@@ -549,7 +549,7 @@
   "2027-02-05T13:30:00Z|NFP": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -564,7 +564,7 @@
    "impact": 3,
    "key": "2027-02-05T13:30:00Z|NFP",
    "kind": "NFP",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-02-05T13:30:00Z",
@@ -574,7 +574,7 @@
   "2027-02-11T13:30:00Z|CPI": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -589,7 +589,7 @@
    "impact": 3,
    "key": "2027-02-11T13:30:00Z|CPI",
    "kind": "CPI",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-02-11T13:30:00Z",
@@ -599,7 +599,7 @@
   "2027-02-12T13:30:00Z|PPI": {
    "attempts": {
     "forecast": {
-     "at": "2027-01-02T09:49:24Z",
+     "at": "2027-01-02T10:19:49Z",
      "detail": "no matching series",
      "ok": false
     }
@@ -614,7 +614,7 @@
    "impact": 2,
    "key": "2027-02-12T13:30:00Z|PPI",
    "kind": "PPI",
-   "last_run": "2027-01-02T09:49:24Z",
+   "last_run": "2027-01-02T10:19:49Z",
    "notes": [],
    "related": [],
    "release_utc": "2027-02-12T13:30:00Z",
