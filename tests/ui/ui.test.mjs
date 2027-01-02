@@ -24,10 +24,10 @@ function freshness() {
     const ts = [];
     for (const o of m.outputs) { if (HEAVY.includes(o)) continue; const f = path.join(DATA, o + ".json"); if (!fs.existsSync(f)) continue;
       for (const r of (JSON.parse(fs.readFileSync(f, "utf8")).records || [])) if (r.fetched_at) ts.push(Date.parse(r.fetched_at)); }
-    if (ts.length) per.push({ id, name: m.name_ar, frozen: m.status === "frozen", t: Math.max(...ts) });
+    if (ts.length) per.push({ id, name: m.name_ar, status: m.status, frozen: m.status === "frozen", t: Math.max(...ts) });
   }
   return { per, newest: per.reduce((a, b) => (!a || b.t > a.t ? b : a), null), oldest: per.reduce((a, b) => (!a || b.t < a.t ? b : a), null),
-    flagged: per.filter(x => Date.now() - x.t > 36e5), meta: mj };
+    flagged: per.filter(x => x.status !== "idle" && Date.now() - x.t > 36e5), meta: mj };
 }
 const cairoOf = ms => { const o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute + ":" + o.second; };
 // 1. fresh data: every card shows source, time, label, status; no overflow; timestamp not wrapped
@@ -51,7 +51,7 @@ async function collect(p) {
 }
 const { cards, x: X } = await collect(p);
 ok(cards.length > 0, "cards rendered (" + cards.length + ")");
-ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && t.includes("العمر") && /مقاس|محاكاة|حي|فرضية|ذكاء اصطناعي/.test(t) && /محدّثة|قديمة|مجمّدة/.test(t)), "every card has source, time, age, label and status");
+ok(cards.every(t => t.includes("المصدر") && t.includes("الوقت") && (t.includes("العمر") || t.includes("خاملة")) && /مقاس|محاكاة|حي|فرضية|ذكاء اصطناعي/.test(t) && /محدّثة|قديمة|مجمّدة|خاملة/.test(t)), "every card has source, time, age or an idle label, label and status");
 ok(!X.overflow, "no horizontal overflow at 390px in any tab (all sections open)");
 ok(X.wrap, "timestamps do not wrap");
 { const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
@@ -63,22 +63,35 @@ ok(X.wrap, "timestamps do not wrap");
   ok((flagged.length === 0) === (bn === "") && (flagged.length === 0 || flagged.every(id => bn.includes(id))) && frozenIds.every(id => !bn.includes(id)),
     "banner matches the data (" + (flagged.length ? "names every failed or stale module: " + flagged.join(",") : "hidden, every module ok") + (frozenIds.length ? "; frozen kept out: " + frozenIds.join(",") : "") + ")"); }
 { const jc = cards.find(t => t.includes("دفتر صفقات الحساب التجريبي")) || "";
-  const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
-  // Assert where the age comes from, not how big it is: the card must read the journal's own record time, not the
-  // build time, and a frozen record may sit past its max age without raising a banner. A magnitude bound here goes
-  // red on its own as the clock moves.
   const tj = JSON.parse(fs.readFileSync(path.join(DATA, "trade-journal.json"), "utf8"));
   const ownH = (Date.now() - Date.parse(tj.records[0].fetched_at)) / 36e5;
-  ok(jc.includes("الوقت") && ag > 24 && Math.abs(ag - ownH) < 2, "hand-written demo journal keeps its own timestamp and true age (" + ag.toFixed(1) + "h, its own record " + ownH.toFixed(1) + "h ago, not the build) with no banner"); }
+  const idle = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8")).modules["trade-journal"].status === "idle";
+  if (idle) ok(jc.includes("خاملة") && jc.includes("لا توجد صفقة جديدة منذ " + cairoOf(Date.parse(tj.records[0].fetched_at))), "idle demo journal names its last real trade time without calling it stale");
+  else {
+    const ag = Number((jc.match(/العمر: ([\d.]+)/) || [])[1]);
+    ok(jc.includes("الوقت") && ag > 24 && Math.abs(ag - ownH) < 2, "hand-written demo journal keeps its own timestamp and true age (" + ag.toFixed(1) + "h, its own record " + ownH.toFixed(1) + "h ago, not the build) with no banner");
+  } }
 { // header freshness: the numbers describe the records, not the build
   const F = freshness(), gt = await p.$eval("#gen", e => e.innerText);
   ok(gt.includes("أحدث سجل في الوحدات") && gt.includes("أقدم سجل في الوحدات"), "header shows a newest-record line and an oldest-record line");
   ok(gt.includes(cairoOf(F.newest.t)) && gt.includes(cairoOf(F.oldest.t)), "header times are the newest (" + cairoOf(F.newest.t) + ") and oldest (" + cairoOf(F.oldest.t) + ") record times in the data");
   ok(!gt.includes("آخر تحديث للبيانات"), "the header no longer presents the build time as the data's last update");
-  ok(gt.includes(F.flagged.length + " وحدة أحدث سجل فيها أقدم من ساعة") || (F.flagged.length === 0 && gt.includes("كل الوحدات أحدث سجل فيها أقل من ساعة")),
+  ok(gt.includes(F.flagged.length + " وحدة أحدث سجل فيها أقدم من ساعة") || (F.flagged.length === 0 && (gt.includes("كل الوحدات النشطة أحدث سجل فيها أقل من ساعة") || gt.includes("سجلات الديمو خاملة بلا صفقات جديدة"))),
     "header count matches the modules whose newest record is over an hour old (" + F.flagged.length + ")");
   ok(F.flagged.length > 4 ? gt.includes("تبويب النظام") : F.flagged.every(x => gt.includes(x.name)),
     "header names the modules past an hour, or points at the system tab when there are many (" + F.flagged.length + ": " + F.flagged.map(x => x.id).join(",") + ")"); }
+{ // an old but successfully checked trade log is idle, not stale
+  p = await load(j => { for (const id of ["demo-results", "trade-journal"]) { j.modules[id].status = "idle"; j.modules[id].detail = "idle: no new trade"; } }, null, { serviceWorkers: "block" });
+  await p.click('nav button[data-t="system"]'); await p.waitForTimeout(200);
+  const sys = await p.$eval("#main", e => e.innerText), banner = await p.$eval("#banner", e => e.hidden ? "" : e.innerText);
+  ok(sys.includes("خاملة") && sys.includes("لا توجد صفقة جديدة"), "system tab says the demo logs are idle and gives the last trade time");
+  ok(!banner.includes("demo-results") && !banner.includes("trade-journal"), "idle demo logs are absent from the stale/failure banner");
+  await p.screenshot({ path: "/tmp/ui-idle-system.png" });
+  await p.click('nav button[data-t="journal"]'); await p.waitForTimeout(200);
+  const journal = await p.$eval("#main", e => e.innerText);
+  ok(journal.includes("خاملة") && journal.includes("لا توجد صفقة جديدة منذ") && !journal.includes("أقدم من ساعة"), "journal card shows idle without an old-data warning");
+  ok(await p.$eval("body", e => e.scrollWidth <= window.innerWidth), "idle status fits the mobile layout");
+  await p.screenshot({ path: "/tmp/ui-idle.png" }); }
 { // every record five minutes old except one module at three hours: only that module is flagged, on its own cards
   const mj = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
   const near = new Date(Date.now() - 5 * 6e4).toISOString(), far = new Date(Date.now() - 3 * 36e5).toISOString();
