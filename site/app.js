@@ -496,6 +496,7 @@ function engineCard(eng, dem) {
   c.append($("div", "src", "العدّادات: قرارات " + C.decisions + " | مفتوحة " + C.open + " | مُقيّمة " + C.scored + " | رابح " + C.wins + " / خاسر " + C.losses + " | التعرض المفتوح الآن " + f(C.open_exposure_pct) + "% من حد " + f(C.exposure_pct_cap) + "% | نسبة الصواب: " + (C.hit_rate == null ? "لا قرارات بمركز مُقيَّمة بعد" : f(C.hit_rate * 100) + "%")));
   const fz = eng.m.frozen;
   if (fz) c.append($("div", "src", "لا يوجد أحدث من كده: " + (fz.reason_ar || "المحرك مجمّد بقرار") + " (قرار " + (fz.decision_date || "") + ")"));
+  else if (last) c.append($("div", "src", "لا يوجد أحدث من كده: هذا آخر قرار مسجل في السجل، ولم يُكتب قرار أحدث منه حتى الآن."));
   if (last) { const l2 = $("div", "src");
     l2.append("نتيجته كما قيّمها المشغّل: " + (ST[last.status] || last.status || "بدون تقييم"));
     if (last.outcome_ts) { l2.append(" | وقت النتيجة: "); l2.append(t(last.outcome_ts)); }
