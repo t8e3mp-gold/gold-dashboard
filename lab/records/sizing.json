@@ -1,11 +1,11 @@
 {
- "as_of": "2027-01-01T08:00:00Z",
+ "as_of": "2027-01-02T04:00:00Z",
  "data": {
-  "count": 13902,
-  "fingerprint": "b60ea56072c23a5d",
+  "count": 13907,
+  "fingerprint": "99a6839fb8d421cc",
   "first": "2020-08-28T12:00:00Z",
   "interval": "4h",
-  "last": "2027-01-01T08:00:00Z",
+  "last": "2027-01-02T04:00:00Z",
   "rejected_sources": [],
   "source": "binance",
   "symbol": "PAXGUSDT"
