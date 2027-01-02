@@ -17,6 +17,7 @@
     "url": "https://github.com/t8e3mp-gold/gold-dashboard/blob/main/docs/RECOMMENDATION_RULES.md"
   },
   "max_age_hours": 168,
+  "idle_on_success_stale": true,
   "schedule": "daily",
   "run": [
     "python",
