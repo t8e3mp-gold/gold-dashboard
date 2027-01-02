@@ -34,17 +34,17 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.xautusdt",
-   "value": 3547.0,
+   "value": 3547.68,
    "title_ar": "سعر الذهب XAUT",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 3547.6,
-    "diff_pct": 0.0169,
+    "value": 3546.8,
+    "diff_pct": 0.0248,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -55,11 +55,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.xautusdt",
-   "value": -0.547,
+   "value": -0.543,
    "title_ar": "تغيّر 24 ساعة الذهب XAUT",
    "checked_against": null
   },
@@ -69,7 +69,7 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.bnbusdt",
@@ -78,8 +78,8 @@
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 446.85,
-    "diff_pct": 0.0559,
+    "value": 447.06,
+    "diff_pct": 0.0089,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -90,11 +90,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.bnbusdt",
-   "value": -3.351,
+   "value": -3.204,
    "title_ar": "تغيّر 24 ساعة BNB",
    "checked_against": null
   },
@@ -104,17 +104,17 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.ethusdt",
-   "value": 1532.16,
+   "value": 1529.71,
    "title_ar": "سعر ETH",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 1532.57,
-    "diff_pct": 0.0268,
+    "value": 1529.89,
+    "diff_pct": 0.0118,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -125,11 +125,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.ethusdt",
-   "value": -3.761,
+   "value": -4.333,
    "title_ar": "تغيّر 24 ساعة ETH",
    "checked_against": null
   },
@@ -139,17 +139,17 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "price.solusdt",
-   "value": 57.53,
+   "value": 57.65,
    "title_ar": "سعر SOL",
    "checked_against": {
     "source": "OKX spot tickers",
     "url": "https://www.okx.com/api/v5/market/tickers?instType=SPOT",
-    "value": 57.52,
-    "diff_pct": 0.0174,
+    "value": 57.65,
+    "diff_pct": 0.0,
     "ok": true,
     "limit_pct": 0.5
    }
@@ -160,11 +160,11 @@
     "name": "Binance public data mirror",
     "url": "https://data-api.binance.vision/api/v3/ticker/24hr"
    },
-   "fetched_at": "2027-01-02T05:25:40Z",
+   "fetched_at": "2027-01-02T07:25:38Z",
    "label": "measured",
    "max_age_hours": 8,
    "id": "change24h.solusdt",
-   "value": -3.989,
+   "value": -4.156,
    "title_ar": "تغيّر 24 ساعة SOL",
    "checked_against": null
   }
