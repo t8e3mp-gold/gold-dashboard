@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T07:37:39Z",
+ "generated_at": "2027-01-02T08:33:17Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3546.73,
-  "candle_time": "2027-01-02T07:36:00Z",
-  "ref_60m": 3548.21,
-  "m1_pct": -0.003,
-  "m5_pct": -0.012,
-  "m15_pct": 0.016,
-  "m60_pct": -0.042
+  "last": 3545.21,
+  "candle_time": "2027-01-02T08:32:00Z",
+  "ref_60m": 3546.0,
+  "m1_pct": 0.0,
+  "m5_pct": 0.03,
+  "m15_pct": 0.007,
+  "m60_pct": -0.022
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T07:36:00Z",
+ "last_eval_ts": "2027-01-02T08:32:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3546.73,
+   "last": 3545.21,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "Wembanyama shines as Spurs win eight straight, LeBron makes NBA history",
-   "url": "https://www.aljazeera.com/sports/2027/1/2/victor-wembanyama-san-antonio-spurs-lebron-james-philadelphia-76ers-nba?traffic_source=rss",
-   "published": "2027-01-02T07:13:47Z",
+   "title": "US-Israeli strikes hit cities across Iran as casualties mount",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss",
+   "published": "2027-01-02T08:13:06Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Condemn loudly, act never: Why the US gets away with striking Cuba",
-   "url": "https://www.aljazeera.com/opinions/2027/1/2/condemn-loudly-act-never-why-the-us-gets-away-with-striking-cuba?traffic_source=rss",
-   "published": "2027-01-02T07:00:06Z",
+   "title": "January transfer window 2027: Targets, clubs, dates and more",
+   "url": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
+   "published": "2027-01-02T08:10:13Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Trump wants all of Latin America to do as he says",
-   "url": "https://www.aljazeera.com/opinions/2027/1/2/trump-wants-all-of-latin-america-to-do-as-he-says?traffic_source=rss",
-   "published": "2027-01-02T06:55:13Z",
+   "title": "Iraq and Lebanon: Is Iran’s regional influence at a turning point?",
+   "url": "https://www.aljazeera.com/news/2027/1/2/iraq-and-lebanon-is-irans-regional-influence-at-a-turning-point?traffic_source=rss",
+   "published": "2027-01-02T08:09:05Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
-   "url": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
-   "published": "2027-01-02T06:01:19Z",
+   "title": "Sabalenka aims for ‘more control’ of emotions with Federer’s ex-coach",
+   "url": "https://www.aljazeera.com/sports/2027/1/2/sabalenka-brisbane-international-federer-former-coach?traffic_source=rss",
+   "published": "2027-01-02T08:03:20Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Mamelodi Sundowns’ Arthur Sales dies aged 24 after training-ground injury",
-   "url": "https://www.aljazeera.com/sports/2027/1/2/mamelodi-sundowns-arthur-sales-brazil-dead-training-ground-injury?traffic_source=rss",
-   "published": "2027-01-02T05:59:33Z",
+   "title": "Who was Saeed Jalili, top Iranian official confirmed dead in strikes?",
+   "url": "https://www.aljazeera.com/news/2027/1/2/who-was-saeed-jalili-top-iranian-official-confirmed-dead-in-strikes?traffic_source=rss",
+   "published": "2027-01-02T08:01:11Z",
    "feed": "Al Jazeera English"
   },
   {
