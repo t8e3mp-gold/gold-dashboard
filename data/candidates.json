@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T06:16:47Z",
+ "generated_at": "2027-01-02T06:42:03Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3548.91,
-  "candle_time": "2027-01-02T06:15:00Z",
-  "ref_60m": 3546.21,
-  "m1_pct": 0.006,
-  "m5_pct": 0.047,
-  "m15_pct": 0.098,
-  "m60_pct": 0.076
+  "last": 3547.86,
+  "candle_time": "2027-01-02T06:41:00Z",
+  "ref_60m": 3544.42,
+  "m1_pct": 0.0,
+  "m5_pct": -0.01,
+  "m15_pct": -0.032,
+  "m60_pct": 0.097
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T06:15:00Z",
+ "last_eval_ts": "2027-01-02T06:41:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3548.91,
+   "last": 3547.86,
    "candles": 90
   },
   "fed": {
@@ -118,21 +118,6 @@
   }
  ],
  "items": [
-  {
-   "kind": "official_news",
-   "fingerprint": "news:6791ca1b6daf0beb",
-   "title": "War and inflation define uncertain future prospects for Iranians",
-   "detail": "Al Jazeera English, published 2026-12-26T06:26:45Z. Matched: inflation, war.",
-   "source": {
-    "name": "Al Jazeera English",
-    "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss"
-   },
-   "numbers": {
-    "published": "2026-12-26T06:26:45Z"
-   },
-   "id": "official_news.2026-12-26T06:38:31Z",
-   "ts": "2026-12-26T06:38:31Z"
-  },
   {
    "kind": "official_news",
    "fingerprint": "news:e5798831dd55214d",
