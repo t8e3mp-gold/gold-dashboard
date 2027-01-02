@@ -72,6 +72,45 @@ class T(unittest.TestCase):
         self.assertEqual(s["pnl_pct"], 0.0)
         self.assertEqual(s["scored_by"], "pipeline")
 
+    def test_overlapping_score_windows_share_one_range_fetch(self):
+        a = long_rec()
+        b = copy.deepcopy(a)
+        b["id"] = "reclog.xautusdt.20261205t044058z"
+        b["value"]["ts_decision"] = "2026-12-05T04:40:58Z"
+        b["fetched_at"] = b["value"]["ts_decision"]
+        calls = []
+        base = int(R.parse(T0).timestamp() * 1000)
+
+        def fetched(venue, pair_id, interval, start_ms, end_ms):
+            calls.append((venue, pair_id, interval, start_ms, end_ms))
+            return candles_for([(3760, 3800, 3700, 3750)] * 26, start_ms=base)
+
+        R.candles = fetched
+        cache = {}
+        R.prepare_score_candle_cache([a, b], cache)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][2], "1h")
+        self.assertEqual(calls[0][3], base)
+        self.assertEqual(calls[0][4], base + 26 * 3600_000)
+        self.assertEqual(R.score(a, NOW, cache)["status"], "expired")
+        self.assertEqual(R.score(b, NOW, cache)["status"], "expired")
+        self.assertEqual(len(calls), 1)
+
+    def test_score_range_chunks_long_history(self):
+        calls = []
+
+        def fetched(venue, pair_id, interval, start_ms, end_ms):
+            calls.append((start_ms, end_ms))
+            return [{"t": start_ms, "o": 1, "h": 1, "l": 1, "c": 1}]
+
+        R.candles = fetched
+        end = (R.CANDLE_BATCH_MAX + 1) * R.STEP["1h"]
+        out = R.candles_range("binance", "xautusdt", "1h", 0, end)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], (0, R.CANDLE_BATCH_MAX * R.STEP["1h"]))
+        self.assertEqual(calls[1], (R.CANDLE_BATCH_MAX * R.STEP["1h"], end))
+        self.assertEqual([c["t"] for c in out], [0, R.CANDLE_BATCH_MAX * R.STEP["1h"]])
+
     def test_touch_basis_exits_at_the_invalidation_price(self):
         R.candles = stub(candles_for([(3760, 3770, 3650, 3700)] + [(3700, 3710, 3690, 3700)] * 23))
         s = R.score(long_rec(inv_price=3680.0, basis="touch"), NOW, {})
