@@ -121,14 +121,28 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   const rows = await p.$$eval("#main .src", es => es.map(e => e.innerText));
   const mj2 = JSON.parse(fs.readFileSync(path.join(DATA, "meta.json"), "utf8"));
   const froz = Object.entries(mj2.modules).filter(([, m]) => m.status === "frozen").map(([id]) => id);
-  const hand = rows.filter(r => r.includes("مجمّدة") && r.includes("لا تتحدث"));
-  ok(froz.length >= 1 && hand.length === froz.length, "system tab: every frozen record shows its own date and says why it is not updating (" + hand.length + " of " + froz.length + ")");
+  // A module that is not ok must show its own last-real-event date and a reason it is not current, whichever
+  // copy its own status maps to. Zero frozen modules is a valid state, not a failure.
+  const utcOf = ts => "UTC " + new Date(ts).toISOString().slice(11, 19);
+  const notOk = Object.entries(mj2.modules).filter(([, m]) => m.status !== "ok");
+  const notOkRows = notOk.map(([, m]) => ({ m, row: rows.find(r => r.startsWith(m.name_ar + ": ")) || "" }));
+  const reasonOk = ({ m, row }) =>
+    m.status === "frozen" ? row.includes("مجمّدة") && row.includes("لا تتحدث")
+    : m.status === "stale" ? row.includes("قديمة") && /قبل [\d.]+ ساعة، الحد [\d.]+ ساعة/.test(row)
+    : m.status === "failed" ? row.includes("فشلت")
+    : false;
+  ok(notOkRows.length >= 1 && notOkRows.every(x => x.row && reasonOk(x) && (!x.m.last_ok || x.row.includes(utcOf(x.m.last_ok)))) && new Set(notOkRows.map(x => x.row)).size === notOk.length, "system tab: every module that is not ok shows its own last-real-event date and says why it is not current (" + notOkRows.filter(x => x.row && reasonOk(x)).length + " of " + notOk.length + ", " + froz.length + " frozen)");
   const bnEl = await p.$("#banner");
   const bnTxt = bnEl ? await bnEl.evaluate(e => e.innerText) : "";
   ok(froz.every(id => !bnTxt.includes(id)), "a frozen record stays out of the failure and stale banner");
   const rlRow = rows.find(r => r.includes("قرار لكل صفقة")) || "";
+  const rlMod = mj2.modules["rec-log"];
   const rlNewest = JSON.parse(fs.readFileSync(path.join(DATA, "rec-log-summary.json"), "utf8")).records[0].value.last_decision_ts;
-  ok(Date.parse(mj2.modules["rec-log"].last_ok) === Date.parse(rlNewest) && rlRow.includes("لا تتحدث"), "system tab: the decision log's age comes from its newest decision, not the build (last_ok equals the newest decision's own timestamp)"); }
+  const rlReason = rlMod.status === "frozen" ? rlRow.includes("مجمّدة") && rlRow.includes("لا تتحدث")
+    : rlMod.status === "stale" ? rlRow.includes("قديمة") && /قبل [\d.]+ ساعة، الحد [\d.]+ ساعة/.test(rlRow)
+    : rlMod.status === "failed" ? rlRow.includes("فشلت")
+    : rlRow.includes("سليمة") && /قبل [\d.]+ ساعة، الحد [\d.]+ ساعة/.test(rlRow);
+  ok(Date.parse(rlMod.last_ok) === Date.parse(rlNewest) && rlReason, "system tab: the decision log's age comes from its newest decision, not the build, and its row states why it is not current for its own status (last_ok equals the newest decision's own timestamp; status " + rlMod.status + ")"); }
 { const rl = cards.filter(t => t.includes("عدّادات القرارات"));
   ok(rl.length === 1 && rl[0].includes("عدّادات القرارات") && rl[0].includes("التعرض المفتوح") && rl[0].includes("لا يُعدّل بعد كتابته"), "rec-log tab: counters, open exposure and the append-only note");
   ok(rl[0].includes("كل الأرقام فوق من المسار الحقيقي وحده"), "rec-log counters name the live track and say nothing else is counted");
@@ -138,7 +152,9 @@ ok(X.heads[6].some(h => h.includes("حالة النظام")) && cards.some(t => 
   const rhd = await p.$$eval("table.jt.rt thead th", e => e.map(x => x.innerText));
   const rrows = await p.$$eval("table.jt.rt tbody tr", e => e.map(x => x.innerText));
   ok(rhd.length === 8 && rhd[3].includes("صافي العائد") && rhd[5].includes("شراء واحتفاظ") && rhd[7].includes("فرق الهبوط"), "rec-log rule table has the 8 comparison columns");
-  ok(rrows.length === 1 && rrows[0].includes("لا بيانات") && rrows[0].includes("من 30") && rrows[0].includes("XAUT/USDT"), "rule table refuses a verdict below the sample floor (" + (rrows[0] || "").replace(/\n/g, " | ") + ")");
+  const byRule = JSON.parse(fs.readFileSync(path.join(DATA, "rec-log-summary.json"), "utf8")).records[0].value.by_rule;
+  const verdictCell = b => b.scored < b.min_sample ? "لا بيانات (" + b.scored + " من " + b.min_sample + ")" : String(b.scored);
+  ok(rrows.length >= 1 && rrows.length === byRule.length && byRule.every(b => { const row = rrows.find(r => r.includes(b.rules_version) && r.includes(b.symbol)) || ""; return row.includes(verdictCell(b)) && (b.scored >= b.min_sample || row.includes("من " + b.min_sample)); }), "rule table refuses a verdict below the sample floor: one row per rule, no verdict under " + (byRule[0] ? byRule[0].min_sample : "?") + " (" + rrows.length + " rows, " + byRule.filter(b => b.scored < b.min_sample).length + " below the floor)");
   ok(!/نسبة الصواب:/.test(await p.$eval("#main", e => e.innerText)), "hit rate is labelled a diagnostic, not headlined");
   ok(hdr.length === 8 && hdr[2].includes("التعرض") && hdr[6].includes("النتيجة"), "rec-log table has the 8 contract columns");
   ok(rows.length >= 1 && rows.every(r => /XAUT|BNB|ETH|SOL/.test(r) && /%/.test(r)), "rec-log table shows every recorded decision with its exposure (" + rows.length + " rows)");
