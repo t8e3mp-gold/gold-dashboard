@@ -6,13 +6,13 @@
  "records": [
   {
    "id": "hello.last_run",
-   "value": "2027-01-02T03:25:25Z",
+   "value": "2027-01-02T05:25:26Z",
    "unit": "utc-time",
    "source": {
     "name": "Runner system clock (UTC)",
     "url": "https://github.com/t8e3mp-gold/gold-dashboard"
    },
-   "fetched_at": "2027-01-02T03:25:25Z",
+   "fetched_at": "2027-01-02T05:25:26Z",
    "label": "measured",
    "max_age_hours": 48,
    "checked_against": null
