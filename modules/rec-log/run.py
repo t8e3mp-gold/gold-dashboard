@@ -321,6 +321,47 @@ def candles(venue, pair_id, interval, start_ms, end_ms):
 
 
 STEP = {"1h": 3600_000, "1d": 86400_000}
+CANDLE_BATCH_MAX = 900  # below Binance's explicit 1,000-candle request cap
+
+
+def prepare_score_candle_cache(records, cache):
+    """Fetch overlapping score windows once per venue/pair/interval group."""
+    groups = {}
+    for rec in records:
+        value = rec["value"]
+        if (value["outcome"] or {}).get("scored_by") == "pipeline":
+            continue
+        t0 = parse(value["ts_decision"])
+        hz = t0 + timedelta(hours=value["horizon_h"])
+        venue = value["price_at_decision"]["venue"]
+        pair_id = value["pair_id"]
+        interval = "1d" if (value["invalidation"] or {}).get("basis") == "close_1d_below" else "1h"
+        step = STEP[interval]
+        group_key = ("score-range", venue, pair_id, interval)
+        window_key = (venue, pair_id, interval, int(t0.timestamp() * 1000), int(hz.timestamp() * 1000))
+        g = groups.setdefault(group_key, {"start": window_key[3], "end": window_key[4] + step})
+        g["start"] = min(g["start"], window_key[3])
+        g["end"] = max(g["end"], window_key[4] + step)
+
+    for group_key, group in groups.items():
+        venue, pair_id, interval = group_key[1:]
+        cache[group_key] = candles_range(venue, pair_id, interval, group["start"], group["end"])
+
+
+def candles_range(venue, pair_id, interval, start_ms, end_ms):
+    """Fetch a shared range in bounded chunks and return unique candles oldest first."""
+    if interval not in STEP or end_ms <= start_ms:
+        return []
+    step = STEP[interval]
+    chunk_ms = CANDLE_BATCH_MAX * step
+    all_candles = {}
+    cursor = start_ms
+    while cursor < end_ms:
+        stop = min(end_ms, cursor + chunk_ms)
+        for candle in candles(venue, pair_id, interval, cursor, stop):
+            all_candles[candle["t"]] = candle
+        cursor = stop
+    return [all_candles[t] for t in sorted(all_candles)]
 
 
 MIN_SAMPLE = 30   # scored position decisions needed before any per-rule number is shown
@@ -345,9 +386,14 @@ def score(rec, now, cache):
     step = STEP[interval]
     t0ms, hzms, nowms = int(t0.timestamp() * 1000), int(hz.timestamp() * 1000), int(now.timestamp() * 1000)
     key = (venue, v["pair_id"], interval, t0ms, hzms)
-    if key not in cache:
-        cache[key] = candles(venue, v["pair_id"], interval, t0ms, hzms + step)
-    cs = [c for c in cache[key] if t0ms <= c["t"] < hzms and c["t"] + step <= nowms]
+    range_key = ("score-range", venue, v["pair_id"], interval)
+    if range_key in cache:
+        source_candles = cache[range_key]
+    else:
+        if key not in cache:
+            cache[key] = candles(venue, v["pair_id"], interval, t0ms, hzms + step)
+        source_candles = cache[key]
+    cs = [c for c in source_candles if t0ms <= c["t"] < hzms and c["t"] + step <= nowms]
     complete = bool(cs) and cs[-1]["t"] + step <= nowms and (hzms - (cs[-1]["t"] + step)) < step
 
     def done(status, price, exit_used=None, note=None):
@@ -596,6 +642,7 @@ def main():
     inbox = load_inbox(os.path.join(HERE, "inbox", "decisions.jsonl"))
     records = merge(old.get("records", []), inbox)
     cache = {}
+    prepare_score_candle_cache(records, cache)
     for r in records:
         if (r["value"]["outcome"] or {}).get("scored_by") == "pipeline":
             continue
