@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T10:24:53Z",
+ "generated_at": "2027-01-02T11:20:29Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3547.23,
-  "candle_time": "2027-01-02T10:23:00Z",
-  "ref_60m": 3546.7,
-  "m1_pct": -0.033,
-  "m5_pct": -0.035,
+  "last": 3548.48,
+  "candle_time": "2027-01-02T11:19:00Z",
+  "ref_60m": 3548.59,
+  "m1_pct": 0.0,
+  "m5_pct": 0.008,
   "m15_pct": 0.028,
-  "m60_pct": 0.015
+  "m60_pct": -0.003
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T10:23:00Z",
+ "last_eval_ts": "2027-01-02T11:19:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3547.23,
+   "last": 3548.48,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,12 @@
  },
  "headlines": [
   {
+   "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
+   "url": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
+   "published": "2027-01-02T10:43:57Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "As US, Israel resume strikes on Iran, what happens next?",
    "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
    "published": "2027-01-02T10:00:45Z",
@@ -78,12 +84,6 @@
    "title": "Brighton vs Manchester United LIVE: Premier League",
    "url": "https://www.aljazeera.com/sports/liveblog/2027/1/2/brighton-vs-manchester-united-live-premier-league?traffic_source=rss",
    "published": "2027-01-02T09:32:50Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran pledges military response after new US-Israel attacks on key officials",
-   "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
-   "published": "2027-01-02T09:03:12Z",
    "feed": "Al Jazeera English"
   },
   {
