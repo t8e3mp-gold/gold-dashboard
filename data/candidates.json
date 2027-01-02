@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T11:20:29Z",
+ "generated_at": "2027-01-02T12:16:07Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3548.48,
-  "candle_time": "2027-01-02T11:19:00Z",
-  "ref_60m": 3548.59,
+  "last": 3548.56,
+  "candle_time": "2027-01-02T12:15:00Z",
+  "ref_60m": 3548.21,
   "m1_pct": 0.0,
-  "m5_pct": 0.008,
-  "m15_pct": 0.028,
-  "m60_pct": -0.003
+  "m5_pct": 0.029,
+  "m15_pct": 0.024,
+  "m60_pct": 0.01
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T11:19:00Z",
+ "last_eval_ts": "2027-01-02T12:15:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3548.48,
+   "last": 3548.56,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
+   "title": "National emergency alert interrupts Al Jazeera broadcast in Qatar",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/national-emergency-alert-interrupts-al-jazeera-broadcast-in-qatar?traffic_source=rss",
+   "published": "2027-01-02T11:54:55Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "Iran’s top security official vows retaliation",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/irans-top-security-official-vows-retaliation?traffic_source=rss",
+   "published": "2027-01-02T11:38:43Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "World reacts to renewed US-Israeli attacks on Iran",
+   "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+   "published": "2027-01-02T11:19:59Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "America’s military supremacy is exposing the limits of its power",
+   "url": "https://www.aljazeera.com/opinions/2027/1/2/americas-military-supremacy-is-exposing-the-limits-of-its-power?traffic_source=rss",
+   "published": "2027-01-02T11:02:26Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
    "url": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
    "published": "2027-01-02T10:43:57Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "As US, Israel resume strikes on Iran, what happens next?",
-   "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
-   "published": "2027-01-02T10:00:45Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Colombia’s president says strike on drug trafficking group kills 31",
-   "url": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
-   "published": "2027-01-02T09:48:13Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
-   "url": "https://www.aljazeera.com/news/2027/1/2/lebanon-president-warns-country-cannot-be-drawn-into-new?traffic_source=rss",
-   "published": "2027-01-02T09:43:48Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Brighton vs Manchester United LIVE: Premier League",
-   "url": "https://www.aljazeera.com/sports/liveblog/2027/1/2/brighton-vs-manchester-united-live-premier-league?traffic_source=rss",
-   "published": "2027-01-02T09:32:50Z",
    "feed": "Al Jazeera English"
   },
   {
