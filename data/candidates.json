@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T14:07:26Z",
+ "generated_at": "2027-01-02T15:03:16Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3547.06,
-  "candle_time": "2027-01-02T14:06:00Z",
-  "ref_60m": 3550.76,
-  "m1_pct": 0.0,
-  "m5_pct": -0.075,
-  "m15_pct": -0.112,
-  "m60_pct": -0.104
+  "last": 3544.39,
+  "candle_time": "2027-01-02T15:02:00Z",
+  "ref_60m": 3549.72,
+  "m1_pct": 0.004,
+  "m5_pct": -0.052,
+  "m15_pct": -0.072,
+  "m60_pct": -0.15
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T14:06:00Z",
+ "last_eval_ts": "2027-01-02T15:02:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3547.06,
+   "last": 3544.39,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "An old enemy and new war: Israel returns to its decades old fight with Iran",
-   "url": "https://www.aljazeera.com/news/2027/1/2/an-old-enemy-and-new-war-israel-returns-to-its-decades-old-fight-with-iran?traffic_source=rss",
-   "published": "2027-01-02T14:01:19Z",
+   "title": "Trump touts scale of Iran strikes during Mar-a-Lago press conference",
+   "url": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference?traffic_source=rss",
+   "published": "2027-01-02T14:43:40Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
-   "published": "2027-01-02T13:24:32Z",
+   "title": "Iraq’s US embassy targeted in Iranian drone attacks",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss",
+   "published": "2027-01-02T14:35:18Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "How Trump calculated it was time to launch strikes against Iran again",
-   "url": "https://www.aljazeera.com/features/2027/1/2/how-trump-calculated-it-was-time-to-launch-strikes-against-iran-again?traffic_source=rss",
-   "published": "2027-01-02T13:10:36Z",
+   "title": "Jerusalem Daily: Israel kills people in Gaza and Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/jerusalem-daily-israel-kills-people-in-gaza-and-iran?traffic_source=rss",
+   "published": "2027-01-02T14:29:26Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Rafael Benitez appointed relegation-threatened Ipswich Town’s new manager",
-   "url": "https://www.aljazeera.com/sports/2027/1/2/rafael-benitez-ipswich-town-new-manager-relegation-premier-league?traffic_source=rss",
-   "published": "2027-01-02T12:39:03Z",
+   "title": "US-Israeli strikes hit Karbala religious site, killing 11 worshippers",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-karbala-religious-site-killing-11-worshippers?traffic_source=rss",
+   "published": "2027-01-02T14:25:09Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Trump says ‘easier to defeat Iran than do a deal’ – but what would it take?",
-   "url": "https://www.aljazeera.com/news/2027/1/2/trump-says-easier-to-defeat-iran-than-do-a-deal-but-what-would-it-take?traffic_source=rss",
-   "published": "2027-01-02T12:36:43Z",
+   "title": "Turkiye tells Iran ready to help restart diplomacy after US-Israeli strikes",
+   "url": "https://www.aljazeera.com/news/2027/1/2/turkiye-tells-iran-ready-to-help-restart-diplomacy-after-us-israeli-strikes?traffic_source=rss",
+   "published": "2027-01-02T14:25:03Z",
    "feed": "Al Jazeera English"
   },
   {
