@@ -209,8 +209,12 @@ def main(root=ROOT, data_dir=None):
                 else:
                     age = V.age_hours(as_of)
                     if age > m["max_age_hours"]:
-                        status = "stale"
-                        detail = "; ".join(x for x in (detail, "newest record is %.1fh old, the limit is %gh" % (age, m["max_age_hours"])) if x)
+                        if m.get("idle_on_success_stale"):
+                            status = "idle"
+                            detail = "idle: no new trade since " + as_of
+                        else:
+                            status = "stale"
+                            detail = "; ".join(x for x in (detail, "newest record is %.1fh old, the limit is %gh" % (age, m["max_age_hours"])) if x)
         meta["modules"][mid] = {"name_ar": m["name_ar"], "name_en": m["name_en"], "version": m["version"],
                                 "kind": m["kind"], "label": m["label"], "source": m["source"],
                                 "max_age_hours": m["max_age_hours"], "status": status, "detail": detail,

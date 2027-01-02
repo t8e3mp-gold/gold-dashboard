@@ -143,6 +143,29 @@ class Runner(unittest.TestCase):
         self.assertNotEqual(m["last_ok"], m["last_run"])           # never the build time
         self.assertEqual(m["status"], "stale")                     # older than its 24h limit
         self.assertIn("24h", m["detail"])
+
+    def test_idle_log_is_healthy_after_a_successful_run(self):
+        d = self.mk({"m": ([], "m", self.old("m", "2026-01-01T00:00:00Z"))})
+        mp = os.path.join(d, "modules", "m", "manifest.json")
+        man = json.load(open(mp)); man["idle_on_success_stale"] = True; json.dump(man, open(mp, "w"))
+        dd = os.path.join(d, "data"); os.makedirs(dd)
+        self.assertEqual(runner.main(d, dd), 0)
+        m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
+        self.assertEqual(m["status"], "idle")
+        self.assertEqual(m["last_ok"], "2026-01-01T00:00:00Z")
+        self.assertNotEqual(m["last_ok"], m["last_run"])
+        self.assertIn("no new trade", m["detail"])
+
+    def test_module_failure_is_not_hidden_by_idle_policy(self):
+        d = self.mk({"m": ([], "m", "raise SystemExit(7)")})
+        mp = os.path.join(d, "modules", "m", "manifest.json")
+        man = json.load(open(mp)); man["idle_on_success_stale"] = True; json.dump(man, open(mp, "w"))
+        dd = os.path.join(d, "data"); os.makedirs(dd)
+        self.assertEqual(runner.main(d, dd), 1)
+        m = json.load(open(os.path.join(dd, "meta.json")))["modules"]["m"]
+        self.assertEqual(m["status"], "failed")
+        self.assertNotIn("idle", m["detail"])
+
     def test_fresh_record_sets_last_ok_from_the_record(self):
         d = self.mk({"m": ([], "m", self.ok("m"))})
         dd = os.path.join(d, "data"); os.makedirs(dd)

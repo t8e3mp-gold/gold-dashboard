@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 37; // bump when the page code changes; data files carry the version they expect
+const APP_VERSION = 38; // bump when the page code changes; data files carry the version they expect
 // Freshness is read from the records themselves. A module whose newest record is older than this is flagged.
 const STALE_H = 1;
 // All data is rendered with textContent only. No HTML from data files is ever injected.
@@ -35,6 +35,7 @@ function badge(mod, rec) {
   wrap.append($("span", "pill p-lbl", LABELS[rec.label] || rec.label));
   const a = ageH(rec.fetched_at);
   if (mod.status === "frozen") { wrap.append($("span", "pill p-lbl", frozenLabel(mod))); return {wrap, a}; }
+  if (mod.status === "idle") { wrap.append($("span", "pill p-lbl", "خاملة")); return {wrap, a}; }
   const stale = a > rec.max_age_hours || mod.status !== "ok";
   wrap.append($("span", "pill " + (stale ? "p-bad" : "p-ok"), stale ? "قديمة" : "محدّثة"));
   return {wrap, a};
@@ -506,8 +507,10 @@ function engineCard(eng, dem) {
   const s = $("div", "src"), b = badge(eng.m, eng.r);
   s.append("المصدر: "); const a = $("a", null, arSrc(eng.r.source.name)); a.href = eng.r.source.url; a.rel = "noopener"; s.append(a);
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(eng.r.fetched_at)));
-  if (eng.m.status === "frozen") s.append(" | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(eng.r.fetched_at)) + " "); else s.append(" | العمر: " + b.a.toFixed(1) + " ساعة "); s.append(b.wrap);
-  if (eng.m.status !== "ok" && eng.m.status !== "frozen") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (eng.m.status === "failed" ? "فشل" : "قديم")));
+  if (eng.m.status === "frozen") s.append(" | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(eng.r.fetched_at)) + " ");
+  else if (eng.m.status === "idle") s.append(" | سجل خامل: لا توجد صفقة جديدة منذ " + cairoStr(Date.parse(eng.r.fetched_at)) + " ");
+  else s.append(" | العمر: " + b.a.toFixed(1) + " ساعة "); s.append(b.wrap);
+  if (eng.m.status !== "ok" && eng.m.status !== "frozen" && eng.m.status !== "idle") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (eng.m.status === "failed" ? "فشل" : "قديم")));
   c.append(s);
   c.append($("div", "src", "عرض فقط: البطاقة تقرأ سجلات المحرك ولا تغذي أي قرار. المحرك يقرأ منصته مباشرة."));
   return c;
@@ -585,7 +588,7 @@ function tablesFor(t, all, coins, coinOf, meta) {
       out.push(gridTable("آخر القرارات", ["الوقت", "الاتجاه", "التعرض %", "الصافي %"], (v.rows || []).slice(0, 10).map(r => [{ v: cairoStr(Date.parse(r.ts)), ltr: true }, { v: ST[r.direction] || r.direction }, { v: fmtN(r.exposure_pct), ltr: true }, { v: r.pnl_pct == null ? "-" : fmtN(r.pnl_pct), ltr: true }])));
     }
   } else {
-    out.push(gridTable("الوحدات", ["الوحدة", "الحالة", "العمر (ساعة)", "الحد (ساعة)"], Object.entries(meta.modules).map(([id, m]) => [{ v: m.name_ar }, { v: m.status === "ok" ? "سليمة" : m.status === "frozen" ? "مجمّدة" : m.status === "stale" ? "قديمة" : "فشلت" }, { v: m.last_ok ? ageH(m.last_ok).toFixed(1) : "-", ltr: true }, { v: m.max_age_hours == null ? "-" : m.max_age_hours, ltr: true }])));
+    out.push(gridTable("الوحدات", ["الوحدة", "الحالة", "العمر (ساعة)", "الحد (ساعة)"], Object.entries(meta.modules).map(([id, m]) => [{ v: m.name_ar }, { v: m.status === "ok" ? "سليمة" : m.status === "idle" ? "خاملة" : m.status === "frozen" ? "مجمّدة" : m.status === "stale" ? "قديمة" : "فشلت" }, { v: m.last_ok ? ageH(m.last_ok).toFixed(1) : "-", ltr: true }, { v: m.max_age_hours == null ? "-" : m.max_age_hours, ltr: true }])));
   }
   return out;
 }
@@ -626,10 +629,12 @@ function recCard(mod, rec, sym) {
   if (/^https?:\/\//.test(rec.source.url)) { const l = $("a", null, arSrc(rec.source.name)); l.href = rec.source.url; l.rel = "noopener"; s.append(l); } else s.append(arSrc(rec.source.name));
   s.append(" | الوقت: "); s.append(timeEl(Date.parse(rec.fetched_at)));
   if (mod.status === "frozen") s.append(" | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(rec.fetched_at)) + " ");
+  else if (mod.status === "idle") s.append(" | سجل خامل: لا توجد صفقة جديدة منذ " + cairoStr(Date.parse(rec.fetched_at)) + " ");
   else s.append(" | العمر: " + b.a.toFixed(1) + " ساعة ");
   s.append(b.wrap);
-  if (mod.status !== "frozen" && mod.newestRec != null && (nowMs() - mod.newestRec) / 36e5 > STALE_H) s.append($("span", "pill p-bad", "أقدم من ساعة"));
+  if (mod.status !== "frozen" && mod.status !== "idle" && mod.newestRec != null && (nowMs() - mod.newestRec) / 36e5 > STALE_H) s.append($("span", "pill p-bad", "أقدم من ساعة"));
   if (mod.status === "frozen") s.append($("div", "src", "لا تتحدث: " + ((mod.frozen && mod.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + " | آخر حدث حقيقي قبل التجميد: " + cairoStr(Date.parse(rec.fetched_at))));
+  else if (mod.status === "idle") s.append($("div", "src", "الوحدة عملت بنجاح، ولا توجد صفقة جديدة منذ " + cairoStr(Date.parse(rec.fetched_at))));
   else if (mod.status !== "ok") s.append($("div", "src", "تحذير: آخر تشغيل للوحدة " + (mod.status === "failed" ? "فشل" : "قديم") + (mod.detail ? " (" + mod.detail + ")" : "")));
   const ck = rec.checked_against;
   if (ck) {
@@ -822,7 +827,7 @@ async function main() {
   }
   const newestRec = fresh.reduce((a, b) => (!a || b.t > a.t ? b : a), null);
   const oldestRec = fresh.reduce((a, b) => (!a || b.t < a.t ? b : a), null);
-  const flaggedMods = fresh.filter(x => ageOf(x.t) > STALE_H);
+  const flaggedMods = fresh.filter(x => x.m.status !== "idle" && ageOf(x.t) > STALE_H);
   {
     gen.replaceChildren();
     const line = () => { const s = $("span", "genline"); gen.append(s); return s; };
@@ -835,7 +840,11 @@ async function main() {
       // Name them when there are few; past that the header would run a full screen, so it points at the marks.
       if (flaggedMods.length <= 4) l.append(flaggedMods.map(x => x.m.name_ar + (x.m.status === "frozen" ? " (مجمّدة بقرار)" : "")).join("، "));
       else l.append("العلامة على كل بطاقة، والأسماء والأعمار في تبويب النظام" + (nFroz ? " (منها " + nFroz + " مجمّدة بقرار)" : ""));
-    } else if (fresh.length) line().append($("span", "pill p-ok", "كل الوحدات أحدث سجل فيها أقل من ساعة"));
+    } else if (fresh.length) {
+      const active = fresh.some(x => x.m.status !== "idle");
+      if (active) line().append($("span", "pill p-ok", "كل الوحدات النشطة أحدث سجل فيها أقل من ساعة"));
+      if (fresh.some(x => x.m.status === "idle")) line().append($("span", "pill p-lbl", "سجلات الديمو خاملة بلا صفقات جديدة"));
+    }
   }
   const coinOf = r => { const x = /(xaut|bnb|eth|sol)usdt/.exec(r.id); return x ? x[1].toUpperCase() : null; };
   const SECS = [
@@ -871,14 +880,14 @@ async function main() {
   }
   function section(title, line, body, open) { const d = $("details", "sec"); if (open) d.open = true; const sm = $("summary", null, title); if (line) sm.append($("span", "sline", " | " + line)); d.append(sm); body.forEach(x => d.append(x)); return d; }
   const placeholder = (t, m) => { const d = $("div", "head"); d.append($("div", "src", m)); return section(t, "لم يُبنَ بعد", [d], false); };
-  const coins = ["XAUT", "ETH", "SOL", "BNB"], modOk = Object.values(meta.modules).filter(m => m.status === "ok").length, modAll = Object.keys(meta.modules).length;
+  const coins = ["XAUT", "ETH", "SOL", "BNB"], modIdle = Object.values(meta.modules).filter(m => m.status === "idle").length, modOk = Object.values(meta.modules).filter(m => m.status === "ok" || m.status === "idle").length, modAll = Object.keys(meta.modules).length;
   function headFor(c) {
     const h = $("div", "head"); h.append($("h2", null, c + " / USDT"));
     const hp = $("div"); hp.append("السعر الحي: "); const v = $("bdi", "val", "..."); v.id = "headprice"; v.dir = "ltr"; hp.append(v); h.append(hp);
     const rx = find(c, r => /^recommendation\./.test(r.id))[0], sv = rx ? rx.r.value : null, st = $("div"); st.append("الحالة المقاسة: ", $("span", "pill " + (sv && sv.stance !== "wait" ? "p-ok" : "p-warn"), sv ? STANCEAR[sv.stance] : "لا إشارة مقاسة"), $("span", "pill p-lbl", "فرضية"));
     if (sv && !sv.edge.proven) st.append($("span", "pill " + (sv.edge.stage > 0 ? "p-warn" : "p-bad"), stageLabel(sv.edge))); h.append(st);
     h.append($("div", "src", sv ? "لا تُعرض حالة إيجابية حتى تثبت قاعدة ميزتها خارج العينة بعد الرسوم. التفاصيل والأسباب في قسم المستويات." : "لا قياس متاح الآن."));
-    h.append($("div", "src", "حالة النظام: " + modOk + " من " + modAll + " وحدات سليمة | أحدث سجل قبل " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "?") + " ساعة"));
+    h.append($("div", "src", "حالة النظام: " + modOk + " من " + modAll + " وحدات سليمة" + (modIdle ? " | سجلات خاملة بلا صفقات جديدة: " + modIdle : "") + " | أحدث سجل قبل " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "?") + " ساعة"));
     return h;
   }
   function updateHeadImpl() { const v = document.getElementById("headprice"); if (!v) return; const l = live.ok; v.textContent = l && curSym && l.prices[curSym] != null ? String(l.prices[curSym]) : "..."; }
@@ -917,12 +926,13 @@ async function main() {
       const h = $("div", "head"); h.append($("h2", null, "حالة النظام"));
       h.append($("div", "src", "آخر تشغيل للمشغّل (وقت البناء، وليس وقت البيانات): ")); h.lastChild.append(timeEl(Date.parse(meta.generated_at)));
       const modFrozen = Object.values(meta.modules).filter(m => m.status === "frozen").length;
-      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + (modFrozen ? " | مجمّدة بقرار: " + modFrozen : "") + " | أحدث سجل: " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "-") + " ساعة | أقدم سجل: " + (oldestRec ? ageOf(oldestRec.t).toFixed(1) + " ساعة (" + oldestRec.m.name_ar + ")" : "-")));
+      h.append($("div", "src", "الوحدات السليمة: " + modOk + " من " + modAll + (modIdle ? " | سجلات خاملة بلا صفقات جديدة: " + modIdle : "") + (modFrozen ? " | مجمّدة بقرار: " + modFrozen : "") + " | أحدث سجل: " + (newestRec ? ageOf(newestRec.t).toFixed(1) : "-") + " ساعة | أقدم سجل: " + (oldestRec ? ageOf(oldestRec.t).toFixed(1) + " ساعة (" + oldestRec.m.name_ar + ")" : "-")));
       for (const [id, m] of Object.entries(meta.modules)) {
         const r = $("div", "src"); r.append(m.name_ar + ": ");
-        r.append($("span", "pill " + (m.status === "ok" ? "p-ok" : m.status === "frozen" ? "p-lbl" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "stale" ? "قديمة" : m.status === "frozen" ? "مجمّدة" : "فشلت"));
-        if (m.last_ok) { r.append(" آخر بيانات: "); r.append(timeEl(Date.parse(m.last_ok)));
-          if (m.status === "frozen") r.append(" (لا تتحدث: " + ((m.frozen && m.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + ")");
+        r.append($("span", "pill " + (m.status === "ok" || m.status === "idle" ? "p-ok" : m.status === "frozen" ? "p-lbl" : "p-bad"), m.status === "ok" ? "سليمة" : m.status === "idle" ? "خاملة" : m.status === "stale" ? "قديمة" : m.status === "frozen" ? "مجمّدة" : "فشلت"));
+        if (m.last_ok) { r.append(m.status === "idle" ? " آخر صفقة: " : " آخر بيانات: "); r.append(timeEl(Date.parse(m.last_ok)));
+          if (m.status === "idle") r.append(" (لا توجد صفقة جديدة)");
+          else if (m.status === "frozen") r.append(" (لا تتحدث: " + ((m.frozen && m.frozen.reason_ar) || "السجل محفوظ يدويا والمحرك مجمّد بقرار") + ")");
           else r.append(" (قبل " + ageH(m.last_ok).toFixed(1) + " ساعة، الحد " + m.max_age_hours + " ساعة)"); }
         if (m.last_run) { r.append(" | آخر تشغيل: "); r.append(timeEl(Date.parse(m.last_run))); }
         h.append(r);
