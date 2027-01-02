@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T03:29:55Z",
+ "generated_at": "2027-01-02T04:25:30Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3544.38,
-  "candle_time": "2027-01-02T03:28:00Z",
-  "ref_60m": 3548.6,
+  "last": 3546.37,
+  "candle_time": "2027-01-02T04:24:00Z",
+  "ref_60m": 3544.01,
   "m1_pct": 0.0,
-  "m5_pct": 0.01,
-  "m15_pct": 0.04,
-  "m60_pct": -0.119
+  "m5_pct": -0.002,
+  "m15_pct": 0.054,
+  "m60_pct": 0.067
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T03:28:00Z",
+ "last_eval_ts": "2027-01-02T04:24:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3544.38,
+   "last": 3546.37,
    "candles": 90
   },
   "fed": {
@@ -57,6 +57,18 @@
  },
  "headlines": [
   {
+   "title": "Eyewitness captures moment US-Israel strike hits Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eyewitness-captures-moment-us-israel-strike-hits-iran?traffic_source=rss",
+   "published": "2027-01-02T04:03:12Z",
+   "feed": "Al Jazeera English"
+  },
+  {
+   "title": "US-Israel strikes target Iran’s supreme leader and other officials: Reports",
+   "url": "https://www.aljazeera.com/news/2027/1/2/us-israel-strikes-target-irans-supreme-leader-and-other-officials-reports?traffic_source=rss",
+   "published": "2027-01-02T03:52:07Z",
+   "feed": "Al Jazeera English"
+  },
+  {
    "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
    "published": "2027-01-02T02:47:19Z",
@@ -72,18 +84,6 @@
    "title": "France reels as ‘unprecedented’ Storm Eric leaves 550,000 without power",
    "url": "https://www.aljazeera.com/news/2027/1/2/france-reels-as-unprecedented-storm-eric-leaves-550000-without-power?traffic_source=rss",
    "published": "2027-01-02T02:06:00Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "US Media reports Israel tried to assassinate Iran’s Supreme Leader",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-media-reports-israel-tried-to-assassinate-irans-supreme-leader?traffic_source=rss",
-   "published": "2027-01-02T01:30:16Z",
-   "feed": "Al Jazeera English"
-  },
-  {
-   "title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss",
-   "published": "2027-01-02T01:29:08Z",
    "feed": "Al Jazeera English"
   },
   {
