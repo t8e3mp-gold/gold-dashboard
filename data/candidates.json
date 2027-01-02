@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T08:33:17Z",
+ "generated_at": "2027-01-02T09:29:09Z",
  "symbol": "XAUTUSDT",
  "thresholds": {
   "price_pct": 0.5,
@@ -10,13 +10,13 @@
  },
  "price": {
   "symbol": "XAUTUSDT",
-  "last": 3545.21,
-  "candle_time": "2027-01-02T08:32:00Z",
-  "ref_60m": 3546.0,
-  "m1_pct": 0.0,
-  "m5_pct": 0.03,
-  "m15_pct": 0.007,
-  "m60_pct": -0.022
+  "last": 3547.45,
+  "candle_time": "2027-01-02T09:28:00Z",
+  "ref_60m": 3545.17,
+  "m1_pct": -0.0,
+  "m5_pct": 0.021,
+  "m15_pct": 0.05,
+  "m60_pct": 0.064
  },
  "price_ref": {
   "price": 3563.75,
@@ -24,14 +24,14 @@
   "direction": "up",
   "set_at": "2026-12-31T03:11:52Z"
  },
- "last_eval_ts": "2027-01-02T08:32:00Z",
+ "last_eval_ts": "2027-01-02T09:28:00Z",
  "next_events": [],
  "in_event_window": false,
  "release_checks": {},
  "sources": {
   "binance": {
    "ok": true,
-   "last": 3545.21,
+   "last": 3547.45,
    "candles": 90
   },
   "fed": {
@@ -57,33 +57,33 @@
  },
  "headlines": [
   {
-   "title": "US-Israeli strikes hit cities across Iran as casualties mount",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss",
-   "published": "2027-01-02T08:13:06Z",
+   "title": "Iran pledges military response after new US-Israel attacks on key officials",
+   "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+   "published": "2027-01-02T09:03:12Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "January transfer window 2027: Targets, clubs, dates and more",
-   "url": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
-   "published": "2027-01-02T08:10:13Z",
+   "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+   "url": "https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss",
+   "published": "2027-01-02T08:57:50Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Iraq and Lebanon: Is Iran’s regional influence at a turning point?",
-   "url": "https://www.aljazeera.com/news/2027/1/2/iraq-and-lebanon-is-irans-regional-influence-at-a-turning-point?traffic_source=rss",
-   "published": "2027-01-02T08:09:05Z",
+   "title": "Three reasons the US used the ‘Mother of All Bombs’ on Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/three-reasons-the-us-used-the-mother-of-all-bombs-on-iran?traffic_source=rss",
+   "published": "2027-01-02T08:48:47Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Sabalenka aims for ‘more control’ of emotions with Federer’s ex-coach",
-   "url": "https://www.aljazeera.com/sports/2027/1/2/sabalenka-brisbane-international-federer-former-coach?traffic_source=rss",
-   "published": "2027-01-02T08:03:20Z",
+   "title": "Alerts issued as Iran attacks Gulf nations in response to US-Israel strikes",
+   "url": "https://www.aljazeera.com/news/2027/1/2/alerts-issued-as-iran-attacks-gulf-nations-in-response-to-us-israel-strikes?traffic_source=rss",
+   "published": "2027-01-02T08:42:48Z",
    "feed": "Al Jazeera English"
   },
   {
-   "title": "Who was Saeed Jalili, top Iranian official confirmed dead in strikes?",
-   "url": "https://www.aljazeera.com/news/2027/1/2/who-was-saeed-jalili-top-iranian-official-confirmed-dead-in-strikes?traffic_source=rss",
-   "published": "2027-01-02T08:01:11Z",
+   "title": "Iranians take to streets in show of defiance following US-Israel strikes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iranians-take-to-streets-in-show-of-defiance-following-us-israel-strikes?traffic_source=rss",
+   "published": "2027-01-02T08:37:02Z",
    "feed": "Al Jazeera English"
   },
   {
